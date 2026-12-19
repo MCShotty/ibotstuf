@@ -1,0 +1,2936 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "images": 4,
+    "exact_placements": 16,
+    "exact_bytes": 3984,
+    "corrected_placements": 8,
+    "corrected_opcode_changes": 10,
+    "initial_hardware_calls": 8448,
+    "source_executions": 5280,
+    "intel_executions": 10560,
+    "corrected_executions": 10560,
+    "lanes_distinguishing_round_from_truncate": 1315,
+    "intel_eight_lane_results": 1120,
+    "corrected_eight_lane_results": 1120
+  },
+  "round_trip_limit_input_words": [
+    "00000000",
+    "80000000",
+    "00000001",
+    "80000001",
+    "3f000000",
+    "bf000000",
+    "3fc00000",
+    "bfc00000",
+    "4effffff",
+    "4f000000",
+    "cf000000",
+    "cf000001",
+    "7f7fffff",
+    "7f800000",
+    "ff800000",
+    "7fc12345"
+  ],
+  "cases": {
+    "round_trip": {
+      "source_pe_sha256": "9d5d8e303c66a507985a394203b2be734a90db5b8cc12942a8dd8530bdbaa1a0",
+      "read_base": "rsi",
+      "bound": "r10",
+      "allocation": {
+        "roles": {
+          "divisor": [
+            400,
+            "RCX"
+          ],
+          "remainder": [
+            404,
+            "RDI"
+          ],
+          "rounded": [
+            408,
+            "RCX"
+          ],
+          "resume_index": [
+            412,
+            "RDI"
+          ],
+          "packed_count": [
+            416,
+            "RDX"
+          ],
+          "packed_index": [
+            420,
+            "RAX"
+          ],
+          "arithmetic_0": [
+            425,
+            "ZMM1"
+          ],
+          "arithmetic_1": [
+            429,
+            "ZMM1"
+          ]
+        },
+        "saved": [
+          "RCX",
+          "RDI",
+          "RDX",
+          "R15"
+        ],
+        "virtual_graph_sha256": "30097ac64a590ba7639906c484b957208059389f8f8085405830869fa85aae7f",
+        "virtual_graph_blocks": 11,
+        "virtual_graph_rows": 81,
+        "generated_rows": 27,
+        "live_intervals": 196,
+        "search_passes": {
+          "1": 8
+        },
+        "merge_registers": {
+          "2": [
+            123,
+            53,
+            28
+          ],
+          "4": [
+            61,
+            251,
+            250,
+            247,
+            122,
+            51,
+            28
+          ],
+          "5": [
+            61,
+            51
+          ],
+          "8": [
+            61,
+            51
+          ],
+          "10": [
+            420,
+            416
+          ]
+        },
+        "register_block_order": [
+          0,
+          6,
+          1,
+          2,
+          3,
+          9,
+          4,
+          10,
+          7,
+          8,
+          5
+        ],
+        "register_bounds": [
+          [
+            0,
+            16
+          ],
+          [
+            56,
+            160
+          ],
+          [
+            168,
+            336
+          ],
+          [
+            344,
+            376
+          ],
+          [
+            504,
+            616
+          ],
+          [
+            768,
+            856
+          ],
+          [
+            24,
+            48
+          ],
+          [
+            712,
+            736
+          ],
+          [
+            744,
+            760
+          ],
+          [
+            384,
+            496
+          ],
+          [
+            624,
+            704
+          ]
+        ],
+        "exit_registers": [
+          "RBX",
+          "ZMM0",
+          "ZMM4"
+        ],
+        "preservation_regions": [
+          [
+            384,
+            496
+          ],
+          [
+            624,
+            704
+          ],
+          [
+            712,
+            736
+          ],
+          [
+            744,
+            760
+          ]
+        ],
+        "region_registers": [
+          0,
+          50,
+          51,
+          56,
+          60,
+          61,
+          121,
+          247,
+          251,
+          400,
+          404,
+          408,
+          412,
+          416,
+          420,
+          425,
+          429
+        ],
+        "retained_source_merges": 9,
+        "refreshes": [
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 8,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 9,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 10,
+            "generated_rows": 2
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 11,
+            "generated_rows": 16
+          },
+          {
+            "caller_rva": "0x34958c",
+            "blocks": 11,
+            "generated_rows": 27
+          }
+        ],
+        "constant_setup": [],
+        "allocated_operations": [
+          [
+            "VCVTPS2DQYrr",
+            [
+              "ZMM1",
+              "YMM0",
+              "MXCSR"
+            ]
+          ],
+          [
+            "VCVTDQ2PSYrr",
+            [
+              "ZMM1",
+              "ZMM1"
+            ]
+          ],
+          [
+            "VMOVAPSYrr",
+            [
+              "YMM4",
+              "ZMM1"
+            ]
+          ]
+        ],
+        "arithmetic_temporaries": [
+          425,
+          429
+        ]
+      },
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 170,
+          "result_used_after_loop": false,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ],
+            [
+              7,
+              36000,
+              [
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              8,
+              18446744073709551615,
+              [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              9,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              10,
+              18446744073709551615,
+              [
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              11,
+              36000,
+              [
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              12,
+              36000,
+              [
+                [
+                  7,
+                  36000,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 300,
+              "sha256": "88e348c9f0596237f687ee2a7100babe39ea8ce83bb1522355d72e8f250e64bb",
+              "packed_loads": 1,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 300,
+              "sha256": "0f97e69f85c25c51daba6c0833ae1db049c657dfc95f7ccf365317edc2488215",
+              "packed_loads": 1,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  1
+                ],
+                [
+                  "carried_phis",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [
+            4
+          ],
+          "source_sha256_without_call_displacements": "d7f848dff3ec53be5c2c89c1f115f1f4d0de750d344a2361fb10b6fef78300a8"
+        },
+        "keep_last_read": {
+          "source_rva": 4752,
+          "source_bytes": 176,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 176,
+              "sha256": "73d1ad5d1f6f0abf37696a49497c182fb62e45e67c87202408f896bdc8a4a9ab",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 176,
+              "sha256": "3b0f9f29662518a3a8a9773e741be441e3944194e53263fed84db1481aed0599",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "03da685c6a35a222351ccb207e9b2c1d21024a75100bad26506b9742394d96c1"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "corrected": {
+        "outputs": [
+          {
+            "placement": 4096,
+            "bytes": 300,
+            "sha256": "aa23ee1aecfc4ac9f00e8e7414bd7d53624ee3e01b2e68286c2698110c2749fe",
+            "changed_offsets": [
+              269
+            ]
+          },
+          {
+            "placement": 36864,
+            "bytes": 300,
+            "sha256": "5f10a9269bded63eae2b90cdd20a814afac00164252013cafb560c418aeb86df",
+            "changed_offsets": [
+              269
+            ]
+          }
+        ],
+        "hardware_calls": 528,
+        "input_lengths": [
+          0,
+          65
+        ],
+        "alignments_mod_32": [
+          0,
+          4,
+          12,
+          28
+        ],
+        "final_eight_lane_loads": {
+          "corrected_below": 28,
+          "corrected_above": 28
+        }
+      },
+      "rounding_modes": {
+        "fractions": {
+          "nearest_even": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 114,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "down": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 80,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "up": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 144,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "toward_zero": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 0,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          }
+        },
+        "limits": {
+          "nearest_even": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 25,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "down": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 38,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "up": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 40,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "toward_zero": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 0,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          }
+        }
+      }
+    },
+    "integer_bias": {
+      "source_pe_sha256": "180fa3a954e24d60a7dbacbd0966fc66a0320054f31abd67569531f237021e44",
+      "read_base": "rsi",
+      "bound": "r10",
+      "allocation": {
+        "roles": {
+          "divisor": [
+            400,
+            "RCX"
+          ],
+          "remainder": [
+            404,
+            "RDI"
+          ],
+          "rounded": [
+            408,
+            "RCX"
+          ],
+          "resume_index": [
+            412,
+            "RDI"
+          ],
+          "packed_count": [
+            416,
+            "RDX"
+          ],
+          "packed_index": [
+            420,
+            "RAX"
+          ],
+          "arithmetic_0": [
+            425,
+            "ZMM2"
+          ],
+          "arithmetic_1": [
+            429,
+            "ZMM1"
+          ],
+          "arithmetic_2": [
+            432,
+            "R8"
+          ],
+          "arithmetic_3": [
+            437,
+            "ZMM2"
+          ],
+          "arithmetic_4": [
+            441,
+            "ZMM2"
+          ]
+        },
+        "saved": [
+          "RCX",
+          "RDI",
+          "RDX",
+          "R8",
+          "R15"
+        ],
+        "virtual_graph_sha256": "e1b7f9d6b7c6b01dab12906365510fb88e27d6d91f4d15cdc54d4a30c37c00b7",
+        "virtual_graph_blocks": 11,
+        "virtual_graph_rows": 86,
+        "generated_rows": 31,
+        "live_intervals": 204,
+        "search_passes": {
+          "1": 11
+        },
+        "merge_registers": {
+          "2": [
+            123,
+            53,
+            28
+          ],
+          "4": [
+            61,
+            251,
+            250,
+            247,
+            53,
+            51,
+            28
+          ],
+          "5": [
+            61,
+            53,
+            51
+          ],
+          "8": [
+            61,
+            51
+          ],
+          "10": [
+            420,
+            416
+          ]
+        },
+        "register_block_order": [
+          0,
+          6,
+          1,
+          2,
+          3,
+          9,
+          4,
+          10,
+          7,
+          8,
+          5
+        ],
+        "register_bounds": [
+          [
+            0,
+            16
+          ],
+          [
+            56,
+            160
+          ],
+          [
+            168,
+            336
+          ],
+          [
+            344,
+            376
+          ],
+          [
+            528,
+            648
+          ],
+          [
+            808,
+            904
+          ],
+          [
+            24,
+            48
+          ],
+          [
+            752,
+            776
+          ],
+          [
+            784,
+            800
+          ],
+          [
+            384,
+            520
+          ],
+          [
+            656,
+            744
+          ]
+        ],
+        "exit_registers": [
+          "RBX",
+          "ZMM0",
+          "ZMM4"
+        ],
+        "preservation_regions": [
+          [
+            384,
+            520
+          ],
+          [
+            656,
+            744
+          ],
+          [
+            752,
+            776
+          ],
+          [
+            784,
+            800
+          ]
+        ],
+        "region_registers": [
+          0,
+          50,
+          51,
+          56,
+          60,
+          61,
+          121,
+          247,
+          251,
+          400,
+          404,
+          408,
+          412,
+          416,
+          420,
+          425,
+          429,
+          432,
+          437,
+          441
+        ],
+        "retained_source_merges": 9,
+        "refreshes": [
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 8,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 9,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 10,
+            "generated_rows": 2
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 11,
+            "generated_rows": 16
+          },
+          {
+            "caller_rva": "0x34958c",
+            "blocks": 11,
+            "generated_rows": 31
+          }
+        ],
+        "constant_setup": [
+          {
+            "unsigned_word": 3,
+            "integer_register": "R8D",
+            "vector_register": "ZMM1"
+          }
+        ],
+        "allocated_operations": [
+          [
+            "VCVTPS2DQYrr",
+            [
+              "ZMM2",
+              "YMM0",
+              "MXCSR"
+            ]
+          ],
+          [
+            "VPADDDYrr",
+            [
+              "ZMM2",
+              "ZMM2",
+              "ZMM1"
+            ]
+          ],
+          [
+            "VCVTDQ2PSYrr",
+            [
+              "ZMM2",
+              "ZMM2"
+            ]
+          ],
+          [
+            "VMOVAPSYrr",
+            [
+              "YMM4",
+              "ZMM2"
+            ]
+          ]
+        ],
+        "arithmetic_temporaries": [
+          425,
+          429,
+          432,
+          437,
+          441
+        ]
+      },
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 172,
+          "result_used_after_loop": false,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ],
+            [
+              7,
+              36000,
+              [
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              8,
+              18446744073709551615,
+              [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              9,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              10,
+              18446744073709551615,
+              [
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              11,
+              36000,
+              [
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              12,
+              36000,
+              [
+                [
+                  7,
+                  36000,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 334,
+              "sha256": "79a52ee75236d3ec17d696c858bce963a43bb5cefe11ef131b0e7450b49c95e1",
+              "packed_loads": 1,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 334,
+              "sha256": "3316736206291d3a62d4c96a286c9d83d882b3c259a837e58f4fffdecd420f6c",
+              "packed_loads": 1,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  1
+                ],
+                [
+                  "carried_phis",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [
+            4
+          ],
+          "source_sha256_without_call_displacements": "11e3ff32eeead1294bb0e39789a6c0aee1bb49044d51e64343830fcce68ccd19"
+        },
+        "keep_last_read": {
+          "source_rva": 4752,
+          "source_bytes": 178,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 178,
+              "sha256": "9d1d4a9b5e5bf7b3b0cc05497d74628c53880227c5ca47264b7bce845100dc8f",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 178,
+              "sha256": "fa82509e14efe31cc6d919d69d141197c3e7e4653522199a6bf5fffa73d9c36b",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "7e42b2df7c49f0a24fd53e7ee2d163812274c69d194613397c87a01370a9782c"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "corrected": {
+        "outputs": [
+          {
+            "placement": 4096,
+            "bytes": 334,
+            "sha256": "1d180701d37ab8f9131dd09c720c7ded1e08d17ec284a45f2b17452c05f7105c",
+            "changed_offsets": [
+              295
+            ]
+          },
+          {
+            "placement": 36864,
+            "bytes": 334,
+            "sha256": "d40069c0c8b3196898e02a4e40c59ab3540d69f6307bd239e74ae3cc8f14ebad",
+            "changed_offsets": [
+              295
+            ]
+          }
+        ],
+        "hardware_calls": 528,
+        "input_lengths": [
+          0,
+          65
+        ],
+        "alignments_mod_32": [
+          0,
+          4,
+          12,
+          28
+        ],
+        "final_eight_lane_loads": {
+          "corrected_below": 28,
+          "corrected_above": 28
+        }
+      },
+      "rounding_modes": {
+        "fractions": {
+          "nearest_even": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 114,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "down": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 80,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "up": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 144,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "toward_zero": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 0,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          }
+        }
+      }
+    },
+    "double_first": {
+      "source_pe_sha256": "d43ef76503c7f59552aa08e8a3585afaa1d2bbc47d461c9eb029f25cae6d5d84",
+      "read_base": "rsi",
+      "bound": "r10",
+      "allocation": {
+        "roles": {
+          "divisor": [
+            400,
+            "RCX"
+          ],
+          "remainder": [
+            404,
+            "RDI"
+          ],
+          "rounded": [
+            408,
+            "RCX"
+          ],
+          "resume_index": [
+            412,
+            "RDI"
+          ],
+          "packed_count": [
+            416,
+            "RDX"
+          ],
+          "packed_index": [
+            420,
+            "RAX"
+          ],
+          "arithmetic_0": [
+            425,
+            "ZMM1"
+          ],
+          "arithmetic_1": [
+            429,
+            "ZMM1"
+          ]
+        },
+        "saved": [
+          "RCX",
+          "RDI",
+          "RDX",
+          "R15"
+        ],
+        "virtual_graph_sha256": "c3f22979ae0b2afc1a75127900b5c607887ee44bc4b5f8fbf2de39c705b39ba6",
+        "virtual_graph_blocks": 11,
+        "virtual_graph_rows": 83,
+        "generated_rows": 28,
+        "live_intervals": 198,
+        "search_passes": {
+          "1": 8
+        },
+        "merge_registers": {
+          "2": [
+            123,
+            53,
+            28
+          ],
+          "4": [
+            61,
+            251,
+            250,
+            249,
+            247,
+            122,
+            51,
+            28
+          ],
+          "5": [
+            61,
+            51
+          ],
+          "8": [
+            61,
+            51
+          ],
+          "10": [
+            420,
+            416
+          ]
+        },
+        "register_block_order": [
+          0,
+          6,
+          1,
+          2,
+          3,
+          9,
+          4,
+          10,
+          7,
+          8,
+          5
+        ],
+        "register_bounds": [
+          [
+            0,
+            16
+          ],
+          [
+            56,
+            160
+          ],
+          [
+            168,
+            336
+          ],
+          [
+            344,
+            376
+          ],
+          [
+            504,
+            632
+          ],
+          [
+            792,
+            880
+          ],
+          [
+            24,
+            48
+          ],
+          [
+            736,
+            760
+          ],
+          [
+            768,
+            784
+          ],
+          [
+            384,
+            496
+          ],
+          [
+            640,
+            728
+          ]
+        ],
+        "exit_registers": [
+          "RBX",
+          "ZMM0",
+          "ZMM4"
+        ],
+        "preservation_regions": [
+          [
+            384,
+            496
+          ],
+          [
+            640,
+            728
+          ],
+          [
+            736,
+            760
+          ],
+          [
+            768,
+            784
+          ]
+        ],
+        "region_registers": [
+          0,
+          50,
+          51,
+          56,
+          60,
+          61,
+          121,
+          247,
+          249,
+          251,
+          400,
+          404,
+          408,
+          412,
+          416,
+          420,
+          425,
+          429
+        ],
+        "retained_source_merges": 10,
+        "refreshes": [
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 8,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 9,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 10,
+            "generated_rows": 2
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 11,
+            "generated_rows": 16
+          },
+          {
+            "caller_rva": "0x34958c",
+            "blocks": 11,
+            "generated_rows": 28
+          }
+        ],
+        "constant_setup": [],
+        "allocated_operations": [
+          [
+            "VADDPSYrr",
+            [
+              "YMM2",
+              "YMM0",
+              "YMM0",
+              "MXCSR"
+            ]
+          ],
+          [
+            "VCVTPS2DQYrr",
+            [
+              "ZMM1",
+              "YMM2",
+              "MXCSR"
+            ]
+          ],
+          [
+            "VCVTDQ2PSYrr",
+            [
+              "ZMM1",
+              "ZMM1"
+            ]
+          ],
+          [
+            "VMOVAPSYrr",
+            [
+              "YMM4",
+              "ZMM1"
+            ]
+          ]
+        ],
+        "arithmetic_temporaries": [
+          425,
+          429
+        ]
+      },
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 174,
+          "result_used_after_loop": false,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ],
+            [
+              7,
+              36000,
+              [
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              8,
+              18446744073709551615,
+              [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              9,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              10,
+              18446744073709551615,
+              [
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              11,
+              36000,
+              [
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              12,
+              36000,
+              [
+                [
+                  7,
+                  36000,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 308,
+              "sha256": "0cf51c52bdac9108cd206906ab0ef18ec003ac6a78029dd978f49c7bc8ffa820",
+              "packed_loads": 1,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 308,
+              "sha256": "d28e3a5644b0c5774c6b1ed8fc42d9deb777771b6acd94073e332fbed8ec12eb",
+              "packed_loads": 1,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  1
+                ],
+                [
+                  "carried_phis",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [
+            4
+          ],
+          "source_sha256_without_call_displacements": "46fbb1bb95ad0b2e33583505c4b3705ff970530b3b328a8b8cc03c2bc7f80d1f"
+        },
+        "keep_last_read": {
+          "source_rva": 4752,
+          "source_bytes": 180,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 180,
+              "sha256": "20e8de1da9e76bf3414ae3d5fd6573a0815dc70aad024f5382bb85d6f7a97b52",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 180,
+              "sha256": "35a79197953064d188cf43cff941bbbfc12000d8657f533756b25b75efcfa62c",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "d0767515ce5c644ad550799dda6d0248fff4e7a94fdb365a7afabe9761c73027"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "corrected": {
+        "outputs": [
+          {
+            "placement": 4096,
+            "bytes": 308,
+            "sha256": "4c794f8ed766e40d18ef2fde2dd091ee778ea13532915a6fb2fc10491bec4d6b",
+            "changed_offsets": [
+              277
+            ]
+          },
+          {
+            "placement": 36864,
+            "bytes": 308,
+            "sha256": "65939832a0509dd1572097cd9ea5862888a613088a4e102b7fbfd69a807e18d1",
+            "changed_offsets": [
+              277
+            ]
+          }
+        ],
+        "hardware_calls": 528,
+        "input_lengths": [
+          0,
+          65
+        ],
+        "alignments_mod_32": [
+          0,
+          4,
+          12,
+          28
+        ],
+        "final_eight_lane_loads": {
+          "corrected_below": 28,
+          "corrected_above": 28
+        }
+      },
+      "rounding_modes": {
+        "fractions": {
+          "nearest_even": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 156,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "down": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 69,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "up": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 136,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "toward_zero": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 0,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          }
+        }
+      }
+    },
+    "two_live_integers": {
+      "source_pe_sha256": "476a70c91ed1eb45e59389a4e219eac32a1310fb89c0fcdd595981302a9c3c80",
+      "read_base": "rsi",
+      "bound": "r10",
+      "allocation": {
+        "roles": {
+          "divisor": [
+            400,
+            "RCX"
+          ],
+          "remainder": [
+            404,
+            "RDI"
+          ],
+          "rounded": [
+            408,
+            "RCX"
+          ],
+          "resume_index": [
+            412,
+            "RDI"
+          ],
+          "packed_count": [
+            416,
+            "RDX"
+          ],
+          "packed_index": [
+            420,
+            "RAX"
+          ],
+          "arithmetic_0": [
+            425,
+            "ZMM1"
+          ],
+          "arithmetic_1": [
+            429,
+            "ZMM2"
+          ],
+          "arithmetic_2": [
+            433,
+            "ZMM1"
+          ],
+          "arithmetic_3": [
+            437,
+            "ZMM2"
+          ]
+        },
+        "saved": [
+          "RCX",
+          "RDI",
+          "RDX",
+          "R15"
+        ],
+        "virtual_graph_sha256": "fb21725f6232bcea52ef92017ede8740494912b8e2d50892409e505459a690a0",
+        "virtual_graph_blocks": 11,
+        "virtual_graph_rows": 87,
+        "generated_rows": 30,
+        "live_intervals": 202,
+        "search_passes": {
+          "1": 10
+        },
+        "merge_registers": {
+          "2": [
+            123,
+            53,
+            28
+          ],
+          "4": [
+            61,
+            251,
+            250,
+            249,
+            247,
+            122,
+            53,
+            51,
+            28
+          ],
+          "5": [
+            61,
+            53,
+            51
+          ],
+          "8": [
+            61,
+            51
+          ],
+          "10": [
+            420,
+            416
+          ]
+        },
+        "register_block_order": [
+          0,
+          6,
+          1,
+          2,
+          3,
+          9,
+          4,
+          10,
+          7,
+          8,
+          5
+        ],
+        "register_bounds": [
+          [
+            0,
+            16
+          ],
+          [
+            56,
+            160
+          ],
+          [
+            168,
+            336
+          ],
+          [
+            344,
+            376
+          ],
+          [
+            504,
+            656
+          ],
+          [
+            832,
+            928
+          ],
+          [
+            24,
+            48
+          ],
+          [
+            776,
+            800
+          ],
+          [
+            808,
+            824
+          ],
+          [
+            384,
+            496
+          ],
+          [
+            664,
+            768
+          ]
+        ],
+        "exit_registers": [
+          "RBX",
+          "ZMM0",
+          "ZMM4"
+        ],
+        "preservation_regions": [
+          [
+            384,
+            496
+          ],
+          [
+            664,
+            768
+          ],
+          [
+            776,
+            800
+          ],
+          [
+            808,
+            824
+          ]
+        ],
+        "region_registers": [
+          0,
+          50,
+          51,
+          56,
+          60,
+          61,
+          121,
+          247,
+          249,
+          251,
+          400,
+          404,
+          408,
+          412,
+          416,
+          420,
+          425,
+          429,
+          433,
+          437
+        ],
+        "retained_source_merges": 11,
+        "refreshes": [
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 8,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 9,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 10,
+            "generated_rows": 2
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 11,
+            "generated_rows": 16
+          },
+          {
+            "caller_rva": "0x34958c",
+            "blocks": 11,
+            "generated_rows": 30
+          }
+        ],
+        "constant_setup": [],
+        "allocated_operations": [
+          [
+            "VCVTPS2DQYrr",
+            [
+              "ZMM1",
+              "YMM0",
+              "MXCSR"
+            ]
+          ],
+          [
+            "VADDPSYrr",
+            [
+              "YMM2",
+              "YMM0",
+              "YMM0",
+              "MXCSR"
+            ]
+          ],
+          [
+            "VCVTPS2DQYrr",
+            [
+              "ZMM2",
+              "YMM2",
+              "MXCSR"
+            ]
+          ],
+          [
+            "VCVTDQ2PSYrr",
+            [
+              "ZMM1",
+              "ZMM1"
+            ]
+          ],
+          [
+            "VCVTDQ2PSYrr",
+            [
+              "ZMM2",
+              "ZMM2"
+            ]
+          ],
+          [
+            "VSUBPSYrr",
+            [
+              "YMM4",
+              "ZMM2",
+              "ZMM1",
+              "MXCSR"
+            ]
+          ]
+        ],
+        "arithmetic_temporaries": [
+          425,
+          429,
+          433,
+          437
+        ]
+      },
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 182,
+          "result_used_after_loop": false,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ],
+            [
+              7,
+              36000,
+              [
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              8,
+              18446744073709551615,
+              [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              9,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              10,
+              18446744073709551615,
+              [
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              11,
+              36000,
+              [
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              12,
+              36000,
+              [
+                [
+                  7,
+                  36000,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 328,
+              "sha256": "858248da82a14b208650277d5f7e7072bc8e5927e558e71a598a9ce160afd3a9",
+              "packed_loads": 1,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 328,
+              "sha256": "48c9c01bbbce8298ffe30f2870f4803d988497607ae54c4b344a17e5f2e31e04",
+              "packed_loads": 1,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  1
+                ],
+                [
+                  "carried_phis",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [
+            4
+          ],
+          "source_sha256_without_call_displacements": "530d1e91634afa3d6e479a871f9b03908ae188779b6bc50f71e67e20ff216e98"
+        },
+        "keep_last_read": {
+          "source_rva": 4768,
+          "source_bytes": 188,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 188,
+              "sha256": "06be6840f6f9dbb789be107bd55a8df8a616031a7e2cdf8828c8c042563f520e",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 188,
+              "sha256": "1aa216c002e9419e51b118370a23521909acaaa475207a589119690d037513ce",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "c336758b1a8e534edbdb28671753945a334a5b3a7cc9870fc393f0757c4aa46c"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "corrected": {
+        "outputs": [
+          {
+            "placement": 4096,
+            "bytes": 328,
+            "sha256": "e4ab3b1daaaea45eceebe1cbe9e8f9cfcc63166ef56b509527efdd05706589dc",
+            "changed_offsets": [
+              281,
+              289
+            ]
+          },
+          {
+            "placement": 36864,
+            "bytes": 328,
+            "sha256": "47ba4fa2640cb5a84c36ea2730ac2806d7d71f9bc108dd80f7f471d18550a59e",
+            "changed_offsets": [
+              281,
+              289
+            ]
+          }
+        ],
+        "hardware_calls": 528,
+        "input_lengths": [
+          0,
+          65
+        ],
+        "alignments_mod_32": [
+          0,
+          4,
+          12,
+          28
+        ],
+        "final_eight_lane_loads": {
+          "corrected_below": 28,
+          "corrected_above": 28
+        }
+      },
+      "rounding_modes": {
+        "fractions": {
+          "nearest_even": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 156,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "down": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 11,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "up": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 8,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          },
+          "toward_zero": {
+            "source_executions": 264,
+            "intel_executions": 528,
+            "corrected_executions": 528,
+            "lanes_distinguishing_round_from_truncate": 0,
+            "intel_eight_lane_results": 56,
+            "corrected_eight_lane_results": 56
+          }
+        }
+      }
+    }
+  }
+}

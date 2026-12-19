@@ -1,0 +1,515 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "create_module_target_state": {
+      "start_rva": 8586912,
+      "end_rva": 8587037,
+      "sha256": "c7725a790790f39729db4aa2c0a8ddb25f321efa142845a2eda21694ff7f710b",
+      "instructions": 33
+    },
+    "get_first_x86_temporary": {
+      "start_rva": 3830080,
+      "end_rva": 3830086,
+      "sha256": "e4e9e481c6f4e8f5e12c658e1401a1fa897dbd2c4da9eb07238536cf8a85f0ad",
+      "instructions": 2
+    },
+    "classify_virtual_register": {
+      "start_rva": 3830096,
+      "end_rva": 3830107,
+      "sha256": "5031d22383d63066dca1de0c5de0d41f9731e1cf704ce30ded4d465e4af35ab3",
+      "instructions": 3
+    },
+    "choose_type_allocate_counter_and_emit_xor": {
+      "start_rva": 3422447,
+      "end_rva": 3422561,
+      "sha256": "c6eee17fa1669f7f6e9b569fbc569ecc67ff8affdc86710e4797306a343694bd",
+      "instructions": 25
+    },
+    "emit_increment_for_same_counter": {
+      "start_rva": 3423014,
+      "end_rva": 3423080,
+      "sha256": "25a006748ce72dd4804c52aa71dcbbbd34a380898253c5b01e4fbb0359a90c9f",
+      "instructions": 13
+    },
+    "allocate_bound_and_emit_compare": {
+      "start_rva": 3423222,
+      "end_rva": 3423322,
+      "sha256": "e93ea449364494928dcf302e664d13585e0f226ac41b43f837a09f1a5d0e1dcb",
+      "instructions": 22
+    }
+  },
+  "original_module_constructions": 12,
+  "prior_native_allocations": 1322,
+  "native_helper_allocations": 24,
+  "results": [
+    {
+      "prior_native_allocations": 0,
+      "source_exit_taken": false,
+      "first_prior_ids": [],
+      "last_prior_ids": [],
+      "prior_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counter": 400,
+      "bound": 404,
+      "final_ordinal": 2,
+      "original_builder_inputs": [
+        [
+          3422555,
+          400,
+          400,
+          1
+        ],
+        [
+          3423074,
+          400,
+          1,
+          1
+        ],
+        [
+          3423319,
+          400,
+          404,
+          2
+        ]
+      ],
+      "backedge_count": null,
+      "nested_return": 0
+    },
+    {
+      "prior_native_allocations": 0,
+      "source_exit_taken": true,
+      "first_prior_ids": [],
+      "last_prior_ids": [],
+      "prior_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counter": 400,
+      "bound": 404,
+      "final_ordinal": 2,
+      "original_builder_inputs": [
+        [
+          3422555,
+          400,
+          400,
+          1
+        ],
+        [
+          3423074,
+          400,
+          1,
+          1
+        ],
+        [
+          3423319,
+          400,
+          404,
+          2
+        ]
+      ],
+      "backedge_count": null,
+      "nested_return": 0
+    },
+    {
+      "prior_native_allocations": 1,
+      "source_exit_taken": false,
+      "first_prior_ids": [
+        400
+      ],
+      "last_prior_ids": [
+        400
+      ],
+      "prior_ids_sha256": "988434552155878933a9a3afef722818104f370c74b8a46d5b77fc670ba3f79e",
+      "counter": 404,
+      "bound": 408,
+      "final_ordinal": 3,
+      "original_builder_inputs": [
+        [
+          3422555,
+          404,
+          404,
+          2
+        ],
+        [
+          3423074,
+          404,
+          1,
+          2
+        ],
+        [
+          3423319,
+          404,
+          408,
+          3
+        ]
+      ],
+      "backedge_count": null,
+      "nested_return": 0
+    },
+    {
+      "prior_native_allocations": 1,
+      "source_exit_taken": true,
+      "first_prior_ids": [
+        400
+      ],
+      "last_prior_ids": [
+        400
+      ],
+      "prior_ids_sha256": "988434552155878933a9a3afef722818104f370c74b8a46d5b77fc670ba3f79e",
+      "counter": 404,
+      "bound": 408,
+      "final_ordinal": 3,
+      "original_builder_inputs": [
+        [
+          3422555,
+          404,
+          404,
+          2
+        ],
+        [
+          3423074,
+          404,
+          1,
+          2
+        ],
+        [
+          3423319,
+          404,
+          408,
+          3
+        ]
+      ],
+      "backedge_count": null,
+      "nested_return": 0
+    },
+    {
+      "prior_native_allocations": 2,
+      "source_exit_taken": false,
+      "first_prior_ids": [
+        400,
+        405
+      ],
+      "last_prior_ids": [
+        400,
+        405
+      ],
+      "prior_ids_sha256": "bad73492685abe149925b110043ccfacfc598b3060860712f4a4fefd55271f49",
+      "counter": 408,
+      "bound": 412,
+      "final_ordinal": 4,
+      "original_builder_inputs": [
+        [
+          3422555,
+          408,
+          408,
+          3
+        ],
+        [
+          3423074,
+          408,
+          1,
+          3
+        ],
+        [
+          3423319,
+          408,
+          412,
+          4
+        ]
+      ],
+      "backedge_count": null,
+      "nested_return": 0
+    },
+    {
+      "prior_native_allocations": 2,
+      "source_exit_taken": true,
+      "first_prior_ids": [
+        400,
+        405
+      ],
+      "last_prior_ids": [
+        400,
+        405
+      ],
+      "prior_ids_sha256": "bad73492685abe149925b110043ccfacfc598b3060860712f4a4fefd55271f49",
+      "counter": 408,
+      "bound": 412,
+      "final_ordinal": 4,
+      "original_builder_inputs": [
+        [
+          3422555,
+          408,
+          408,
+          3
+        ],
+        [
+          3423074,
+          408,
+          1,
+          3
+        ],
+        [
+          3423319,
+          408,
+          412,
+          4
+        ]
+      ],
+      "backedge_count": null,
+      "nested_return": 0
+    },
+    {
+      "prior_native_allocations": 17,
+      "source_exit_taken": false,
+      "first_prior_ids": [
+        400,
+        405,
+        408,
+        413
+      ],
+      "last_prior_ids": [
+        453,
+        456,
+        461,
+        464
+      ],
+      "prior_ids_sha256": "c0081c21a0e43c2defc5aac2ed28fa25c30eebddc00bb11597079c4d252db7f8",
+      "counter": 468,
+      "bound": 472,
+      "final_ordinal": 19,
+      "original_builder_inputs": [
+        [
+          3422555,
+          468,
+          468,
+          18
+        ],
+        [
+          3423074,
+          468,
+          1,
+          18
+        ],
+        [
+          3423319,
+          468,
+          472,
+          19
+        ]
+      ],
+      "backedge_count": null,
+      "nested_return": 0
+    },
+    {
+      "prior_native_allocations": 17,
+      "source_exit_taken": true,
+      "first_prior_ids": [
+        400,
+        405,
+        408,
+        413
+      ],
+      "last_prior_ids": [
+        453,
+        456,
+        461,
+        464
+      ],
+      "prior_ids_sha256": "c0081c21a0e43c2defc5aac2ed28fa25c30eebddc00bb11597079c4d252db7f8",
+      "counter": 468,
+      "bound": 472,
+      "final_ordinal": 19,
+      "original_builder_inputs": [
+        [
+          3422555,
+          468,
+          468,
+          18
+        ],
+        [
+          3423074,
+          468,
+          1,
+          18
+        ],
+        [
+          3423319,
+          468,
+          472,
+          19
+        ]
+      ],
+      "backedge_count": null,
+      "nested_return": 0
+    },
+    {
+      "prior_native_allocations": 128,
+      "source_exit_taken": false,
+      "first_prior_ids": [
+        400,
+        405,
+        408,
+        413
+      ],
+      "last_prior_ids": [
+        896,
+        901,
+        904,
+        909
+      ],
+      "prior_ids_sha256": "3afbcdf47fede7b3e968840529879f38611033338e4d532ac7e3a5919d066b4a",
+      "counter": 912,
+      "bound": 916,
+      "final_ordinal": 130,
+      "original_builder_inputs": [
+        [
+          3422555,
+          912,
+          912,
+          129
+        ],
+        [
+          3423074,
+          912,
+          1,
+          129
+        ],
+        [
+          3423319,
+          912,
+          916,
+          130
+        ]
+      ],
+      "backedge_count": null,
+      "nested_return": 0
+    },
+    {
+      "prior_native_allocations": 128,
+      "source_exit_taken": true,
+      "first_prior_ids": [
+        400,
+        405,
+        408,
+        413
+      ],
+      "last_prior_ids": [
+        896,
+        901,
+        904,
+        909
+      ],
+      "prior_ids_sha256": "3afbcdf47fede7b3e968840529879f38611033338e4d532ac7e3a5919d066b4a",
+      "counter": 912,
+      "bound": 916,
+      "final_ordinal": 130,
+      "original_builder_inputs": [
+        [
+          3422555,
+          912,
+          912,
+          129
+        ],
+        [
+          3423074,
+          912,
+          1,
+          129
+        ],
+        [
+          3423319,
+          912,
+          916,
+          130
+        ]
+      ],
+      "backedge_count": null,
+      "nested_return": 0
+    },
+    {
+      "prior_native_allocations": 513,
+      "source_exit_taken": false,
+      "first_prior_ids": [
+        400,
+        405,
+        408,
+        413
+      ],
+      "last_prior_ids": [
+        2437,
+        2440,
+        2445,
+        2448
+      ],
+      "prior_ids_sha256": "3e7e31653bb7c22cb804b1796e1f9f23d033117a5554630f340e5af2d840379c",
+      "counter": 2452,
+      "bound": 2456,
+      "final_ordinal": 515,
+      "original_builder_inputs": [
+        [
+          3422555,
+          2452,
+          2452,
+          514
+        ],
+        [
+          3423074,
+          2452,
+          1,
+          514
+        ],
+        [
+          3423319,
+          2452,
+          2456,
+          515
+        ]
+      ],
+      "backedge_count": null,
+      "nested_return": 0
+    },
+    {
+      "prior_native_allocations": 513,
+      "source_exit_taken": true,
+      "first_prior_ids": [
+        400,
+        405,
+        408,
+        413
+      ],
+      "last_prior_ids": [
+        2437,
+        2440,
+        2445,
+        2448
+      ],
+      "prior_ids_sha256": "3e7e31653bb7c22cb804b1796e1f9f23d033117a5554630f340e5af2d840379c",
+      "counter": 2452,
+      "bound": 2456,
+      "final_ordinal": 515,
+      "original_builder_inputs": [
+        [
+          3422555,
+          2452,
+          2452,
+          514
+        ],
+        [
+          3423074,
+          2452,
+          1,
+          514
+        ],
+        [
+          3423319,
+          2452,
+          2456,
+          515
+        ]
+      ],
+      "backedge_count": null,
+      "nested_return": 0
+    }
+  ],
+  "fixtures": [
+    "native module initialization and automatically selected source with one generated helper",
+    "empty module or earlier reservations made by Intel allocation code using native type descriptors for kinds 13 and 2",
+    "unmodified generated operands, original nested worker through normal return and portable allocator comparison"
+  ]
+}

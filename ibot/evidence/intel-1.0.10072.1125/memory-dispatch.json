@@ -1,0 +1,292 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "fill_full_address": {
+      "start_rva": 2112032,
+      "end_rva": 2112040,
+      "sha256": "80ecf5ee5505076b15f0e87cfdb79886d52116669c2da6a0b949cf68c57df3ea",
+      "instructions": 2
+    },
+    "fill_cached": {
+      "start_rva": 2112048,
+      "end_rva": 2112067,
+      "sha256": "05786d038cf0347a0b8ea80a6aa88f41c472092c74ae63e28389f582756cea71",
+      "instructions": 4
+    },
+    "fill_resolver": {
+      "start_rva": 2112080,
+      "end_rva": 2112183,
+      "sha256": "51c6b8175f3d65f56c15338e7afcb0cbdb2fe664eea7face746e407fd4720a9d",
+      "instructions": 32
+    },
+    "copy_full_address": {
+      "start_rva": 2112192,
+      "end_rva": 2112200,
+      "sha256": "e303600eb1d17e7d6b62e5bb9cd03062e8b830cc2ca7fbf94e9d458472dd9981",
+      "instructions": 2
+    },
+    "copy_cached": {
+      "start_rva": 2112208,
+      "end_rva": 2112227,
+      "sha256": "18442ef000c56c85abeb470a00a067ea32ebaaca1ab7244195dbad76933b6177",
+      "instructions": 4
+    },
+    "copy_resolver": {
+      "start_rva": 2112240,
+      "end_rva": 2112345,
+      "sha256": "a30f344d799c9f0f03245894f6630d77ecb5827c89c4eab504783ca768e95ec5",
+      "instructions": 32
+    },
+    "initialize_word": {
+      "start_rva": 2120336,
+      "end_rva": 2120350,
+      "sha256": "ea8672467356d1fdfb5eabe0cbee0e706d7cb4e34892623e2a71bb363dfdf423",
+      "instructions": 6
+    }
+  },
+  "targets": {
+    "fill": {
+      "baseline": 24301056,
+      "intermediate": 24292000,
+      "full": 2112352
+    },
+    "copy": {
+      "baseline": 24299360,
+      "intermediate": 24294544,
+      "full": 2123920
+    }
+  },
+  "masks": [
+    110,
+    10330094
+  ],
+  "direct_calls_to_intermediate": [],
+  "selectors": {
+    "initialized_subsets": 131072,
+    "selections": 262144,
+    "per_operation": {
+      "baseline": 126976,
+      "intermediate": 4095,
+      "full": 1
+    },
+    "selection_sha256": "58908c76ed36306468a9e94be34645433c33afe66ee3908d1f75b9f5207a739c",
+    "warm_controls": [
+      {
+        "first": "fill",
+        "initial": 1,
+        "updated": 0,
+        "target": 24301056
+      },
+      {
+        "first": "fill",
+        "initial": 1,
+        "updated": 1,
+        "target": 24301056
+      },
+      {
+        "first": "fill",
+        "initial": 1,
+        "updated": 110,
+        "target": 24301056
+      },
+      {
+        "first": "fill",
+        "initial": 1,
+        "updated": 10330094,
+        "target": 24301056
+      },
+      {
+        "first": "fill",
+        "initial": 110,
+        "updated": 0,
+        "target": 24292000
+      },
+      {
+        "first": "fill",
+        "initial": 110,
+        "updated": 1,
+        "target": 24292000
+      },
+      {
+        "first": "fill",
+        "initial": 110,
+        "updated": 110,
+        "target": 24292000
+      },
+      {
+        "first": "fill",
+        "initial": 110,
+        "updated": 10330094,
+        "target": 24292000
+      },
+      {
+        "first": "fill",
+        "initial": 10330094,
+        "updated": 0,
+        "target": 2112352
+      },
+      {
+        "first": "fill",
+        "initial": 10330094,
+        "updated": 1,
+        "target": 2112352
+      },
+      {
+        "first": "fill",
+        "initial": 10330094,
+        "updated": 110,
+        "target": 2112352
+      },
+      {
+        "first": "fill",
+        "initial": 10330094,
+        "updated": 10330094,
+        "target": 2112352
+      },
+      {
+        "first": "copy",
+        "initial": 1,
+        "updated": 0,
+        "target": 24299360
+      },
+      {
+        "first": "copy",
+        "initial": 1,
+        "updated": 1,
+        "target": 24299360
+      },
+      {
+        "first": "copy",
+        "initial": 1,
+        "updated": 110,
+        "target": 24299360
+      },
+      {
+        "first": "copy",
+        "initial": 1,
+        "updated": 10330094,
+        "target": 24299360
+      },
+      {
+        "first": "copy",
+        "initial": 110,
+        "updated": 0,
+        "target": 24294544
+      },
+      {
+        "first": "copy",
+        "initial": 110,
+        "updated": 1,
+        "target": 24294544
+      },
+      {
+        "first": "copy",
+        "initial": 110,
+        "updated": 110,
+        "target": 24294544
+      },
+      {
+        "first": "copy",
+        "initial": 110,
+        "updated": 10330094,
+        "target": 24294544
+      },
+      {
+        "first": "copy",
+        "initial": 10330094,
+        "updated": 0,
+        "target": 2123920
+      },
+      {
+        "first": "copy",
+        "initial": 10330094,
+        "updated": 1,
+        "target": 2123920
+      },
+      {
+        "first": "copy",
+        "initial": 10330094,
+        "updated": 110,
+        "target": 2123920
+      },
+      {
+        "first": "copy",
+        "initial": 10330094,
+        "updated": 10330094,
+        "target": 2123920
+      }
+    ]
+  },
+  "cold_initialization": [
+    {
+      "virtual_cpu": "QEMU64",
+      "feature_word": 255,
+      "tier": "intermediate",
+      "initializations": 1,
+      "lock_calls": {
+        "EnterCriticalSection": 1,
+        "LeaveCriticalSection": 1
+      },
+      "fill": 24292000,
+      "copy": 24294544
+    },
+    {
+      "virtual_cpu": "NEHALEM",
+      "feature_word": 6143,
+      "tier": "intermediate",
+      "initializations": 1,
+      "lock_calls": {
+        "EnterCriticalSection": 1,
+        "LeaveCriticalSection": 1
+      },
+      "fill": 24292000,
+      "copy": 24294544
+    },
+    {
+      "virtual_cpu": "HASWELL",
+      "feature_word": 1736703,
+      "tier": "intermediate",
+      "initializations": 1,
+      "lock_calls": {
+        "EnterCriticalSection": 1,
+        "LeaveCriticalSection": 1
+      },
+      "fill": 24292000,
+      "copy": 24294544
+    },
+    {
+      "virtual_cpu": "SKYLAKE_CLIENT",
+      "feature_word": 270172159,
+      "tier": "intermediate",
+      "initializations": 1,
+      "lock_calls": {
+        "EnterCriticalSection": 1,
+        "LeaveCriticalSection": 1
+      },
+      "fill": 24292000,
+      "copy": 24294544
+    }
+  ],
+  "hardware": [
+    {
+      "tier": "baseline",
+      "fill": 1376,
+      "copy": 1376
+    },
+    {
+      "tier": "intermediate",
+      "fill": 1376,
+      "copy": 1376
+    },
+    {
+      "tier": "full",
+      "fill": 1376,
+      "copy": 1376
+    }
+  ],
+  "scope": [
+    "internal Intel DLL memory functions reached from its cached library entries",
+    "native CPU initialization on Unicorn virtual CPUs using single-threaded critical-section callbacks",
+    "nonoverlapping copy and byte fill tested on x86-64 hardware"
+  ]
+}

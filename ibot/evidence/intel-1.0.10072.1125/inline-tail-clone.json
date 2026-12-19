@@ -1,0 +1,70 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "clone_call_or_return": {
+      "start_rva": 3565891,
+      "end_rva": 3566011,
+      "sha256": "1e6ba0b2da872d171866235806aa65ba8b21165ac0940d21b76e07deba45c9e0",
+      "instructions": 28
+    },
+    "convert_tail_transfer_to_call": {
+      "start_rva": 3810224,
+      "end_rva": 3810334,
+      "sha256": "3b13f163a0a9c815b42b89d90536942f3289c4a0799472879450b5d2274d5bdc",
+      "instructions": 32
+    },
+    "should_remove_inline_annotation": {
+      "start_rva": 3575520,
+      "end_rva": 3575809,
+      "sha256": "dc997ad60bd57ac525cf6b71f39e101df4f473e2744148885f989d105877e054",
+      "instructions": 81
+    },
+    "remove_annotation_operand": {
+      "start_rva": 3215264,
+      "end_rva": 3215414,
+      "sha256": "918b0ec16591cc9c1d0285ac15e34c23665b20b94b09d1606881b9909012e9dc",
+      "instructions": 53
+    },
+    "compare_annotation_names": {
+      "start_rva": 24299104,
+      "end_rva": 24299294,
+      "sha256": "1c6f1eaefaf82fa995d9f0f78434832455d43c85322417531b94e14519cb2c29",
+      "instructions": 65
+    }
+  },
+  "named_annotations": [
+    "NeedOriginalAddress",
+    "InlineStack"
+  ],
+  "tail_lowering": {
+    "JMP32m": "CALL64m",
+    "JMP32r": "CALL64r",
+    "JMP_4": "CALL64pcrel32"
+  },
+  "clone_worker": "inline-clone-worker.json",
+  "comparisons": {
+    "cases": 170,
+    "tail_to_call_conversions": 60,
+    "retained_named": 204,
+    "removed_annotations": 382
+  },
+  "tail_witnesses": [
+    {
+      "tail_outer": false,
+      "transfer": "CALL64pcrel32",
+      "tags": [
+        10,
+        11
+      ]
+    },
+    {
+      "tail_outer": true,
+      "transfer": "JMP_4",
+      "tags": [
+        4,
+        10,
+        11
+      ]
+    }
+  ]
+}

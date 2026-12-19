@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ibotstuf"
 version = "0.806.0"
-description = "Clean-room reverse engineering, binary anatomy, SEH unwind, and compiler-parity models for Intel iBOT (ibtpgo64.dll)."
+description = "Unified clean-room reverse engineering, binary anatomy, SEH unwind, and compiler-parity models for Intel iBOT (ibtpgo64.dll), Reconstructions 1-806."
 readme = "README.md"
 requires-python = ">=3.10"
 keywords = ["intel", "ibot", "pgo", "bolt", "reverse-engineering", "pe", "seh", "flatbuffers"]
@@ -24,11 +24,11 @@ classifiers = [
 [project.optional-dependencies]
 audit = [
     "pefile>=2023.2.7",
+    "capstone>=5.0",
     "unicorn>=2.0.1",
 ]
 
-[tool.setuptools]
-package-dir = {"" = "src"}
-
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["ibot*"]
+exclude = ["ibot.evidence*", "ibot.tests*"]

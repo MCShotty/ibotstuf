@@ -1,0 +1,131 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "build_caller_groups": {
+      "start_rva": 3406108,
+      "end_rva": 3406113,
+      "sha256": "07d83e120a3b7613005ffee7c696dd8663a3c9d51f4e408f9fd515c4fec2e538",
+      "instructions": 1
+    },
+    "build_callee_groups": {
+      "start_rva": 3405057,
+      "end_rva": 3405062,
+      "sha256": "b36f0a8babe45ebf8b2e16b8b6b4351c02e04e20e836a4b5ab96f1cff4db9483",
+      "instructions": 1
+    }
+  },
+  "grouping": "vectorizer-abstract-groups.json",
+  "native_admission": "vectorizer-native-admission.json",
+  "fixtures": [
+    "decoded CFGs and profiles",
+    "named data and function indexes",
+    "runtime allocation and lock services"
+  ],
+  "totals": {
+    "cases": 480,
+    "admitted": 90,
+    "returned_blocks": 120,
+    "grouping_calls": 1500,
+    "groups": 2100,
+    "callee_scans": 1092,
+    "second_pass_scans": 204
+  },
+  "witnesses": [
+    {
+      "callee": "linear",
+      "first_callee_groups": [
+        [
+          0
+        ]
+      ],
+      "returned_blocks": [
+        1
+      ],
+      "constant_entries": 16
+    },
+    {
+      "callee": "branch",
+      "first_callee_groups": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "returned_blocks": [
+        1
+      ],
+      "constant_entries": 16
+    },
+    {
+      "callee": "short",
+      "first_callee_groups": [
+        [
+          0
+        ]
+      ],
+      "returned_blocks": [],
+      "constant_entries": 15
+    },
+    {
+      "callee": "self_loop",
+      "first_callee_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "returned_blocks": [],
+      "constant_entries": 0
+    },
+    {
+      "callee": "two_block_loop",
+      "first_callee_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "returned_blocks": [],
+      "constant_entries": 0
+    },
+    {
+      "callee": "disconnected_loop",
+      "first_callee_groups": [
+        [
+          0
+        ]
+      ],
+      "returned_blocks": [
+        1
+      ],
+      "constant_entries": 16
+    },
+    {
+      "callee": "entry_with_predecessor",
+      "first_callee_groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "returned_blocks": [],
+      "constant_entries": 0
+    },
+    {
+      "callee": "nested_call",
+      "first_callee_groups": null,
+      "returned_blocks": [],
+      "constant_entries": 3
+    }
+  ]
+}

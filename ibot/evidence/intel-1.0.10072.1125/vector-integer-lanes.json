@@ -1,0 +1,5458 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "bit_transfers": 16,
+    "packed_integer_operations": 10,
+    "floating_consumers": 1,
+    "hoisted_constants": 6,
+    "arithmetic_temporaries": 30,
+    "live_intervals": 1614,
+    "images": 9,
+    "callers": 18,
+    "widened": 8,
+    "placements": 36,
+    "matched_bytes": 9080,
+    "hardware_calls": 14256,
+    "eight_lane_results": 448
+  },
+  "cases": {
+    "round_trip": {
+      "source_pe_sha256": "e8de568d327b56b6db4a49f58aa54f950d34045338e139f7ca67963fa4befc0f",
+      "read_base": "rsi",
+      "bound": "r10",
+      "allocation": {
+        "roles": {
+          "divisor": [
+            400,
+            "RCX"
+          ],
+          "remainder": [
+            404,
+            "RDI"
+          ],
+          "rounded": [
+            408,
+            "RCX"
+          ],
+          "resume_index": [
+            412,
+            "RDI"
+          ],
+          "packed_count": [
+            416,
+            "RDX"
+          ],
+          "packed_index": [
+            420,
+            "RAX"
+          ],
+          "arithmetic_0": [
+            425,
+            "ZMM1"
+          ]
+        },
+        "saved": [
+          "RCX",
+          "RDI",
+          "RDX",
+          "R15"
+        ],
+        "virtual_graph_sha256": "d0dc7eef2ec10b09e7c4eeefbd0ee06dcad4dbbd5597f6b1be6279239f25bc00",
+        "virtual_graph_blocks": 11,
+        "virtual_graph_rows": 79,
+        "generated_rows": 26,
+        "live_intervals": 187,
+        "search_passes": {
+          "1": 7
+        },
+        "merge_registers": {
+          "2": [
+            123,
+            53,
+            28
+          ],
+          "4": [
+            61,
+            250,
+            247,
+            122,
+            51,
+            28
+          ],
+          "5": [
+            61,
+            51
+          ],
+          "8": [
+            61,
+            51
+          ],
+          "10": [
+            420,
+            416
+          ]
+        },
+        "register_block_order": [
+          0,
+          6,
+          1,
+          2,
+          3,
+          9,
+          4,
+          10,
+          7,
+          8,
+          5
+        ],
+        "register_bounds": [
+          [
+            0,
+            16
+          ],
+          [
+            56,
+            160
+          ],
+          [
+            168,
+            336
+          ],
+          [
+            344,
+            376
+          ],
+          [
+            504,
+            600
+          ],
+          [
+            744,
+            832
+          ],
+          [
+            24,
+            48
+          ],
+          [
+            688,
+            712
+          ],
+          [
+            720,
+            736
+          ],
+          [
+            384,
+            496
+          ],
+          [
+            608,
+            680
+          ]
+        ],
+        "exit_registers": [
+          "RBX",
+          "ZMM0",
+          "ZMM3"
+        ],
+        "preservation_regions": [
+          [
+            384,
+            496
+          ],
+          [
+            608,
+            680
+          ],
+          [
+            688,
+            712
+          ],
+          [
+            720,
+            736
+          ]
+        ],
+        "region_registers": [
+          0,
+          51,
+          56,
+          60,
+          61,
+          121,
+          247,
+          250,
+          400,
+          404,
+          408,
+          412,
+          416,
+          420,
+          425
+        ],
+        "retained_source_merges": 8,
+        "refreshes": [
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 8,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 9,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 10,
+            "generated_rows": 2
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 11,
+            "generated_rows": 16
+          },
+          {
+            "caller_rva": "0x34958c",
+            "blocks": 11,
+            "generated_rows": 26
+          }
+        ],
+        "constant_setup": [],
+        "allocated_operations": [
+          [
+            "VMOVDQUYrr",
+            [
+              "ZMM1",
+              "YMM0"
+            ]
+          ],
+          [
+            "VMOVDQUYrr",
+            [
+              "YMM3",
+              "ZMM1"
+            ]
+          ]
+        ],
+        "arithmetic_temporaries": [
+          425
+        ]
+      },
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 167,
+          "result_used_after_loop": false,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ],
+            [
+              7,
+              36000,
+              [
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              8,
+              18446744073709551615,
+              [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              9,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              10,
+              18446744073709551615,
+              [
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              11,
+              36000,
+              [
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              12,
+              36000,
+              [
+                [
+                  7,
+                  36000,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 293,
+              "sha256": "9cb73ccad214e4d8b52e9f7ec4fd2f6fa2b95d393c8a18389d6a6a0132db2406",
+              "packed_loads": 1,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 293,
+              "sha256": "a7cba68d9907448643b49047eb4481c37c1db7c5abcc277ad4bc8d040e636876",
+              "packed_loads": 1,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  1
+                ],
+                [
+                  "carried_phis",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [
+            4
+          ],
+          "source_sha256_without_call_displacements": "dcc0d37e5d2fefbc37382f5bddcde09a148029cfddfd715228a61f5a6db55eef"
+        },
+        "keep_last_read": {
+          "source_rva": 4752,
+          "source_bytes": 173,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 173,
+              "sha256": "42fec03f68923f75010fabd2526636faa6f6f3a0282b49c33c223c2b4a1de828",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 173,
+              "sha256": "7fa70757a2ed62e357222cbf1f69273a8812709d61332411352722da03c27387",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "2113982effc41e854a25a6fe4287c2337f8771717a0959e77e2931490c751dca"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "integer_carrier": "r11d"
+    },
+    "sign_bit": {
+      "source_pe_sha256": "9480b62c12a39f38bed4a973c0b7e732cbb3d9676ea01955289ce2a770bd1b83",
+      "read_base": "rsi",
+      "bound": "r10",
+      "allocation": {
+        "roles": {
+          "divisor": [
+            400,
+            "RCX"
+          ],
+          "remainder": [
+            404,
+            "RDI"
+          ],
+          "rounded": [
+            408,
+            "RCX"
+          ],
+          "resume_index": [
+            412,
+            "RDI"
+          ],
+          "packed_count": [
+            416,
+            "RDX"
+          ],
+          "packed_index": [
+            420,
+            "RAX"
+          ],
+          "arithmetic_0": [
+            425,
+            "ZMM1"
+          ],
+          "arithmetic_1": [
+            429,
+            "ZMM1"
+          ]
+        },
+        "saved": [
+          "RCX",
+          "RDI",
+          "RDX",
+          "R15"
+        ],
+        "virtual_graph_sha256": "9744896beca6dd035f8c6da27cece6044792df0caea411faaaaaaf79a8ab49f0",
+        "virtual_graph_blocks": 11,
+        "virtual_graph_rows": 81,
+        "generated_rows": 27,
+        "live_intervals": 190,
+        "search_passes": {
+          "1": 8
+        },
+        "merge_registers": {
+          "2": [
+            123,
+            53,
+            28
+          ],
+          "4": [
+            61,
+            250,
+            247,
+            122,
+            51,
+            28
+          ],
+          "5": [
+            61,
+            51
+          ],
+          "8": [
+            61,
+            51
+          ],
+          "10": [
+            420,
+            416
+          ]
+        },
+        "register_block_order": [
+          0,
+          6,
+          1,
+          2,
+          3,
+          9,
+          4,
+          10,
+          7,
+          8,
+          5
+        ],
+        "register_bounds": [
+          [
+            0,
+            16
+          ],
+          [
+            56,
+            160
+          ],
+          [
+            168,
+            336
+          ],
+          [
+            344,
+            376
+          ],
+          [
+            504,
+            608
+          ],
+          [
+            760,
+            848
+          ],
+          [
+            24,
+            48
+          ],
+          [
+            704,
+            728
+          ],
+          [
+            736,
+            752
+          ],
+          [
+            384,
+            496
+          ],
+          [
+            616,
+            696
+          ]
+        ],
+        "exit_registers": [
+          "RBX",
+          "ZMM0",
+          "ZMM3"
+        ],
+        "preservation_regions": [
+          [
+            384,
+            496
+          ],
+          [
+            616,
+            696
+          ],
+          [
+            704,
+            728
+          ],
+          [
+            736,
+            752
+          ]
+        ],
+        "region_registers": [
+          0,
+          51,
+          56,
+          60,
+          61,
+          121,
+          247,
+          250,
+          400,
+          404,
+          408,
+          412,
+          416,
+          420,
+          425,
+          429
+        ],
+        "retained_source_merges": 8,
+        "refreshes": [
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 8,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 9,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 10,
+            "generated_rows": 2
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 11,
+            "generated_rows": 16
+          },
+          {
+            "caller_rva": "0x34958c",
+            "blocks": 11,
+            "generated_rows": 27
+          }
+        ],
+        "constant_setup": [],
+        "allocated_operations": [
+          [
+            "VMOVDQUYrr",
+            [
+              "ZMM1",
+              "YMM0"
+            ]
+          ],
+          [
+            "VPSRLDYri",
+            [
+              "ZMM1",
+              "ZMM1",
+              31
+            ]
+          ],
+          [
+            "VMOVDQUYrr",
+            [
+              "YMM3",
+              "ZMM1"
+            ]
+          ]
+        ],
+        "arithmetic_temporaries": [
+          425,
+          429
+        ]
+      },
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 171,
+          "result_used_after_loop": false,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ],
+            [
+              7,
+              36000,
+              [
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              8,
+              18446744073709551615,
+              [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              9,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              10,
+              18446744073709551615,
+              [
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              11,
+              36000,
+              [
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              12,
+              36000,
+              [
+                [
+                  7,
+                  36000,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 302,
+              "sha256": "12ed8470f373b2d3daa559954e3b94bcccad21d61c75107dc5475680840b55c0",
+              "packed_loads": 1,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 302,
+              "sha256": "dd9c480759e82dad9bb46e9a9e181c7f787a1cb5841aeb0595ec4b5e469b8e13",
+              "packed_loads": 1,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  1
+                ],
+                [
+                  "carried_phis",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [
+            4
+          ],
+          "source_sha256_without_call_displacements": "d1be69535a138348f215aaff69a18d09fae72a88759c34695b175dc26e03de72"
+        },
+        "keep_last_read": {
+          "source_rva": 4752,
+          "source_bytes": 177,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 177,
+              "sha256": "00558897470310506d018dfdaf71ad8912fcbf98fc29a851b9abbcc6f4cb6538",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 177,
+              "sha256": "e21c860b83abc82af087f74cc2d21605af9e8dfc03859e0eb4e4d7d490f646cb",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "e534f82e970e4b448cb4c5d9cf2c46cbb96f334e23f2b078c36dbf4605be59d6"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "integer_carrier": "r11d",
+      "lane_word_counts": {
+        "00000000": 172,
+        "00000001": 88
+      }
+    },
+    "shift_pair": {
+      "source_pe_sha256": "4f8039d53a114fea677327babb577535af6603a4f52b46f6af621dadc8651237",
+      "read_base": "rsi",
+      "bound": "r10",
+      "allocation": {
+        "roles": {
+          "divisor": [
+            400,
+            "RCX"
+          ],
+          "remainder": [
+            404,
+            "RDI"
+          ],
+          "rounded": [
+            408,
+            "RCX"
+          ],
+          "resume_index": [
+            412,
+            "RDI"
+          ],
+          "packed_count": [
+            416,
+            "RDX"
+          ],
+          "packed_index": [
+            420,
+            "RAX"
+          ],
+          "arithmetic_0": [
+            425,
+            "ZMM1"
+          ],
+          "arithmetic_1": [
+            429,
+            "ZMM1"
+          ],
+          "arithmetic_2": [
+            433,
+            "ZMM1"
+          ]
+        },
+        "saved": [
+          "RCX",
+          "RDI",
+          "RDX",
+          "R15"
+        ],
+        "virtual_graph_sha256": "5a2890a31feb23b1f760e065edd1e1bd308917570b9a177f72f557ce86ccb16d",
+        "virtual_graph_blocks": 11,
+        "virtual_graph_rows": 83,
+        "generated_rows": 28,
+        "live_intervals": 193,
+        "search_passes": {
+          "1": 9
+        },
+        "merge_registers": {
+          "2": [
+            123,
+            53,
+            28
+          ],
+          "4": [
+            61,
+            250,
+            247,
+            122,
+            51,
+            28
+          ],
+          "5": [
+            61,
+            51
+          ],
+          "8": [
+            61,
+            51
+          ],
+          "10": [
+            420,
+            416
+          ]
+        },
+        "register_block_order": [
+          0,
+          6,
+          1,
+          2,
+          3,
+          9,
+          4,
+          10,
+          7,
+          8,
+          5
+        ],
+        "register_bounds": [
+          [
+            0,
+            16
+          ],
+          [
+            56,
+            160
+          ],
+          [
+            168,
+            336
+          ],
+          [
+            344,
+            376
+          ],
+          [
+            504,
+            616
+          ],
+          [
+            776,
+            864
+          ],
+          [
+            24,
+            48
+          ],
+          [
+            720,
+            744
+          ],
+          [
+            752,
+            768
+          ],
+          [
+            384,
+            496
+          ],
+          [
+            624,
+            712
+          ]
+        ],
+        "exit_registers": [
+          "RBX",
+          "ZMM0",
+          "ZMM3"
+        ],
+        "preservation_regions": [
+          [
+            384,
+            496
+          ],
+          [
+            624,
+            712
+          ],
+          [
+            720,
+            744
+          ],
+          [
+            752,
+            768
+          ]
+        ],
+        "region_registers": [
+          0,
+          51,
+          56,
+          60,
+          61,
+          121,
+          247,
+          250,
+          400,
+          404,
+          408,
+          412,
+          416,
+          420,
+          425,
+          429,
+          433
+        ],
+        "retained_source_merges": 8,
+        "refreshes": [
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 8,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 9,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 10,
+            "generated_rows": 2
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 11,
+            "generated_rows": 16
+          },
+          {
+            "caller_rva": "0x34958c",
+            "blocks": 11,
+            "generated_rows": 28
+          }
+        ],
+        "constant_setup": [],
+        "allocated_operations": [
+          [
+            "VMOVDQUYrr",
+            [
+              "ZMM1",
+              "YMM0"
+            ]
+          ],
+          [
+            "VPSRLDYri",
+            [
+              "ZMM1",
+              "ZMM1",
+              5
+            ]
+          ],
+          [
+            "VPSLLDYri",
+            [
+              "ZMM1",
+              "ZMM1",
+              4
+            ]
+          ],
+          [
+            "VMOVDQUYrr",
+            [
+              "YMM3",
+              "ZMM1"
+            ]
+          ]
+        ],
+        "arithmetic_temporaries": [
+          425,
+          429,
+          433
+        ]
+      },
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 175,
+          "result_used_after_loop": false,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ],
+            [
+              7,
+              36000,
+              [
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              8,
+              18446744073709551615,
+              [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              9,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              10,
+              18446744073709551615,
+              [
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              11,
+              36000,
+              [
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              12,
+              36000,
+              [
+                [
+                  7,
+                  36000,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 311,
+              "sha256": "53381b5e8003aedbe012d16ae921dad868780b23807969d569148f590ff2a338",
+              "packed_loads": 1,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 311,
+              "sha256": "71826da742d49bd9c8a43827c7a7caa8ce078d8608ee5156074d8e17100e7347",
+              "packed_loads": 1,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  1
+                ],
+                [
+                  "carried_phis",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [
+            4
+          ],
+          "source_sha256_without_call_displacements": "3371b47d2779cf3330ee01a2e16c9252a2b3ff07e8fcb2b5d77be1f75a874caa"
+        },
+        "keep_last_read": {
+          "source_rva": 4752,
+          "source_bytes": 181,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 181,
+              "sha256": "9eced0c127d082fd5788e8836de2f758bf9db00d0875148f44c7b48056b484d2",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 181,
+              "sha256": "aacbac7fb547adf60d68f309e52d4a71fbb546e30c858fde2665cb9364b37c8d",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "e2f1de75101e235415c68dfedd40a26e812f9388345f4adad323e4a91b9664b2"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "integer_carrier": "r11d"
+    },
+    "absolute_bits": {
+      "source_pe_sha256": "aec586a0803bcc070ff838d92752f0d7c64e85ded5b1b94f1383bbd2d3c26e8b",
+      "read_base": "rsi",
+      "bound": "r10",
+      "allocation": {
+        "roles": {
+          "divisor": [
+            400,
+            "RCX"
+          ],
+          "remainder": [
+            404,
+            "RDI"
+          ],
+          "rounded": [
+            408,
+            "RCX"
+          ],
+          "resume_index": [
+            412,
+            "RDI"
+          ],
+          "packed_count": [
+            416,
+            "RDX"
+          ],
+          "packed_index": [
+            420,
+            "RAX"
+          ],
+          "arithmetic_0": [
+            425,
+            "ZMM2"
+          ],
+          "arithmetic_1": [
+            429,
+            "ZMM1"
+          ],
+          "arithmetic_2": [
+            432,
+            "R8"
+          ],
+          "arithmetic_3": [
+            437,
+            "ZMM2"
+          ]
+        },
+        "saved": [
+          "RCX",
+          "RDI",
+          "RDX",
+          "R8",
+          "R15"
+        ],
+        "virtual_graph_sha256": "cccd9adbb0d2d8fdd18e8a52201911a9a652bc2d51ad7f6c31f4b7450094974a",
+        "virtual_graph_blocks": 11,
+        "virtual_graph_rows": 84,
+        "generated_rows": 30,
+        "live_intervals": 195,
+        "search_passes": {
+          "1": 10
+        },
+        "merge_registers": {
+          "2": [
+            123,
+            53,
+            28
+          ],
+          "4": [
+            61,
+            250,
+            247,
+            122,
+            51,
+            28
+          ],
+          "5": [
+            61,
+            51
+          ],
+          "8": [
+            61,
+            51
+          ],
+          "10": [
+            420,
+            416
+          ]
+        },
+        "register_block_order": [
+          0,
+          6,
+          1,
+          2,
+          3,
+          9,
+          4,
+          10,
+          7,
+          8,
+          5
+        ],
+        "register_bounds": [
+          [
+            0,
+            16
+          ],
+          [
+            56,
+            160
+          ],
+          [
+            168,
+            336
+          ],
+          [
+            344,
+            376
+          ],
+          [
+            528,
+            632
+          ],
+          [
+            784,
+            872
+          ],
+          [
+            24,
+            48
+          ],
+          [
+            728,
+            752
+          ],
+          [
+            760,
+            776
+          ],
+          [
+            384,
+            520
+          ],
+          [
+            640,
+            720
+          ]
+        ],
+        "exit_registers": [
+          "RBX",
+          "ZMM0",
+          "ZMM3"
+        ],
+        "preservation_regions": [
+          [
+            384,
+            520
+          ],
+          [
+            640,
+            720
+          ],
+          [
+            728,
+            752
+          ],
+          [
+            760,
+            776
+          ]
+        ],
+        "region_registers": [
+          0,
+          51,
+          56,
+          60,
+          61,
+          121,
+          247,
+          250,
+          400,
+          404,
+          408,
+          412,
+          416,
+          420,
+          425,
+          429,
+          432,
+          437
+        ],
+        "retained_source_merges": 8,
+        "refreshes": [
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 8,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 9,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 10,
+            "generated_rows": 2
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 11,
+            "generated_rows": 16
+          },
+          {
+            "caller_rva": "0x34958c",
+            "blocks": 11,
+            "generated_rows": 30
+          }
+        ],
+        "constant_setup": [
+          {
+            "unsigned_word": 2147483647,
+            "integer_register": "R8D",
+            "vector_register": "ZMM1"
+          }
+        ],
+        "allocated_operations": [
+          [
+            "VMOVDQUYrr",
+            [
+              "ZMM2",
+              "YMM0"
+            ]
+          ],
+          [
+            "VPANDYrr",
+            [
+              "ZMM2",
+              "ZMM2",
+              "ZMM1"
+            ]
+          ],
+          [
+            "VMOVDQUYrr",
+            [
+              "YMM3",
+              "ZMM2"
+            ]
+          ]
+        ],
+        "arithmetic_temporaries": [
+          425,
+          429,
+          432,
+          437
+        ]
+      },
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 174,
+          "result_used_after_loop": false,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ],
+            [
+              7,
+              36000,
+              [
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              8,
+              18446744073709551615,
+              [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              9,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              10,
+              18446744073709551615,
+              [
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              11,
+              36000,
+              [
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              12,
+              36000,
+              [
+                [
+                  7,
+                  36000,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 332,
+              "sha256": "ff6e8fc7c23c0795fa3953f4b1a31e092e3627ff5fe7629994ff915046367e6e",
+              "packed_loads": 1,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 332,
+              "sha256": "72fa48b64b11c00962db6cc6fd1b80348642fdd2e1cb80935eccfdfca02d9940",
+              "packed_loads": 1,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  1
+                ],
+                [
+                  "carried_phis",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [
+            4
+          ],
+          "source_sha256_without_call_displacements": "1d5d25697ab61e7ad087cd3c3361c52e6f26c38045803c42080e2be359acca66"
+        },
+        "keep_last_read": {
+          "source_rva": 4752,
+          "source_bytes": 180,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 180,
+              "sha256": "eae5cecc11e23b2e1b548d27c6ff97cf384b9a0ceccae7694c20d5661041fa71",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 180,
+              "sha256": "c6c54c46e885758390baea4ff6f2718a08f2e5137ff02c25547f75c93bd19f2d",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "3817b93a87b23a4575f6f322ab59a47c778d450be2038b4b48ee38028035996b"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "integer_carrier": "r11d"
+    },
+    "negative_addend": {
+      "source_pe_sha256": "d4cc3ce2b28784faee4c2c3c658964f333ad68c81a2ae40bc1c0e54defe82c53",
+      "read_base": "rsi",
+      "bound": "r10",
+      "allocation": {
+        "roles": {
+          "divisor": [
+            400,
+            "RCX"
+          ],
+          "remainder": [
+            404,
+            "RDI"
+          ],
+          "rounded": [
+            408,
+            "RCX"
+          ],
+          "resume_index": [
+            412,
+            "RDI"
+          ],
+          "packed_count": [
+            416,
+            "RDX"
+          ],
+          "packed_index": [
+            420,
+            "RAX"
+          ],
+          "arithmetic_0": [
+            425,
+            "ZMM2"
+          ],
+          "arithmetic_1": [
+            429,
+            "ZMM1"
+          ],
+          "arithmetic_2": [
+            432,
+            "R8"
+          ],
+          "arithmetic_3": [
+            437,
+            "ZMM2"
+          ]
+        },
+        "saved": [
+          "RCX",
+          "RDI",
+          "RDX",
+          "R8",
+          "R15"
+        ],
+        "virtual_graph_sha256": "5bfbc32205fe486b977fccf99d9e7601d64e461a9ea1184d740aa04f81453c22",
+        "virtual_graph_blocks": 11,
+        "virtual_graph_rows": 84,
+        "generated_rows": 30,
+        "live_intervals": 195,
+        "search_passes": {
+          "1": 10
+        },
+        "merge_registers": {
+          "2": [
+            123,
+            53,
+            28
+          ],
+          "4": [
+            61,
+            250,
+            247,
+            122,
+            51,
+            28
+          ],
+          "5": [
+            61,
+            51
+          ],
+          "8": [
+            61,
+            51
+          ],
+          "10": [
+            420,
+            416
+          ]
+        },
+        "register_block_order": [
+          0,
+          6,
+          1,
+          2,
+          3,
+          9,
+          4,
+          10,
+          7,
+          8,
+          5
+        ],
+        "register_bounds": [
+          [
+            0,
+            16
+          ],
+          [
+            56,
+            160
+          ],
+          [
+            168,
+            336
+          ],
+          [
+            344,
+            376
+          ],
+          [
+            528,
+            632
+          ],
+          [
+            784,
+            872
+          ],
+          [
+            24,
+            48
+          ],
+          [
+            728,
+            752
+          ],
+          [
+            760,
+            776
+          ],
+          [
+            384,
+            520
+          ],
+          [
+            640,
+            720
+          ]
+        ],
+        "exit_registers": [
+          "RBX",
+          "ZMM0",
+          "ZMM3"
+        ],
+        "preservation_regions": [
+          [
+            384,
+            520
+          ],
+          [
+            640,
+            720
+          ],
+          [
+            728,
+            752
+          ],
+          [
+            760,
+            776
+          ]
+        ],
+        "region_registers": [
+          0,
+          51,
+          56,
+          60,
+          61,
+          121,
+          247,
+          250,
+          400,
+          404,
+          408,
+          412,
+          416,
+          420,
+          425,
+          429,
+          432,
+          437
+        ],
+        "retained_source_merges": 8,
+        "refreshes": [
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 8,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 9,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 10,
+            "generated_rows": 2
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 11,
+            "generated_rows": 16
+          },
+          {
+            "caller_rva": "0x34958c",
+            "blocks": 11,
+            "generated_rows": 30
+          }
+        ],
+        "constant_setup": [
+          {
+            "unsigned_word": 4294967293,
+            "integer_register": "R8D",
+            "vector_register": "ZMM1"
+          }
+        ],
+        "allocated_operations": [
+          [
+            "VMOVDQUYrr",
+            [
+              "ZMM2",
+              "YMM0"
+            ]
+          ],
+          [
+            "VPADDDYrr",
+            [
+              "ZMM2",
+              "ZMM2",
+              "ZMM1"
+            ]
+          ],
+          [
+            "VMOVDQUYrr",
+            [
+              "YMM3",
+              "ZMM2"
+            ]
+          ]
+        ],
+        "arithmetic_temporaries": [
+          425,
+          429,
+          432,
+          437
+        ]
+      },
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 171,
+          "result_used_after_loop": false,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ],
+            [
+              7,
+              36000,
+              [
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              8,
+              18446744073709551615,
+              [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              9,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              10,
+              18446744073709551615,
+              [
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              11,
+              36000,
+              [
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              12,
+              36000,
+              [
+                [
+                  7,
+                  36000,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 329,
+              "sha256": "71a4c4e0015676d3848d89d07cadc8acd3280fb9d9010e3d9e47855760d35263",
+              "packed_loads": 1,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 329,
+              "sha256": "6b6bdd91b72ba8f45f1c511968838048b91af8233420c6837525c8e42030eae0",
+              "packed_loads": 1,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  1
+                ],
+                [
+                  "carried_phis",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [
+            4
+          ],
+          "source_sha256_without_call_displacements": "5695d7803832d2b2a597dfc57763ee2fb9e3b0f284c50ab7c84cb3ad3e9e505e"
+        },
+        "keep_last_read": {
+          "source_rva": 4752,
+          "source_bytes": 177,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 177,
+              "sha256": "224cf48565814f739144b0e345792981f0180aad26795cade9ebdfc5dcb1d280",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 177,
+              "sha256": "76686a5889ca018976846a7192829111d8dbffe2d7a4ee7edb88dfe759fbedc1",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "3925bc8e2cdf1390e2a65c4e4aa7097e7d6baaa172b5ea912de5e11444d53dfe"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "integer_carrier": "r11d"
+    },
+    "repeated_addend": {
+      "source_pe_sha256": "890fe49c93e1a704f6b9e35d302a6187952b3bf530927aec094bb742026fd3d7",
+      "read_base": "rsi",
+      "bound": "r10",
+      "allocation": {
+        "roles": {
+          "divisor": [
+            400,
+            "RCX"
+          ],
+          "remainder": [
+            404,
+            "RDI"
+          ],
+          "rounded": [
+            408,
+            "RCX"
+          ],
+          "resume_index": [
+            412,
+            "RDI"
+          ],
+          "packed_count": [
+            416,
+            "RDX"
+          ],
+          "packed_index": [
+            420,
+            "RAX"
+          ],
+          "arithmetic_0": [
+            425,
+            "ZMM2"
+          ],
+          "arithmetic_1": [
+            429,
+            "ZMM1"
+          ],
+          "arithmetic_2": [
+            432,
+            "R8"
+          ],
+          "arithmetic_3": [
+            437,
+            "ZMM2"
+          ],
+          "arithmetic_4": [
+            441,
+            "ZMM2"
+          ]
+        },
+        "saved": [
+          "RCX",
+          "RDI",
+          "RDX",
+          "R8",
+          "R15"
+        ],
+        "virtual_graph_sha256": "009b0c0c14fc4f1428cc94d0da450af453b50c87a2ba972dd9aa6258c6a84742",
+        "virtual_graph_blocks": 11,
+        "virtual_graph_rows": 86,
+        "generated_rows": 31,
+        "live_intervals": 198,
+        "search_passes": {
+          "1": 11
+        },
+        "merge_registers": {
+          "2": [
+            123,
+            53,
+            28
+          ],
+          "4": [
+            61,
+            250,
+            247,
+            122,
+            51,
+            28
+          ],
+          "5": [
+            61,
+            51
+          ],
+          "8": [
+            61,
+            51
+          ],
+          "10": [
+            420,
+            416
+          ]
+        },
+        "register_block_order": [
+          0,
+          6,
+          1,
+          2,
+          3,
+          9,
+          4,
+          10,
+          7,
+          8,
+          5
+        ],
+        "register_bounds": [
+          [
+            0,
+            16
+          ],
+          [
+            56,
+            160
+          ],
+          [
+            168,
+            336
+          ],
+          [
+            344,
+            376
+          ],
+          [
+            528,
+            640
+          ],
+          [
+            800,
+            888
+          ],
+          [
+            24,
+            48
+          ],
+          [
+            744,
+            768
+          ],
+          [
+            776,
+            792
+          ],
+          [
+            384,
+            520
+          ],
+          [
+            648,
+            736
+          ]
+        ],
+        "exit_registers": [
+          "RBX",
+          "ZMM0",
+          "ZMM3"
+        ],
+        "preservation_regions": [
+          [
+            384,
+            520
+          ],
+          [
+            648,
+            736
+          ],
+          [
+            744,
+            768
+          ],
+          [
+            776,
+            792
+          ]
+        ],
+        "region_registers": [
+          0,
+          51,
+          56,
+          60,
+          61,
+          121,
+          247,
+          250,
+          400,
+          404,
+          408,
+          412,
+          416,
+          420,
+          425,
+          429,
+          432,
+          437,
+          441
+        ],
+        "retained_source_merges": 8,
+        "refreshes": [
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 8,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 9,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 10,
+            "generated_rows": 2
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 11,
+            "generated_rows": 16
+          },
+          {
+            "caller_rva": "0x34958c",
+            "blocks": 11,
+            "generated_rows": 31
+          }
+        ],
+        "constant_setup": [
+          {
+            "unsigned_word": 3,
+            "integer_register": "R8D",
+            "vector_register": "ZMM1"
+          }
+        ],
+        "allocated_operations": [
+          [
+            "VMOVDQUYrr",
+            [
+              "ZMM2",
+              "YMM0"
+            ]
+          ],
+          [
+            "VPADDDYrr",
+            [
+              "ZMM2",
+              "ZMM2",
+              "ZMM1"
+            ]
+          ],
+          [
+            "VPADDDYrr",
+            [
+              "ZMM2",
+              "ZMM2",
+              "ZMM1"
+            ]
+          ],
+          [
+            "VMOVDQUYrr",
+            [
+              "YMM3",
+              "ZMM2"
+            ]
+          ]
+        ],
+        "arithmetic_temporaries": [
+          425,
+          429,
+          432,
+          437,
+          441
+        ]
+      },
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 175,
+          "result_used_after_loop": false,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ],
+            [
+              7,
+              36000,
+              [
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              8,
+              18446744073709551615,
+              [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              9,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              10,
+              18446744073709551615,
+              [
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              11,
+              36000,
+              [
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              12,
+              36000,
+              [
+                [
+                  7,
+                  36000,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 337,
+              "sha256": "55bbac8ed1e307d633d99d9601ecd1a9ec7662f854f079fdcc772d73a668b7d4",
+              "packed_loads": 1,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 337,
+              "sha256": "dd273609f7c10f6c19cb8be5b0578aba428dae687c55d14ee3d34a7721beb323",
+              "packed_loads": 1,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  1
+                ],
+                [
+                  "carried_phis",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [
+            4
+          ],
+          "source_sha256_without_call_displacements": "850b52c2f4a1aaaed490245061dd9805bb0a69131dc48f2e837c0c12ddc6edaa"
+        },
+        "keep_last_read": {
+          "source_rva": 4752,
+          "source_bytes": 181,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 181,
+              "sha256": "f37efde989b2f3ad7d07b5b3e770a9db23a7fd3eae7b49ce2b4cc907d329360b",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 181,
+              "sha256": "54ea0a5fff0a00f52720c18c018e515e6aa336b7ff2f5e2e5b5050932b1d21d5",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "e03605c49a344d9e940a7f45da9d21fb615d19502a5c9af50e552c75d27096aa"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "integer_carrier": "r11d"
+    },
+    "mask_and_bias": {
+      "source_pe_sha256": "9157f396497c962221c55982f5eb5b4191cd404d780a07cb6fa3b73489b42f5a",
+      "read_base": "r13",
+      "bound": "r11",
+      "allocation": {
+        "roles": {
+          "divisor": [
+            400,
+            "RSI"
+          ],
+          "remainder": [
+            404,
+            "RBX"
+          ],
+          "rounded": [
+            408,
+            "RSI"
+          ],
+          "resume_index": [
+            412,
+            "R14"
+          ],
+          "packed_count": [
+            416,
+            "RBX"
+          ],
+          "packed_index": [
+            420,
+            "RAX"
+          ],
+          "arithmetic_0": [
+            425,
+            "ZMM3"
+          ],
+          "arithmetic_1": [
+            429,
+            "ZMM1"
+          ],
+          "arithmetic_2": [
+            432,
+            "R12"
+          ],
+          "arithmetic_3": [
+            437,
+            "ZMM3"
+          ],
+          "arithmetic_4": [
+            441,
+            "ZMM2"
+          ],
+          "arithmetic_5": [
+            444,
+            "R12"
+          ],
+          "arithmetic_6": [
+            449,
+            "ZMM3"
+          ]
+        },
+        "saved": [
+          "RBX",
+          "RCX",
+          "RDI",
+          "RSI",
+          "R8",
+          "R9",
+          "R10",
+          "R12",
+          "R14",
+          "R15"
+        ],
+        "virtual_graph_sha256": "ede8f816d3a0355d0b4b33db5862568c1dda5bf3dcc5556fd7cd2e7b5d37ec49",
+        "virtual_graph_blocks": 11,
+        "virtual_graph_rows": 97,
+        "generated_rows": 34,
+        "live_intervals": 252,
+        "search_passes": {
+          "1": 13
+        },
+        "merge_registers": {
+          "2": [
+            123,
+            53,
+            28
+          ],
+          "4": [
+            61,
+            251,
+            247,
+            53,
+            51,
+            28
+          ],
+          "5": [
+            61,
+            53,
+            51
+          ],
+          "8": [
+            61,
+            51
+          ],
+          "10": [
+            420,
+            416
+          ]
+        },
+        "register_block_order": [
+          0,
+          6,
+          1,
+          2,
+          3,
+          9,
+          4,
+          10,
+          7,
+          8,
+          5
+        ],
+        "register_bounds": [
+          [
+            0,
+            16
+          ],
+          [
+            56,
+            160
+          ],
+          [
+            168,
+            336
+          ],
+          [
+            344,
+            376
+          ],
+          [
+            552,
+            664
+          ],
+          [
+            824,
+            984
+          ],
+          [
+            24,
+            48
+          ],
+          [
+            768,
+            792
+          ],
+          [
+            800,
+            816
+          ],
+          [
+            384,
+            544
+          ],
+          [
+            672,
+            760
+          ]
+        ],
+        "exit_registers": [
+          "RBX",
+          "ZMM0",
+          "ZMM4"
+        ],
+        "preservation_regions": [
+          [
+            384,
+            544
+          ],
+          [
+            672,
+            760
+          ],
+          [
+            768,
+            792
+          ],
+          [
+            800,
+            816
+          ]
+        ],
+        "region_registers": [
+          0,
+          51,
+          56,
+          61,
+          122,
+          124,
+          247,
+          251,
+          400,
+          404,
+          408,
+          412,
+          416,
+          420,
+          425,
+          429,
+          432,
+          437,
+          441,
+          444,
+          449
+        ],
+        "retained_source_merges": 8,
+        "refreshes": [
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 8,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 9,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 10,
+            "generated_rows": 2
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 11,
+            "generated_rows": 16
+          },
+          {
+            "caller_rva": "0x34958c",
+            "blocks": 11,
+            "generated_rows": 34
+          }
+        ],
+        "constant_setup": [
+          {
+            "unsigned_word": 2147483647,
+            "integer_register": "R12D",
+            "vector_register": "ZMM1"
+          },
+          {
+            "unsigned_word": 7,
+            "integer_register": "R12D",
+            "vector_register": "ZMM2"
+          }
+        ],
+        "allocated_operations": [
+          [
+            "VMOVDQUYrr",
+            [
+              "ZMM3",
+              "YMM0"
+            ]
+          ],
+          [
+            "VPANDYrr",
+            [
+              "ZMM3",
+              "ZMM3",
+              "ZMM1"
+            ]
+          ],
+          [
+            "VPADDDYrr",
+            [
+              "ZMM3",
+              "ZMM3",
+              "ZMM2"
+            ]
+          ],
+          [
+            "VMOVDQUYrr",
+            [
+              "YMM4",
+              "ZMM3"
+            ]
+          ]
+        ],
+        "arithmetic_temporaries": [
+          425,
+          429,
+          432,
+          437,
+          441,
+          444,
+          449
+        ]
+      },
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 202,
+          "result_used_after_loop": false,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ],
+            [
+              7,
+              36000,
+              [
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              8,
+              18446744073709551615,
+              [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              9,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              10,
+              18446744073709551615,
+              [
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              11,
+              36000,
+              [
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              12,
+              36000,
+              [
+                [
+                  7,
+                  36000,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 425,
+              "sha256": "a392ce50c921260ed774693ee5ce3306392c0a91c3ed7c6af79fc11d4ff82fcd",
+              "packed_loads": 1,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 425,
+              "sha256": "d880d9eb09fe432058643dddf456acde73327afab85eb70e7fc323833db28887",
+              "packed_loads": 1,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  1
+                ],
+                [
+                  "carried_phis",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [
+            4
+          ],
+          "source_sha256_without_call_displacements": "cbd146ce0560f16219efe9b1665277a0c336be243c60b2558f8adc8c5a55a0af"
+        },
+        "keep_last_read": {
+          "source_rva": 4784,
+          "source_bytes": 208,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 208,
+              "sha256": "f00d946c0090132ffac34b8551748d7c0dbda3108ee0a0e7b2a9f3b19ff6a7d7",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 208,
+              "sha256": "071f20ed813b83371201eb98eddcfc4ac78abaa9bd12d806cb5d6331984b2e6a",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "08fbccf809765301d0e142040f782875c3a845a2c9b568f656402e230f994972"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "integer_carrier": "ebx"
+    },
+    "live_integer": {
+      "source_pe_sha256": "c1172668b007e4e6c7cdc25d1c2e2bd6609aae9a239bb8cfa1e30e85cf2a6ed4",
+      "read_base": "r13",
+      "bound": "r11",
+      "allocation": null,
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 202,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 202,
+              "sha256": "fee6adb25f365fbf10d5be6df90a62200f2f44c3eb39ccdc32d5cf9eee77f1c0",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 202,
+              "sha256": "a75bbd43f747741d186f86485d17898081b1e89b7d06bdff62f0a0e57b014da0",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "ac32ea22b38a1ab63215ea615b32db8cf6a03b9fb4d3977b59bf2e7ab12bb7ae"
+        },
+        "keep_last_read": {
+          "source_rva": 4784,
+          "source_bytes": 208,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 208,
+              "sha256": "19441da35ff8a9bf7deeaaa74cd3d2c985d460165e818a8076f07d96383b0034",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 208,
+              "sha256": "3e2a3cd8c369acdc749dd8d764c6671f1ff8f3d5af06f7d7376442529d40950f",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "9ee923a208566a757196ba4f939ad9dd71a61714a893cb9d90e03f1388973b25"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 0,
+        "count_reads_above": 0,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "integer_carrier": "edx"
+    },
+    "absolute_plus_input": {
+      "source_pe_sha256": "b625c25646986e2416102b896a7f02dd6e4737fe103827e5ee70f7dccf5cd867",
+      "read_base": "rsi",
+      "bound": "r10",
+      "allocation": {
+        "roles": {
+          "divisor": [
+            400,
+            "RCX"
+          ],
+          "remainder": [
+            404,
+            "RDI"
+          ],
+          "rounded": [
+            408,
+            "RCX"
+          ],
+          "resume_index": [
+            412,
+            "RDI"
+          ],
+          "packed_count": [
+            416,
+            "RDX"
+          ],
+          "packed_index": [
+            420,
+            "RAX"
+          ],
+          "arithmetic_0": [
+            425,
+            "ZMM2"
+          ],
+          "arithmetic_1": [
+            429,
+            "ZMM1"
+          ],
+          "arithmetic_2": [
+            432,
+            "R8"
+          ],
+          "arithmetic_3": [
+            437,
+            "ZMM2"
+          ]
+        },
+        "saved": [
+          "RCX",
+          "RDI",
+          "RDX",
+          "R8",
+          "R15"
+        ],
+        "virtual_graph_sha256": "5dc21f661f09f4431aa8a92cef834c6e6cdeb217505fbe2706402d1b32d124a2",
+        "virtual_graph_blocks": 11,
+        "virtual_graph_rows": 86,
+        "generated_rows": 31,
+        "live_intervals": 204,
+        "search_passes": {
+          "1": 10
+        },
+        "merge_registers": {
+          "2": [
+            123,
+            53,
+            28
+          ],
+          "4": [
+            61,
+            250,
+            247,
+            122,
+            51,
+            28
+          ],
+          "5": [
+            61,
+            51
+          ],
+          "8": [
+            61,
+            51
+          ],
+          "10": [
+            420,
+            416
+          ]
+        },
+        "register_block_order": [
+          0,
+          6,
+          1,
+          2,
+          3,
+          9,
+          4,
+          10,
+          7,
+          8,
+          5
+        ],
+        "register_bounds": [
+          [
+            0,
+            16
+          ],
+          [
+            56,
+            160
+          ],
+          [
+            168,
+            336
+          ],
+          [
+            344,
+            376
+          ],
+          [
+            528,
+            640
+          ],
+          [
+            800,
+            888
+          ],
+          [
+            24,
+            48
+          ],
+          [
+            744,
+            768
+          ],
+          [
+            776,
+            792
+          ],
+          [
+            384,
+            520
+          ],
+          [
+            648,
+            736
+          ]
+        ],
+        "exit_registers": [
+          "RBX",
+          "ZMM0",
+          "ZMM3"
+        ],
+        "preservation_regions": [
+          [
+            384,
+            520
+          ],
+          [
+            648,
+            736
+          ],
+          [
+            744,
+            768
+          ],
+          [
+            776,
+            792
+          ]
+        ],
+        "region_registers": [
+          0,
+          50,
+          51,
+          56,
+          60,
+          61,
+          121,
+          247,
+          250,
+          400,
+          404,
+          408,
+          412,
+          416,
+          420,
+          425,
+          429,
+          432,
+          437
+        ],
+        "retained_source_merges": 8,
+        "refreshes": [
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 8,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 9,
+            "generated_rows": 0
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 10,
+            "generated_rows": 2
+          },
+          {
+            "caller_rva": "0x8304cf",
+            "blocks": 11,
+            "generated_rows": 16
+          },
+          {
+            "caller_rva": "0x34958c",
+            "blocks": 11,
+            "generated_rows": 31
+          }
+        ],
+        "constant_setup": [
+          {
+            "unsigned_word": 2147483647,
+            "integer_register": "R8D",
+            "vector_register": "ZMM1"
+          }
+        ],
+        "allocated_operations": [
+          [
+            "VMOVDQUYrr",
+            [
+              "ZMM2",
+              "YMM0"
+            ]
+          ],
+          [
+            "VPANDYrr",
+            [
+              "ZMM2",
+              "ZMM2",
+              "ZMM1"
+            ]
+          ],
+          [
+            "VMOVDQUYrr",
+            [
+              "YMM3",
+              "ZMM2"
+            ]
+          ],
+          [
+            "VADDPSYrr",
+            [
+              "YMM3",
+              "YMM0",
+              "YMM3",
+              "MXCSR"
+            ]
+          ]
+        ],
+        "arithmetic_temporaries": [
+          425,
+          429,
+          432,
+          437
+        ]
+      },
+      "cases": {
+        "count_reads": {
+          "source_rva": 4576,
+          "source_bytes": 178,
+          "result_used_after_loop": false,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ],
+            [
+              7,
+              36000,
+              [
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              8,
+              18446744073709551615,
+              [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              9,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              10,
+              18446744073709551615,
+              [
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              11,
+              36000,
+              [
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              12,
+              36000,
+              [
+                [
+                  7,
+                  36000,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 4096,
+              "matched_bytes": 340,
+              "sha256": "0f1ba7f0d591736ecf570ddfbdd7be6e1df24813fde3caac37f7b58cac58ca41",
+              "packed_loads": 1,
+              "direct_calls": 3
+            },
+            {
+              "placement": 36864,
+              "matched_bytes": 340,
+              "sha256": "d5db20e9b6bd7b76a46ce4f2d6a3ddf49bc12a2c0dfaf4934046b27063b30780",
+              "packed_loads": 1,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  1
+                ],
+                [
+                  "carried_phis",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [
+            4
+          ],
+          "source_sha256_without_call_displacements": "46f8915d75f7696757d6bea49cad362ae926e7dc442c080cf2312b6ad7d77e71"
+        },
+        "keep_last_read": {
+          "source_rva": 4768,
+          "source_bytes": 184,
+          "result_used_after_loop": true,
+          "block_and_edge_profiles": [
+            [
+              0,
+              40000,
+              [
+                [
+                  1,
+                  36000,
+                  0
+                ],
+                [
+                  6,
+                  4000,
+                  0
+                ]
+              ]
+            ],
+            [
+              1,
+              36000,
+              [
+                [
+                  2,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              2,
+              108000,
+              [
+                [
+                  2,
+                  72000,
+                  0
+                ],
+                [
+                  3,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              3,
+              36000,
+              [
+                [
+                  4,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              108000,
+              [
+                [
+                  4,
+                  72000,
+                  0
+                ],
+                [
+                  5,
+                  36000,
+                  0
+                ]
+              ]
+            ],
+            [
+              5,
+              36000,
+              []
+            ],
+            [
+              6,
+              4000,
+              []
+            ]
+          ],
+          "outputs": [
+            {
+              "placement": 6144,
+              "matched_bytes": 184,
+              "sha256": "7bcfca2eb4ef4f567e07209b0737c2f091e1a2b5dd18266386554863684f0881",
+              "packed_loads": 0,
+              "direct_calls": 3
+            },
+            {
+              "placement": 38912,
+              "matched_bytes": 184,
+              "sha256": "f60028b4be759b386af7323e141335e985b7f715378c8db63e76fef0eea16cff",
+              "packed_loads": 0,
+              "direct_calls": 3
+            }
+          ],
+          "selected": [
+            2,
+            4
+          ],
+          "filter_returns": [
+            [
+              2,
+              [
+                [
+                  "memory_bases",
+                  0
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "memory_bases",
+                  1
+                ],
+                [
+                  "counter_uses",
+                  1
+                ],
+                [
+                  "loop_outputs",
+                  0
+                ]
+              ]
+            ]
+          ],
+          "lowered": [],
+          "source_sha256_without_call_displacements": "7a4513306063c5421b545e6460aebd81a8106aa5e980199ff7d3ad2832700895"
+        }
+      },
+      "hardware_calls": 1584,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28,
+        "keep_last_read_source": 0,
+        "keep_last_read_below": 0,
+        "keep_last_read_above": 0
+      },
+      "integer_carrier": "r11d"
+    }
+  }
+}

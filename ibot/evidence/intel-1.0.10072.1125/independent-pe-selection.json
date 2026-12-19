@@ -1,0 +1,1241 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "trace_agent_sha256": "c810ff30323b00896b6693918006889c7b40be9dc08ca98cfdef8ca976e29441",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "fixture_source_sha256": "70e58421aee9470d6122b2a46a9e17d7a1bd8dcb7b288fc6adcfba7910272efd",
+  "fixtures": [
+    {
+      "pe_sha256": "c818e8a8b3304861b036d6167a4403742ae4a89456ac3ebf7b6fd389e9488cb1",
+      "module": "calls.exe",
+      "guid": "e9da2565-321f-5e5b-ba37-dcfe6af7a37d",
+      "age": 1,
+      "entry": 32768,
+      "leaf_size": 7,
+      "cases": [
+        {
+          "runs": 10,
+          "original_calls": [
+            [
+              32772,
+              4112
+            ],
+            [
+              4116,
+              4128
+            ]
+          ],
+          "input_branch_rows": [
+            [
+              4116,
+              4128,
+              10
+            ],
+            [
+              4125,
+              32777,
+              10
+            ],
+            [
+              4134,
+              4121,
+              10
+            ],
+            [
+              32772,
+              4112,
+              10
+            ]
+          ],
+          "input_intervals": [
+            [
+              4112,
+              4116,
+              10
+            ],
+            [
+              4121,
+              4125,
+              10
+            ],
+            [
+              4128,
+              4134,
+              10
+            ],
+            [
+              32777,
+              32781,
+              10
+            ]
+          ],
+          "returned_values": [
+            4294967268,
+            4294967285,
+            6,
+            23,
+            40,
+            57,
+            74,
+            91,
+            108,
+            125
+          ],
+          "btf0_sha256": "3807ba9d2fee1be647a4230459b6d1d879ed7a8ac76bd0588e47bef5487cdf2a",
+          "gtr0_sha256": "86d5a87d4b9a8ae4f8420aa171f147c6822349aa3293781f7c71d79f1ef51a37",
+          "image_matched": true,
+          "sections": [
+            {
+              "section": 4096,
+              "virtual_size": 40,
+              "exception_extents": [
+                [
+                  4096,
+                  4110
+                ],
+                [
+                  4112,
+                  4126
+                ],
+                [
+                  4128,
+                  4135
+                ]
+              ],
+              "candidates": [
+                4112,
+                4128
+              ],
+              "decoded": [
+                4112
+              ],
+              "windows": [
+                [
+                  4112,
+                  4126,
+                  [
+                    4112
+                  ]
+                ],
+                [
+                  4128,
+                  4135,
+                  []
+                ]
+              ],
+              "block_count_maxima": [
+                [
+                  4112,
+                  20
+                ]
+              ],
+              "frequency": [],
+              "post_decode_stop": 1582817,
+              "final": []
+            },
+            {
+              "section": 32768,
+              "virtual_size": 14,
+              "exception_extents": [
+                [
+                  32768,
+                  32782
+                ]
+              ],
+              "candidates": [],
+              "decoded": [],
+              "windows": [],
+              "block_count_maxima": [],
+              "frequency": [],
+              "post_decode_stop": 1629349,
+              "final": []
+            }
+          ]
+        },
+        {
+          "runs": 11,
+          "original_calls": [
+            [
+              32772,
+              4112
+            ],
+            [
+              4116,
+              4128
+            ]
+          ],
+          "input_branch_rows": [
+            [
+              4116,
+              4128,
+              11
+            ],
+            [
+              4125,
+              32777,
+              11
+            ],
+            [
+              4134,
+              4121,
+              11
+            ],
+            [
+              32772,
+              4112,
+              11
+            ]
+          ],
+          "input_intervals": [
+            [
+              4112,
+              4116,
+              11
+            ],
+            [
+              4121,
+              4125,
+              11
+            ],
+            [
+              4128,
+              4134,
+              11
+            ],
+            [
+              32777,
+              32781,
+              11
+            ]
+          ],
+          "returned_values": [
+            4294967268,
+            4294967285,
+            6,
+            23,
+            40,
+            57,
+            74,
+            91,
+            108,
+            125,
+            142
+          ],
+          "btf0_sha256": "80fc80dbde75eb98a622d72e04fe74384b284c662dd3f5e5ff1b99d04c962251",
+          "gtr0_sha256": "4a63b57f7c383967f334804cf49ca85f5964b821911030d34803a2c5816f685b",
+          "image_matched": true,
+          "sections": [
+            {
+              "section": 4096,
+              "virtual_size": 40,
+              "exception_extents": [
+                [
+                  4096,
+                  4110
+                ],
+                [
+                  4112,
+                  4126
+                ],
+                [
+                  4128,
+                  4135
+                ]
+              ],
+              "candidates": [
+                4112,
+                4128
+              ],
+              "decoded": [
+                4112
+              ],
+              "windows": [
+                [
+                  4112,
+                  4126,
+                  [
+                    4112
+                  ]
+                ],
+                [
+                  4128,
+                  4135,
+                  []
+                ]
+              ],
+              "block_count_maxima": [
+                [
+                  4112,
+                  22
+                ]
+              ],
+              "frequency": [
+                4112
+              ],
+              "post_decode_stop": 1582817,
+              "final": [
+                4112
+              ]
+            },
+            {
+              "section": 32768,
+              "virtual_size": 14,
+              "exception_extents": [
+                [
+                  32768,
+                  32782
+                ]
+              ],
+              "candidates": [],
+              "decoded": [],
+              "windows": [],
+              "block_count_maxima": [],
+              "frequency": [],
+              "post_decode_stop": 1629349,
+              "final": []
+            }
+          ]
+        },
+        {
+          "runs": 20,
+          "original_calls": [
+            [
+              32772,
+              4112
+            ],
+            [
+              4116,
+              4128
+            ]
+          ],
+          "input_branch_rows": [
+            [
+              4116,
+              4128,
+              20
+            ],
+            [
+              4125,
+              32777,
+              20
+            ],
+            [
+              4134,
+              4121,
+              20
+            ],
+            [
+              32772,
+              4112,
+              20
+            ]
+          ],
+          "input_intervals": [
+            [
+              4112,
+              4116,
+              20
+            ],
+            [
+              4121,
+              4125,
+              20
+            ],
+            [
+              4128,
+              4134,
+              20
+            ],
+            [
+              32777,
+              32781,
+              20
+            ]
+          ],
+          "returned_values": [
+            4294967268,
+            4294967285,
+            6,
+            23,
+            40,
+            57,
+            74,
+            91,
+            108,
+            125,
+            142,
+            159,
+            176,
+            193,
+            210,
+            227,
+            244,
+            261,
+            278,
+            295
+          ],
+          "btf0_sha256": "575490e2581484f65743a361785f486d47eef38d55ed920825cf7de1c1c89398",
+          "gtr0_sha256": "ee5a2d35e1d1885afcad35c866860b8b09b03e9dd9cae2735d0065ab5cb26b31",
+          "image_matched": true,
+          "sections": [
+            {
+              "section": 4096,
+              "virtual_size": 40,
+              "exception_extents": [
+                [
+                  4096,
+                  4110
+                ],
+                [
+                  4112,
+                  4126
+                ],
+                [
+                  4128,
+                  4135
+                ]
+              ],
+              "candidates": [
+                4112,
+                4128
+              ],
+              "decoded": [
+                4112
+              ],
+              "windows": [
+                [
+                  4112,
+                  4126,
+                  [
+                    4112
+                  ]
+                ],
+                [
+                  4128,
+                  4135,
+                  []
+                ]
+              ],
+              "block_count_maxima": [
+                [
+                  4112,
+                  40
+                ]
+              ],
+              "frequency": [
+                4112
+              ],
+              "post_decode_stop": 1582817,
+              "final": [
+                4112
+              ]
+            },
+            {
+              "section": 32768,
+              "virtual_size": 14,
+              "exception_extents": [
+                [
+                  32768,
+                  32782
+                ]
+              ],
+              "candidates": [],
+              "decoded": [],
+              "windows": [],
+              "block_count_maxima": [],
+              "frequency": [],
+              "post_decode_stop": 1629349,
+              "final": []
+            }
+          ]
+        },
+        {
+          "runs": 21,
+          "original_calls": [
+            [
+              32772,
+              4112
+            ],
+            [
+              4116,
+              4128
+            ]
+          ],
+          "input_branch_rows": [
+            [
+              4116,
+              4128,
+              21
+            ],
+            [
+              4125,
+              32777,
+              21
+            ],
+            [
+              4134,
+              4121,
+              21
+            ],
+            [
+              32772,
+              4112,
+              21
+            ]
+          ],
+          "input_intervals": [
+            [
+              4112,
+              4116,
+              21
+            ],
+            [
+              4121,
+              4125,
+              21
+            ],
+            [
+              4128,
+              4134,
+              21
+            ],
+            [
+              32777,
+              32781,
+              21
+            ]
+          ],
+          "returned_values": [
+            4294967268,
+            4294967285,
+            6,
+            23,
+            40,
+            57,
+            74,
+            91,
+            108,
+            125,
+            142,
+            159,
+            176,
+            193,
+            210,
+            227,
+            244,
+            261,
+            278,
+            295,
+            312
+          ],
+          "btf0_sha256": "3f1ca6465b253a6fda9d5d43501bb53dd329d92cdba2aae417aa30910245c59e",
+          "gtr0_sha256": "6cc197dbcaffde255ef26b5bfd45ded2f623a09cd51d869ce6bce5d7f2b29a66",
+          "image_matched": true,
+          "sections": [
+            {
+              "section": 4096,
+              "virtual_size": 40,
+              "exception_extents": [
+                [
+                  4096,
+                  4110
+                ],
+                [
+                  4112,
+                  4126
+                ],
+                [
+                  4128,
+                  4135
+                ]
+              ],
+              "candidates": [
+                4112,
+                4128
+              ],
+              "decoded": [
+                4112
+              ],
+              "windows": [
+                [
+                  4112,
+                  4126,
+                  [
+                    4112
+                  ]
+                ],
+                [
+                  4128,
+                  4135,
+                  []
+                ]
+              ],
+              "block_count_maxima": [
+                [
+                  4112,
+                  42
+                ]
+              ],
+              "frequency": [
+                4112
+              ],
+              "post_decode_stop": 1582817,
+              "final": [
+                4112
+              ]
+            },
+            {
+              "section": 32768,
+              "virtual_size": 14,
+              "exception_extents": [
+                [
+                  32768,
+                  32782
+                ]
+              ],
+              "candidates": [],
+              "decoded": [],
+              "windows": [],
+              "block_count_maxima": [],
+              "frequency": [],
+              "post_decode_stop": 1629349,
+              "final": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pe_sha256": "146dc260270c825cada3225e570ebfac9eedb7c5ab17abdb572154dabd0982aa",
+      "module": "calls.exe",
+      "guid": "05873d1a-e674-58f2-b004-876c8baca0db",
+      "age": 1,
+      "entry": 32768,
+      "leaf_size": 8,
+      "cases": [
+        {
+          "runs": 10,
+          "original_calls": [
+            [
+              32772,
+              4112
+            ],
+            [
+              4116,
+              4128
+            ]
+          ],
+          "input_branch_rows": [
+            [
+              4116,
+              4128,
+              10
+            ],
+            [
+              4125,
+              32777,
+              10
+            ],
+            [
+              4135,
+              4121,
+              10
+            ],
+            [
+              32772,
+              4112,
+              10
+            ]
+          ],
+          "input_intervals": [
+            [
+              4112,
+              4116,
+              10
+            ],
+            [
+              4121,
+              4125,
+              10
+            ],
+            [
+              4128,
+              4135,
+              10
+            ],
+            [
+              32777,
+              32781,
+              10
+            ]
+          ],
+          "returned_values": [
+            4294967268,
+            4294967285,
+            6,
+            23,
+            40,
+            57,
+            74,
+            91,
+            108,
+            125
+          ],
+          "btf0_sha256": "0a787f19b200e08a76c8019f89ed759fe5a4a5ef516c9d66fa8c32d7aef3f685",
+          "gtr0_sha256": "66a20dbf5806ea0d50e92a8df90908ac3d5040d6892a0e2d2b2a36fc2008130e",
+          "image_matched": true,
+          "sections": [
+            {
+              "section": 4096,
+              "virtual_size": 40,
+              "exception_extents": [
+                [
+                  4096,
+                  4110
+                ],
+                [
+                  4112,
+                  4126
+                ],
+                [
+                  4128,
+                  4136
+                ]
+              ],
+              "candidates": [
+                4112,
+                4128
+              ],
+              "decoded": [
+                4112,
+                4128
+              ],
+              "windows": [
+                [
+                  4112,
+                  4126,
+                  [
+                    4112
+                  ]
+                ],
+                [
+                  4128,
+                  4136,
+                  [
+                    4128
+                  ]
+                ]
+              ],
+              "block_count_maxima": [
+                [
+                  4112,
+                  20
+                ],
+                [
+                  4128,
+                  10
+                ]
+              ],
+              "frequency": [],
+              "post_decode_stop": 1582817,
+              "final": []
+            },
+            {
+              "section": 32768,
+              "virtual_size": 14,
+              "exception_extents": [
+                [
+                  32768,
+                  32782
+                ]
+              ],
+              "candidates": [],
+              "decoded": [],
+              "windows": [],
+              "block_count_maxima": [],
+              "frequency": [],
+              "post_decode_stop": 1629349,
+              "final": []
+            }
+          ]
+        },
+        {
+          "runs": 11,
+          "original_calls": [
+            [
+              32772,
+              4112
+            ],
+            [
+              4116,
+              4128
+            ]
+          ],
+          "input_branch_rows": [
+            [
+              4116,
+              4128,
+              11
+            ],
+            [
+              4125,
+              32777,
+              11
+            ],
+            [
+              4135,
+              4121,
+              11
+            ],
+            [
+              32772,
+              4112,
+              11
+            ]
+          ],
+          "input_intervals": [
+            [
+              4112,
+              4116,
+              11
+            ],
+            [
+              4121,
+              4125,
+              11
+            ],
+            [
+              4128,
+              4135,
+              11
+            ],
+            [
+              32777,
+              32781,
+              11
+            ]
+          ],
+          "returned_values": [
+            4294967268,
+            4294967285,
+            6,
+            23,
+            40,
+            57,
+            74,
+            91,
+            108,
+            125,
+            142
+          ],
+          "btf0_sha256": "9288025eef08538bdff0d3107d9c97c675607bcedb56ea136034330dab5f645d",
+          "gtr0_sha256": "4a655baa2693677079c55360b90d66719547e06817bd8f0bf19e8b936eabbc40",
+          "image_matched": true,
+          "sections": [
+            {
+              "section": 4096,
+              "virtual_size": 40,
+              "exception_extents": [
+                [
+                  4096,
+                  4110
+                ],
+                [
+                  4112,
+                  4126
+                ],
+                [
+                  4128,
+                  4136
+                ]
+              ],
+              "candidates": [
+                4112,
+                4128
+              ],
+              "decoded": [
+                4112,
+                4128
+              ],
+              "windows": [
+                [
+                  4112,
+                  4126,
+                  [
+                    4112
+                  ]
+                ],
+                [
+                  4128,
+                  4136,
+                  [
+                    4128
+                  ]
+                ]
+              ],
+              "block_count_maxima": [
+                [
+                  4112,
+                  22
+                ],
+                [
+                  4128,
+                  11
+                ]
+              ],
+              "frequency": [
+                4112
+              ],
+              "post_decode_stop": 1582817,
+              "final": [
+                4112
+              ]
+            },
+            {
+              "section": 32768,
+              "virtual_size": 14,
+              "exception_extents": [
+                [
+                  32768,
+                  32782
+                ]
+              ],
+              "candidates": [],
+              "decoded": [],
+              "windows": [],
+              "block_count_maxima": [],
+              "frequency": [],
+              "post_decode_stop": 1629349,
+              "final": []
+            }
+          ]
+        },
+        {
+          "runs": 20,
+          "original_calls": [
+            [
+              32772,
+              4112
+            ],
+            [
+              4116,
+              4128
+            ]
+          ],
+          "input_branch_rows": [
+            [
+              4116,
+              4128,
+              20
+            ],
+            [
+              4125,
+              32777,
+              20
+            ],
+            [
+              4135,
+              4121,
+              20
+            ],
+            [
+              32772,
+              4112,
+              20
+            ]
+          ],
+          "input_intervals": [
+            [
+              4112,
+              4116,
+              20
+            ],
+            [
+              4121,
+              4125,
+              20
+            ],
+            [
+              4128,
+              4135,
+              20
+            ],
+            [
+              32777,
+              32781,
+              20
+            ]
+          ],
+          "returned_values": [
+            4294967268,
+            4294967285,
+            6,
+            23,
+            40,
+            57,
+            74,
+            91,
+            108,
+            125,
+            142,
+            159,
+            176,
+            193,
+            210,
+            227,
+            244,
+            261,
+            278,
+            295
+          ],
+          "btf0_sha256": "163512094a286fcc1d3a54df6e14202e3a15030519a2c13ebadcf82e802b3bd7",
+          "gtr0_sha256": "c0e58010d3241f7b5720886bff9359234741779d6029866a34f2c0c187ece5c1",
+          "image_matched": true,
+          "sections": [
+            {
+              "section": 4096,
+              "virtual_size": 40,
+              "exception_extents": [
+                [
+                  4096,
+                  4110
+                ],
+                [
+                  4112,
+                  4126
+                ],
+                [
+                  4128,
+                  4136
+                ]
+              ],
+              "candidates": [
+                4112,
+                4128
+              ],
+              "decoded": [
+                4112,
+                4128
+              ],
+              "windows": [
+                [
+                  4112,
+                  4126,
+                  [
+                    4112
+                  ]
+                ],
+                [
+                  4128,
+                  4136,
+                  [
+                    4128
+                  ]
+                ]
+              ],
+              "block_count_maxima": [
+                [
+                  4112,
+                  40
+                ],
+                [
+                  4128,
+                  20
+                ]
+              ],
+              "frequency": [
+                4112
+              ],
+              "post_decode_stop": 1582817,
+              "final": [
+                4112
+              ]
+            },
+            {
+              "section": 32768,
+              "virtual_size": 14,
+              "exception_extents": [
+                [
+                  32768,
+                  32782
+                ]
+              ],
+              "candidates": [],
+              "decoded": [],
+              "windows": [],
+              "block_count_maxima": [],
+              "frequency": [],
+              "post_decode_stop": 1629349,
+              "final": []
+            }
+          ]
+        },
+        {
+          "runs": 21,
+          "original_calls": [
+            [
+              32772,
+              4112
+            ],
+            [
+              4116,
+              4128
+            ]
+          ],
+          "input_branch_rows": [
+            [
+              4116,
+              4128,
+              21
+            ],
+            [
+              4125,
+              32777,
+              21
+            ],
+            [
+              4135,
+              4121,
+              21
+            ],
+            [
+              32772,
+              4112,
+              21
+            ]
+          ],
+          "input_intervals": [
+            [
+              4112,
+              4116,
+              21
+            ],
+            [
+              4121,
+              4125,
+              21
+            ],
+            [
+              4128,
+              4135,
+              21
+            ],
+            [
+              32777,
+              32781,
+              21
+            ]
+          ],
+          "returned_values": [
+            4294967268,
+            4294967285,
+            6,
+            23,
+            40,
+            57,
+            74,
+            91,
+            108,
+            125,
+            142,
+            159,
+            176,
+            193,
+            210,
+            227,
+            244,
+            261,
+            278,
+            295,
+            312
+          ],
+          "btf0_sha256": "71e331b27d97fb64d511ba30fb9d15943e39385776ad14c32d94fca231689ce8",
+          "gtr0_sha256": "0d32a666f674b36f8aa3ed203c97ca0f4bf3343539eaeb8cb5caaf9c80c43c3e",
+          "image_matched": true,
+          "sections": [
+            {
+              "section": 4096,
+              "virtual_size": 40,
+              "exception_extents": [
+                [
+                  4096,
+                  4110
+                ],
+                [
+                  4112,
+                  4126
+                ],
+                [
+                  4128,
+                  4136
+                ]
+              ],
+              "candidates": [
+                4112,
+                4128
+              ],
+              "decoded": [
+                4112,
+                4128
+              ],
+              "windows": [
+                [
+                  4112,
+                  4126,
+                  [
+                    4112
+                  ]
+                ],
+                [
+                  4128,
+                  4136,
+                  [
+                    4128
+                  ]
+                ]
+              ],
+              "block_count_maxima": [
+                [
+                  4112,
+                  42
+                ],
+                [
+                  4128,
+                  21
+                ]
+              ],
+              "frequency": [
+                4112,
+                4128
+              ],
+              "post_decode_stop": 1582817,
+              "final": [
+                4112,
+                4128
+              ]
+            },
+            {
+              "section": 32768,
+              "virtual_size": 14,
+              "exception_extents": [
+                [
+                  32768,
+                  32782
+                ]
+              ],
+              "candidates": [],
+              "decoded": [],
+              "windows": [],
+              "block_count_maxima": [],
+              "frequency": [],
+              "post_decode_stop": 1629349,
+              "final": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

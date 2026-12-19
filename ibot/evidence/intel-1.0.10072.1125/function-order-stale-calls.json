@@ -1,0 +1,159 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "select_saved_calls_when_profile_quality_is_stale": {
+      "start_rva": 8508321,
+      "end_rva": 8508523,
+      "sha256": "9e29a9830bfdad9e5500d954993a47c212a95ba826d7bf16d79968989b97a4d2",
+      "instructions": 48
+    },
+    "resolve_saved_symbol_and_transfer_weighted_arc": {
+      "start_rva": 8511616,
+      "end_rva": 8511928,
+      "sha256": "20195371d1394ef564b85ce9a5a01791add407fa204f5612be56fde87bf0bf3a",
+      "instructions": 90
+    }
+  },
+  "components": [
+    "function-order-pipeline.json",
+    "function-order-hot-size.json",
+    "hfsort-layout.json"
+  ],
+  "synthetic_inputs": [
+    "decoded blocks and attached saved call records",
+    "symbol map and function profile quality",
+    "runtime allocation and copying",
+    "writer context rebuilt from the output index handoff"
+  ],
+  "comparison": {
+    "totals": {
+      "graphs": 576,
+      "fallbacks": 64,
+      "raw_records": 448,
+      "restored_call_samples": 224,
+      "clamped_call_offsets": 112,
+      "writer_records": 1728
+    },
+    "result_sha256": "29cb7790aefcbb5a8460513c9952661c99a8a3e3661a07cd8267d556bb466dc2",
+    "examples": [
+      {
+        "use_hot_size": false,
+        "graph_nodes": [
+          [
+            27,
+            30
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "saved_calls": [
+          [
+            0,
+            1,
+            11.0,
+            2.0
+          ],
+          [
+            0,
+            2,
+            8.0,
+            27.0
+          ],
+          [
+            0,
+            1,
+            1.0,
+            27.0
+          ],
+          [
+            0,
+            2,
+            0.0,
+            2.0
+          ]
+        ],
+        "arc_offsets": [
+          [
+            0,
+            1,
+            12.0,
+            0.8,
+            4.083333333333333
+          ],
+          [
+            0,
+            2,
+            8.0,
+            1.1428571428571428,
+            27.0
+          ]
+        ]
+      },
+      {
+        "use_hot_size": true,
+        "graph_nodes": [
+          [
+            3,
+            30
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "saved_calls": [
+          [
+            0,
+            1,
+            11.0,
+            2.0
+          ],
+          [
+            0,
+            2,
+            8.0,
+            3.0
+          ],
+          [
+            0,
+            1,
+            1.0,
+            3.0
+          ],
+          [
+            0,
+            2,
+            0.0,
+            2.0
+          ]
+        ],
+        "arc_offsets": [
+          [
+            0,
+            1,
+            12.0,
+            0.8,
+            2.0833333333333335
+          ],
+          [
+            0,
+            2,
+            8.0,
+            1.1428571428571428,
+            3.0
+          ]
+        ]
+      }
+    ]
+  }
+}

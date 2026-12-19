@@ -1,0 +1,180 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "check_uses_of_loop_values_and_call_outputs": {
+      "start_rva": 3410384,
+      "end_rva": 3412956,
+      "sha256": "ce6b043f19d5987799a5aac1bfa2b7ebc1a7b9e4c7febac90fe4b0b3e70311fe",
+      "instructions": 643
+    },
+    "resolve_callee_of_lifted_call": {
+      "start_rva": 8543920,
+      "end_rva": 8544056,
+      "sha256": "f56691741ac3b35c0cda6dc1190f6d51c581b6eaf97d05e428a99912abeb75f5",
+      "instructions": 36
+    }
+  },
+  "fixtures": [
+    "decoded caller/callee and ordinary induction loops",
+    "native lift, loop construction, use walk, and induction output sets",
+    "symbol registry, compiler constants, and storage",
+    "run the original loop output gate"
+  ],
+  "totals": {
+    "call_cases": 30,
+    "admitted_calls": 7,
+    "output_count_checks": 12,
+    "counted_return_values": 25,
+    "ordinary_cases": 12,
+    "admitted_ordinary": 6
+  },
+  "call_witnesses": [
+    {
+      "consumed": [],
+      "internal_use": "RAX",
+      "admitted": true,
+      "counted_values": [
+        1
+      ]
+    },
+    {
+      "consumed": [],
+      "internal_use": "RBX",
+      "admitted": false,
+      "counted_values": []
+    },
+    {
+      "consumed": [
+        "RAX"
+      ],
+      "internal_use": "",
+      "admitted": true,
+      "counted_values": [
+        1
+      ]
+    },
+    {
+      "consumed": [
+        "RAX"
+      ],
+      "internal_use": "RAX",
+      "admitted": true,
+      "counted_values": [
+        1
+      ]
+    },
+    {
+      "consumed": [
+        "RAX"
+      ],
+      "internal_use": "RBX",
+      "admitted": false,
+      "counted_values": []
+    },
+    {
+      "consumed": [
+        "RCX",
+        "RDX"
+      ],
+      "internal_use": "",
+      "admitted": true,
+      "counted_values": [
+        2
+      ]
+    },
+    {
+      "consumed": [
+        "RCX",
+        "RDX"
+      ],
+      "internal_use": "RAX",
+      "admitted": false,
+      "counted_values": [
+        3
+      ]
+    },
+    {
+      "consumed": [
+        "RCX",
+        "RDX"
+      ],
+      "internal_use": "RBX",
+      "admitted": false,
+      "counted_values": []
+    },
+    {
+      "consumed": [
+        "RAX",
+        "ZMM0",
+        "ZMM1"
+      ],
+      "internal_use": "",
+      "admitted": false,
+      "counted_values": [
+        3
+      ]
+    },
+    {
+      "consumed": [
+        "RAX",
+        "ZMM0",
+        "ZMM1"
+      ],
+      "internal_use": "RAX",
+      "admitted": false,
+      "counted_values": [
+        3
+      ]
+    },
+    {
+      "consumed": [
+        "RAX",
+        "ZMM0",
+        "ZMM1"
+      ],
+      "internal_use": "RBX",
+      "admitted": false,
+      "counted_values": []
+    },
+    {
+      "consumed": [
+        "RAX",
+        "RCX",
+        "RDX",
+        "ZMM0",
+        "ZMM1"
+      ],
+      "internal_use": "",
+      "admitted": false,
+      "counted_values": [
+        5
+      ]
+    },
+    {
+      "consumed": [
+        "RAX",
+        "RCX",
+        "RDX",
+        "ZMM0",
+        "ZMM1"
+      ],
+      "internal_use": "RAX",
+      "admitted": false,
+      "counted_values": [
+        5
+      ]
+    },
+    {
+      "consumed": [
+        "RAX",
+        "RCX",
+        "RDX",
+        "ZMM0",
+        "ZMM1"
+      ],
+      "internal_use": "RBX",
+      "admitted": false,
+      "counted_values": []
+    }
+  ]
+}

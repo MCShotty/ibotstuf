@@ -1,0 +1,111 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "classify_live_in_replicate_instruction_and_address_recipes": {
+      "start_rva": 2605664,
+      "end_rva": 2605820,
+      "sha256": "64f0eb05006d5831927424e8261fed3aa467c3e9ea97da9a260068b7507c2442",
+      "instructions": 56
+    },
+    "is_extract_or_reduction_result": {
+      "start_rva": 5513904,
+      "end_rva": 5513925,
+      "sha256": "96406de75bec06078fd995da4b849e5d8f60142bb6af606b0df138c7bf60ac40",
+      "instructions": 9
+    },
+    "is_resume_phi": {
+      "start_rva": 5513936,
+      "end_rva": 5513947,
+      "sha256": "d26fc8a501e7139de37576c3b6ea8db40c04c574ac49f2ea1413c14ffb06016c",
+      "instructions": 3
+    }
+  },
+  "totals": {
+    "plans": 12,
+    "actual_uniform_values": 12,
+    "actual_varying_values": 240,
+    "eight_lane_queries": 108,
+    "selected_broadcasts": 48,
+    "selected_lane_assemblies": 60
+  },
+  "catalogue": {
+    "plan_instruction_opcode_values": 256,
+    "uniform_instruction_opcodes": [
+      75,
+      80,
+      81
+    ],
+    "recipe_kind_values": 37,
+    "uniform_kinds_in_parameter_one_control": [
+      7,
+      14
+    ]
+  },
+  "eight_lane_controls": {
+    "comparison": {
+      "uniform": true,
+      "examined_values": 1,
+      "operation": "broadcast_scalar",
+      "anchor_lane": 0
+    },
+    "replicate": {
+      "uniform": true,
+      "examined_values": 1,
+      "operation": "broadcast_scalar",
+      "anchor_lane": 0
+    },
+    "varying replicate": {
+      "uniform": false,
+      "examined_values": 1,
+      "operation": "assemble_lanes",
+      "anchor_lane": 7
+    },
+    "shared address operands": {
+      "uniform": true,
+      "examined_values": 10,
+      "operation": "broadcast_scalar",
+      "anchor_lane": 0
+    },
+    "first operand varies": {
+      "uniform": false,
+      "examined_values": 2,
+      "operation": "assemble_lanes",
+      "anchor_lane": 7
+    },
+    "last operand varies": {
+      "uniform": false,
+      "examined_values": 15,
+      "operation": "assemble_lanes",
+      "anchor_lane": 7
+    },
+    "empty address operands": {
+      "uniform": true,
+      "examined_values": 1,
+      "operation": "broadcast_scalar",
+      "anchor_lane": 0
+    },
+    "selected plan complement": {
+      "uniform": false,
+      "examined_values": 1,
+      "operation": "assemble_lanes",
+      "anchor_lane": 7
+    },
+    "joined masks": {
+      "uniform": false,
+      "examined_values": 1,
+      "operation": "assemble_lanes",
+      "anchor_lane": 7
+    }
+  },
+  "upstream_release": "llvmorg-19.1.7",
+  "named_uniform_instructions": {
+    "75": "ResumePhi",
+    "80": "ComputeReductionResult",
+    "81": "ExtractFromEnd"
+  },
+  "scope": [
+    "classification of distinct imported recipe results and the external comparison in each real selected plan",
+    "isolated kind and opcode controls, nested widened address operands, original classifier and cache-selection calls",
+    "the eight-lane cache controls end at operand selection"
+  ]
+}

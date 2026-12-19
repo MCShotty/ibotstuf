@@ -1,0 +1,612 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "prepass_entry": "0x359ccf",
+  "marker_writer": "0x3050d0",
+  "worker_gate": "0x3534a7",
+  "inputs": [
+    "constructed module trees, basic blocks and CallProfile MC annotations",
+    "original x86 and optimizer vtables, name hashing, work set, sort and annotation storage",
+    "heap and synchronization services supplied by the fixture",
+    "per-call collector rereads the same instructions; frequency loop replayed separately"
+  ],
+  "comparison": {
+    "totals": {
+      "modules": 132,
+      "supplied_instructions": 2298,
+      "ranked_sites": 2249,
+      "written_markers": 1192,
+      "queued_functions": 191,
+      "bypasses": 6,
+      "profiled_call_decisions": 2262,
+      "admitted_targets": 908,
+      "selected_sites_with_cold_blocks": 378
+    },
+    "result_sha256": "90069e174c11e13335bc7fb6e70488e9b9739803ced4cd4e4a240c3437624df2",
+    "witnesses": {
+      "cold_displaces_hot_0_0": {
+        "budget": null,
+        "rank": [],
+        "marked": [],
+        "queued": [
+          0,
+          1
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "cold_block",
+            []
+          ],
+          [
+            1,
+            "frequency",
+            [
+              28672
+            ]
+          ]
+        ]
+      },
+      "cutoff_tie_0_0": {
+        "budget": null,
+        "rank": [],
+        "marked": [],
+        "queued": [
+          0,
+          1
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "frequency",
+            [
+              28672
+            ]
+          ],
+          [
+            1,
+            "frequency",
+            [
+              28672
+            ]
+          ],
+          [
+            2,
+            "frequency",
+            [
+              28672
+            ]
+          ],
+          [
+            3,
+            "frequency",
+            [
+              28672
+            ]
+          ]
+        ]
+      },
+      "numeric_competitor_0_0": {
+        "budget": null,
+        "rank": [],
+        "marked": [],
+        "queued": [
+          0,
+          1,
+          2
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "no_weighted_targets",
+            []
+          ],
+          [
+            2,
+            "frequency",
+            [
+              28672,
+              28928
+            ]
+          ]
+        ]
+      },
+      "numeric_competitor_0_1": {
+        "budget": null,
+        "rank": [],
+        "marked": [],
+        "queued": [
+          0,
+          1,
+          2
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "frequency",
+            [
+              4198964
+            ]
+          ],
+          [
+            2,
+            "frequency",
+            [
+              28672,
+              28928
+            ]
+          ]
+        ]
+      },
+      "cold_displaces_hot_60_0": {
+        "budget": 600,
+        "rank": [
+          [
+            0,
+            990
+          ],
+          [
+            1,
+            10
+          ]
+        ],
+        "marked": [
+          0
+        ],
+        "queued": [
+          0
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "cold_block",
+            []
+          ],
+          [
+            1,
+            "global_cutoff",
+            []
+          ]
+        ]
+      },
+      "cutoff_tie_60_0": {
+        "budget": 60,
+        "rank": [
+          [
+            0,
+            50
+          ],
+          [
+            3,
+            20
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "marked": [
+          0,
+          1,
+          3
+        ],
+        "queued": [
+          0,
+          1
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "frequency",
+            [
+              28672
+            ]
+          ],
+          [
+            1,
+            "frequency",
+            [
+              28672
+            ]
+          ],
+          [
+            2,
+            "global_cutoff",
+            []
+          ],
+          [
+            3,
+            "frequency",
+            [
+              28672
+            ]
+          ]
+        ]
+      },
+      "numeric_competitor_60_0": {
+        "budget": 6,
+        "rank": [
+          [
+            2,
+            10
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "marked": [
+          2
+        ],
+        "queued": [
+          1
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "global_cutoff",
+            []
+          ],
+          [
+            2,
+            "frequency",
+            [
+              28672,
+              28928
+            ]
+          ]
+        ]
+      },
+      "numeric_competitor_60_1": {
+        "budget": 600,
+        "rank": [
+          [
+            0,
+            990
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "marked": [
+          0
+        ],
+        "queued": [
+          0
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "frequency",
+            [
+              4198964
+            ]
+          ],
+          [
+            2,
+            "global_cutoff",
+            []
+          ]
+        ]
+      },
+      "cold_displaces_hot_99_0": {
+        "budget": 990,
+        "rank": [
+          [
+            0,
+            990
+          ],
+          [
+            1,
+            10
+          ]
+        ],
+        "marked": [
+          0
+        ],
+        "queued": [
+          0
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "cold_block",
+            []
+          ],
+          [
+            1,
+            "global_cutoff",
+            []
+          ]
+        ]
+      },
+      "cutoff_tie_99_0": {
+        "budget": 99,
+        "rank": [
+          [
+            0,
+            50
+          ],
+          [
+            3,
+            20
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "marked": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "queued": [
+          0,
+          1
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "frequency",
+            [
+              28672
+            ]
+          ],
+          [
+            1,
+            "frequency",
+            [
+              28672
+            ]
+          ],
+          [
+            2,
+            "frequency",
+            [
+              28672
+            ]
+          ],
+          [
+            3,
+            "frequency",
+            [
+              28672
+            ]
+          ]
+        ]
+      },
+      "numeric_competitor_99_0": {
+        "budget": 9,
+        "rank": [
+          [
+            2,
+            10
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "marked": [
+          2
+        ],
+        "queued": [
+          1
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "global_cutoff",
+            []
+          ],
+          [
+            2,
+            "frequency",
+            [
+              28672,
+              28928
+            ]
+          ]
+        ]
+      },
+      "numeric_competitor_99_1": {
+        "budget": 990,
+        "rank": [
+          [
+            0,
+            990
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "marked": [
+          0
+        ],
+        "queued": [
+          0
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "frequency",
+            [
+              4198964
+            ]
+          ],
+          [
+            2,
+            "global_cutoff",
+            []
+          ]
+        ]
+      },
+      "binary32_midpoint_down_100_0": {
+        "budget": 4611686018427387904,
+        "rank": [
+          [
+            0,
+            4611686293305294847
+          ]
+        ],
+        "marked": [
+          0
+        ],
+        "queued": [
+          0
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "frequency",
+            []
+          ]
+        ]
+      },
+      "binary32_midpoint_up_100_0": {
+        "budget": 4611686568183201792,
+        "rank": [
+          [
+            0,
+            4611686293305294849
+          ]
+        ],
+        "marked": [
+          0
+        ],
+        "queued": [
+          0
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "frequency",
+            []
+          ]
+        ]
+      },
+      "signed_conversion_boundary_100_0": {
+        "budget": -9223372036854775808,
+        "rank": [
+          [
+            0,
+            9223372036854775807
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "marked": [],
+        "queued": [],
+        "worker_decisions": [
+          [
+            0,
+            "global_cutoff",
+            []
+          ],
+          [
+            1,
+            "global_cutoff",
+            []
+          ]
+        ]
+      },
+      "initial_previous_weight_100_0": {
+        "budget": 6,
+        "rank": [
+          [
+            0,
+            18446744073709551615
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "marked": [
+          0,
+          1,
+          2
+        ],
+        "queued": [
+          0
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "frequency",
+            []
+          ],
+          [
+            1,
+            "frequency",
+            [
+              28672
+            ]
+          ],
+          [
+            2,
+            "frequency",
+            [
+              28672
+            ]
+          ]
+        ]
+      },
+      "wrapped_site_100_0": {
+        "budget": 102,
+        "rank": [
+          [
+            1,
+            100
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "marked": [
+          0,
+          1
+        ],
+        "queued": [
+          0,
+          1
+        ],
+        "worker_decisions": [
+          [
+            0,
+            "frequency",
+            [
+              28672,
+              28928
+            ]
+          ],
+          [
+            1,
+            "frequency",
+            [
+              28672
+            ]
+          ]
+        ]
+      }
+    }
+  }
+}

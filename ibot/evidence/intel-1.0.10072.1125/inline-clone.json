@@ -1,0 +1,237 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "cascade_initializer": {
+      "start_rva": 2170907,
+      "end_rva": 2171099,
+      "sha256": "eb765479f39dd855299d85151dffbbf25246d00f7df1772923cb138652bb5027",
+      "instructions": 29
+    },
+    "option_name_store": {
+      "start_rva": 3219650,
+      "end_rva": 3219657,
+      "sha256": "c95c1512bb1de6be1a43625452b047178ff44915437891a68f6783dff2f016fc",
+      "instructions": 2
+    },
+    "clone_entry_and_continuation": {
+      "start_rva": 3564240,
+      "end_rva": 3564631,
+      "sha256": "48e27ab017730de61b94beaa536574eba16b974f5bc472d6022d25898eed6229",
+      "instructions": 97
+    },
+    "successor_lookup": {
+      "start_rva": 2900672,
+      "end_rva": 2900735,
+      "sha256": "b436ab34c341b7daca9377530b5c1ad31c3fc2b344026657fe42742ab481c5a6",
+      "instructions": 23
+    },
+    "record_callsite_count": {
+      "start_rva": 3564752,
+      "end_rva": 3564790,
+      "sha256": "8d01b573472848911c1e8c07af68b1784f7a0ab21d5892e054b7c27046232270",
+      "instructions": 8
+    },
+    "clone_other_blocks": {
+      "start_rva": 3564912,
+      "end_rva": 3565415,
+      "sha256": "ccfb050b0ba66fa6854784338ef7071ada1d81814ae5309186fbc36822262cb6",
+      "instructions": 125
+    },
+    "record_first_blocks": {
+      "start_rva": 3537424,
+      "end_rva": 3537691,
+      "sha256": "0931b4722813849eeb6c6d2679a3c796bc08abc43a6caebb975efd7e37202d81",
+      "instructions": 75
+    },
+    "append_other_blocks": {
+      "start_rva": 3107904,
+      "end_rva": 3107974,
+      "sha256": "10549ea7087825c6ceb88228cce47400db3f8fd4055cfd69d3c970b674e9b697",
+      "instructions": 21
+    },
+    "advance_clone_cursor": {
+      "start_rva": 3566549,
+      "end_rva": 3566594,
+      "sha256": "4b8ec4956bd49f115241e5e7dc6656b6aaa2dfb66d4eb39536c3b0677b92784b",
+      "instructions": 11
+    },
+    "clone_return": {
+      "start_rva": 3567468,
+      "end_rva": 3567802,
+      "sha256": "c58372d09cda31640cbaabfd51a8b142e118bd489779b697fe1bf05597f886c0",
+      "instructions": 84
+    },
+    "callsite_count_gate": {
+      "start_rva": 3568614,
+      "end_rva": 3568651,
+      "sha256": "05a8ace4c90a3437fc36bf81efb4570bd893e4b9aaa099c992875efebd3e93c1",
+      "instructions": 9
+    },
+    "load_clone_result": {
+      "start_rva": 3568961,
+      "end_rva": 3568993,
+      "sha256": "621d67b879f76e20b6af28c291503f420c16ed2c2da8cf05f796c60a5e0e5180",
+      "instructions": 6
+    },
+    "caller_after_clone": {
+      "start_rva": 3569411,
+      "end_rva": 3569536,
+      "sha256": "92c401876b929e05eaccaaffab9da4d146359de2bc8401961e0fdad1225736f3",
+      "instructions": 27
+    },
+    "subtract_callee_count": {
+      "start_rva": 2757792,
+      "end_rva": 2758037,
+      "sha256": "aa7c8d031e78f1837eae01b2b7c44590b50fd4e553645f7ea31e8f51e340371f",
+      "instructions": 66
+    },
+    "scale_block_profile": {
+      "start_rva": 2904176,
+      "end_rva": 2904581,
+      "sha256": "e700f7e6c077d039a06cc559331bf920869fa5b94b3d06926b3ce181c9381c96",
+      "instructions": 119
+    }
+  },
+  "cascade_option": {
+    "name": "inline-cascade",
+    "value_rva": 35688112,
+    "initializer_value": 1
+  },
+  "synthetic_results": {
+    "cursor_cases": {
+      "continuation": {
+        "stop_rva": 3567528,
+        "block": 16778752,
+        "instruction": 4352
+      },
+      "single_block_suffix": {
+        "stop_rva": 3567636,
+        "block": 16778240,
+        "instruction": 4160
+      },
+      "multiblock_without_continuation": {
+        "stop_rva": 3567695,
+        "block": 16778240,
+        "instruction": 4224
+      }
+    },
+    "successor_cases": {
+      "sole_successor": 16778752,
+      "matching_successor": 16778752,
+      "no_match": 0,
+      "no_successors": 0
+    },
+    "callee_profile_fields": [
+      "block_count",
+      "edge_count",
+      "edge_miss"
+    ],
+    "callee_profile_cases": [
+      {
+        "entry": 10,
+        "requested": 4,
+        "before": [
+          8,
+          7,
+          11
+        ],
+        "entry_after": 6,
+        "after": [
+          4,
+          4,
+          6
+        ]
+      },
+      {
+        "entry": 5,
+        "requested": 9,
+        "before": [
+          8,
+          18446744073709551615,
+          7
+        ],
+        "entry_after": 0,
+        "after": [
+          0,
+          18446744073709551615,
+          0
+        ]
+      },
+      {
+        "entry": 5,
+        "requested": 2,
+        "before": [
+          18446744073709551615,
+          7,
+          18446744073709551615
+        ],
+        "entry_after": 3,
+        "after": [
+          0,
+          4,
+          18446744073709551615
+        ]
+      },
+      {
+        "entry": 0,
+        "requested": 3,
+        "before": [
+          8,
+          7,
+          11
+        ],
+        "entry_after": 0,
+        "after": [
+          8,
+          7,
+          11
+        ]
+      },
+      {
+        "entry": 18446744073709551615,
+        "requested": 3,
+        "before": [
+          8,
+          7,
+          11
+        ],
+        "entry_after": 18446744073709551615,
+        "after": [
+          8,
+          7,
+          11
+        ]
+      },
+      {
+        "entry": 5,
+        "requested": 0,
+        "before": [
+          8,
+          7,
+          11
+        ],
+        "entry_after": 5,
+        "after": [
+          8,
+          7,
+          11
+        ]
+      },
+      {
+        "entry": 9223372036854775808,
+        "requested": 4611686018427387904,
+        "before": [
+          9223372036854775808,
+          9223372036854775808,
+          9223372036854775808
+        ],
+        "entry_after": 4611686018427387904,
+        "after": [
+          4611686018427387904,
+          4611686018427387904,
+          4611686018427387904
+        ]
+      }
+    ]
+  }
+}

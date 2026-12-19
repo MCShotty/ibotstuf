@@ -1,0 +1,112 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "collect_region_crossing_reads": {
+      "start_rva": 3621456,
+      "end_rva": 3622925,
+      "sha256": "3d33c81243a8e3cbf05853b64e077f31e61423abd8c92d8086a931b26b362004",
+      "instructions": 361
+    },
+    "test_cross_iteration_read": {
+      "start_rva": 3620048,
+      "end_rva": 3620453,
+      "sha256": "7cebd679de3a58b298dc07b7993bca98188142ea39680cba22893f5f8de03ca6",
+      "instructions": 107
+    },
+    "walk_provenance_blocks": {
+      "start_rva": 3619808,
+      "end_rva": 3620048,
+      "sha256": "1ed8fcabb21ca91092f750b9b94851db1de184dd026427e224e78c88bcae4e89",
+      "instructions": 64
+    },
+    "record_resource_read": {
+      "start_rva": 3619488,
+      "end_rva": 3619808,
+      "sha256": "7bd7671831798e146bf9ca1519e92ef0025d5fe12584186ec9acfab3bd35f0bd",
+      "instructions": 94
+    },
+    "find_resource_insertion_slot": {
+      "start_rva": 3641568,
+      "end_rva": 3642064,
+      "sha256": "df0e9bf54c1e9fa126d65e280ddb1a39eb1a268b2893ef1abf21714166b41031",
+      "instructions": 169
+    },
+    "insert_resource": {
+      "start_rva": 3641232,
+      "end_rva": 3641568,
+      "sha256": "fb3ef17da5ec4723d876a599bb60b5618e16b7dcf4e4c32ae98b44c4deb18d86",
+      "instructions": 97
+    },
+    "grow_resource_map": {
+      "start_rva": 3621056,
+      "end_rva": 3621303,
+      "sha256": "208f8febedadba253bf289ea77ed32704e1392c6e95ff31a6a79b8fb3575aca8",
+      "instructions": 71
+    },
+    "move_resource_map": {
+      "start_rva": 3620464,
+      "end_rva": 3621054,
+      "sha256": "b3b4d544560b6e70cd7aebf8e436e366664053eba5e1d8285ee3fdd253f588cb",
+      "instructions": 168
+    },
+    "hash_resource": {
+      "start_rva": 3583520,
+      "end_rva": 3583683,
+      "sha256": "64a5f69c75d3d7540a22e01cf2b90d2a7d8fde7dedab8b471757d520f2092bc0",
+      "instructions": 42
+    },
+    "hash_eight_byte_resource_components": {
+      "start_rva": 2879952,
+      "end_rva": 2880064,
+      "sha256": "3f317567b241c5e2b35f0a5f7d565c5dde50b3198b450a23e0becfab52cc9e1e",
+      "instructions": 32
+    },
+    "initialize_read_set": {
+      "start_rva": 3584112,
+      "end_rva": 3584313,
+      "sha256": "0e821ff7c511e81653449f9ec1f4f1e4af6096cb93b291499a493e42de1e9dd9",
+      "instructions": 64
+    },
+    "scan_owned_blocks": {
+      "start_rva": 3585120,
+      "end_rva": 3585220,
+      "sha256": "8823dbbaf1382618838f99cd3811ff5be89a91a7f7d4668cc886dff29e2c62e7",
+      "instructions": 30
+    },
+    "contains_eligible_marker": {
+      "start_rva": 3585232,
+      "end_rva": 3585354,
+      "sha256": "4107b1893154c4ddf808b98190a0edb73977a9c3a850015644a03ff95c1edf24",
+      "instructions": 38
+    },
+    "find_stack_resource": {
+      "start_rva": 3642064,
+      "end_rva": 3642240,
+      "sha256": "2971bdf1be4c42334e24ef754e62460a1c24e001c9aca2a33aad338c8a5db3a1",
+      "instructions": 52
+    },
+    "check_stack_cookie": {
+      "start_rva": 3910416,
+      "end_rva": 3910446,
+      "sha256": "95daa3808728ed13163a8a5a044dff4472916c65275f2b7c1e720b6a2eff2d3f",
+      "instructions": 8
+    }
+  },
+  "synthetic_inputs": [
+    "decoded profiled blocks",
+    "incoming definitions and exit block markers",
+    "stack references",
+    "runtime allocation and byte copy"
+  ],
+  "comparison": {
+    "walks": 1512,
+    "walk_limits": 434,
+    "walks_recorded": 344,
+    "duplicate_reads": 242,
+    "collections": 60,
+    "completed_collections": 7,
+    "collection_reads": 63,
+    "collected_stack_reads": 15,
+    "result_sha256": "a7aa20951d4b94e9e92994d4bce90597f8f4a75cc9c4ab2526b96ecf279383ad"
+  }
+}

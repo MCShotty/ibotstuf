@@ -1,0 +1,1877 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "source": {
+    "begin_rva": 8828656,
+    "end_rva": 8828838,
+    "sha256": "16844b5b998773b79c211698d2b990240169c0a42d92c5e4b3e3169b22b55058",
+    "instructions": 45,
+    "source_bytes": 182,
+    "canonical_changes": [],
+    "block_offsets": [
+      0,
+      15,
+      46,
+      56,
+      83,
+      85,
+      135
+    ],
+    "successors": [
+      [
+        83,
+        15
+      ],
+      [
+        56,
+        46
+      ],
+      [],
+      [],
+      [
+        135,
+        85
+      ],
+      [],
+      []
+    ],
+    "tail_target_rva": 8828496
+  },
+  "workloads": [
+    {
+      "taken_eighths": 0,
+      "caller_entries": 184,
+      "input_result_sha256": "6474b614a4f871bee7ea5b109944f09298e121b7baba00481aa18f0b3cfddee1",
+      "block_visits": [
+        184,
+        166,
+        166,
+        0,
+        18,
+        0,
+        18
+      ],
+      "edge_counts": [
+        [
+          18,
+          166
+        ],
+        [
+          0,
+          166
+        ],
+        [],
+        [],
+        [
+          18,
+          0
+        ],
+        [],
+        []
+      ],
+      "tail_sites_and_counts": [
+        [
+          130,
+          0
+        ],
+        [
+          177,
+          18
+        ]
+      ],
+      "direct_returns": 166,
+      "order": [
+        0,
+        15,
+        46,
+        83,
+        135,
+        56,
+        85
+      ],
+      "repaired_tail_sites": [
+        177,
+        130
+      ]
+    },
+    {
+      "taken_eighths": 1,
+      "caller_entries": 539,
+      "input_result_sha256": "597d402292f16ab4e2ab6fc400feb7ed038f09f34f35cef03040ed4fb5fe0f67",
+      "block_visits": [
+        539,
+        355,
+        355,
+        0,
+        184,
+        129,
+        55
+      ],
+      "edge_counts": [
+        [
+          184,
+          355
+        ],
+        [
+          0,
+          355
+        ],
+        [],
+        [],
+        [
+          55,
+          129
+        ],
+        [],
+        []
+      ],
+      "tail_sites_and_counts": [
+        [
+          130,
+          129
+        ],
+        [
+          177,
+          55
+        ]
+      ],
+      "direct_returns": 355,
+      "order": [
+        0,
+        15,
+        46,
+        83,
+        85,
+        56,
+        135
+      ],
+      "repaired_tail_sites": [
+        130,
+        177
+      ]
+    },
+    {
+      "taken_eighths": 4,
+      "caller_entries": 639,
+      "input_result_sha256": "93bb6a1fbf2a6f265fcf394572a17c9fbdf45eaa26928adfa87a3d240eaf059a",
+      "block_visits": [
+        639,
+        409,
+        409,
+        0,
+        230,
+        178,
+        52
+      ],
+      "edge_counts": [
+        [
+          230,
+          409
+        ],
+        [
+          0,
+          409
+        ],
+        [],
+        [],
+        [
+          52,
+          178
+        ],
+        [],
+        []
+      ],
+      "tail_sites_and_counts": [
+        [
+          130,
+          178
+        ],
+        [
+          177,
+          52
+        ]
+      ],
+      "direct_returns": 409,
+      "order": [
+        0,
+        15,
+        46,
+        83,
+        85,
+        56,
+        135
+      ],
+      "repaired_tail_sites": [
+        130,
+        177
+      ]
+    },
+    {
+      "taken_eighths": 7,
+      "caller_entries": 704,
+      "input_result_sha256": "c7e5c5d78af27a7c9ae99a9e1ee71a03a34c71a8651795af3b966a40e9d13f79",
+      "block_visits": [
+        704,
+        385,
+        385,
+        0,
+        319,
+        144,
+        175
+      ],
+      "edge_counts": [
+        [
+          319,
+          385
+        ],
+        [
+          0,
+          385
+        ],
+        [],
+        [],
+        [
+          175,
+          144
+        ],
+        [],
+        []
+      ],
+      "tail_sites_and_counts": [
+        [
+          130,
+          144
+        ],
+        [
+          177,
+          175
+        ]
+      ],
+      "direct_returns": 385,
+      "order": [
+        0,
+        15,
+        46,
+        83,
+        135,
+        56,
+        85
+      ],
+      "repaired_tail_sites": [
+        177,
+        130
+      ]
+    },
+    {
+      "taken_eighths": 8,
+      "caller_entries": 28,
+      "input_result_sha256": "d6a5d5f5742d16f1f3424d5261cbda854e57bd47bb1270d0fcc55b5d252dca6f",
+      "block_visits": [
+        28,
+        23,
+        23,
+        0,
+        5,
+        0,
+        5
+      ],
+      "edge_counts": [
+        [
+          5,
+          23
+        ],
+        [
+          0,
+          23
+        ],
+        [],
+        [],
+        [
+          5,
+          0
+        ],
+        [],
+        []
+      ],
+      "tail_sites_and_counts": [
+        [
+          130,
+          0
+        ],
+        [
+          177,
+          5
+        ]
+      ],
+      "direct_returns": 23,
+      "order": [
+        0,
+        15,
+        46,
+        83,
+        135,
+        56,
+        85
+      ],
+      "repaired_tail_sites": [
+        177,
+        130
+      ]
+    }
+  ],
+  "total_entries": 2094,
+  "direct_returns": 1338,
+  "writer_controls": [
+    {
+      "backward_layout": false,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": null,
+      "relocation": [
+        3,
+        1,
+        1,
+        4,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb02"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 560,
+      "relocation": [
+        3,
+        1,
+        1,
+        48,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb2e"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 639,
+      "relocation": [
+        3,
+        1,
+        1,
+        127,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb7d"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 640,
+      "relocation": [
+        1,
+        0,
+        1,
+        640,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e97b000000"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 1,
+      "section_rva": 576,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        64,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb3e"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 1,
+      "section_rva": 576,
+      "original_rva": 98608,
+      "relocation": [
+        1,
+        0,
+        1,
+        98608,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e9eb7e0100"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 550,
+      "relocation": [
+        3,
+        1,
+        1,
+        38,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb24"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 549,
+      "relocation": [
+        3,
+        1,
+        1,
+        37,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb23"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 480,
+      "diagnostic_rva": 1175624
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 388,
+      "relocation": [
+        1,
+        0,
+        1,
+        388,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e97fffffff"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": null,
+      "relocation": [
+        3,
+        1,
+        1,
+        123,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb79"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 560,
+      "relocation": [
+        3,
+        1,
+        1,
+        48,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb2e"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 639,
+      "relocation": [
+        3,
+        1,
+        1,
+        127,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb7d"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 640,
+      "relocation": [
+        1,
+        0,
+        1,
+        640,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e97b000000"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 120,
+      "section_rva": 576,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        64,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb3e"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 120,
+      "section_rva": 576,
+      "original_rva": 98608,
+      "relocation": [
+        1,
+        0,
+        1,
+        98608,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e9eb7e0100"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 550,
+      "relocation": [
+        3,
+        1,
+        1,
+        38,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb24"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 549,
+      "relocation": [
+        3,
+        1,
+        1,
+        37,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb23"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 480,
+      "diagnostic_rva": 1175624
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 388,
+      "relocation": [
+        1,
+        0,
+        1,
+        388,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e97fffffff"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": null,
+      "relocation": [
+        3,
+        1,
+        1,
+        124,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb7a"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 560,
+      "relocation": [
+        3,
+        1,
+        1,
+        48,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb2e"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 639,
+      "relocation": [
+        3,
+        1,
+        1,
+        127,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb7d"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 640,
+      "relocation": [
+        1,
+        0,
+        1,
+        640,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e97b000000"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 121,
+      "section_rva": 576,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        64,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb3e"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 121,
+      "section_rva": 576,
+      "original_rva": 98608,
+      "relocation": [
+        1,
+        0,
+        1,
+        98608,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e9eb7e0100"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 550,
+      "relocation": [
+        3,
+        1,
+        1,
+        38,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb24"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 549,
+      "relocation": [
+        3,
+        1,
+        1,
+        37,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb23"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 480,
+      "diagnostic_rva": 1175624
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 388,
+      "relocation": [
+        1,
+        0,
+        1,
+        388,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e97fffffff"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": null,
+      "relocation": [
+        1,
+        1,
+        1,
+        128,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e97b000000"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 560,
+      "relocation": [
+        3,
+        1,
+        1,
+        48,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb2e"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 639,
+      "relocation": [
+        3,
+        1,
+        1,
+        127,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb7d"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 640,
+      "relocation": [
+        1,
+        0,
+        1,
+        640,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e97b000000"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 122,
+      "section_rva": 576,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        64,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb3e"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 122,
+      "section_rva": 576,
+      "original_rva": 98608,
+      "relocation": [
+        1,
+        0,
+        1,
+        98608,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e9eb7e0100"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 550,
+      "relocation": [
+        3,
+        1,
+        1,
+        38,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb24"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 549,
+      "relocation": [
+        3,
+        1,
+        1,
+        37,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb23"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 480,
+      "diagnostic_rva": 1175624
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 388,
+      "relocation": [
+        1,
+        0,
+        1,
+        388,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e97fffffff"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": null,
+      "relocation": [
+        1,
+        1,
+        1,
+        165,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e9a0000000"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 560,
+      "relocation": [
+        3,
+        1,
+        1,
+        48,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb2e"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 639,
+      "relocation": [
+        3,
+        1,
+        1,
+        127,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb7d"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 640,
+      "relocation": [
+        1,
+        0,
+        1,
+        640,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e97b000000"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 159,
+      "section_rva": 576,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        64,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb3e"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 159,
+      "section_rva": 576,
+      "original_rva": 98608,
+      "relocation": [
+        1,
+        0,
+        1,
+        98608,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e9eb7e0100"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 550,
+      "relocation": [
+        3,
+        1,
+        1,
+        38,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb24"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 549,
+      "relocation": [
+        3,
+        1,
+        1,
+        37,
+        0,
+        1,
+        1
+      ],
+      "resolved_jump": "eb23"
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 480,
+      "diagnostic_rva": 1175624
+    },
+    {
+      "backward_layout": false,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 388,
+      "relocation": [
+        1,
+        0,
+        1,
+        388,
+        0,
+        1,
+        4
+      ],
+      "resolved_jump": "e97fffffff"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": null,
+      "relocation": [
+        3,
+        1,
+        1,
+        0,
+        3,
+        4,
+        1
+      ],
+      "resolved_jump": "ebfb"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 560,
+      "relocation": [
+        3,
+        1,
+        1,
+        48,
+        3,
+        4,
+        1
+      ],
+      "resolved_jump": "eb2b"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 639,
+      "relocation": [
+        3,
+        1,
+        1,
+        127,
+        3,
+        4,
+        1
+      ],
+      "resolved_jump": "eb7a"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        128,
+        3,
+        4,
+        1
+      ],
+      "resolved_jump": "eb7b"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 1,
+      "section_rva": 576,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        64,
+        3,
+        4,
+        1
+      ],
+      "resolved_jump": "eb3b"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 1,
+      "section_rva": 576,
+      "original_rva": 98608,
+      "relocation": [
+        1,
+        0,
+        1,
+        98608,
+        3,
+        4,
+        4
+      ],
+      "resolved_jump": "e9e87e0100"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 550,
+      "relocation": [
+        3,
+        1,
+        1,
+        38,
+        3,
+        4,
+        1
+      ],
+      "resolved_jump": "eb21"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 549,
+      "relocation": [
+        3,
+        1,
+        1,
+        37,
+        3,
+        4,
+        1
+      ],
+      "resolved_jump": "eb20"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 480,
+      "diagnostic_rva": 1175624
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 1,
+      "section_rva": 512,
+      "original_rva": 388,
+      "relocation": [
+        1,
+        0,
+        1,
+        388,
+        3,
+        4,
+        4
+      ],
+      "resolved_jump": "e97cffffff"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": null,
+      "relocation": [
+        3,
+        1,
+        1,
+        0,
+        122,
+        123,
+        1
+      ],
+      "resolved_jump": "eb84"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 560,
+      "relocation": [
+        3,
+        1,
+        1,
+        48,
+        122,
+        123,
+        1
+      ],
+      "resolved_jump": "ebb4"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 639,
+      "relocation": [
+        3,
+        1,
+        1,
+        127,
+        122,
+        123,
+        1
+      ],
+      "resolved_jump": "eb03"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        128,
+        122,
+        123,
+        1
+      ],
+      "resolved_jump": "eb04"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 120,
+      "section_rva": 576,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        64,
+        122,
+        123,
+        1
+      ],
+      "resolved_jump": "ebc4"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 120,
+      "section_rva": 576,
+      "original_rva": 98608,
+      "relocation": [
+        1,
+        0,
+        1,
+        98608,
+        122,
+        123,
+        4
+      ],
+      "resolved_jump": "e9717e0100"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 550,
+      "relocation": [
+        3,
+        1,
+        1,
+        38,
+        122,
+        123,
+        1
+      ],
+      "resolved_jump": "ebaa"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 549,
+      "relocation": [
+        3,
+        1,
+        1,
+        37,
+        122,
+        123,
+        1
+      ],
+      "resolved_jump": "eba9"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 480,
+      "relocation": [
+        1,
+        0,
+        1,
+        480,
+        122,
+        123,
+        4
+      ],
+      "resolved_jump": "e961ffffff"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 120,
+      "section_rva": 512,
+      "original_rva": 388,
+      "relocation": [
+        1,
+        0,
+        1,
+        388,
+        122,
+        123,
+        4
+      ],
+      "resolved_jump": "e905ffffff"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": null,
+      "relocation": [
+        3,
+        1,
+        1,
+        0,
+        123,
+        124,
+        1
+      ],
+      "resolved_jump": "eb83"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 560,
+      "relocation": [
+        3,
+        1,
+        1,
+        48,
+        123,
+        124,
+        1
+      ],
+      "resolved_jump": "ebb3"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 639,
+      "relocation": [
+        3,
+        1,
+        1,
+        127,
+        123,
+        124,
+        1
+      ],
+      "resolved_jump": "eb02"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        128,
+        123,
+        124,
+        1
+      ],
+      "resolved_jump": "eb03"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 121,
+      "section_rva": 576,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        64,
+        123,
+        124,
+        1
+      ],
+      "resolved_jump": "ebc3"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 121,
+      "section_rva": 576,
+      "original_rva": 98608,
+      "relocation": [
+        1,
+        0,
+        1,
+        98608,
+        123,
+        124,
+        4
+      ],
+      "resolved_jump": "e9707e0100"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 550,
+      "relocation": [
+        3,
+        1,
+        1,
+        38,
+        123,
+        124,
+        1
+      ],
+      "resolved_jump": "eba9"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 549,
+      "relocation": [
+        3,
+        1,
+        1,
+        37,
+        123,
+        124,
+        1
+      ],
+      "resolved_jump": "eba8"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 480,
+      "relocation": [
+        1,
+        0,
+        1,
+        480,
+        123,
+        124,
+        4
+      ],
+      "resolved_jump": "e960ffffff"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 121,
+      "section_rva": 512,
+      "original_rva": 388,
+      "relocation": [
+        1,
+        0,
+        1,
+        388,
+        123,
+        124,
+        4
+      ],
+      "resolved_jump": "e904ffffff"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": null,
+      "relocation": [
+        1,
+        1,
+        1,
+        0,
+        124,
+        125,
+        4
+      ],
+      "resolved_jump": "e97fffffff"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 560,
+      "relocation": [
+        3,
+        1,
+        1,
+        48,
+        124,
+        125,
+        1
+      ],
+      "resolved_jump": "ebb2"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 639,
+      "relocation": [
+        3,
+        1,
+        1,
+        127,
+        124,
+        125,
+        1
+      ],
+      "resolved_jump": "eb01"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        128,
+        124,
+        125,
+        1
+      ],
+      "resolved_jump": "eb02"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 122,
+      "section_rva": 576,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        64,
+        124,
+        125,
+        1
+      ],
+      "resolved_jump": "ebc2"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 122,
+      "section_rva": 576,
+      "original_rva": 98608,
+      "relocation": [
+        1,
+        0,
+        1,
+        98608,
+        124,
+        125,
+        4
+      ],
+      "resolved_jump": "e96f7e0100"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 550,
+      "relocation": [
+        3,
+        1,
+        1,
+        38,
+        124,
+        125,
+        1
+      ],
+      "resolved_jump": "eba8"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 549,
+      "relocation": [
+        3,
+        1,
+        1,
+        37,
+        124,
+        125,
+        1
+      ],
+      "resolved_jump": "eba7"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 480,
+      "relocation": [
+        1,
+        0,
+        1,
+        480,
+        124,
+        125,
+        4
+      ],
+      "resolved_jump": "e95fffffff"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 122,
+      "section_rva": 512,
+      "original_rva": 388,
+      "relocation": [
+        1,
+        0,
+        1,
+        388,
+        124,
+        125,
+        4
+      ],
+      "resolved_jump": "e903ffffff"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": null,
+      "relocation": [
+        1,
+        1,
+        1,
+        0,
+        161,
+        162,
+        4
+      ],
+      "resolved_jump": "e95affffff"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 560,
+      "relocation": [
+        3,
+        1,
+        1,
+        48,
+        161,
+        162,
+        1
+      ],
+      "resolved_jump": "eb8d"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 639,
+      "relocation": [
+        3,
+        1,
+        1,
+        127,
+        161,
+        162,
+        1
+      ],
+      "resolved_jump": "ebdc"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        128,
+        161,
+        162,
+        1
+      ],
+      "resolved_jump": "ebdd"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 159,
+      "section_rva": 576,
+      "original_rva": 640,
+      "relocation": [
+        3,
+        1,
+        1,
+        64,
+        161,
+        162,
+        1
+      ],
+      "resolved_jump": "eb9d"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 159,
+      "section_rva": 576,
+      "original_rva": 98608,
+      "relocation": [
+        1,
+        0,
+        1,
+        98608,
+        161,
+        162,
+        4
+      ],
+      "resolved_jump": "e94a7e0100"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 550,
+      "relocation": [
+        3,
+        1,
+        1,
+        38,
+        161,
+        162,
+        1
+      ],
+      "resolved_jump": "eb83"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 549,
+      "relocation": [
+        1,
+        0,
+        1,
+        549,
+        161,
+        162,
+        4
+      ],
+      "resolved_jump": "e97fffffff"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 480,
+      "relocation": [
+        1,
+        0,
+        1,
+        480,
+        161,
+        162,
+        4
+      ],
+      "resolved_jump": "e93affffff"
+    },
+    {
+      "backward_layout": true,
+      "gap_nops": 159,
+      "section_rva": 512,
+      "original_rva": 388,
+      "relocation": [
+        1,
+        0,
+        1,
+        388,
+        161,
+        162,
+        4
+      ],
+      "resolved_jump": "e9defeffff"
+    }
+  ],
+  "scope": [
+    "Caller and child registers observed during five executions of the packaged ExtTSP solver",
+    "Original CFG finalizer with the child entry supplied and both tail instructions annotated",
+    "Original block-ordering, branch-repair and normalization passes on the seven-block function",
+    "Independent writer placements with same-section or original-image tail targets"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "index_profile_split_calls": {
+      "start_rva": 3656336,
+      "end_rva": 3658234,
+      "sha256": "ab2b9ac5fe2509c6242e7dc730aac99e196311bd3c052a9db0cfc43aa28a4b12",
+      "instructions": 483
+    },
+    "resize_call_index": {
+      "start_rva": 3653584,
+      "end_rva": 3653792,
+      "sha256": "eac03d12829bbca210360fa1bdea4cd3eeefbc0dd4f1e4bf38862d17e877c0af",
+      "instructions": 63
+    },
+    "grow_call_index": {
+      "start_rva": 3671664,
+      "end_rva": 3672197,
+      "sha256": "7855f3119c8d01de11a8bf92c3fc650e2361c676f76f255db48354a83b96a88c",
+      "instructions": 143
+    },
+    "is_call_or_tail_call": {
+      "start_rva": 3776816,
+      "end_rva": 3776885,
+      "sha256": "332f228cb5d3c818e6f2a4389c466a9a1cf86832f907afbd28601f70e36d8158",
+      "instructions": 24
+    },
+    "is_native_call": {
+      "start_rva": 2995888,
+      "end_rva": 2995915,
+      "sha256": "70fa78203774273aa25e4d93c8a5f5ff32c3a8432ec4f26e540429951c094409",
+      "instructions": 9
+    },
+    "has_tail_call_annotation": {
+      "start_rva": 3204208,
+      "end_rva": 3204407,
+      "sha256": "346feb70e06c9ac2397bdc83ac85b40b395f31ae3959fd98366f06b8943dcc7a",
+      "instructions": 68
+    },
+    "read_plain_symbol_reference": {
+      "start_rva": 3812128,
+      "end_rva": 3812244,
+      "sha256": "966f188e6d43161e95eef1780ce317c3e84a07abf0c4df525079261e1ca5af0d",
+      "instructions": 38
+    },
+    "find_function_for_symbol": {
+      "start_rva": 3144704,
+      "end_rva": 3145000,
+      "sha256": "fdfc6eb5ae10a67492fcf3f029c71bfbaa5c06d805aa0decf877dbecebef6a6b",
+      "instructions": 76
+    }
+  },
+  "builder_methods": [
+    [
+      28986768,
+      224,
+      3776816
+    ],
+    [
+      26223880,
+      56,
+      2995888
+    ],
+    [
+      28986768,
+      1496,
+      3812128
+    ]
+  ],
+  "synthetic_inputs": [
+    "enumerated functions and decoded x86 instructions",
+    "symbol-to-function associations",
+    "baseline block orders",
+    "runtime synchronization, allocation and byte copy"
+  ],
+  "comparison": {
+    "cases": 240,
+    "indexed_calls": 1756,
+    "duplicate_calls": 980,
+    "tail_calls": 592,
+    "unresolved_symbols": 120,
+    "callees_without_layout": 240,
+    "callees_without_order": 60,
+    "callers_without_order": 40,
+    "unsampled_blocks": 296,
+    "rejected_functions": 192,
+    "result_sha256": "d4d488c42ca017816af528c1ad7112cd7f7639b887a27b8150d8188b06008873"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "dispatch_tpause_pass": {
+      "start_rva": 1536445,
+      "end_rva": 1536530,
+      "sha256": "7f97c608bc2f29a62b5fd5daf946bbdf7fd351e1aab31631f1b7cc6e3cf26a39",
+      "instructions": 17
+    },
+    "schedule_tpause_worker": {
+      "start_rva": 3765696,
+      "end_rva": 3766133,
+      "sha256": "8c93f00feee8fab6f7d6defbaa89987ce90939cb2a65e46a97bc2a4db54ab7fa",
+      "instructions": 103
+    },
+    "tpause_pass_name": {
+      "start_rva": 1546208,
+      "end_rva": 1546216,
+      "sha256": "12fe6752c0c0b1a39d5670575c6658cd53adf0489074fb11e3ad6dcd3687017b",
+      "instructions": 2
+    },
+    "rewrite_first_tpause_per_block": {
+      "start_rva": 3766176,
+      "end_rva": 3766559,
+      "sha256": "68c2ae0a8cfbf4ad3a563856eff040bfc92f3fe46912eff59123594b03d494fa",
+      "instructions": 93
+    },
+    "is_tpause": {
+      "start_rva": 3793440,
+      "end_rva": 3793450,
+      "sha256": "4cdf6b724805634c7033af43d5184e70420af075737946ec7683b47c06de2076",
+      "instructions": 3
+    },
+    "build_pause": {
+      "start_rva": 3859616,
+      "end_rva": 3859630,
+      "sha256": "0197f85540de70170e4e0a03b43ffcfa32c04a01fd1c328457e6a17beb970928",
+      "instructions": 3
+    },
+    "update_instruction_count": {
+      "start_rva": 2907424,
+      "end_rva": 2907485,
+      "sha256": "5cb0eb8348517072674cfc1ec7ca6d2dccb5419bc651b75e2d384fbadafd3335",
+      "instructions": 17
+    },
+    "move_remaining_instructions": {
+      "start_rva": 2814496,
+      "end_rva": 2814723,
+      "sha256": "0f498809d7d2d287a27939c7e0bc117180a6d04ee0e2e9bf5bbf26beaa66a986",
+      "instructions": 65
+    },
+    "insert_instruction": {
+      "start_rva": 1157072,
+      "end_rva": 1158225,
+      "sha256": "97f01f50939dd0e71bea42f5e81cbbc674abf079c314be386ebde9cb1e061112",
+      "instructions": 324
+    }
+  },
+  "synthetic_inputs": [
+    "function block list and decoded MCInst records",
+    "initial per-pass counter and runtime allocation"
+  ],
+  "comparison": {
+    "functions": 280,
+    "worker_calls": 560,
+    "blocks": 2904,
+    "rewrites": 1896,
+    "tpause_instructions_retained": 3246,
+    "preserved_instructions": 15680,
+    "checked_encoded_pairs": 1896,
+    "bytes_removed": 3792,
+    "result_sha256": "914ea2d5711220b7559b09e9b7f157cbe228d5710d95a6fca322cffbe337b004"
+  }
+}

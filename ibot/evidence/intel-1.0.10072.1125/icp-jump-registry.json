@@ -1,0 +1,81 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "lookup_jump_table": {
+      "start_rva": 2692896,
+      "end_rva": 2693124,
+      "sha256": "bdc1826184668a429cfa4f564c11135f6946eb87a96a3e7a66374bfc263c34c2",
+      "instructions": 66
+    },
+    "reuse_or_register": {
+      "start_rva": 3123424,
+      "end_rva": 3125139,
+      "sha256": "80a0a41819b7773adca9bc9b8249c527af234bddc5ea60913409393738ecd485",
+      "instructions": 433
+    },
+    "choose_registration_mode": {
+      "start_rva": 2720061,
+      "end_rva": 2720204,
+      "sha256": "8b4a7d0cc0fbbb1b1082e83434e1154456f6082ca960c14287af3b357c803e79",
+      "instructions": 41
+    },
+    "construct_jump_table": {
+      "start_rva": 5730416,
+      "end_rva": 5730925,
+      "sha256": "380a4d01107174bb6dcb19ff57cf84bf7d09756ce417d8160c744e88e14a9b34",
+      "instructions": 118
+    },
+    "construct_data": {
+      "start_rva": 8197856,
+      "end_rva": 8198132,
+      "sha256": "ca73efb1f36a6f0b50dc618cadfe5bfa2669d4df882be2707af1bc33fd36d32c",
+      "instructions": 75
+    },
+    "append_parent": {
+      "start_rva": 3107904,
+      "end_rva": 3107974,
+      "sha256": "10549ea7087825c6ceb88228cce47400db3f8fd4055cfd69d3c970b674e9b697",
+      "instructions": 21
+    },
+    "create_label_map": {
+      "start_rva": 3107648,
+      "end_rva": 3107904,
+      "sha256": "8887db0bb545bb985a6f919a16cad9605513251900b05d93165790d3fcd4de58",
+      "instructions": 68
+    },
+    "register_address": {
+      "start_rva": 3164384,
+      "end_rva": 3164661,
+      "sha256": "a33933c5683f8965dc4d064b28e32d048eae81099f9df2329d47a5784af4bc7c",
+      "instructions": 77
+    },
+    "insert_tree_node": {
+      "start_rva": 2636496,
+      "end_rva": 2637099,
+      "sha256": "a365bd4dc860e27f43753a855cc735af0aff5e12d69c2f37786d1e2720af0209",
+      "instructions": 173
+    },
+    "destroy_tree_subrange": {
+      "start_rva": 2813728,
+      "end_rva": 2813813,
+      "sha256": "d6585f5b8ada495de19d953fa97a7f8caef5a34de3f45318da35342b25064fe3",
+      "instructions": 25
+    }
+  },
+  "support": {
+    "build_label_tree": "962d396f725a51eb7eba4eae7c361ab7223a2e9dd28038608fafd255b3da164f",
+    "copy_label_tree": "d7b7caa5a4fcefc8a400e51262b6553e86a6cf182ed2ee3ca8cfd9cd3c00e64b",
+    "reject_mode": "ccbf66db803df4713d01818ef19cec92f0670d57c3b14dfee620578917670090",
+    "return_unknown": "bc09412545aa6324ff6a33c5461e2d277f260ed9be8bf177fce4272c95cf75a3"
+  },
+  "synthetic_name_services": [
+    3128800,
+    3139456
+  ],
+  "comparison": {
+    "containment": 54,
+    "reuse": 16,
+    "new_registration": 12,
+    "dispatch": 10
+  }
+}

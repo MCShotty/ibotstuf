@@ -1,0 +1,74 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "ext_tsp_cli_initializers": {
+      "start_rva": 2308736,
+      "end_rva": 2311790,
+      "sha256": "071f0dc0118e818b80338171e850a5d0fc5940e4ee2a90bf122458973f0e4a9f",
+      "instructions": 589
+    },
+    "select_jump_direction_and_weight": {
+      "start_rva": 8828656,
+      "end_rva": 8828838,
+      "sha256": "16844b5b998773b79c211698d2b990240169c0a42d92c5e4b3e3169b22b55058",
+      "instructions": 45
+    },
+    "decay_jump_weight_with_distance": {
+      "start_rva": 8828496,
+      "end_rva": 8828642,
+      "sha256": "a0a32d8b7fc8043157d51ae7c9965edf367017d4f4aa6efb0d2d9f3c03ed93bd",
+      "instructions": 42
+    },
+    "score_node_segments_and_jump_groups": {
+      "start_rva": 8836192,
+      "end_rva": 8836447,
+      "sha256": "a46040b1110ed3256efe6a4ec8a35117e0b5bd146e431acabb3a4cf45e3ea74f",
+      "instructions": 76
+    },
+    "max_chain_size_gate": {
+      "start_rva": 8835397,
+      "end_rva": 8835442,
+      "sha256": "30b1d8f4356e443e041ad0667be15bd9c578e5f461a63748849c9129a8c5d634",
+      "instructions": 11
+    },
+    "density_ratio_and_gain_comparison": {
+      "start_rva": 8835489,
+      "end_rva": 8835663,
+      "sha256": "222f6f9a044c0589f306ba2d1f2923c20207992188b0b94f3f5a60f9af395b0c",
+      "instructions": 49
+    },
+    "chain_split_threshold_gate": {
+      "start_rva": 8837494,
+      "end_rva": 8837532,
+      "sha256": "4f173c1e38056514f1fd7cb1cd6e8867c36a80756b81ffb8105f45c61f29363d",
+      "instructions": 7
+    }
+  },
+  "default_options": {
+    "ext-tsp-forward-weight-cond": 0.1,
+    "ext-tsp-forward-weight-uncond": 0.1,
+    "ext-tsp-backward-weight-cond": 0.1,
+    "ext-tsp-backward-weight-uncond": 0.1,
+    "ext-tsp-fallthrough-weight-cond": 1.0,
+    "ext-tsp-fallthrough-weight-uncond": 1.05,
+    "ext-tsp-forward-distance": 1024,
+    "ext-tsp-backward-distance": 640,
+    "ext-tsp-max-chain-size": 512,
+    "ext-tsp-chain-split-threshold": 128,
+    "ext-tsp-max-merge-density-ratio": 100.0
+  },
+  "score_epsilon": 1e-08,
+  "synthetic_inputs": [
+    "jump addresses and counts",
+    "node-segment and jump-group order",
+    "runtime allocation and memory copying"
+  ],
+  "comparison": {
+    "default_option_stores": 11,
+    "fallthrough": 720,
+    "forward": 3132,
+    "backward": 2628,
+    "chain_scores": 492,
+    "chain_jump_rows": 7287
+  }
+}

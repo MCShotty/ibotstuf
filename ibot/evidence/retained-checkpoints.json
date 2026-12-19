@@ -1,0 +1,49 @@
+{
+  "provenance": "Retained iBOT task summaries and November 25 recovery audit",
+  "original_artifacts_available": false,
+  "inputs": {
+    "intel_dll": {
+      "name": "ibtpgo64.dll",
+      "size_bytes": 36277824,
+      "sha256": "450c09e3a7268dd6ccffdb0afed69c36af42ad650daee8777e8adfca9182a454"
+    },
+    "windows_kernel": {
+      "version": "10.0.26100.9711",
+      "size_bytes": 13131136,
+      "sha256": "4a6af9a3dbbeb440c4a9fbe8a4d6832eae751ac3a85860d860b8313a737a2e3a",
+      "selected_range": {
+        "rva": "0x3fdb90",
+        "size_bytes": 521,
+        "sha256": "064b13672c5506c5ef4efcbdb32ce922e384994831748aa3f5633231aad9ffc0"
+      }
+    }
+  },
+  "checkpoints": [
+    {
+      "checkpoint": 379,
+      "original_audit_sha256": "204f79ee029257317b819ef10c705ffdee4df22b481f6b8eb448dab4f49bbd3d",
+      "observation": "The Windows kernel initializes the global LBR format on CPU 0. This is a distinct operation from checking INFO capability on the sampled CPU."
+    },
+    {
+      "checkpoint": 380,
+      "original_audit_sha256": "8c31fb2e61072bd7892d38011f7d71d1633606274e6f420191d0497a26113ee2",
+      "complete_original_main_emitter_observations": 8,
+      "nop_only_block": 13,
+      "mov_control": {
+        "blocks_after_early_normalization": [0, 13, 15, 22],
+        "call_visit_order": [15, 4, 22]
+      },
+      "nop_input": {
+        "blocks_after_early_normalization": [0, 15, 22],
+        "call_visit_order": [22, 4, 15]
+      },
+      "original_order_predictions_matched": 8,
+      "initial_numeric_call_vectors_mismatched": 12,
+      "later_frozen_numeric_call_vectors_matched": 12,
+      "late_empty_block_removals": 28,
+      "late_edge_forwards": 28,
+      "complete_native_stage_graphs_available": false
+    }
+  ],
+  "last_original_root_manifest_sha256": "f798e3023078e68bccfe98e6630986d593cd7b8cc7a7b4f1d67582b64a571bff"
+}

@@ -1,0 +1,3727 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "classify_earlier_machine_instructions": {
+      "start_rva": 3397400,
+      "end_rva": 3397465,
+      "sha256": "8cff5266d6fbcd3d634440722c92816bef13a6a400d4fd39dae6520142d2d0d2",
+      "instructions": 15
+    },
+    "exclude_the_lifted_instruction_by_identity": {
+      "start_rva": 3397588,
+      "end_rva": 3397639,
+      "sha256": "46eaa637a6fea6f7271c3811e855350d3532d480678fefa3921eaccc0f0f4a0d",
+      "instructions": 11
+    },
+    "prepare_the_branch_before_walking_its_block": {
+      "start_rva": 3391642,
+      "end_rva": 3391665,
+      "sha256": "46b09141caa4370d688723d8f1389bdd45ece96c524917311dc8330e2a7916c7",
+      "instructions": 6
+    },
+    "skip_marked_instructions": {
+      "start_rva": 3391857,
+      "end_rva": 3391928,
+      "sha256": "fb1f33d68720e21f8f4556b8ade9a6e6db1abea37ed9e18c73e4da0f1b6c6627",
+      "instructions": 19
+    },
+    "register_the_imported_instruction_recipe": {
+      "start_rva": 3393562,
+      "end_rva": 3393592,
+      "sha256": "dced6c97c9ede63078601956189c748443ee2393da309f1aa248222923688925",
+      "instructions": 6
+    },
+    "lookup_a_recipe_or_use_an_external_input": {
+      "start_rva": 3441803,
+      "end_rva": 3441871,
+      "sha256": "a79dd3984e34f4e0381e21d32e8d04f84d669f0e33fdd538c2ebbde75dabd19b",
+      "instructions": 21
+    },
+    "choose_the_mask_for_this_successor": {
+      "start_rva": 3441922,
+      "end_rva": 3441947,
+      "sha256": "e707bab7fee26221f247ab225ed3d0fc87b7adf22e4482dac6fbe532319f83d2",
+      "instructions": 8
+    },
+    "x86_branch_excludes_marked_tail_calls": {
+      "start_rva": 3783104,
+      "end_rva": 3783175,
+      "sha256": "43bb85e655462aa8fb4e2ea8995cb96d28836751dff0fefd2bca5beaf645e1b2",
+      "instructions": 25
+    }
+  },
+  "opcode_count": 19817,
+  "marked_unannotated": [
+    "FAULTING_OP",
+    "G_BRCOND",
+    "G_BRINDIRECT",
+    "G_BR",
+    "G_BRJT",
+    "CMP16i16",
+    "CMP16mi",
+    "CMP16mi8",
+    "CMP16mr",
+    "CMP16ri",
+    "CMP16ri8",
+    "CMP16rm",
+    "CMP16rr",
+    "CMP16rr_REV",
+    "CMP32i32",
+    "CMP32mi",
+    "CMP32mi8",
+    "CMP32mr",
+    "CMP32ri",
+    "CMP32ri8",
+    "CMP32rm",
+    "CMP32rr",
+    "CMP32rr_REV",
+    "CMP64i32",
+    "CMP64mi32",
+    "CMP64mi8",
+    "CMP64mr",
+    "CMP64ri32",
+    "CMP64ri8",
+    "CMP64rm",
+    "CMP64rr",
+    "CMP64rr_REV",
+    "CMP8i8",
+    "CMP8mi",
+    "CMP8mi8",
+    "CMP8mr",
+    "CMP8ri",
+    "CMP8ri8",
+    "CMP8rm",
+    "CMP8rr",
+    "CMP8rr_REV",
+    "EH_SjLj_Setup",
+    "FARJMP16i",
+    "FARJMP16m",
+    "FARJMP32i",
+    "FARJMP32m",
+    "FARJMP64m",
+    "JCC_1",
+    "JCC_2",
+    "JCC_4",
+    "JCXZ",
+    "JECXZ",
+    "JMP16m",
+    "JMP16m_NT",
+    "JMP16r",
+    "JMP16r_NT",
+    "JMP32m",
+    "JMP32m_NT",
+    "JMP32r",
+    "JMP32r_NT",
+    "JMP64m",
+    "JMP64m_NT",
+    "JMP64m_REX",
+    "JMP64r",
+    "JMP64r_NT",
+    "JMP64r_REX",
+    "JMP_1",
+    "JMP_2",
+    "JMP_4",
+    "JRCXZ",
+    "LOOP",
+    "LOOPE",
+    "LOOPNE",
+    "TAILJMPd64_CC",
+    "TAILJMPd_CC",
+    "TCRETURNdi64cc",
+    "TCRETURNdicc",
+    "XBEGIN_2",
+    "XBEGIN_4"
+  ],
+  "annotation_controls": [
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          1,
+          54
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JCC_1",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          1,
+          54
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "JMP_4",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          1,
+          54
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "CMP32ri",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": true
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          1,
+          54
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "ADD32ri8",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          1,
+          54
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          216172782113783808
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          288230376151711744
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          360287970189639680
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          216172782113783808
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          288230376151711744
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          360287970189639680
+        ]
+      ],
+      "marked": false
+    },
+    {
+      "opcode": "VUCOMISSrr",
+      "operands": [
+        [
+          1,
+          54
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          432345564227567616
+        ],
+        [
+          2,
+          432345564227567616
+        ]
+      ],
+      "marked": false
+    }
+  ],
+  "matched_pairs": [
+    {
+      "producer": "ADD32ri8",
+      "identical_prepared": "83c10181f900000000740331c0c3b801000000c3",
+      "flag_producer": "CMP32ri"
+    },
+    {
+      "producer": "ADD64ri8",
+      "identical_prepared": "4883c1014881f900000000740331c0c3b801000000c3",
+      "flag_producer": "CMP64ri32"
+    },
+    {
+      "producer": "AND32ri",
+      "identical_prepared": "81e10100000081f900000000740331c0c3b801000000c3",
+      "flag_producer": "CMP32ri"
+    },
+    {
+      "producer": "SUB64ri8",
+      "identical_prepared": "4883e9014881f900000000740331c0c3b801000000c3",
+      "flag_producer": "CMP64ri32"
+    }
+  ],
+  "plan_sources": {
+    "recipe": 24,
+    "external": 12
+  },
+  "scalar_host_pairs": 3600,
+  "stages": [
+    "pre-scan of the original scalar instructions",
+    "branch preparation in the working clone",
+    "complete plan import including both successor masks and their join"
+  ],
+  "cases": [
+    {
+      "producer": "ADD32ri8",
+      "condition": 2,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "83c101720331c0c3b801000000c3",
+      "prepared": "83c101720331c0c3b801000000c3",
+      "flag_producer": "ADD32ri8",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "ADD32ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 30
+    },
+    {
+      "producer": "ADD32ri8",
+      "condition": 4,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "83c101740331c0c3b801000000c3",
+      "prepared": "83c10181f900000000740331c0c3b801000000c3",
+      "flag_producer": "CMP32ri",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "ADD32ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "CMP32ri",
+          "present_at_prescan": false,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 30
+    },
+    {
+      "producer": "ADD32ri8",
+      "condition": 5,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "83c101750331c0c3b801000000c3",
+      "prepared": "83c101750331c0c3b801000000c3",
+      "flag_producer": "ADD32ri8",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "ADD32ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 70
+    },
+    {
+      "producer": "ADD32ri8",
+      "condition": 10,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "83c1017a0331c0c3b801000000c3",
+      "prepared": "83c1017a0331c0c3b801000000c3",
+      "flag_producer": "ADD32ri8",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "ADD32ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "ADD64ri8",
+      "condition": 2,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4883c101720331c0c3b801000000c3",
+      "prepared": "4883c101720331c0c3b801000000c3",
+      "flag_producer": "ADD64ri8",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "ADD64ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 10
+    },
+    {
+      "producer": "ADD64ri8",
+      "condition": 4,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4883c101740331c0c3b801000000c3",
+      "prepared": "4883c1014881f900000000740331c0c3b801000000c3",
+      "flag_producer": "CMP64ri32",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "ADD64ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "CMP64ri32",
+          "present_at_prescan": false,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 10
+    },
+    {
+      "producer": "ADD64ri8",
+      "condition": 5,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4883c101750331c0c3b801000000c3",
+      "prepared": "4883c101750331c0c3b801000000c3",
+      "flag_producer": "ADD64ri8",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "ADD64ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 90
+    },
+    {
+      "producer": "ADD64ri8",
+      "condition": 10,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4883c1017a0331c0c3b801000000c3",
+      "prepared": "4883c1017a0331c0c3b801000000c3",
+      "flag_producer": "ADD64ri8",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "ADD64ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "AND32ri",
+      "condition": 2,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "81e101000000720331c0c3b801000000c3",
+      "prepared": "81e101000000720331c0c3b801000000c3",
+      "flag_producer": "AND32ri",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "AND32ri",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 0
+    },
+    {
+      "producer": "AND32ri",
+      "condition": 4,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "81e101000000740331c0c3b801000000c3",
+      "prepared": "81e10100000081f900000000740331c0c3b801000000c3",
+      "flag_producer": "CMP32ri",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "AND32ri",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "CMP32ri",
+          "present_at_prescan": false,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "AND32ri",
+      "condition": 5,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "81e101000000750331c0c3b801000000c3",
+      "prepared": "81e101000000750331c0c3b801000000c3",
+      "flag_producer": "AND32ri",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "AND32ri",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "AND32ri",
+      "condition": 10,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "81e1010000007a0331c0c3b801000000c3",
+      "prepared": "81e1010000007a0331c0c3b801000000c3",
+      "flag_producer": "AND32ri",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "AND32ri",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "SUB64ri8",
+      "condition": 2,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4883e901720331c0c3b801000000c3",
+      "prepared": "4883e901720331c0c3b801000000c3",
+      "flag_producer": "SUB64ri8",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "SUB64ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 10
+    },
+    {
+      "producer": "SUB64ri8",
+      "condition": 4,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4883e901740331c0c3b801000000c3",
+      "prepared": "4883e9014881f900000000740331c0c3b801000000c3",
+      "flag_producer": "CMP64ri32",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "SUB64ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "CMP64ri32",
+          "present_at_prescan": false,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 10
+    },
+    {
+      "producer": "SUB64ri8",
+      "condition": 5,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4883e901750331c0c3b801000000c3",
+      "prepared": "4883e901750331c0c3b801000000c3",
+      "flag_producer": "SUB64ri8",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "SUB64ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 90
+    },
+    {
+      "producer": "SUB64ri8",
+      "condition": 10,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4883e9017a0331c0c3b801000000c3",
+      "prepared": "4883e9017a0331c0c3b801000000c3",
+      "flag_producer": "SUB64ri8",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "SUB64ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "CMP32rr",
+      "condition": 2,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "39d1720331c0c3b801000000c3",
+      "prepared": "39d1720331c0c3b801000000c3",
+      "flag_producer": "CMP32rr",
+      "plan_source": "external",
+      "lookup_hits": [
+        false,
+        false
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "CMP32rr",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 39
+    },
+    {
+      "producer": "CMP32rr",
+      "condition": 4,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "39d1740331c0c3b801000000c3",
+      "prepared": "39d1740331c0c3b801000000c3",
+      "flag_producer": "CMP32rr",
+      "plan_source": "external",
+      "lookup_hits": [
+        false,
+        false
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "CMP32rr",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 22
+    },
+    {
+      "producer": "CMP32rr",
+      "condition": 5,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "39d1750331c0c3b801000000c3",
+      "prepared": "39d1750331c0c3b801000000c3",
+      "flag_producer": "CMP32rr",
+      "plan_source": "external",
+      "lookup_hits": [
+        false,
+        false
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "CMP32rr",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 78
+    },
+    {
+      "producer": "CMP32rr",
+      "condition": 10,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "39d17a0331c0c3b801000000c3",
+      "prepared": "39d17a0331c0c3b801000000c3",
+      "flag_producer": "CMP32rr",
+      "plan_source": "external",
+      "lookup_hits": [
+        false,
+        false
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "CMP32rr",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 59
+    },
+    {
+      "producer": "CMP64rr",
+      "condition": 2,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4839d1720331c0c3b801000000c3",
+      "prepared": "4839d1720331c0c3b801000000c3",
+      "flag_producer": "CMP64rr",
+      "plan_source": "external",
+      "lookup_hits": [
+        false,
+        false
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "CMP64rr",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 45
+    },
+    {
+      "producer": "CMP64rr",
+      "condition": 4,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4839d1740331c0c3b801000000c3",
+      "prepared": "4839d1740331c0c3b801000000c3",
+      "flag_producer": "CMP64rr",
+      "plan_source": "external",
+      "lookup_hits": [
+        false,
+        false
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "CMP64rr",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 10
+    },
+    {
+      "producer": "CMP64rr",
+      "condition": 5,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4839d1750331c0c3b801000000c3",
+      "prepared": "4839d1750331c0c3b801000000c3",
+      "flag_producer": "CMP64rr",
+      "plan_source": "external",
+      "lookup_hits": [
+        false,
+        false
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "CMP64rr",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 90
+    },
+    {
+      "producer": "CMP64rr",
+      "condition": 10,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4839d17a0331c0c3b801000000c3",
+      "prepared": "4839d17a0331c0c3b801000000c3",
+      "flag_producer": "CMP64rr",
+      "plan_source": "external",
+      "lookup_hits": [
+        false,
+        false
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "CMP64rr",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 59
+    },
+    {
+      "producer": "TEST32rr",
+      "condition": 2,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "85d1720331c0c3b801000000c3",
+      "prepared": "85d1720331c0c3b801000000c3",
+      "flag_producer": "TEST32rr",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "TEST32rr",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 0
+    },
+    {
+      "producer": "TEST32rr",
+      "condition": 4,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "85d1740331c0c3b801000000c3",
+      "prepared": "85d1740331c0c3b801000000c3",
+      "flag_producer": "TEST32rr",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "TEST32rr",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 59
+    },
+    {
+      "producer": "TEST32rr",
+      "condition": 5,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "85d1750331c0c3b801000000c3",
+      "prepared": "85d1750331c0c3b801000000c3",
+      "flag_producer": "TEST32rr",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "TEST32rr",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 41
+    },
+    {
+      "producer": "TEST32rr",
+      "condition": 10,
+      "bits": 32,
+      "explicit_compare": false,
+      "source": "85d17a0331c0c3b801000000c3",
+      "prepared": "85d17a0331c0c3b801000000c3",
+      "flag_producer": "TEST32rr",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "TEST32rr",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 82
+    },
+    {
+      "producer": "TEST64rr",
+      "condition": 2,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4885d1720331c0c3b801000000c3",
+      "prepared": "4885d1720331c0c3b801000000c3",
+      "flag_producer": "TEST64rr",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "TEST64rr",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 0
+    },
+    {
+      "producer": "TEST64rr",
+      "condition": 4,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4885d1740331c0c3b801000000c3",
+      "prepared": "4885d1740331c0c3b801000000c3",
+      "flag_producer": "TEST64rr",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "TEST64rr",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 51
+    },
+    {
+      "producer": "TEST64rr",
+      "condition": 5,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4885d1750331c0c3b801000000c3",
+      "prepared": "4885d1750331c0c3b801000000c3",
+      "flag_producer": "TEST64rr",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "TEST64rr",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 49
+    },
+    {
+      "producer": "TEST64rr",
+      "condition": 10,
+      "bits": 64,
+      "explicit_compare": false,
+      "source": "4885d17a0331c0c3b801000000c3",
+      "prepared": "4885d17a0331c0c3b801000000c3",
+      "flag_producer": "TEST64rr",
+      "plan_source": "recipe",
+      "lookup_hits": [
+        true,
+        true
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "TEST64rr",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 82
+    },
+    {
+      "producer": "ADD32ri8",
+      "condition": 4,
+      "bits": 32,
+      "explicit_compare": true,
+      "source": "83c10181f900000000740331c0c3b801000000c3",
+      "prepared": "83c10181f900000000740331c0c3b801000000c3",
+      "flag_producer": "CMP32ri",
+      "plan_source": "external",
+      "lookup_hits": [
+        false,
+        false
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "ADD32ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "CMP32ri",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 30
+    },
+    {
+      "producer": "ADD64ri8",
+      "condition": 4,
+      "bits": 64,
+      "explicit_compare": true,
+      "source": "4883c1014881f900000000740331c0c3b801000000c3",
+      "prepared": "4883c1014881f900000000740331c0c3b801000000c3",
+      "flag_producer": "CMP64ri32",
+      "plan_source": "external",
+      "lookup_hits": [
+        false,
+        false
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "ADD64ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "CMP64ri32",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 10
+    },
+    {
+      "producer": "AND32ri",
+      "condition": 4,
+      "bits": 32,
+      "explicit_compare": true,
+      "source": "81e10100000081f900000000740331c0c3b801000000c3",
+      "prepared": "81e10100000081f900000000740331c0c3b801000000c3",
+      "flag_producer": "CMP32ri",
+      "plan_source": "external",
+      "lookup_hits": [
+        false,
+        false
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "AND32ri",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "CMP32ri",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "SUB64ri8",
+      "condition": 4,
+      "bits": 64,
+      "explicit_compare": true,
+      "source": "4883e9014881f900000000740331c0c3b801000000c3",
+      "prepared": "4883e9014881f900000000740331c0c3b801000000c3",
+      "flag_producer": "CMP64ri32",
+      "plan_source": "external",
+      "lookup_hits": [
+        false,
+        false
+      ],
+      "arm_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "join_sources": [
+        "selected_value",
+        "complement_70"
+      ],
+      "instructions": [
+        {
+          "opcode": "SUB64ri8",
+          "present_at_prescan": true,
+          "marked": false,
+          "skipped_at_import": false,
+          "instruction_recipe": true
+        },
+        {
+          "opcode": "CMP64ri32",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        },
+        {
+          "opcode": "JCC_1",
+          "present_at_prescan": true,
+          "marked": true,
+          "skipped_at_import": true,
+          "instruction_recipe": false
+        }
+      ],
+      "host_pairs": 100,
+      "taken": 10
+    }
+  ]
+}

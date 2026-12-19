@@ -1,0 +1,97 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "jump_table_repair": {
+      "start_rva": 3511666,
+      "end_rva": 3512267,
+      "sha256": "667166792268d05f3609f56b284c5f14b7cbb6cede5ab3e7c74f51ad17bcb550",
+      "instructions": 162
+    },
+    "find_fallback_profile": {
+      "start_rva": 2900736,
+      "end_rva": 2900797,
+      "sha256": "c6ca5dfb277a308a50e23e8ce16e5126fc59037ce64ab868e42070657f341567",
+      "instructions": 19
+    }
+  },
+  "comparisons": {
+    "by_target": 42,
+    "by_index": 70,
+    "heap_handoffs": 112
+  },
+  "repeated_index_example": {
+    "source_count": 80,
+    "inserted_blocks": [
+      1,
+      2,
+      3
+    ],
+    "block_counts": [
+      72,
+      64,
+      56
+    ],
+    "guard_edges": [
+      {
+        "source": 0,
+        "target": 10,
+        "count": 8,
+        "misses": 4
+      },
+      {
+        "source": 0,
+        "target": 1,
+        "count": 72,
+        "misses": 0
+      },
+      {
+        "source": 1,
+        "target": 10,
+        "count": 8,
+        "misses": 4
+      },
+      {
+        "source": 1,
+        "target": 2,
+        "count": 64,
+        "misses": 0
+      },
+      {
+        "source": 2,
+        "target": 10,
+        "count": 8,
+        "misses": 4
+      },
+      {
+        "source": 2,
+        "target": 3,
+        "count": 56,
+        "misses": 0
+      }
+    ],
+    "fallback_edges": [
+      {
+        "source": 3,
+        "target": 10,
+        "count": 0,
+        "misses": 1
+      },
+      {
+        "source": 3,
+        "target": 11,
+        "count": 23,
+        "misses": 0
+      }
+    ],
+    "heap_pop_order": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "additional_stubs": {
+    "append_symbol": 2623792,
+    "free_symbols": 3908356
+  }
+}

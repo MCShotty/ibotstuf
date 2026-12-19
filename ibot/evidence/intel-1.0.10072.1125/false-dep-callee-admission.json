@@ -1,0 +1,207 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "resolve_callee_and_record_exits": {
+      "start_rva": 3631776,
+      "end_rva": 3632860,
+      "sha256": "6c886fbdb567d1330655c8030e43611bedd44004304702f58612e8f6a2a738df",
+      "instructions": 263
+    },
+    "read_plain_symbol_reference": {
+      "start_rva": 3812128,
+      "end_rva": 3812244,
+      "sha256": "966f188e6d43161e95eef1780ce317c3e84a07abf0c4df525079261e1ca5af0d",
+      "instructions": 38
+    },
+    "find_function_for_symbol": {
+      "start_rva": 3144704,
+      "end_rva": 3145000,
+      "sha256": "fdfc6eb5ae10a67492fcf3f029c71bfbaa5c06d805aa0decf877dbecebef6a6b",
+      "instructions": 76
+    },
+    "last_non_pseudo_instruction": {
+      "start_rva": 2901328,
+      "end_rva": 2901463,
+      "sha256": "5ad0df41260733e0eb44ad85e80eb237df4d2629e881ca4d09925775886e132d",
+      "instructions": 39
+    },
+    "x86_is_pseudo": {
+      "start_rva": 3776784,
+      "end_rva": 3776811,
+      "sha256": "23294d858363141215b458ed7968f6b560d3a2a46ffe06b9323f9b2ee0ea0523",
+      "instructions": 9
+    },
+    "is_indirect_jump": {
+      "start_rva": 3776736,
+      "end_rva": 3776747,
+      "sha256": "e8c3f08fd9cee5940b3174477bbf412ec575c08a8581fb456930773a83464037",
+      "instructions": 3
+    },
+    "descriptor_is_indirect_jump": {
+      "start_rva": 2995856,
+      "end_rva": 2995883,
+      "sha256": "9cca182bae70ac7422293f2d0b41343ce9c1516b15c61731b3f48dfe59c3adb7",
+      "instructions": 9
+    },
+    "callee_entry_ordinal": {
+      "start_rva": 2714560,
+      "end_rva": 2714989,
+      "sha256": "8d484bf48424ec2987c15d542901521a9de4a714f26c5bfb904163b8071c66cf",
+      "instructions": 118
+    },
+    "entry_symbol_for_label": {
+      "start_rva": 2737840,
+      "end_rva": 2737949,
+      "sha256": "1bf65b1c80e3f33a10c857f475fd45d234f0971f062e771341aa982b93823609",
+      "instructions": 35
+    },
+    "find_callee_record": {
+      "start_rva": 3585616,
+      "end_rva": 3585767,
+      "sha256": "510d1382f690a7db49622446003cd9689532147058876d354679a2c6fabdc7ad",
+      "instructions": 45
+    },
+    "x86_return_classifier": {
+      "start_rva": 3776896,
+      "end_rva": 3776907,
+      "sha256": "9f1ddbd2c83b74a3d56850a025b0d94922d8286769b5d3cecdb11f49266302c9",
+      "instructions": 3
+    },
+    "descriptor_return_test": {
+      "start_rva": 2995920,
+      "end_rva": 2995947,
+      "sha256": "52d7abc3130067d692b4fd63e973fab1e27f306dd77c2807681b96b2923117d3",
+      "instructions": 9
+    },
+    "tail_call_annotation": {
+      "start_rva": 3204208,
+      "end_rva": 3204407,
+      "sha256": "346feb70e06c9ac2397bdc83ac85b40b395f31ae3959fd98366f06b8943dcc7a",
+      "instructions": 68
+    },
+    "jump_table_annotation": {
+      "start_rva": 3205072,
+      "end_rva": 3205179,
+      "sha256": "759b517dfd071936f9b1fba3b8783865be980f53397dbd982e052f2375587ba5",
+      "instructions": 38
+    },
+    "find_return_instruction": {
+      "start_rva": 3643952,
+      "end_rva": 3644128,
+      "sha256": "501ae604272c16e24a624fdb1f6d318d3ffbc86fa0619929990b0853932feaea",
+      "instructions": 60
+    },
+    "insert_return_instruction": {
+      "start_rva": 3644320,
+      "end_rva": 3644497,
+      "sha256": "1f92739b82b0645da90561e8f7d76ab1b345870bff53bf662847ccf2fb61befb",
+      "instructions": 49
+    },
+    "grow_return_map": {
+      "start_rva": 3584320,
+      "end_rva": 3584658,
+      "sha256": "a18744834643499c7438760e84f03b39bf2348a750ac53584525cf3473386a13",
+      "instructions": 103
+    },
+    "find_non_returning_block": {
+      "start_rva": 2624176,
+      "end_rva": 2624350,
+      "sha256": "2597c60e14ea3741ad7e4ffbdb2d1fffab6f82041056302eb8d67e1cf4c4bafb",
+      "instructions": 54
+    },
+    "insert_non_returning_block": {
+      "start_rva": 3482000,
+      "end_rva": 3482171,
+      "sha256": "83d1d7efc75806bbb362fd3ef058a19d3ccc85081acc2c581eb5368daf2ef725",
+      "instructions": 48
+    },
+    "grow_non_returning_set": {
+      "start_rva": 2616144,
+      "end_rva": 2616589,
+      "sha256": "a69576e8b134aff7507c966967537883832cfbd6bd421c6fbf5d6937adee3f70",
+      "instructions": 125
+    },
+    "copy_return_map": {
+      "start_rva": 3583984,
+      "end_rva": 3584112,
+      "sha256": "619ec03c9d44e9ea851d1f6e153f670a6601f1eec696a2e330c1dfd71195c388",
+      "instructions": 38
+    },
+    "copy_non_returning_set": {
+      "start_rva": 3585360,
+      "end_rva": 3585514,
+      "sha256": "4f72f66c53ae27b9779d6c6d06c5691522b6c0d4d51fc1c4e24e6c57ab5fb20d",
+      "instructions": 46
+    },
+    "find_callee_insertion_slot": {
+      "start_rva": 3642432,
+      "end_rva": 3642615,
+      "sha256": "628d3764cbd2d66cc713e1c0b029bb118a59e3d0d0acd4367bec23d335fcba52",
+      "instructions": 55
+    },
+    "insert_callee_record": {
+      "start_rva": 3642624,
+      "end_rva": 3642960,
+      "sha256": "8932cc437e0e0651b9ae60357de63c1893ccf05c482482042117ab278d0e809a",
+      "instructions": 93
+    },
+    "grow_callee_map": {
+      "start_rva": 3586384,
+      "end_rva": 3586620,
+      "sha256": "3fb778b87c6c607e2ebf5f93f31aa05049c8607449418caac7b4f95d3b9d725d",
+      "instructions": 70
+    },
+    "move_callee_records": {
+      "start_rva": 3585904,
+      "end_rva": 3586384,
+      "sha256": "7fee591aea317e81af4517e58805ad7390971ba9080f35f893460491f0fdc577",
+      "instructions": 134
+    }
+  },
+  "methods": [
+    [
+      28986768,
+      232,
+      3776896
+    ],
+    [
+      26223880,
+      64,
+      2995920
+    ],
+    [
+      28986768,
+      1496,
+      3812128
+    ],
+    [
+      28986768,
+      104,
+      3776784
+    ],
+    [
+      28986768,
+      64,
+      3776736
+    ],
+    [
+      26223880,
+      48,
+      2995856
+    ]
+  ],
+  "synthetic_inputs": [
+    "decoded caller and callee blocks",
+    "symbol and entry maps",
+    "callee auxiliary range and runtime services"
+  ],
+  "comparison": {
+    "cases": 352,
+    "admitted": 183,
+    "symbol_lookups": 176,
+    "recorded_callees": 7,
+    "return_sites": 4,
+    "non_returning_blocks": 3,
+    "result_sha256": "da07d2ab7191c76a48ec8a67a13ce819671496a5a11dfc794b357628c6e46f36"
+  }
+}

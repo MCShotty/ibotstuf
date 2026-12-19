@@ -1,0 +1,598 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "source_module_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+  "ranges": {
+    "controller_initializer": {
+      "start_rva": 1118048,
+      "end_rva": 1118350,
+      "sha256": "83ab2eacb41e909276667dac06b6abdb7f2149533ad4879d9d5cab3ca2a4c251",
+      "instructions": 52
+    },
+    "configured_affinity_and_process_mask": {
+      "start_rva": 1095750,
+      "end_rva": 1096293,
+      "sha256": "441747071da8d23006b4dfadbbbd57257da41c26f815180ad5b12f984777722e",
+      "instructions": 134
+    },
+    "collect_thread_handles": {
+      "start_rva": 389120,
+      "end_rva": 389798,
+      "sha256": "3f51aee153f5ed21a889a476394d748d8316677ca7225dafeaf4030d3a14fdf6",
+      "instructions": 190
+    },
+    "handoff_to_identity_map": {
+      "start_rva": 1130584,
+      "end_rva": 1130696,
+      "sha256": "bf41408529e8067e1dfe6e7b043dd889367863cc4607628186ba6ca0cde4edac",
+      "instructions": 24
+    },
+    "assign_identity": {
+      "start_rva": 1132828,
+      "end_rva": 1133568,
+      "sha256": "5bbe1a354f6f9be583f88c02264686d59d482220b7cf5cc25e8312cd15c24d26",
+      "instructions": 194
+    },
+    "publish_activity_and_request_affinity": {
+      "start_rva": 1134048,
+      "end_rva": 1135808,
+      "sha256": "8fb12a36f46dc888e80e240676d3fca83319bd40afe2a0230630f68f490c48e2",
+      "instructions": 484
+    },
+    "promote_candidate_set": {
+      "start_rva": 1135808,
+      "end_rva": 1135884,
+      "sha256": "30e6bb25d813deaa42e316f9f457f5b539a9b500fdb2e21b70bded6258d45daf",
+      "instructions": 15
+    },
+    "release_handles_and_resample": {
+      "start_rva": 1136584,
+      "end_rva": 1136668,
+      "sha256": "7d1d05316e062c0da17107ad7a29ecbf49a893f1a4dfa70c43472c0450e46c3c",
+      "instructions": 20
+    }
+  },
+  "startup": {
+    "process_path": "C:\\Games\\FarCry6.ExE",
+    "callback_rva": 564224,
+    "settings": {
+      "PinHotThreads": 1,
+      "DetectProcessColdTimes": 5,
+      "HotThreadThreshold": 12,
+      "HotThreadDetectInterval": 5
+    },
+    "reached": 1095750,
+    "enabled": true,
+    "native_policy": {
+      "seat_limit": 4,
+      "idle_share": 0.01,
+      "minimum_thread_share": 0.12
+    },
+    "identity_map": true,
+    "dual_core": false,
+    "exclusive_cores": true,
+    "preset_affinity": 0,
+    "fixture_affinity": 60,
+    "process_mask": 255,
+    "active_mask": 60,
+    "automatic": false
+  },
+  "native_sites": {
+    "enumerate_threads": 389120,
+    "sample": 1127900,
+    "hot_set": 1130584,
+    "affinity_requests_complete": 1135808
+  },
+  "fixture": {
+    "topology": "Synthetic process mask and empty CPU-set and logical-processor replies",
+    "input": "Synthetic Windows clock, snapshots, and kernel/user FILETIMEs",
+    "affinity": "Affinity arguments recorded at SetThreadAffinityMask with synthetic handles",
+    "recurrence": "The native worker promotes its selected set and resumes in the same frame"
+  },
+  "matches_portable": [
+    "thread scores",
+    "hot-set membership",
+    "identity masks",
+    "affinity request sequence"
+  ],
+  "cycles": [
+    {
+      "process": [
+        33,
+        67
+      ],
+      "system": [
+        333,
+        667
+      ],
+      "samples": [
+        [
+          41,
+          [
+            3,
+            8
+          ]
+        ],
+        [
+          52,
+          [
+            2,
+            5
+          ]
+        ],
+        [
+          51,
+          [
+            4,
+            9
+          ]
+        ],
+        [
+          17,
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          61,
+          [
+            4,
+            8
+          ]
+        ],
+        [
+          71,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          72,
+          null
+        ],
+        [
+          73,
+          [
+            5,
+            11
+          ]
+        ],
+        [
+          83,
+          [
+            2,
+            4
+          ]
+        ]
+      ],
+      "ranked": [
+        [
+          73,
+          0.16
+        ],
+        [
+          51,
+          0.13
+        ],
+        [
+          61,
+          0.12
+        ],
+        [
+          41,
+          0.11
+        ],
+        [
+          52,
+          0.07
+        ],
+        [
+          83,
+          0.06
+        ],
+        [
+          17,
+          0.05
+        ]
+      ],
+      "selected": [
+        51,
+        61,
+        73
+      ],
+      "prior_identity_masks": [],
+      "identity_masks": [
+        [
+          51,
+          4
+        ],
+        [
+          61,
+          8
+        ],
+        [
+          73,
+          16
+        ]
+      ],
+      "affinity_requests": [
+        [
+          51,
+          4
+        ],
+        [
+          61,
+          8
+        ],
+        [
+          73,
+          16
+        ],
+        [
+          41,
+          195
+        ],
+        [
+          52,
+          195
+        ],
+        [
+          83,
+          195
+        ],
+        [
+          17,
+          195
+        ]
+      ],
+      "completed_activity_checks": 0
+    },
+    {
+      "process": [
+        66,
+        134
+      ],
+      "system": [
+        666,
+        1334
+      ],
+      "samples": [
+        [
+          41,
+          [
+            4,
+            8
+          ]
+        ],
+        [
+          52,
+          [
+            2,
+            6
+          ]
+        ],
+        [
+          51,
+          [
+            9,
+            18
+          ]
+        ],
+        [
+          17,
+          [
+            10,
+            20
+          ]
+        ],
+        [
+          61,
+          [
+            8,
+            17
+          ]
+        ],
+        [
+          71,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          72,
+          null
+        ],
+        [
+          73,
+          [
+            12,
+            24
+          ]
+        ],
+        [
+          83,
+          [
+            2,
+            5
+          ]
+        ]
+      ],
+      "ranked": [
+        [
+          73,
+          0.18
+        ],
+        [
+          17,
+          0.15
+        ],
+        [
+          51,
+          0.135
+        ],
+        [
+          61,
+          0.125
+        ],
+        [
+          41,
+          0.06
+        ],
+        [
+          52,
+          0.04
+        ],
+        [
+          83,
+          0.035
+        ]
+      ],
+      "selected": [
+        17,
+        51,
+        61,
+        73
+      ],
+      "prior_identity_masks": [
+        [
+          51,
+          4
+        ],
+        [
+          61,
+          8
+        ],
+        [
+          73,
+          16
+        ]
+      ],
+      "identity_masks": [
+        [
+          17,
+          32
+        ],
+        [
+          51,
+          4
+        ],
+        [
+          61,
+          8
+        ],
+        [
+          73,
+          16
+        ]
+      ],
+      "affinity_requests": [
+        [
+          17,
+          32
+        ],
+        [
+          51,
+          4
+        ],
+        [
+          61,
+          8
+        ],
+        [
+          73,
+          16
+        ],
+        [
+          41,
+          195
+        ],
+        [
+          52,
+          195
+        ],
+        [
+          83,
+          195
+        ]
+      ],
+      "completed_activity_checks": 1
+    },
+    {
+      "process": [
+        100,
+        200
+      ],
+      "system": [
+        1000,
+        2000
+      ],
+      "samples": [
+        [
+          41,
+          [
+            14,
+            30
+          ]
+        ],
+        [
+          52,
+          [
+            3,
+            6
+          ]
+        ],
+        [
+          51,
+          [
+            9,
+            18
+          ]
+        ],
+        [
+          17,
+          [
+            13,
+            27
+          ]
+        ],
+        [
+          61,
+          [
+            14,
+            28
+          ]
+        ],
+        [
+          71,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          72,
+          null
+        ],
+        [
+          73,
+          [
+            18,
+            38
+          ]
+        ],
+        [
+          83,
+          [
+            2,
+            6
+          ]
+        ]
+      ],
+      "ranked": [
+        [
+          73,
+          0.18666666666666668
+        ],
+        [
+          41,
+          0.14666666666666667
+        ],
+        [
+          61,
+          0.14
+        ],
+        [
+          17,
+          0.13333333333333333
+        ],
+        [
+          51,
+          0.09
+        ],
+        [
+          52,
+          0.03
+        ],
+        [
+          83,
+          0.02666666666666667
+        ]
+      ],
+      "selected": [
+        17,
+        41,
+        61,
+        73
+      ],
+      "prior_identity_masks": [
+        [
+          17,
+          32
+        ],
+        [
+          51,
+          4
+        ],
+        [
+          61,
+          8
+        ],
+        [
+          73,
+          16
+        ]
+      ],
+      "identity_masks": [
+        [
+          17,
+          32
+        ],
+        [
+          41,
+          4
+        ],
+        [
+          61,
+          8
+        ],
+        [
+          73,
+          16
+        ]
+      ],
+      "affinity_requests": [
+        [
+          17,
+          32
+        ],
+        [
+          41,
+          4
+        ],
+        [
+          61,
+          8
+        ],
+        [
+          73,
+          16
+        ],
+        [
+          51,
+          195
+        ],
+        [
+          52,
+          195
+        ],
+        [
+          83,
+          195
+        ]
+      ],
+      "completed_activity_checks": 2
+    }
+  ]
+}

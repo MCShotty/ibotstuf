@@ -1,0 +1,2684 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "placements": [
+    5368709120,
+    139637976727552
+  ],
+  "cases": [
+    {
+      "signed_load": false,
+      "embedded_table": false,
+      "base_used": false,
+      "module_sha256": "033c780e9f5073195b5c46f08f3dabcfb22bb3b319b9681ae886d10001bd29b8",
+      "cases": {
+        "balanced": {
+          "profile_sha256": "db69fa5a036cafb92c53cf8d46fecd60f68d4b816c228093cb67768526568975",
+          "schedule": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "trace": {
+            "instructions": 6000,
+            "branches": [
+              [
+                4100,
+                4112,
+                500,
+                0
+              ],
+              [
+                4115,
+                4162,
+                100,
+                0
+              ],
+              [
+                4136,
+                4138,
+                100,
+                0
+              ],
+              [
+                4136,
+                4144,
+                100,
+                0
+              ],
+              [
+                4136,
+                4150,
+                100,
+                0
+              ],
+              [
+                4136,
+                4156,
+                100,
+                0
+              ],
+              [
+                4143,
+                4105,
+                100,
+                0
+              ],
+              [
+                4149,
+                4105,
+                100,
+                0
+              ],
+              [
+                4155,
+                4105,
+                100,
+                0
+              ],
+              [
+                4161,
+                4105,
+                100,
+                0
+              ],
+              [
+                4164,
+                4105,
+                100,
+                0
+              ]
+            ],
+            "intervals": [
+              [
+                4096,
+                4100,
+                500
+              ],
+              [
+                4105,
+                4109,
+                500
+              ],
+              [
+                4112,
+                4115,
+                100
+              ],
+              [
+                4112,
+                4136,
+                400
+              ],
+              [
+                4138,
+                4143,
+                100
+              ],
+              [
+                4144,
+                4149,
+                100
+              ],
+              [
+                4150,
+                4155,
+                100
+              ],
+              [
+                4156,
+                4161,
+                100
+              ],
+              [
+                4162,
+                4164,
+                100
+              ]
+            ]
+          },
+          "table_section": ".rdata",
+          "origin": 4117,
+          "load": 4126,
+          "add": 4133,
+          "jump": 4136,
+          "table": 12288,
+          "source_targets": [
+            4138,
+            4144,
+            4150,
+            4156
+          ],
+          "profiled_dispatches": 400,
+          "native_stages": 13,
+          "promotion": {
+            "switch_tables": 1,
+            "profile_sites": 1,
+            "ranked_sites": 1,
+            "budget": 396,
+            "marked_sites": 1,
+            "rewritten_sites": 0,
+            "added_blocks": 0
+          },
+          "symbolic_sha256": "8abf261158e59cf4dcfa608a8100149f45f0492cf0359f39299f0814685a5dd3",
+          "unlinked_sha256": "5c820599eb12cee27ecb94ac8fea6ae1f1d37a47bfeb0f4b3fedb1dc7bdc2d95",
+          "linked_sha256": "5b7de580cc2f739f980206cfc43d96e94297cb362f36769facec4c705de8e3c4",
+          "image_bytes": 132,
+          "ranges": {
+            "4112": [
+              [
+                0,
+                64
+              ],
+              null
+            ],
+            "4096": [
+              [
+                64,
+                80
+              ],
+              null
+            ]
+          },
+          "executed_entries": [
+            65600,
+            65536
+          ],
+          "case_returns": [
+            11,
+            23,
+            37,
+            53,
+            0
+          ],
+          "executed_instructions": 100,
+          "executed_paths": [
+            {
+              "entry_rva": 65600,
+              "case": 0,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 4,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 0,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 4,
+              "ops": {}
+            }
+          ]
+        },
+        "skewed": {
+          "profile_sha256": "005e315e92e98191363e231a1b9218f56b68857d35afdc72a446b6238b9b53f9",
+          "schedule": [
+            800,
+            40,
+            40,
+            40,
+            80
+          ],
+          "trace": {
+            "instructions": 12600,
+            "branches": [
+              [
+                4100,
+                4112,
+                1000,
+                0
+              ],
+              [
+                4115,
+                4162,
+                80,
+                0
+              ],
+              [
+                4136,
+                4138,
+                800,
+                0
+              ],
+              [
+                4136,
+                4144,
+                40,
+                0
+              ],
+              [
+                4136,
+                4150,
+                40,
+                0
+              ],
+              [
+                4136,
+                4156,
+                40,
+                0
+              ],
+              [
+                4143,
+                4105,
+                800,
+                0
+              ],
+              [
+                4149,
+                4105,
+                40,
+                0
+              ],
+              [
+                4155,
+                4105,
+                40,
+                0
+              ],
+              [
+                4161,
+                4105,
+                40,
+                0
+              ],
+              [
+                4164,
+                4105,
+                80,
+                0
+              ]
+            ],
+            "intervals": [
+              [
+                4096,
+                4100,
+                1000
+              ],
+              [
+                4105,
+                4109,
+                1000
+              ],
+              [
+                4112,
+                4115,
+                80
+              ],
+              [
+                4112,
+                4136,
+                920
+              ],
+              [
+                4138,
+                4143,
+                800
+              ],
+              [
+                4144,
+                4149,
+                40
+              ],
+              [
+                4150,
+                4155,
+                40
+              ],
+              [
+                4156,
+                4161,
+                40
+              ],
+              [
+                4162,
+                4164,
+                80
+              ]
+            ]
+          },
+          "table_section": ".rdata",
+          "origin": 4117,
+          "load": 4126,
+          "add": 4133,
+          "jump": 4136,
+          "table": 12288,
+          "source_targets": [
+            4138,
+            4144,
+            4150,
+            4156
+          ],
+          "profiled_dispatches": 920,
+          "native_stages": 13,
+          "promotion": {
+            "switch_tables": 1,
+            "profile_sites": 1,
+            "ranked_sites": 1,
+            "budget": 910,
+            "marked_sites": 1,
+            "rewritten_sites": 1,
+            "added_blocks": 1
+          },
+          "symbolic_sha256": "4931ac1cba8aa47218a9ff76f79effc75158e8cc35a9fea99448f641232f1c50",
+          "unlinked_sha256": "0e0a1492537a5030adb52eadc1f94beac9b081b29e8b8a40628d3358a53410ee",
+          "linked_sha256": "dd7ea042b2284143559126a9fa1a41ade324a93b8435719d0c49d7baba3f0c27",
+          "image_bytes": 132,
+          "ranges": {
+            "4112": [
+              [
+                0,
+                64
+              ],
+              null
+            ],
+            "4096": [
+              [
+                64,
+                80
+              ],
+              null
+            ]
+          },
+          "executed_entries": [
+            65600,
+            65536
+          ],
+          "case_returns": [
+            11,
+            23,
+            37,
+            53,
+            0
+          ],
+          "executed_instructions": 108,
+          "executed_paths": [
+            {
+              "entry_rva": 65600,
+              "case": 0,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65600,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 4,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 0,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 4,
+              "ops": {}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "signed_load": true,
+      "embedded_table": false,
+      "base_used": false,
+      "module_sha256": "0bcaefdd61ae414b94ee079f64c7ebf9a8510ec3b5c835283922597aaf09ccc1",
+      "cases": {
+        "balanced": {
+          "profile_sha256": "18dd7792cb8d60e62a5844d7f2a9cc29c9c6ce78e8f5e751e28a87c434591f7b",
+          "schedule": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "trace": {
+            "instructions": 6000,
+            "branches": [
+              [
+                4100,
+                4112,
+                500,
+                0
+              ],
+              [
+                4115,
+                4163,
+                100,
+                0
+              ],
+              [
+                4137,
+                4139,
+                100,
+                0
+              ],
+              [
+                4137,
+                4145,
+                100,
+                0
+              ],
+              [
+                4137,
+                4151,
+                100,
+                0
+              ],
+              [
+                4137,
+                4157,
+                100,
+                0
+              ],
+              [
+                4144,
+                4105,
+                100,
+                0
+              ],
+              [
+                4150,
+                4105,
+                100,
+                0
+              ],
+              [
+                4156,
+                4105,
+                100,
+                0
+              ],
+              [
+                4162,
+                4105,
+                100,
+                0
+              ],
+              [
+                4165,
+                4105,
+                100,
+                0
+              ]
+            ],
+            "intervals": [
+              [
+                4096,
+                4100,
+                500
+              ],
+              [
+                4105,
+                4109,
+                500
+              ],
+              [
+                4112,
+                4115,
+                100
+              ],
+              [
+                4112,
+                4137,
+                400
+              ],
+              [
+                4139,
+                4144,
+                100
+              ],
+              [
+                4145,
+                4150,
+                100
+              ],
+              [
+                4151,
+                4156,
+                100
+              ],
+              [
+                4157,
+                4162,
+                100
+              ],
+              [
+                4163,
+                4165,
+                100
+              ]
+            ]
+          },
+          "table_section": ".rdata",
+          "origin": 4117,
+          "load": 4126,
+          "add": 4134,
+          "jump": 4137,
+          "table": 12288,
+          "source_targets": [
+            4139,
+            4145,
+            4151,
+            4157
+          ],
+          "profiled_dispatches": 400,
+          "native_stages": 13,
+          "promotion": {
+            "switch_tables": 1,
+            "profile_sites": 1,
+            "ranked_sites": 1,
+            "budget": 396,
+            "marked_sites": 1,
+            "rewritten_sites": 0,
+            "added_blocks": 0
+          },
+          "symbolic_sha256": "93ff39c8555dc53f13b1dde4b1232bf14bea7b2615265061bb34dab640f48d80",
+          "unlinked_sha256": "5c820599eb12cee27ecb94ac8fea6ae1f1d37a47bfeb0f4b3fedb1dc7bdc2d95",
+          "linked_sha256": "5b7de580cc2f739f980206cfc43d96e94297cb362f36769facec4c705de8e3c4",
+          "image_bytes": 132,
+          "ranges": {
+            "4112": [
+              [
+                0,
+                64
+              ],
+              null
+            ],
+            "4096": [
+              [
+                64,
+                80
+              ],
+              null
+            ]
+          },
+          "executed_entries": [
+            65600,
+            65536
+          ],
+          "case_returns": [
+            11,
+            23,
+            37,
+            53,
+            0
+          ],
+          "executed_instructions": 100,
+          "executed_paths": [
+            {
+              "entry_rva": 65600,
+              "case": 0,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 4,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 0,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 4,
+              "ops": {}
+            }
+          ]
+        },
+        "skewed": {
+          "profile_sha256": "134869ca6efabbb0d2442abbf7001f5027573c1dd2b01cdc6fc617b421433428",
+          "schedule": [
+            800,
+            40,
+            40,
+            40,
+            80
+          ],
+          "trace": {
+            "instructions": 12600,
+            "branches": [
+              [
+                4100,
+                4112,
+                1000,
+                0
+              ],
+              [
+                4115,
+                4163,
+                80,
+                0
+              ],
+              [
+                4137,
+                4139,
+                800,
+                0
+              ],
+              [
+                4137,
+                4145,
+                40,
+                0
+              ],
+              [
+                4137,
+                4151,
+                40,
+                0
+              ],
+              [
+                4137,
+                4157,
+                40,
+                0
+              ],
+              [
+                4144,
+                4105,
+                800,
+                0
+              ],
+              [
+                4150,
+                4105,
+                40,
+                0
+              ],
+              [
+                4156,
+                4105,
+                40,
+                0
+              ],
+              [
+                4162,
+                4105,
+                40,
+                0
+              ],
+              [
+                4165,
+                4105,
+                80,
+                0
+              ]
+            ],
+            "intervals": [
+              [
+                4096,
+                4100,
+                1000
+              ],
+              [
+                4105,
+                4109,
+                1000
+              ],
+              [
+                4112,
+                4115,
+                80
+              ],
+              [
+                4112,
+                4137,
+                920
+              ],
+              [
+                4139,
+                4144,
+                800
+              ],
+              [
+                4145,
+                4150,
+                40
+              ],
+              [
+                4151,
+                4156,
+                40
+              ],
+              [
+                4157,
+                4162,
+                40
+              ],
+              [
+                4163,
+                4165,
+                80
+              ]
+            ]
+          },
+          "table_section": ".rdata",
+          "origin": 4117,
+          "load": 4126,
+          "add": 4134,
+          "jump": 4137,
+          "table": 12288,
+          "source_targets": [
+            4139,
+            4145,
+            4151,
+            4157
+          ],
+          "profiled_dispatches": 920,
+          "native_stages": 13,
+          "promotion": {
+            "switch_tables": 1,
+            "profile_sites": 1,
+            "ranked_sites": 1,
+            "budget": 910,
+            "marked_sites": 1,
+            "rewritten_sites": 1,
+            "added_blocks": 1
+          },
+          "symbolic_sha256": "64756bcb6c10500b601b940de584209638e9ca3f81f319cc70b099546c170d04",
+          "unlinked_sha256": "0e0a1492537a5030adb52eadc1f94beac9b081b29e8b8a40628d3358a53410ee",
+          "linked_sha256": "dd7ea042b2284143559126a9fa1a41ade324a93b8435719d0c49d7baba3f0c27",
+          "image_bytes": 132,
+          "ranges": {
+            "4112": [
+              [
+                0,
+                64
+              ],
+              null
+            ],
+            "4096": [
+              [
+                64,
+                80
+              ],
+              null
+            ]
+          },
+          "executed_entries": [
+            65600,
+            65536
+          ],
+          "case_returns": [
+            11,
+            23,
+            37,
+            53,
+            0
+          ],
+          "executed_instructions": 108,
+          "executed_paths": [
+            {
+              "entry_rva": 65600,
+              "case": 0,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65600,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 4,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 0,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 4,
+              "ops": {}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "signed_load": false,
+      "embedded_table": true,
+      "base_used": false,
+      "module_sha256": "8c8a46c4b1a8d07fc1eb10c9ade5ea8d8852013b936742f448f83e944b274d9a",
+      "cases": {
+        "balanced": {
+          "profile_sha256": "202840feb8327dde4c4722f229d57753a76f822f2f3c4f27bccc15a6d727d49b",
+          "schedule": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "trace": {
+            "instructions": 6000,
+            "branches": [
+              [
+                4100,
+                4112,
+                500,
+                0
+              ],
+              [
+                4115,
+                4162,
+                100,
+                0
+              ],
+              [
+                4136,
+                4138,
+                100,
+                0
+              ],
+              [
+                4136,
+                4144,
+                100,
+                0
+              ],
+              [
+                4136,
+                4150,
+                100,
+                0
+              ],
+              [
+                4136,
+                4156,
+                100,
+                0
+              ],
+              [
+                4143,
+                4105,
+                100,
+                0
+              ],
+              [
+                4149,
+                4105,
+                100,
+                0
+              ],
+              [
+                4155,
+                4105,
+                100,
+                0
+              ],
+              [
+                4161,
+                4105,
+                100,
+                0
+              ],
+              [
+                4164,
+                4105,
+                100,
+                0
+              ]
+            ],
+            "intervals": [
+              [
+                4096,
+                4100,
+                500
+              ],
+              [
+                4105,
+                4109,
+                500
+              ],
+              [
+                4112,
+                4115,
+                100
+              ],
+              [
+                4112,
+                4136,
+                400
+              ],
+              [
+                4138,
+                4143,
+                100
+              ],
+              [
+                4144,
+                4149,
+                100
+              ],
+              [
+                4150,
+                4155,
+                100
+              ],
+              [
+                4156,
+                4161,
+                100
+              ],
+              [
+                4162,
+                4164,
+                100
+              ]
+            ]
+          },
+          "table_section": ".text",
+          "origin": 4117,
+          "load": 4126,
+          "add": 4133,
+          "jump": 4136,
+          "table": 4168,
+          "source_targets": [
+            4138,
+            4144,
+            4150,
+            4156
+          ],
+          "profiled_dispatches": 400,
+          "native_stages": 13,
+          "promotion": {
+            "switch_tables": 1,
+            "profile_sites": 1,
+            "ranked_sites": 1,
+            "budget": 396,
+            "marked_sites": 1,
+            "rewritten_sites": 0,
+            "added_blocks": 0
+          },
+          "symbolic_sha256": "37f688e857206843118bf484db7477e2cc17879e3ab834fab0e4dc8ab74851a4",
+          "unlinked_sha256": "5c820599eb12cee27ecb94ac8fea6ae1f1d37a47bfeb0f4b3fedb1dc7bdc2d95",
+          "linked_sha256": "5b7de580cc2f739f980206cfc43d96e94297cb362f36769facec4c705de8e3c4",
+          "image_bytes": 132,
+          "ranges": {
+            "4112": [
+              [
+                0,
+                64
+              ],
+              null
+            ],
+            "4096": [
+              [
+                64,
+                80
+              ],
+              null
+            ]
+          },
+          "executed_entries": [
+            65600,
+            65536
+          ],
+          "case_returns": [
+            11,
+            23,
+            37,
+            53,
+            0
+          ],
+          "executed_instructions": 100,
+          "executed_paths": [
+            {
+              "entry_rva": 65600,
+              "case": 0,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 4,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 0,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 4,
+              "ops": {}
+            }
+          ]
+        },
+        "skewed": {
+          "profile_sha256": "23a94ee531e88f292e1d442fa726bfd7526e9a024100e94496c7825426c8d7fb",
+          "schedule": [
+            800,
+            40,
+            40,
+            40,
+            80
+          ],
+          "trace": {
+            "instructions": 12600,
+            "branches": [
+              [
+                4100,
+                4112,
+                1000,
+                0
+              ],
+              [
+                4115,
+                4162,
+                80,
+                0
+              ],
+              [
+                4136,
+                4138,
+                800,
+                0
+              ],
+              [
+                4136,
+                4144,
+                40,
+                0
+              ],
+              [
+                4136,
+                4150,
+                40,
+                0
+              ],
+              [
+                4136,
+                4156,
+                40,
+                0
+              ],
+              [
+                4143,
+                4105,
+                800,
+                0
+              ],
+              [
+                4149,
+                4105,
+                40,
+                0
+              ],
+              [
+                4155,
+                4105,
+                40,
+                0
+              ],
+              [
+                4161,
+                4105,
+                40,
+                0
+              ],
+              [
+                4164,
+                4105,
+                80,
+                0
+              ]
+            ],
+            "intervals": [
+              [
+                4096,
+                4100,
+                1000
+              ],
+              [
+                4105,
+                4109,
+                1000
+              ],
+              [
+                4112,
+                4115,
+                80
+              ],
+              [
+                4112,
+                4136,
+                920
+              ],
+              [
+                4138,
+                4143,
+                800
+              ],
+              [
+                4144,
+                4149,
+                40
+              ],
+              [
+                4150,
+                4155,
+                40
+              ],
+              [
+                4156,
+                4161,
+                40
+              ],
+              [
+                4162,
+                4164,
+                80
+              ]
+            ]
+          },
+          "table_section": ".text",
+          "origin": 4117,
+          "load": 4126,
+          "add": 4133,
+          "jump": 4136,
+          "table": 4168,
+          "source_targets": [
+            4138,
+            4144,
+            4150,
+            4156
+          ],
+          "profiled_dispatches": 920,
+          "native_stages": 13,
+          "promotion": {
+            "switch_tables": 1,
+            "profile_sites": 1,
+            "ranked_sites": 1,
+            "budget": 910,
+            "marked_sites": 1,
+            "rewritten_sites": 1,
+            "added_blocks": 1
+          },
+          "symbolic_sha256": "136b1d2026601564e0e78b6ee562ea60da62c819299962ffffa1c5953a04b0a5",
+          "unlinked_sha256": "0e0a1492537a5030adb52eadc1f94beac9b081b29e8b8a40628d3358a53410ee",
+          "linked_sha256": "dd7ea042b2284143559126a9fa1a41ade324a93b8435719d0c49d7baba3f0c27",
+          "image_bytes": 132,
+          "ranges": {
+            "4112": [
+              [
+                0,
+                64
+              ],
+              null
+            ],
+            "4096": [
+              [
+                64,
+                80
+              ],
+              null
+            ]
+          },
+          "executed_entries": [
+            65600,
+            65536
+          ],
+          "case_returns": [
+            11,
+            23,
+            37,
+            53,
+            0
+          ],
+          "executed_instructions": 108,
+          "executed_paths": [
+            {
+              "entry_rva": 65600,
+              "case": 0,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65600,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 4,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 0,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 4,
+              "ops": {}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "signed_load": true,
+      "embedded_table": true,
+      "base_used": false,
+      "module_sha256": "aea3c47c1e02a165fcf0b9a66c4b47a719049368a11d8d37bbf800d4a05bd804",
+      "cases": {
+        "balanced": {
+          "profile_sha256": "27b51e7e0e32270d084ca96e92d92a8c7bfb4d31622d35db24269fb8a2ab120a",
+          "schedule": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "trace": {
+            "instructions": 6000,
+            "branches": [
+              [
+                4100,
+                4112,
+                500,
+                0
+              ],
+              [
+                4115,
+                4163,
+                100,
+                0
+              ],
+              [
+                4137,
+                4139,
+                100,
+                0
+              ],
+              [
+                4137,
+                4145,
+                100,
+                0
+              ],
+              [
+                4137,
+                4151,
+                100,
+                0
+              ],
+              [
+                4137,
+                4157,
+                100,
+                0
+              ],
+              [
+                4144,
+                4105,
+                100,
+                0
+              ],
+              [
+                4150,
+                4105,
+                100,
+                0
+              ],
+              [
+                4156,
+                4105,
+                100,
+                0
+              ],
+              [
+                4162,
+                4105,
+                100,
+                0
+              ],
+              [
+                4165,
+                4105,
+                100,
+                0
+              ]
+            ],
+            "intervals": [
+              [
+                4096,
+                4100,
+                500
+              ],
+              [
+                4105,
+                4109,
+                500
+              ],
+              [
+                4112,
+                4115,
+                100
+              ],
+              [
+                4112,
+                4137,
+                400
+              ],
+              [
+                4139,
+                4144,
+                100
+              ],
+              [
+                4145,
+                4150,
+                100
+              ],
+              [
+                4151,
+                4156,
+                100
+              ],
+              [
+                4157,
+                4162,
+                100
+              ],
+              [
+                4163,
+                4165,
+                100
+              ]
+            ]
+          },
+          "table_section": ".text",
+          "origin": 4117,
+          "load": 4126,
+          "add": 4134,
+          "jump": 4137,
+          "table": 4168,
+          "source_targets": [
+            4139,
+            4145,
+            4151,
+            4157
+          ],
+          "profiled_dispatches": 400,
+          "native_stages": 13,
+          "promotion": {
+            "switch_tables": 1,
+            "profile_sites": 1,
+            "ranked_sites": 1,
+            "budget": 396,
+            "marked_sites": 1,
+            "rewritten_sites": 0,
+            "added_blocks": 0
+          },
+          "symbolic_sha256": "5aa2fd013676b1489b58c7ca22486b6923a8b342e3e56aa0e807f8f136682119",
+          "unlinked_sha256": "5c820599eb12cee27ecb94ac8fea6ae1f1d37a47bfeb0f4b3fedb1dc7bdc2d95",
+          "linked_sha256": "5b7de580cc2f739f980206cfc43d96e94297cb362f36769facec4c705de8e3c4",
+          "image_bytes": 132,
+          "ranges": {
+            "4112": [
+              [
+                0,
+                64
+              ],
+              null
+            ],
+            "4096": [
+              [
+                64,
+                80
+              ],
+              null
+            ]
+          },
+          "executed_entries": [
+            65600,
+            65536
+          ],
+          "case_returns": [
+            11,
+            23,
+            37,
+            53,
+            0
+          ],
+          "executed_instructions": 100,
+          "executed_paths": [
+            {
+              "entry_rva": 65600,
+              "case": 0,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 4,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 0,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 4,
+              "ops": {}
+            }
+          ]
+        },
+        "skewed": {
+          "profile_sha256": "39f8fc4e01c088c2626512b011c7a073160c1f6398bfb52f94deaa2827716579",
+          "schedule": [
+            800,
+            40,
+            40,
+            40,
+            80
+          ],
+          "trace": {
+            "instructions": 12600,
+            "branches": [
+              [
+                4100,
+                4112,
+                1000,
+                0
+              ],
+              [
+                4115,
+                4163,
+                80,
+                0
+              ],
+              [
+                4137,
+                4139,
+                800,
+                0
+              ],
+              [
+                4137,
+                4145,
+                40,
+                0
+              ],
+              [
+                4137,
+                4151,
+                40,
+                0
+              ],
+              [
+                4137,
+                4157,
+                40,
+                0
+              ],
+              [
+                4144,
+                4105,
+                800,
+                0
+              ],
+              [
+                4150,
+                4105,
+                40,
+                0
+              ],
+              [
+                4156,
+                4105,
+                40,
+                0
+              ],
+              [
+                4162,
+                4105,
+                40,
+                0
+              ],
+              [
+                4165,
+                4105,
+                80,
+                0
+              ]
+            ],
+            "intervals": [
+              [
+                4096,
+                4100,
+                1000
+              ],
+              [
+                4105,
+                4109,
+                1000
+              ],
+              [
+                4112,
+                4115,
+                80
+              ],
+              [
+                4112,
+                4137,
+                920
+              ],
+              [
+                4139,
+                4144,
+                800
+              ],
+              [
+                4145,
+                4150,
+                40
+              ],
+              [
+                4151,
+                4156,
+                40
+              ],
+              [
+                4157,
+                4162,
+                40
+              ],
+              [
+                4163,
+                4165,
+                80
+              ]
+            ]
+          },
+          "table_section": ".text",
+          "origin": 4117,
+          "load": 4126,
+          "add": 4134,
+          "jump": 4137,
+          "table": 4168,
+          "source_targets": [
+            4139,
+            4145,
+            4151,
+            4157
+          ],
+          "profiled_dispatches": 920,
+          "native_stages": 13,
+          "promotion": {
+            "switch_tables": 1,
+            "profile_sites": 1,
+            "ranked_sites": 1,
+            "budget": 910,
+            "marked_sites": 1,
+            "rewritten_sites": 1,
+            "added_blocks": 1
+          },
+          "symbolic_sha256": "43872db9a8f80ced18737ee9747d70465a24e4428bc59fb930d785242d05cc4d",
+          "unlinked_sha256": "0e0a1492537a5030adb52eadc1f94beac9b081b29e8b8a40628d3358a53410ee",
+          "linked_sha256": "dd7ea042b2284143559126a9fa1a41ade324a93b8435719d0c49d7baba3f0c27",
+          "image_bytes": 132,
+          "ranges": {
+            "4112": [
+              [
+                0,
+                64
+              ],
+              null
+            ],
+            "4096": [
+              [
+                64,
+                80
+              ],
+              null
+            ]
+          },
+          "executed_entries": [
+            65600,
+            65536
+          ],
+          "case_returns": [
+            11,
+            23,
+            37,
+            53,
+            0
+          ],
+          "executed_instructions": 108,
+          "executed_paths": [
+            {
+              "entry_rva": 65600,
+              "case": 0,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65600,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 4,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 0,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 4,
+              "ops": {}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "signed_load": false,
+      "embedded_table": false,
+      "base_used": true,
+      "module_sha256": "66f218875dc8fe269b04b9c0dc5147de96628cdbe59f17f3492b31828c4fb9ee",
+      "cases": {
+        "balanced": {
+          "profile_sha256": "a2426079baad409abbc172fce334cfd6c82b296c36f506d1325b1926ee29cc01",
+          "schedule": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "trace": {
+            "instructions": 6400,
+            "branches": [
+              [
+                4100,
+                4112,
+                500,
+                0
+              ],
+              [
+                4115,
+                4165,
+                100,
+                0
+              ],
+              [
+                4139,
+                4141,
+                100,
+                0
+              ],
+              [
+                4139,
+                4147,
+                100,
+                0
+              ],
+              [
+                4139,
+                4153,
+                100,
+                0
+              ],
+              [
+                4139,
+                4159,
+                100,
+                0
+              ],
+              [
+                4146,
+                4105,
+                100,
+                0
+              ],
+              [
+                4152,
+                4105,
+                100,
+                0
+              ],
+              [
+                4158,
+                4105,
+                100,
+                0
+              ],
+              [
+                4164,
+                4105,
+                100,
+                0
+              ],
+              [
+                4167,
+                4105,
+                100,
+                0
+              ]
+            ],
+            "intervals": [
+              [
+                4096,
+                4100,
+                500
+              ],
+              [
+                4105,
+                4109,
+                500
+              ],
+              [
+                4112,
+                4115,
+                100
+              ],
+              [
+                4112,
+                4139,
+                400
+              ],
+              [
+                4141,
+                4146,
+                100
+              ],
+              [
+                4147,
+                4152,
+                100
+              ],
+              [
+                4153,
+                4158,
+                100
+              ],
+              [
+                4159,
+                4164,
+                100
+              ],
+              [
+                4165,
+                4167,
+                100
+              ]
+            ]
+          },
+          "table_section": ".rdata",
+          "origin": 4117,
+          "load": 4129,
+          "add": 4136,
+          "jump": 4139,
+          "table": 12288,
+          "source_targets": [
+            4141,
+            4147,
+            4153,
+            4159
+          ],
+          "profiled_dispatches": 400,
+          "native_stages": 13,
+          "promotion": {
+            "switch_tables": 1,
+            "profile_sites": 1,
+            "ranked_sites": 1,
+            "budget": 396,
+            "marked_sites": 1,
+            "rewritten_sites": 0,
+            "added_blocks": 0
+          },
+          "symbolic_sha256": "5be97aaa359a044ce81b1b30095daa81735ab12373cf300299ae7ba1648b0781",
+          "unlinked_sha256": "c9f3c5704c7a4e729eb3899c674e9c0d34a20b7c2e5ba58d034af305447c9cd0",
+          "linked_sha256": "40bbcda0c09abdbed6145000cb8dde7ee48835607945cd0966c05533d11a2335",
+          "image_bytes": 132,
+          "ranges": {
+            "4112": [
+              [
+                0,
+                64
+              ],
+              null
+            ],
+            "4096": [
+              [
+                64,
+                80
+              ],
+              null
+            ]
+          },
+          "executed_entries": [
+            65600,
+            65536
+          ],
+          "case_returns": [
+            11,
+            23,
+            37,
+            53,
+            0
+          ],
+          "executed_instructions": 108,
+          "executed_paths": [
+            {
+              "entry_rva": 65600,
+              "case": 0,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 4,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 0,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 4,
+              "ops": {}
+            }
+          ]
+        },
+        "skewed": {
+          "profile_sha256": "c0030c833c1056a9c435a249853821c2f547277747df791fbf17e9cfd132576d",
+          "schedule": [
+            800,
+            40,
+            40,
+            40,
+            80
+          ],
+          "trace": {
+            "instructions": 13520,
+            "branches": [
+              [
+                4100,
+                4112,
+                1000,
+                0
+              ],
+              [
+                4115,
+                4165,
+                80,
+                0
+              ],
+              [
+                4139,
+                4141,
+                800,
+                0
+              ],
+              [
+                4139,
+                4147,
+                40,
+                0
+              ],
+              [
+                4139,
+                4153,
+                40,
+                0
+              ],
+              [
+                4139,
+                4159,
+                40,
+                0
+              ],
+              [
+                4146,
+                4105,
+                800,
+                0
+              ],
+              [
+                4152,
+                4105,
+                40,
+                0
+              ],
+              [
+                4158,
+                4105,
+                40,
+                0
+              ],
+              [
+                4164,
+                4105,
+                40,
+                0
+              ],
+              [
+                4167,
+                4105,
+                80,
+                0
+              ]
+            ],
+            "intervals": [
+              [
+                4096,
+                4100,
+                1000
+              ],
+              [
+                4105,
+                4109,
+                1000
+              ],
+              [
+                4112,
+                4115,
+                80
+              ],
+              [
+                4112,
+                4139,
+                920
+              ],
+              [
+                4141,
+                4146,
+                800
+              ],
+              [
+                4147,
+                4152,
+                40
+              ],
+              [
+                4153,
+                4158,
+                40
+              ],
+              [
+                4159,
+                4164,
+                40
+              ],
+              [
+                4165,
+                4167,
+                80
+              ]
+            ]
+          },
+          "table_section": ".rdata",
+          "origin": 4117,
+          "load": 4129,
+          "add": 4136,
+          "jump": 4139,
+          "table": 12288,
+          "source_targets": [
+            4141,
+            4147,
+            4153,
+            4159
+          ],
+          "profiled_dispatches": 920,
+          "native_stages": 13,
+          "promotion": {
+            "switch_tables": 1,
+            "profile_sites": 1,
+            "ranked_sites": 1,
+            "budget": 910,
+            "marked_sites": 1,
+            "rewritten_sites": 1,
+            "added_blocks": 1
+          },
+          "symbolic_sha256": "84751888f18e751a6561174e667ce73240393d3e596daa88e85f00201f3423da",
+          "unlinked_sha256": "dc8068a6fc0dc81245a28496d97d6270828c3207b1de503e5f3cded5c96e382a",
+          "linked_sha256": "f54b251711626191778ba4197d88197d6002cb0564271dfe2467d532b3ea7e29",
+          "image_bytes": 132,
+          "ranges": {
+            "4112": [
+              [
+                0,
+                64
+              ],
+              null
+            ],
+            "4096": [
+              [
+                64,
+                80
+              ],
+              null
+            ]
+          },
+          "executed_entries": [
+            65600,
+            65536
+          ],
+          "case_returns": [
+            11,
+            23,
+            37,
+            53,
+            0
+          ],
+          "executed_instructions": 118,
+          "executed_paths": [
+            {
+              "entry_rva": 65600,
+              "case": 0,
+              "ops": {
+                "lea": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65600,
+              "case": 4,
+              "ops": {}
+            },
+            {
+              "entry_rva": 65536,
+              "case": 0,
+              "ops": {
+                "lea": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 1,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 2,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 3,
+              "ops": {
+                "lea": 1,
+                "table_load": 1,
+                "indirect_jump": 1
+              }
+            },
+            {
+              "entry_rva": 65536,
+              "case": 4,
+              "ops": {}
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "scope": "Measured source calls and linked executions use x86-64 emulation with Windows x64 arguments."
+}

@@ -1,0 +1,254 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "comparison": {
+    "static_images": 192,
+    "surviving_calls": 496,
+    "backward_calls": 176,
+    "forward_calls": 320,
+    "call_free_images": 28
+  },
+  "function_orders": 6,
+  "host": {
+    "platform": "Linux x86-64",
+    "independent_assembly_function_bodies": 576,
+    "entries": 576,
+    "patterns_per_entry": 96,
+    "four_way_state_comparisons": 55296,
+    "executions": 221184,
+    "checks": [
+      "RAX modulo 2^64 against the source arithmetic",
+      "RCX and RDX",
+      "stack pointer after return",
+      "carry, parity, zero, sign and overflow flags across all four versions"
+    ]
+  },
+  "fixtures": [
+    "three functions with register arithmetic, ordinary direct calls and physical fallthrough",
+    "native encoder, function padding, call descriptor binding, resolver and static PE section writer",
+    "portable module uses independently assembled fixed instructions and its own rel32 layout records"
+  ],
+  "result_sha256": "7017058fc6ea08378bf86fa52afdbd18be955acd482716628a4073a92aa71340",
+  "witnesses": {
+    "all calls removed": {
+      "case": {
+        "layout": [
+          0,
+          1,
+          4,
+          2,
+          3
+        ],
+        "counts": [
+          19,
+          19,
+          38,
+          38,
+          38
+        ],
+        "padding": "nops",
+        "nested": false,
+        "leaf_add": true,
+        "top_down": false,
+        "cascade": true
+      },
+      "profile": [
+        100,
+        40,
+        11
+      ],
+      "settings": {
+        "DoInline": 1
+      },
+      "emitted": {
+        "emit_order": [
+          0,
+          1,
+          2
+        ],
+        "cloned_calls": 3,
+        "entry_counts": [
+          100,
+          0,
+          0
+        ],
+        "node_order": [
+          0,
+          1,
+          2
+        ],
+        "nodes": [
+          [
+            13,
+            100
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "calls": [],
+        "clusters": [
+          [
+            0
+          ]
+        ]
+      },
+      "extents": {
+        "4194304": [
+          0,
+          13
+        ],
+        "4198400": [
+          16,
+          20
+        ],
+        "4202496": [
+          32,
+          36
+        ]
+      },
+      "original": "4889c8909090e815000000e810000000e81b000000c3662e0f1f840000000000904801d0c3662e0f1f84000000000090904801d0c3",
+      "static": "4889c84801d04801d04801d0c30f1f004801d0c3662e0f1f84000000000066904801d0c3",
+      "section_rva": 65536,
+      "relocations": [],
+      "pe_sha256": "6037964c25f5638f9dee47aea8e697e58351b7e18e4d3a75b06fa70cb7469ea6"
+    },
+    "both call directions": {
+      "case": {
+        "layout": [
+          0,
+          1,
+          4,
+          2,
+          3
+        ],
+        "counts": [
+          19,
+          19,
+          38,
+          38,
+          38
+        ],
+        "padding": "preserve",
+        "nested": false,
+        "leaf_add": true,
+        "top_down": false,
+        "cascade": true
+      },
+      "profile": [
+        14,
+        250,
+        720
+      ],
+      "settings": {
+        "DoInline": 0
+      },
+      "emitted": {
+        "emit_order": [
+          2,
+          0,
+          1
+        ],
+        "cloned_calls": 0,
+        "entry_counts": [
+          14,
+          250,
+          720
+        ],
+        "node_order": [
+          0,
+          1,
+          2
+        ],
+        "nodes": [
+          [
+            22,
+            14
+          ],
+          [
+            4,
+            250
+          ],
+          [
+            4,
+            720
+          ]
+        ],
+        "calls": [
+          [
+            0,
+            1,
+            76.0,
+            8.5
+          ],
+          [
+            0,
+            2,
+            38.0,
+            16.0
+          ]
+        ],
+        "clusters": [
+          [
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "extents": {
+        "4202496": [
+          0,
+          4
+        ],
+        "4194304": [
+          16,
+          38
+        ],
+        "4198400": [
+          48,
+          52
+        ]
+      },
+      "original": "4889c8909090e815000000e810000000e81b000000c3662e0f1f840000000000904801d0c3662e0f1f84000000000090904801d0c3",
+      "static": "4801d0c3662e0f1f84000000000066904889c8909090e815000000e810000000e8dbffffffc3662e0f1f8400000000004801d0c3",
+      "section_rva": 36864,
+      "relocations": [
+        [
+          1,
+          1,
+          1,
+          48,
+          22,
+          23,
+          4
+        ],
+        [
+          1,
+          1,
+          1,
+          48,
+          27,
+          28,
+          4
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          32,
+          33,
+          4
+        ]
+      ],
+      "pe_sha256": "058bd9f24ccfda4faf89adbf13f2e79a28af283ee6ab83071b18ebf1cbc4a683"
+    }
+  }
+}

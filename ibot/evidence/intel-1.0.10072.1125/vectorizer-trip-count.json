@@ -1,0 +1,2606 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "register_option_and_set_default": {
+      "start_rva": 2198747,
+      "end_rva": 2198807,
+      "sha256": "3ab1ed570ac7fa7f0886bc6793fd113312117fd1a91937d033eed1d0e06674a9",
+      "instructions": 9
+    },
+    "check_outer_and_inner_operand_counts": {
+      "start_rva": 5187148,
+      "end_rva": 5187177,
+      "sha256": "243e6be0dad04fe460b646e90313209606dbfe5a6c78e40ebf31636d30840c9f",
+      "instructions": 8
+    },
+    "append_nested_operands_and_repeat": {
+      "start_rva": 5187177,
+      "end_rva": 5187248,
+      "sha256": "fd900c231f7d09b2db350764ac9f265f60fcdeaf1a7ca7af4c9ece6462cc1c12",
+      "instructions": 18
+    }
+  },
+  "fixtures": [
+    "selected decoded latch-tested loops in the original driver",
+    "source counter recurrence, compiler types, arithmetic and count materialization from Intel",
+    "original option store for the default, three explicit threshold controls",
+    "native register assignment, branch repair and encoding, block placement and fixups from the replay"
+  ],
+  "totals": {
+    "cases": 48,
+    "returned_success": 24,
+    "original_default": 12,
+    "unresolved_lookup": 24,
+    "distinct_source_fixtures": 12
+  },
+  "pairs": [
+    {
+      "bound_register": "R8",
+      "definition": "MOV64rr",
+      "taken_exit": false,
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2c3",
+        "scalar_load": 16,
+        "packed_load": null,
+        "memory_replays": []
+      },
+      "translated": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          47,
+          55,
+          60,
+          65,
+          70,
+          122
+        ],
+        "code": "4831c04889cb4989d04981f808000000762feb32909090909090909090909090c5fa1004834883c0014c39c075f2c34889f04939c875055e5a59ebf25e5a59ebdf515256ebf65152565052ba000000004c89c048b9080000000000000048f7f14889d65a584c89c14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca749febe8",
+        "scalar_load": 32,
+        "packed_load": 122,
+        "memory_replays": [
+          {
+            "count": 1,
+            "packed_loads": 0,
+            "scalar_loads": 1,
+            "returned_counter": 1
+          },
+          {
+            "count": 7,
+            "packed_loads": 0,
+            "scalar_loads": 7,
+            "returned_counter": 7
+          },
+          {
+            "count": 8,
+            "packed_loads": 0,
+            "scalar_loads": 8,
+            "returned_counter": 8
+          },
+          {
+            "count": 9,
+            "packed_loads": 1,
+            "scalar_loads": 1,
+            "returned_counter": 9
+          },
+          {
+            "count": 15,
+            "packed_loads": 1,
+            "scalar_loads": 7,
+            "returned_counter": 15
+          },
+          {
+            "count": 16,
+            "packed_loads": 2,
+            "scalar_loads": 0,
+            "returned_counter": 16
+          },
+          {
+            "count": 17,
+            "packed_loads": 2,
+            "scalar_loads": 1,
+            "returned_counter": 17
+          },
+          {
+            "count": 32,
+            "packed_loads": 4,
+            "scalar_loads": 0,
+            "returned_counter": 32
+          },
+          {
+            "count": 33,
+            "packed_loads": 4,
+            "scalar_loads": 1,
+            "returned_counter": 33
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "limit": 0,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 119,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 1,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 119,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 2,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              119,
+              false
+            ],
+            [
+              119,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        },
+        {
+          "limit": 500,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              119,
+              false
+            ],
+            [
+              119,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bound_register": "R8",
+      "definition": "MOV64rr",
+      "taken_exit": true,
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2c3",
+        "scalar_load": 16,
+        "packed_load": null,
+        "memory_replays": []
+      },
+      "translated": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          47,
+          55,
+          60,
+          65,
+          70,
+          122
+        ],
+        "code": "4831c04889cb4989d04981f808000000762feb32909090909090909090909090c5fa1004834883c0014c39c075f2c34889f04939c875055e5a59ebf25e5a59ebdf515256ebf65152565052ba000000004c89c048b9080000000000000048f7f14889d65a584c89c14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca749febe8",
+        "scalar_load": 32,
+        "packed_load": 122,
+        "memory_replays": [
+          {
+            "count": 1,
+            "packed_loads": 0,
+            "scalar_loads": 1,
+            "returned_counter": 1
+          },
+          {
+            "count": 7,
+            "packed_loads": 0,
+            "scalar_loads": 7,
+            "returned_counter": 7
+          },
+          {
+            "count": 8,
+            "packed_loads": 0,
+            "scalar_loads": 8,
+            "returned_counter": 8
+          },
+          {
+            "count": 9,
+            "packed_loads": 1,
+            "scalar_loads": 1,
+            "returned_counter": 9
+          },
+          {
+            "count": 15,
+            "packed_loads": 1,
+            "scalar_loads": 7,
+            "returned_counter": 15
+          },
+          {
+            "count": 16,
+            "packed_loads": 2,
+            "scalar_loads": 0,
+            "returned_counter": 16
+          },
+          {
+            "count": 17,
+            "packed_loads": 2,
+            "scalar_loads": 1,
+            "returned_counter": 17
+          },
+          {
+            "count": 32,
+            "packed_loads": 4,
+            "scalar_loads": 0,
+            "returned_counter": 32
+          },
+          {
+            "count": 33,
+            "packed_loads": 4,
+            "scalar_loads": 1,
+            "returned_counter": 33
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "limit": 0,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 119,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 1,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 119,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 2,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              119,
+              false
+            ],
+            [
+              119,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        },
+        {
+          "limit": 500,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              119,
+              false
+            ],
+            [
+              119,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bound_register": "R10",
+      "definition": "MOV64rr",
+      "taken_exit": false,
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2c3",
+        "scalar_load": 16,
+        "packed_load": null,
+        "memory_replays": []
+      },
+      "translated": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          47,
+          55,
+          60,
+          65,
+          70,
+          122
+        ],
+        "code": "4831c04889cb4989d24981fa08000000762feb32909090909090909090909090c5fa1004834883c0014c39d075f2c34889f04939ca75055e5a59ebf25e5a59ebdf515256ebf65152565052ba000000004c89d048b9080000000000000048f7f14889d65a584c89d14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca749febe8",
+        "scalar_load": 32,
+        "packed_load": 122,
+        "memory_replays": [
+          {
+            "count": 1,
+            "packed_loads": 0,
+            "scalar_loads": 1,
+            "returned_counter": 1
+          },
+          {
+            "count": 7,
+            "packed_loads": 0,
+            "scalar_loads": 7,
+            "returned_counter": 7
+          },
+          {
+            "count": 8,
+            "packed_loads": 0,
+            "scalar_loads": 8,
+            "returned_counter": 8
+          },
+          {
+            "count": 9,
+            "packed_loads": 1,
+            "scalar_loads": 1,
+            "returned_counter": 9
+          },
+          {
+            "count": 15,
+            "packed_loads": 1,
+            "scalar_loads": 7,
+            "returned_counter": 15
+          },
+          {
+            "count": 16,
+            "packed_loads": 2,
+            "scalar_loads": 0,
+            "returned_counter": 16
+          },
+          {
+            "count": 17,
+            "packed_loads": 2,
+            "scalar_loads": 1,
+            "returned_counter": 17
+          },
+          {
+            "count": 32,
+            "packed_loads": 4,
+            "scalar_loads": 0,
+            "returned_counter": 32
+          },
+          {
+            "count": 33,
+            "packed_loads": 4,
+            "scalar_loads": 1,
+            "returned_counter": 33
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "limit": 0,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 121,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 1,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 121,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 2,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              121,
+              false
+            ],
+            [
+              121,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        },
+        {
+          "limit": 500,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              121,
+              false
+            ],
+            [
+              121,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bound_register": "R10",
+      "definition": "MOV64rr",
+      "taken_exit": true,
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2c3",
+        "scalar_load": 16,
+        "packed_load": null,
+        "memory_replays": []
+      },
+      "translated": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          47,
+          55,
+          60,
+          65,
+          70,
+          122
+        ],
+        "code": "4831c04889cb4989d24981fa08000000762feb32909090909090909090909090c5fa1004834883c0014c39d075f2c34889f04939ca75055e5a59ebf25e5a59ebdf515256ebf65152565052ba000000004c89d048b9080000000000000048f7f14889d65a584c89d14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca749febe8",
+        "scalar_load": 32,
+        "packed_load": 122,
+        "memory_replays": [
+          {
+            "count": 1,
+            "packed_loads": 0,
+            "scalar_loads": 1,
+            "returned_counter": 1
+          },
+          {
+            "count": 7,
+            "packed_loads": 0,
+            "scalar_loads": 7,
+            "returned_counter": 7
+          },
+          {
+            "count": 8,
+            "packed_loads": 0,
+            "scalar_loads": 8,
+            "returned_counter": 8
+          },
+          {
+            "count": 9,
+            "packed_loads": 1,
+            "scalar_loads": 1,
+            "returned_counter": 9
+          },
+          {
+            "count": 15,
+            "packed_loads": 1,
+            "scalar_loads": 7,
+            "returned_counter": 15
+          },
+          {
+            "count": 16,
+            "packed_loads": 2,
+            "scalar_loads": 0,
+            "returned_counter": 16
+          },
+          {
+            "count": 17,
+            "packed_loads": 2,
+            "scalar_loads": 1,
+            "returned_counter": 17
+          },
+          {
+            "count": 32,
+            "packed_loads": 4,
+            "scalar_loads": 0,
+            "returned_counter": 32
+          },
+          {
+            "count": 33,
+            "packed_loads": 4,
+            "scalar_loads": 1,
+            "returned_counter": 33
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "limit": 0,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 121,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 1,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 121,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 2,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              121,
+              false
+            ],
+            [
+              121,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        },
+        {
+          "limit": 500,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              121,
+              false
+            ],
+            [
+              121,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bound_register": "R8",
+      "definition": "MOV64ri32",
+      "taken_exit": false,
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb49c7c010000000909090c5fa1004834883c0014c39c075f2c3",
+        "scalar_load": 16,
+        "packed_load": null,
+        "memory_replays": []
+      },
+      "translated": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          47,
+          55,
+          60,
+          65,
+          70,
+          122
+        ],
+        "code": "4831c04889cb49c7c0100000004981f808000000762beb2e9090909090909090c5fa1004834883c0014c39c075f2c34889f04939c875055e5a59ebf25e5a59ebdf515256ebf65152565052ba000000004c89c048b9080000000000000048f7f14889d65a584c89c14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca749febe8",
+        "scalar_load": 32,
+        "packed_load": 122,
+        "memory_replays": [
+          {
+            "count": 16,
+            "packed_loads": 2,
+            "scalar_loads": 0,
+            "returned_counter": 16
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "limit": 0,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 119,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 1,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 119,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 2,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              119,
+              false
+            ],
+            [
+              119,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        },
+        {
+          "limit": 500,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              119,
+              false
+            ],
+            [
+              119,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bound_register": "R8",
+      "definition": "MOV64ri32",
+      "taken_exit": true,
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb49c7c010000000909090c5fa1004834883c0014c39c075f2c3",
+        "scalar_load": 16,
+        "packed_load": null,
+        "memory_replays": []
+      },
+      "translated": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          47,
+          55,
+          60,
+          65,
+          70,
+          122
+        ],
+        "code": "4831c04889cb49c7c0100000004981f808000000762beb2e9090909090909090c5fa1004834883c0014c39c075f2c34889f04939c875055e5a59ebf25e5a59ebdf515256ebf65152565052ba000000004c89c048b9080000000000000048f7f14889d65a584c89c14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca749febe8",
+        "scalar_load": 32,
+        "packed_load": 122,
+        "memory_replays": [
+          {
+            "count": 16,
+            "packed_loads": 2,
+            "scalar_loads": 0,
+            "returned_counter": 16
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "limit": 0,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 119,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 1,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 119,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 2,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              119,
+              false
+            ],
+            [
+              119,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        },
+        {
+          "limit": 500,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              119,
+              false
+            ],
+            [
+              119,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bound_register": "R10",
+      "definition": "MOV64ri32",
+      "taken_exit": false,
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb49c7c210000000909090c5fa1004834883c0014c39d075f2c3",
+        "scalar_load": 16,
+        "packed_load": null,
+        "memory_replays": []
+      },
+      "translated": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          47,
+          55,
+          60,
+          65,
+          70,
+          122
+        ],
+        "code": "4831c04889cb49c7c2100000004981fa08000000762beb2e9090909090909090c5fa1004834883c0014c39d075f2c34889f04939ca75055e5a59ebf25e5a59ebdf515256ebf65152565052ba000000004c89d048b9080000000000000048f7f14889d65a584c89d14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca749febe8",
+        "scalar_load": 32,
+        "packed_load": 122,
+        "memory_replays": [
+          {
+            "count": 16,
+            "packed_loads": 2,
+            "scalar_loads": 0,
+            "returned_counter": 16
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "limit": 0,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 121,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 1,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 121,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 2,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              121,
+              false
+            ],
+            [
+              121,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        },
+        {
+          "limit": 500,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              121,
+              false
+            ],
+            [
+              121,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bound_register": "R10",
+      "definition": "MOV64ri32",
+      "taken_exit": true,
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb49c7c210000000909090c5fa1004834883c0014c39d075f2c3",
+        "scalar_load": 16,
+        "packed_load": null,
+        "memory_replays": []
+      },
+      "translated": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          47,
+          55,
+          60,
+          65,
+          70,
+          122
+        ],
+        "code": "4831c04889cb49c7c2100000004981fa08000000762beb2e9090909090909090c5fa1004834883c0014c39d075f2c34889f04939ca75055e5a59ebf25e5a59ebdf515256ebf65152565052ba000000004c89d048b9080000000000000048f7f14889d65a584c89d14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca749febe8",
+        "scalar_load": 32,
+        "packed_load": 122,
+        "memory_replays": [
+          {
+            "count": 16,
+            "packed_loads": 2,
+            "scalar_loads": 0,
+            "returned_counter": 16
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "limit": 0,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 121,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 1,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 121,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 2,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              121,
+              false
+            ],
+            [
+              121,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        },
+        {
+          "limit": 500,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              121,
+              false
+            ],
+            [
+              121,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bound_register": "R8",
+      "definition": "MOV64ri",
+      "taken_exit": false,
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb49b81000000000000000c5fa1004834883c0014c39c075f2c3",
+        "scalar_load": 16,
+        "packed_load": null,
+        "memory_replays": []
+      },
+      "translated": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          47,
+          55,
+          60,
+          65,
+          70,
+          122
+        ],
+        "code": "4831c04889cb49b810000000000000004981f8080000007628eb2b9090909090c5fa1004834883c0014c39c075f2c34889f04939c875055e5a59ebf25e5a59ebdf515256ebf65152565052ba000000004c89c048b9080000000000000048f7f14889d65a584c89c14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca749febe8",
+        "scalar_load": 32,
+        "packed_load": 122,
+        "memory_replays": [
+          {
+            "count": 16,
+            "packed_loads": 2,
+            "scalar_loads": 0,
+            "returned_counter": 16
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "limit": 0,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 119,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 1,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 119,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 2,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              119,
+              false
+            ],
+            [
+              119,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        },
+        {
+          "limit": 500,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              119,
+              false
+            ],
+            [
+              119,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bound_register": "R8",
+      "definition": "MOV64ri",
+      "taken_exit": true,
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb49b81000000000000000c5fa1004834883c0014c39c075f2c3",
+        "scalar_load": 16,
+        "packed_load": null,
+        "memory_replays": []
+      },
+      "translated": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          47,
+          55,
+          60,
+          65,
+          70,
+          122
+        ],
+        "code": "4831c04889cb49b810000000000000004981f8080000007628eb2b9090909090c5fa1004834883c0014c39c075f2c34889f04939c875055e5a59ebf25e5a59ebdf515256ebf65152565052ba000000004c89c048b9080000000000000048f7f14889d65a584c89c14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca749febe8",
+        "scalar_load": 32,
+        "packed_load": 122,
+        "memory_replays": [
+          {
+            "count": 16,
+            "packed_loads": 2,
+            "scalar_loads": 0,
+            "returned_counter": 16
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "limit": 0,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 119,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 1,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 119,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 2,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              119,
+              false
+            ],
+            [
+              119,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        },
+        {
+          "limit": 500,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R8"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              119,
+              false
+            ],
+            [
+              119,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bound_register": "R10",
+      "definition": "MOV64ri",
+      "taken_exit": false,
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb49ba1000000000000000c5fa1004834883c0014c39d075f2c3",
+        "scalar_load": 16,
+        "packed_load": null,
+        "memory_replays": []
+      },
+      "translated": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          47,
+          55,
+          60,
+          65,
+          70,
+          122
+        ],
+        "code": "4831c04889cb49ba10000000000000004981fa080000007628eb2b9090909090c5fa1004834883c0014c39d075f2c34889f04939ca75055e5a59ebf25e5a59ebdf515256ebf65152565052ba000000004c89d048b9080000000000000048f7f14889d65a584c89d14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca749febe8",
+        "scalar_load": 32,
+        "packed_load": 122,
+        "memory_replays": [
+          {
+            "count": 16,
+            "packed_loads": 2,
+            "scalar_loads": 0,
+            "returned_counter": 16
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "limit": 0,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 121,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 1,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 121,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 2,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              121,
+              false
+            ],
+            [
+              121,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        },
+        {
+          "limit": 500,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              121,
+              false
+            ],
+            [
+              121,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bound_register": "R10",
+      "definition": "MOV64ri",
+      "taken_exit": true,
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb49ba1000000000000000c5fa1004834883c0014c39d075f2c3",
+        "scalar_load": 16,
+        "packed_load": null,
+        "memory_replays": []
+      },
+      "translated": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          47,
+          55,
+          60,
+          65,
+          70,
+          122
+        ],
+        "code": "4831c04889cb49ba10000000000000004981fa080000007628eb2b9090909090c5fa1004834883c0014c39d075f2c34889f04939ca75055e5a59ebf25e5a59ebdf515256ebf65152565052ba000000004c89d048b9080000000000000048f7f14889d65a584c89d14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca749febe8",
+        "scalar_load": 32,
+        "packed_load": 122,
+        "memory_replays": [
+          {
+            "count": 16,
+            "packed_loads": 2,
+            "scalar_loads": 0,
+            "returned_counter": 16
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "limit": 0,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 121,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 1,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 0,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [
+            {
+              "source": 121,
+              "destination": 400,
+              "immediate": -1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": 64
+            },
+            {
+              "source": 400,
+              "destination": 404,
+              "immediate": 1,
+              "fixture_type_bits": null,
+              "inferred_type_bits": null
+            }
+          ],
+          "materializations": [],
+          "stop_rva": 3824190,
+          "worker_results": []
+        },
+        {
+          "limit": 2,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              121,
+              false
+            ],
+            [
+              121,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        },
+        {
+          "limit": 500,
+          "sum_operand_counts": [
+            [
+              2,
+              2
+            ]
+          ],
+          "flattened": 1,
+          "loop_checks": 4,
+          "backedge_count": [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "R10"
+              ]
+            ]
+          ],
+          "immediate_builder_calls": [],
+          "materializations": [
+            [
+              121,
+              false
+            ],
+            [
+              121,
+              true
+            ]
+          ],
+          "stop_rva": 3440103,
+          "worker_results": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

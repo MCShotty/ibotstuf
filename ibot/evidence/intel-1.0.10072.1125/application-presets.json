@@ -1,0 +1,402 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "initialize_application_preset_records": {
+      "start_rva": 2082096,
+      "end_rva": 2084754,
+      "sha256": "2843f058f7b80063074b5f563caa574f7a677f404ca5b232d32454d1b04ee47b",
+      "instructions": 417
+    },
+    "hash_case_folded_name": {
+      "start_rva": 584080,
+      "end_rva": 584707,
+      "sha256": "ffacc627ac89f78d271fe20dd95af8d6e09a9313fdb71ac00a750fb54352621a",
+      "instructions": 155
+    },
+    "compare_case_folded_names": {
+      "start_rva": 376784,
+      "end_rva": 377596,
+      "sha256": "8e510181648f4f47d6fff3304cf4b495cfa3839aec73107a7d0ab8e4b7d9abab",
+      "instructions": 207
+    },
+    "construct_application_name": {
+      "start_rva": 221104,
+      "end_rva": 221323,
+      "sha256": "655a913170ee161cbda2801274b1111805f7609cda3534533bd58b523098b4e9",
+      "instructions": 66
+    },
+    "copy_application_name": {
+      "start_rva": 221424,
+      "end_rva": 221625,
+      "sha256": "73151107d1d3f166071ae2f458acc8b7b6b894b9d7bb5b9d4c33cc7b79c719de",
+      "instructions": 61
+    },
+    "publish_selected_application_callback": {
+      "start_rva": 2086847,
+      "end_rva": 2087065,
+      "sha256": "574a371ed36388c58ae10cf8366db2979eaeb573eb279595b47d73b223ba1f4e",
+      "instructions": 55
+    },
+    "publish_settings_and_invoke_callback": {
+      "start_rva": 2092310,
+      "end_rva": 2092434,
+      "sha256": "bf582a9583a1aa97430d1156c4d87c14d09663c7aa05459c23794dcc54c96985",
+      "instructions": 25
+    }
+  },
+  "applications": [
+    {
+      "name": "ibtpgo_test",
+      "text_rva": 32318490,
+      "callback_rva": 555120,
+      "record_offset": -80
+    },
+    {
+      "name": "CitySample",
+      "text_rva": 32331051,
+      "callback_rva": 0,
+      "record_offset": -40
+    },
+    {
+      "name": "blender",
+      "text_rva": 32322682,
+      "callback_rva": 0,
+      "record_offset": 0
+    },
+    {
+      "name": "b1-Win64-Shipping",
+      "text_rva": 32327451,
+      "callback_rva": 0,
+      "record_offset": 40
+    },
+    {
+      "name": "Cyberpunk2077",
+      "text_rva": 32338518,
+      "callback_rva": 575456,
+      "record_offset": 80
+    },
+    {
+      "name": "cpLauncher",
+      "text_rva": 32322567,
+      "callback_rva": 0,
+      "record_offset": 120
+    },
+    {
+      "name": "SOTTR",
+      "text_rva": 32335711,
+      "callback_rva": 563520,
+      "record_offset": 160
+    },
+    {
+      "name": "NarakaBladepoint",
+      "text_rva": 32319313,
+      "callback_rva": 568432,
+      "record_offset": 200
+    },
+    {
+      "name": "Borderlands3",
+      "text_rva": 32338790,
+      "callback_rva": 0,
+      "record_offset": 240
+    },
+    {
+      "name": "Wonderlands",
+      "text_rva": 32321217,
+      "callback_rva": 0,
+      "record_offset": 280
+    },
+    {
+      "name": "bg3_dx11",
+      "text_rva": 32339244,
+      "callback_rva": 0,
+      "record_offset": 320
+    },
+    {
+      "name": "bg3",
+      "text_rva": 32338807,
+      "callback_rva": 0,
+      "record_offset": 360
+    },
+    {
+      "name": "ffxiv_dx11",
+      "text_rva": 32339233,
+      "callback_rva": 576160,
+      "record_offset": 400
+    },
+    {
+      "name": "DOOMEternalx64vk",
+      "text_rva": 32325883,
+      "callback_rva": 0,
+      "record_offset": 440
+    },
+    {
+      "name": "RDR2",
+      "text_rva": 32338959,
+      "callback_rva": 0,
+      "record_offset": 480
+    },
+    {
+      "name": "Avowed-Win64-Shipping",
+      "text_rva": 32327323,
+      "callback_rva": 0,
+      "record_offset": 520
+    },
+    {
+      "name": "Avowed-Win64-Test",
+      "text_rva": 32318657,
+      "callback_rva": 0,
+      "record_offset": 560
+    },
+    {
+      "name": "Civ7_Win64_DX12_FinalRelease",
+      "text_rva": 32330216,
+      "callback_rva": 0,
+      "record_offset": 600
+    },
+    {
+      "name": "FortniteClient-Win64-Shipping",
+      "text_rva": 32327202,
+      "callback_rva": 0,
+      "record_offset": 640
+    },
+    {
+      "name": "FortniteClient-Win64-Test",
+      "text_rva": 32318609,
+      "callback_rva": 0,
+      "record_offset": 680
+    },
+    {
+      "name": "RelicCoH3",
+      "text_rva": 32338885,
+      "callback_rva": 562816,
+      "record_offset": 720
+    },
+    {
+      "name": "FlightSimulator",
+      "text_rva": 32321801,
+      "callback_rva": 0,
+      "record_offset": 760
+    },
+    {
+      "name": "mcf_r_base",
+      "text_rva": 32330290,
+      "callback_rva": 0,
+      "record_offset": 800
+    },
+    {
+      "name": "omnetpp_r_base",
+      "text_rva": 32330260,
+      "callback_rva": 0,
+      "record_offset": 840
+    },
+    {
+      "name": "blender_r_base",
+      "text_rva": 32330245,
+      "callback_rva": 0,
+      "record_offset": 880
+    },
+    {
+      "name": "imagick_r_base",
+      "text_rva": 32330275,
+      "callback_rva": 0,
+      "record_offset": 920
+    },
+    {
+      "name": "blender_r.asm-align4",
+      "text_rva": 32338692,
+      "callback_rva": 0,
+      "record_offset": 960
+    },
+    {
+      "name": "cs2",
+      "text_rva": 32338926,
+      "callback_rva": 0,
+      "record_offset": 1000
+    },
+    {
+      "name": "CitySample-Win64-Test",
+      "text_rva": 32318635,
+      "callback_rva": 0,
+      "record_offset": 1040
+    },
+    {
+      "name": "eFootball",
+      "text_rva": 32325532,
+      "callback_rva": 0,
+      "record_offset": 1080
+    },
+    {
+      "name": "FarCry6",
+      "text_rva": 32338532,
+      "callback_rva": 564224,
+      "record_offset": 1120
+    },
+    {
+      "name": "WatchDogsLegion",
+      "text_rva": 32324943,
+      "callback_rva": 0,
+      "record_offset": 1160
+    },
+    {
+      "name": "CivilizationVI_DX12",
+      "text_rva": 32339012,
+      "callback_rva": 0,
+      "record_offset": 1200
+    },
+    {
+      "name": "Warhammer 40000 Space Marine 2 - Retail",
+      "text_rva": 32325574,
+      "callback_rva": 0,
+      "record_offset": 1240
+    },
+    {
+      "name": "spider-man",
+      "text_rva": 32325068,
+      "callback_rva": 0,
+      "record_offset": 1280
+    },
+    {
+      "name": "HogwartsLegacy",
+      "text_rva": 32316362,
+      "callback_rva": 583024,
+      "record_offset": 1320
+    },
+    {
+      "name": "Homeworld3",
+      "text_rva": 32338817,
+      "callback_rva": 576864,
+      "record_offset": 1360
+    },
+    {
+      "name": "HITMAN3",
+      "text_rva": 32338873,
+      "callback_rva": 570656,
+      "record_offset": 1400
+    },
+    {
+      "name": "Remnant2-Win64-Shipping",
+      "text_rva": 32327403,
+      "callback_rva": 0,
+      "record_offset": 1440
+    },
+    {
+      "name": "Starfield",
+      "text_rva": 32332532,
+      "callback_rva": 0,
+      "record_offset": 1480
+    },
+    {
+      "name": "tlou-i",
+      "text_rva": 32326342,
+      "callback_rva": 0,
+      "record_offset": 1520
+    },
+    {
+      "name": "tlou-ii",
+      "text_rva": 32326308,
+      "callback_rva": 575456,
+      "record_offset": 1560
+    },
+    {
+      "name": "metroexodus",
+      "text_rva": 32319974,
+      "callback_rva": 575456,
+      "record_offset": 1600
+    },
+    {
+      "name": "Stalker2-Win64-Shipping",
+      "text_rva": 32327427,
+      "callback_rva": 575456,
+      "record_offset": 1640
+    },
+    {
+      "name": "HorizonZeroDawnRemastered",
+      "text_rva": 32333840,
+      "callback_rva": 0,
+      "record_offset": 1680
+    },
+    {
+      "name": "ACMirage",
+      "text_rva": 32331729,
+      "callback_rva": 575456,
+      "record_offset": 1720
+    },
+    {
+      "name": "LittleNightmaresIII",
+      "text_rva": 32336060,
+      "callback_rva": 576160,
+      "record_offset": 1760
+    },
+    {
+      "name": "DeltaForceClient-Win64-Shipping",
+      "text_rva": 32327232,
+      "callback_rva": 578256,
+      "record_offset": 1800
+    },
+    {
+      "name": "oriwotw",
+      "text_rva": 32316975,
+      "callback_rva": 573904,
+      "record_offset": 1840
+    },
+    {
+      "name": "Hollow Knight Silksong",
+      "text_rva": 32326798,
+      "callback_rva": 571360,
+      "record_offset": 1880
+    },
+    {
+      "name": "Warframe.x64",
+      "text_rva": 32338769,
+      "callback_rva": 0,
+      "record_offset": 1920
+    },
+    {
+      "name": "TheCallistoProtocol-Win64-Shipping",
+      "text_rva": 32327264,
+      "callback_rva": 0,
+      "record_offset": 1960
+    },
+    {
+      "name": "VALORANT-Win64-Shipping",
+      "text_rva": 32327379,
+      "callback_rva": 578256,
+      "record_offset": 2000
+    },
+    {
+      "name": "League of Legends",
+      "text_rva": 32321199,
+      "callback_rva": 578256,
+      "record_offset": 2040
+    },
+    {
+      "name": "OblivionRemastered-Win64-Shipping",
+      "text_rva": 32327345,
+      "callback_rva": 0,
+      "record_offset": 2080
+    },
+    {
+      "name": "Returnal-Win64-Shipping",
+      "text_rva": 32327299,
+      "callback_rva": 580048,
+      "record_offset": 2120
+    },
+    {
+      "name": "KingdomCome",
+      "text_rva": 32330949,
+      "callback_rva": 581536,
+      "record_offset": 2160
+    }
+  ],
+  "comparison": {
+    "application_rows": 57,
+    "rows_with_callback": 22,
+    "distinct_callbacks": 15,
+    "heap_backed_names": 23,
+    "hash_cases": 285,
+    "equality_cases": 285
+  },
+  "fixtures": [
+    "runtime allocation, byte movement, and ASCII lowercase services"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "construct_register_analysis": {
+      "start_rva": 8527488,
+      "end_rva": 8528807,
+      "sha256": "d4ed9e39ff2ece21d04f0fe6aa3ee805567a6709cf5ec4ebbb971cf29025ab13",
+      "instructions": 358
+    },
+    "get_call_summary": {
+      "start_rva": 8528832,
+      "end_rva": 8529191,
+      "sha256": "f8959de3c7048667d4052f34ae218a5d744705d78cc0d262b7795923ea7fe81d",
+      "instructions": 101
+    },
+    "get_modified_registers": {
+      "start_rva": 8529200,
+      "end_rva": 8529208,
+      "sha256": "250e02e41eed9f1526d2abbed5842db00900656f4e30ef619a9d1e3e18e4647a",
+      "instructions": 2
+    },
+    "is_unknown_mask": {
+      "start_rva": 8529216,
+      "end_rva": 8529560,
+      "sha256": "e37bb5fa5fd998fb91ec797ae945f1453db7b4798b18410a762f937ac85b1d63",
+      "instructions": 97
+    },
+    "fill_unknown_mask": {
+      "start_rva": 8529856,
+      "end_rva": 8530305,
+      "sha256": "eeb4812a85cd03d2acbf8eb2b90832ae4b5030bd728a81cc0e9d66245be0d4e6",
+      "instructions": 114
+    },
+    "is_full_mask": {
+      "start_rva": 8526848,
+      "end_rva": 8526929,
+      "sha256": "c4793302eba400b625d75debe6bcee97099081186e09f835532eb9ce77141d58",
+      "instructions": 29
+    },
+    "set_all_bits": {
+      "start_rva": 7068608,
+      "end_rva": 7068740,
+      "sha256": "d46263369b5d8c6c32440e6dc87dd463bbd5019a7879d14fa182393171389499",
+      "instructions": 42
+    },
+    "use_argument_registers": {
+      "start_rva": 3799312,
+      "end_rva": 3799587,
+      "sha256": "fe6f8d1f6371e6e04184fe34497a760d91624e7b39f1398b0181a0b64fcea9f3",
+      "instructions": 72
+    },
+    "is_conditional_branch": {
+      "start_rva": 3776640,
+      "end_rva": 3776651,
+      "sha256": "f5906f1270c4338287b3754fb436b55be8b4569ae59b0973517d33b62465a9d4",
+      "instructions": 3
+    },
+    "descriptor_is_conditional_branch": {
+      "start_rva": 2995760,
+      "end_rva": 2995795,
+      "sha256": "e2b4cfcf2dd39d5b01dd7c49207e59b206447c2265b974e1d94cf311ff9dc263",
+      "instructions": 10
+    },
+    "replace_unknown_modified_mask": {
+      "start_rva": 3533200,
+      "end_rva": 3533657,
+      "sha256": "dbc3ea2fe2c131dad02e74c840f80ec1b983dd53a90d5036e79556efae9f50f6",
+      "instructions": 112
+    },
+    "replace_unknown_used_mask": {
+      "start_rva": 3533982,
+      "end_rva": 3534115,
+      "sha256": "626b77e301eec569a0c0352273bdcd39e31bdda3b562ed0eeeff31b5d938a049",
+      "instructions": 31
+    },
+    "clear_call_flags_use": {
+      "start_rva": 3534845,
+      "end_rva": 3534954,
+      "sha256": "b0187821de63e27146506a479dec19a18c179b21e9464b5ae9d8088d093379d2",
+      "instructions": 28
+    }
+  },
+  "methods": {
+    "use_argument_registers": [
+      28986768,
+      1552,
+      3799312
+    ],
+    "is_conditional_branch": [
+      28986768,
+      32,
+      3776640
+    ],
+    "descriptor_is_conditional_branch": [
+      26223880,
+      32,
+      2995760
+    ]
+  },
+  "argument_roots": [
+    "RSI",
+    "RDI",
+    "RDX",
+    "RCX",
+    "R8",
+    "R9"
+  ],
+  "synthetic_inputs": [
+    "no call graph",
+    "live-out mask",
+    "register alias caches",
+    "CRT services"
+  ],
+  "comparison": {
+    "cases": {
+      "direct_call": 24,
+      "indirect_call": 24,
+      "direct_tail_call": 24,
+      "indirect_tail_call": 24,
+      "conditional_tail_call": 24
+    },
+    "flags_live_out_example": {
+      "false": {
+        "eflags_in": true,
+        "size": 15
+      },
+      "true": {
+        "eflags_in": false,
+        "size": 14
+      }
+    }
+  }
+}

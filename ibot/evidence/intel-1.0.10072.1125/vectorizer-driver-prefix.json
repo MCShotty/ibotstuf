@@ -1,0 +1,93 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "scan_functions_and_publish_accepted_constants": {
+      "start_rva": 3436677,
+      "end_rva": 3437440,
+      "sha256": "5c3f4cf33b8a0642abb9f2878e6172b25719095eb5c2fca3931941cfc52c641e",
+      "instructions": 187
+    },
+    "advance_source_address_tree": {
+      "start_rva": 3440118,
+      "end_rva": 3440226,
+      "sha256": "6333f89df6ca5e10f32c649bd5d8013de10057fd48d8970dd316dfd5ba7ff6c0",
+      "instructions": 31
+    }
+  },
+  "native_admission": "vectorizer-native-groups.json",
+  "native_loop_analysis": "loop-analysis.json",
+  "fixtures": [
+    "function address tree and decoded CFGs with profiles",
+    "initialized pass frame and context address vector",
+    "runtime allocation, copy, fill, and lock services"
+  ],
+  "totals": {
+    "cases": 300,
+    "visited_functions": 490,
+    "admitted_functions": 90,
+    "skip_flags": 220,
+    "accepted_blocks": 120,
+    "native_loop_builds": 90,
+    "address_words_written": 1440
+  },
+  "witnesses": [
+    {
+      "visited": [
+        100,
+        400,
+        500
+      ],
+      "scanned": [
+        100,
+        500
+      ],
+      "admitted": [
+        1
+      ],
+      "address_words": 16
+    },
+    {
+      "visited": [
+        100,
+        400,
+        500
+      ],
+      "scanned": [
+        100,
+        500
+      ],
+      "admitted": [
+        0
+      ],
+      "address_words": 16
+    },
+    {
+      "visited": [
+        200,
+        300,
+        600
+      ],
+      "scanned": [
+        600
+      ],
+      "admitted": [
+        1
+      ],
+      "address_words": 16
+    },
+    {
+      "visited": [
+        200,
+        300,
+        600
+      ],
+      "scanned": [
+        600
+      ],
+      "admitted": [
+        0
+      ],
+      "address_words": 16
+    }
+  ]
+}

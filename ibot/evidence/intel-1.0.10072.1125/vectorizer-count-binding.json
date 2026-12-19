@@ -1,0 +1,136 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "resolve_a_plan_value_by_recipe": {
+      "start_rva": 8674608,
+      "end_rva": 8674656,
+      "sha256": "4ef93a42f6fd4ac6e7c6f6676ca9a12a03d1a87feb6b8aad2dfb94684f61bc2f",
+      "instructions": 18
+    },
+    "store_resolved_count_in_lowering_state": {
+      "start_rva": 3399291,
+      "end_rva": 3399335,
+      "sha256": "9e87ea0a9d99936a6b8fbbce1de13a7acdfa472768d2faf8f5d24339d23cff9f",
+      "instructions": 10
+    },
+    "compare_count_register_with_scaled_width": {
+      "start_rva": 3385760,
+      "end_rva": 3385990,
+      "sha256": "67f2c3a3373d4a8b2a8a976cdadefc32642b18e47302286012169d374bc0b0cd",
+      "instructions": 63
+    }
+  },
+  "fixtures": [
+    "substitute a lifted register in the original plan's direct-value recipe",
+    "run the original guard construction before count rounding",
+    "execute only the two encoded guard instructions on unsigned count samples"
+  ],
+  "guards": 12,
+  "count_cases": 84,
+  "scalar_bypasses": 48,
+  "setup_entries": 36,
+  "witnesses": [
+    {
+      "register": "RBX",
+      "instructions": "4881fb080000007617",
+      "samples": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          8,
+          true
+        ],
+        [
+          9,
+          false
+        ],
+        [
+          9223372036854775808,
+          false
+        ],
+        [
+          18446744073709551615,
+          false
+        ]
+      ]
+    },
+    {
+      "register": "R8",
+      "instructions": "4981f8080000007617",
+      "samples": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          8,
+          true
+        ],
+        [
+          9,
+          false
+        ],
+        [
+          9223372036854775808,
+          false
+        ],
+        [
+          18446744073709551615,
+          false
+        ]
+      ]
+    },
+    {
+      "register": "R15",
+      "instructions": "4981ff080000007617",
+      "samples": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          8,
+          true
+        ],
+        [
+          9,
+          false
+        ],
+        [
+          9223372036854775808,
+          false
+        ],
+        [
+          18446744073709551615,
+          false
+        ]
+      ]
+    }
+  ]
+}

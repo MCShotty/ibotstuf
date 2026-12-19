@@ -1,0 +1,457 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "emit_fh4_metadata": {
+      "start_rva": 1197824,
+      "end_rva": 1207022,
+      "sha256": "00b5af671fce12dea99efd6a9c09de0a4ffc90bda432e70449d85fbd1160921e",
+      "instructions": 2201
+    },
+    "resize_output_bytes": {
+      "start_rva": 213808,
+      "end_rva": 214182,
+      "sha256": "477adf51c79daa9c3d7ac069fd97d0c2cf5cbb499d425bb2204ec821f4032686",
+      "instructions": 111
+    },
+    "copy_range_and_export_reference_offsets": {
+      "start_rva": 1174144,
+      "end_rva": 1174911,
+      "sha256": "d2a079028c82ae882d5d737fb003c465083bf6394db61fe5c2dc023eb34fb775",
+      "instructions": 215
+    },
+    "emit_fh4_runtime_function_rows": {
+      "start_rva": 1174976,
+      "end_rva": 1175326,
+      "sha256": "72860fdf14333eed7bd0742a2bdf36cfeffc49e9ad9fc181fa12d28898d8109d",
+      "instructions": 96
+    },
+    "check_source_function_rva": {
+      "start_rva": 1175584,
+      "end_rva": 1175766,
+      "sha256": "9941e723e79c2e3e1920661bab2c1e2c496aaff888e4e0d1239b58f35c129953",
+      "instructions": 46
+    },
+    "resize_staged_fh4_rows": {
+      "start_rva": 1209184,
+      "end_rva": 1209654,
+      "sha256": "6f18d127d0947c2830f5454d343cc91a16155ec552c88c617fa5113e0b5c7a3f",
+      "instructions": 133
+    },
+    "release_fh4_ip_groups": {
+      "start_rva": 1209872,
+      "end_rva": 1210098,
+      "sha256": "82f6c479363a0881fb5b7dee75fcbb052d7b4a5d9b14a5690f362fb6a3fd060f",
+      "instructions": 66
+    },
+    "emit_ip_to_state_records": {
+      "start_rva": 1210352,
+      "end_rva": 1211806,
+      "sha256": "2464142c8fcc7f577999801274197ec0c7bf9a324378a07829b752bdd6643410",
+      "instructions": 397
+    },
+    "read_assembly_part": {
+      "start_rva": 2895504,
+      "end_rva": 2895515,
+      "sha256": "8a02f2cf43e0223ffe26aca9f9a30834821019c338f320851134cc4889229de8",
+      "instructions": 4
+    },
+    "read_assembly_block_span": {
+      "start_rva": 2894944,
+      "end_rva": 2894981,
+      "sha256": "42189f7f5eb288bc1998a3084aa452b6027a1f5a02288a105fc088ef491cb1a9",
+      "instructions": 13
+    },
+    "is_assembled_block": {
+      "start_rva": 2907200,
+      "end_rva": 2907227,
+      "sha256": "4a8372abea077b96577da7ae32fc7cf21fc6389647c5eb0eed6d56d9eaf1e4c8",
+      "instructions": 11
+    }
+  },
+  "components": [
+    "fh4-type-data.json",
+    "fh4-writer-binding.json",
+    "fh4-catch-emission.json",
+    "fh4-catch-copy.json"
+  ],
+  "fixtures": [
+    "native lifted and bound C++ metadata with supplied placed blocks and symbols",
+    "supplied source unwind bytes and preallocated private output and reference vectors"
+  ],
+  "comparison": {
+    "totals": {
+      "replays": 128,
+      "bytes": 13440,
+      "reference_rvas": 896,
+      "ip_rows": 192,
+      "released_vectors": 1024
+    },
+    "witnesses": [
+      {
+        "gs": false,
+        "writer_mode": false,
+        "unwind_slots": 3,
+        "action_map": true,
+        "ip_map": true,
+        "order": [
+          0,
+          7,
+          12,
+          32,
+          40
+        ],
+        "storage": [
+          6442516480,
+          513,
+          6464,
+          1712
+        ],
+        "data": "01020000610200004c190000090603000000000000000000b00600006c1900000000000000000000000000001d4b00028019000095190000b419000007001002080812a00600002064a00600002b00023ea00600000200060e9d190000042a40000000a0060000080200001c02000000a00600000610020c06440000",
+        "references": [],
+        "ip": [
+          [
+            8,
+            0
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            34,
+            -1
+          ]
+        ],
+        "released_vectors": 10
+      },
+      {
+        "gs": false,
+        "writer_mode": false,
+        "unwind_slots": 3,
+        "action_map": true,
+        "ip_map": true,
+        "order": [
+          0,
+          32,
+          7,
+          12,
+          40
+        ],
+        "storage": [
+          6442516480,
+          513,
+          6464,
+          1712
+        ],
+        "data": "01020000610200004c190000090603000000000000000000b00600006c1900000000000000000000000000001d4b00028019000095190000b419000007001002080812a00600002064a00600002b00023ea00600000200060e9d190000042a40000000a00600000e0200000802000000a00600000610060c02440000",
+        "references": [],
+        "ip": [
+          [
+            8,
+            2
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            34,
+            -1
+          ]
+        ],
+        "released_vectors": 10
+      },
+      {
+        "gs": false,
+        "writer_mode": true,
+        "unwind_slots": 3,
+        "action_map": true,
+        "ip_map": true,
+        "order": [
+          0,
+          7,
+          12,
+          32,
+          40
+        ],
+        "storage": [
+          6442516480,
+          513,
+          6464,
+          1712
+        ],
+        "data": "01020000610200004c190000090603000000000000000000b00600006c1900000000000000000000000000001d4b00028019000095190000b419000007001002080812a00600002064a00600002b00023ea00600000200060e9d190000042a00480000a0060000080200001c02000000a00600000610020c06440000",
+        "references": [
+          6464,
+          6468,
+          6472,
+          6488,
+          6492,
+          6512,
+          6516,
+          6520,
+          6531,
+          6537,
+          6545,
+          6553,
+          6563,
+          6567,
+          6571,
+          6576
+        ],
+        "ip": [
+          [
+            8,
+            0
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            34,
+            -1
+          ]
+        ],
+        "released_vectors": 10
+      },
+      {
+        "gs": false,
+        "writer_mode": true,
+        "unwind_slots": 3,
+        "action_map": true,
+        "ip_map": true,
+        "order": [
+          0,
+          32,
+          7,
+          12,
+          40
+        ],
+        "storage": [
+          6442516480,
+          513,
+          6464,
+          1712
+        ],
+        "data": "01020000610200004c190000090603000000000000000000b00600006c1900000000000000000000000000001d4b00028019000095190000b419000007001002080812a00600002064a00600002b00023ea00600000200060e9d190000042a00480000a00600000e0200000802000000a00600000610060c02440000",
+        "references": [
+          6464,
+          6468,
+          6472,
+          6488,
+          6492,
+          6512,
+          6516,
+          6520,
+          6531,
+          6537,
+          6545,
+          6553,
+          6563,
+          6567,
+          6571,
+          6576
+        ],
+        "ip": [
+          [
+            8,
+            2
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            34,
+            -1
+          ]
+        ],
+        "released_vectors": 10
+      },
+      {
+        "gs": true,
+        "writer_mode": false,
+        "unwind_slots": 3,
+        "action_map": true,
+        "ip_map": true,
+        "order": [
+          0,
+          7,
+          12,
+          32,
+          40
+        ],
+        "storage": [
+          6442516480,
+          513,
+          6464,
+          1712
+        ],
+        "data": "01020000610200004c190000090603000000000000000000b00600006c1900003800000010020000100000001d4b00028019000095190000b419000007001002080812a00600002064a00600002b00023ea00600000200060e9d190000042a40000000a0060000080200001c02000000a00600000610020c06440000",
+        "references": [],
+        "ip": [
+          [
+            8,
+            0
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            34,
+            -1
+          ]
+        ],
+        "released_vectors": 10
+      },
+      {
+        "gs": true,
+        "writer_mode": false,
+        "unwind_slots": 3,
+        "action_map": true,
+        "ip_map": true,
+        "order": [
+          0,
+          32,
+          7,
+          12,
+          40
+        ],
+        "storage": [
+          6442516480,
+          513,
+          6464,
+          1712
+        ],
+        "data": "01020000610200004c190000090603000000000000000000b00600006c1900003800000010020000100000001d4b00028019000095190000b419000007001002080812a00600002064a00600002b00023ea00600000200060e9d190000042a40000000a00600000e0200000802000000a00600000610060c02440000",
+        "references": [],
+        "ip": [
+          [
+            8,
+            2
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            34,
+            -1
+          ]
+        ],
+        "released_vectors": 10
+      },
+      {
+        "gs": true,
+        "writer_mode": true,
+        "unwind_slots": 3,
+        "action_map": true,
+        "ip_map": true,
+        "order": [
+          0,
+          7,
+          12,
+          32,
+          40
+        ],
+        "storage": [
+          6442516480,
+          513,
+          6464,
+          1712
+        ],
+        "data": "01020000610200004c190000090603000000000000000000b00600006c1900003800000010020000100000001d4b00028019000095190000b419000007001002080812a00600002064a00600002b00023ea00600000200060e9d190000042a00480000a0060000080200001c02000000a00600000610020c06440000",
+        "references": [
+          6464,
+          6468,
+          6472,
+          6488,
+          6492,
+          6512,
+          6516,
+          6520,
+          6531,
+          6537,
+          6545,
+          6553,
+          6563,
+          6567,
+          6571,
+          6576
+        ],
+        "ip": [
+          [
+            8,
+            0
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            34,
+            -1
+          ]
+        ],
+        "released_vectors": 10
+      },
+      {
+        "gs": true,
+        "writer_mode": true,
+        "unwind_slots": 3,
+        "action_map": true,
+        "ip_map": true,
+        "order": [
+          0,
+          32,
+          7,
+          12,
+          40
+        ],
+        "storage": [
+          6442516480,
+          513,
+          6464,
+          1712
+        ],
+        "data": "01020000610200004c190000090603000000000000000000b00600006c1900003800000010020000100000001d4b00028019000095190000b419000007001002080812a00600002064a00600002b00023ea00600000200060e9d190000042a00480000a00600000e0200000802000000a00600000610060c02440000",
+        "references": [
+          6464,
+          6468,
+          6472,
+          6488,
+          6492,
+          6512,
+          6516,
+          6520,
+          6531,
+          6537,
+          6545,
+          6553,
+          6563,
+          6567,
+          6571,
+          6576
+        ],
+        "ip": [
+          [
+            8,
+            2
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            34,
+            -1
+          ]
+        ],
+        "released_vectors": 10
+      }
+    ],
+    "result_sha256": "198990edeacaca679d2037aeb333570688f8f5f6f6d1b3d3f2d6af5ef74537a0"
+  }
+}

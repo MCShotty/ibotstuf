@@ -1,0 +1,25 @@
+{
+  "input_sha256": "7019bc40aee797335bfe8ab560156ab7661f096c53a5c77ffcb0ad865a1b0ad0",
+  "llvm_version": [
+    19,
+    1,
+    7
+  ],
+  "totals": {
+    "verified_fixed_graphs": 532,
+    "hardware_executions": 6384,
+    "checked_output_lanes": 101472,
+    "verified_scalable_graphs": 140
+  },
+  "hardware_executions_by_type": {
+    "i1": 912,
+    "i8": 912,
+    "i16": 912,
+    "i32": 912,
+    "i64": 912,
+    "float": 912,
+    "double": 912
+  },
+  "output_sha256": "667390d7d947c3950ced2e3eecd14fb71fd136db76d6af00117d0aee9ebfccba",
+  "scope": "Original Intel IR operand graphs transcribed to LLVM IR. Input loads and output stores expose both parts to the host. The x86-64 JIT executes fixed vectors. LLVM verifies scalable IR."
+}

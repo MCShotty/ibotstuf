@@ -1,0 +1,1078 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "lookup_retained_start_and_read_full_metadata": {
+      "start_rva": 1605084,
+      "end_rva": 1605294,
+      "sha256": "8438534845fa0fde8a237302578cc06aae7147287c21188f44b32f1bc5450249",
+      "instructions": 42
+    },
+    "validate_candidate": {
+      "start_rva": 984369,
+      "end_rva": 984406,
+      "sha256": "27e522976c5cdeb96b4c138d6d2b3e04fccbc1aa5b65a00328bc1e8086149cec",
+      "instructions": 8
+    },
+    "exception_continuations": {
+      "start_rva": 987488,
+      "end_rva": 987604,
+      "sha256": "426da6b7d9b9b5015c87cbe72d3b9b5bc06c1233f1ac8cb26b0c45bb824e23fa",
+      "instructions": 45
+    },
+    "store_unique_reader_kind": {
+      "start_rva": 985405,
+      "end_rva": 985454,
+      "sha256": "566741793ffb1f49d6c650db640cda7b1c28090ba4279af2240f5ed89901baf4",
+      "instructions": 12
+    },
+    "store_primary_unwind_pointer": {
+      "start_rva": 986476,
+      "end_rva": 986508,
+      "sha256": "d0c7d49aa4402b72a3f8112c6e91cf2e4c24b402fe23f57eb1bbe27fbe7b72ba",
+      "instructions": 8
+    },
+    "index_lifted_object_at_start": {
+      "start_rva": 1607666,
+      "end_rva": 1607735,
+      "sha256": "d496d14b9b9dbf3c2df29422f82cbe16631a1ce90427b5bd9fd39c8013107df5",
+      "instructions": 16
+    }
+  },
+  "directory_rows": 91464,
+  "source_bases": [
+    5368709120,
+    139637976727552
+  ],
+  "registry_order": [
+    2,
+    1,
+    4,
+    3
+  ],
+  "sources": {
+    "8828656": [],
+    "8829152": [
+      {
+        "begin": 8829152,
+        "end": 8829531,
+        "unwind": 33382980,
+        "header": "01180a0018640c0018540b0018340a00185214f012e01070",
+        "prologue": 24,
+        "flags": 0,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 24,
+            "opcode": 4,
+            "info": 6,
+            "operand": 12
+          },
+          {
+            "slot": 2,
+            "offset": 24,
+            "opcode": 4,
+            "info": 5,
+            "operand": 11
+          },
+          {
+            "slot": 4,
+            "offset": 24,
+            "opcode": 4,
+            "info": 3,
+            "operand": 10
+          },
+          {
+            "slot": 6,
+            "offset": 24,
+            "opcode": 2,
+            "info": 5,
+            "operand": 0
+          },
+          {
+            "slot": 7,
+            "offset": 20,
+            "opcode": 0,
+            "info": 15,
+            "operand": 0
+          },
+          {
+            "slot": 8,
+            "offset": 18,
+            "opcode": 0,
+            "info": 14,
+            "operand": 0
+          },
+          {
+            "slot": 9,
+            "offset": 16,
+            "opcode": 0,
+            "info": 7,
+            "operand": 0
+          }
+        ]
+      }
+    ],
+    "8829536": [
+      {
+        "begin": 8829536,
+        "end": 8829581,
+        "unwind": 33665296,
+        "header": "010e04000e920af008e00650",
+        "prologue": 14,
+        "flags": 0,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 14,
+            "opcode": 2,
+            "info": 9,
+            "operand": 0
+          },
+          {
+            "slot": 1,
+            "offset": 10,
+            "opcode": 0,
+            "info": 15,
+            "operand": 0
+          },
+          {
+            "slot": 2,
+            "offset": 8,
+            "opcode": 0,
+            "info": 14,
+            "operand": 0
+          },
+          {
+            "slot": 3,
+            "offset": 6,
+            "opcode": 0,
+            "info": 5,
+            "operand": 0
+          }
+        ]
+      },
+      {
+        "begin": 8829581,
+        "end": 8830275,
+        "unwind": 33665308,
+        "header": "21270a00277407002264080013d405000ac4060005340900",
+        "prologue": 39,
+        "flags": 4,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 39,
+            "opcode": 4,
+            "info": 7,
+            "operand": 7
+          },
+          {
+            "slot": 2,
+            "offset": 34,
+            "opcode": 4,
+            "info": 6,
+            "operand": 8
+          },
+          {
+            "slot": 4,
+            "offset": 19,
+            "opcode": 4,
+            "info": 13,
+            "operand": 5
+          },
+          {
+            "slot": 6,
+            "offset": 10,
+            "opcode": 4,
+            "info": 12,
+            "operand": 6
+          },
+          {
+            "slot": 8,
+            "offset": 5,
+            "opcode": 4,
+            "info": 3,
+            "operand": 9
+          }
+        ],
+        "parent": [
+          8829536,
+          8829581,
+          33665296
+        ]
+      },
+      {
+        "begin": 8830275,
+        "end": 8830285,
+        "unwind": 33665344,
+        "header": "21000000",
+        "prologue": 0,
+        "flags": 4,
+        "codes": [],
+        "parent": [
+          8829536,
+          8829581,
+          33665296
+        ]
+      },
+      {
+        "begin": 8830285,
+        "end": 8830297,
+        "unwind": 33665360,
+        "header": "21000a0000d4050000c40600007407000064080000340900",
+        "prologue": 0,
+        "flags": 4,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 0,
+            "opcode": 4,
+            "info": 13,
+            "operand": 5
+          },
+          {
+            "slot": 2,
+            "offset": 0,
+            "opcode": 4,
+            "info": 12,
+            "operand": 6
+          },
+          {
+            "slot": 4,
+            "offset": 0,
+            "opcode": 4,
+            "info": 7,
+            "operand": 7
+          },
+          {
+            "slot": 6,
+            "offset": 0,
+            "opcode": 4,
+            "info": 6,
+            "operand": 8
+          },
+          {
+            "slot": 8,
+            "offset": 0,
+            "opcode": 4,
+            "info": 3,
+            "operand": 9
+          }
+        ],
+        "parent": [
+          8829536,
+          8829581,
+          33665296
+        ]
+      }
+    ],
+    "8830960": [
+      {
+        "begin": 8830960,
+        "end": 8831198,
+        "unwind": 33356312,
+        "header": "0105020005340100",
+        "prologue": 5,
+        "flags": 0,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 5,
+            "opcode": 4,
+            "info": 3,
+            "operand": 1
+          }
+        ]
+      }
+    ],
+    "8831200": [
+      {
+        "begin": 8831200,
+        "end": 8834459,
+        "unwind": 33665416,
+        "header": "011c0b001c3423001c011a0010f00ee00cd00ac00870076006500000",
+        "prologue": 28,
+        "flags": 0,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 28,
+            "opcode": 4,
+            "info": 3,
+            "operand": 35
+          },
+          {
+            "slot": 2,
+            "offset": 28,
+            "opcode": 1,
+            "info": 0,
+            "operand": 26
+          },
+          {
+            "slot": 4,
+            "offset": 16,
+            "opcode": 0,
+            "info": 15,
+            "operand": 0
+          },
+          {
+            "slot": 5,
+            "offset": 14,
+            "opcode": 0,
+            "info": 14,
+            "operand": 0
+          },
+          {
+            "slot": 6,
+            "offset": 12,
+            "opcode": 0,
+            "info": 13,
+            "operand": 0
+          },
+          {
+            "slot": 7,
+            "offset": 10,
+            "opcode": 0,
+            "info": 12,
+            "operand": 0
+          },
+          {
+            "slot": 8,
+            "offset": 8,
+            "opcode": 0,
+            "info": 7,
+            "operand": 0
+          },
+          {
+            "slot": 9,
+            "offset": 7,
+            "opcode": 0,
+            "info": 6,
+            "operand": 0
+          },
+          {
+            "slot": 10,
+            "offset": 6,
+            "opcode": 0,
+            "info": 5,
+            "operand": 0
+          }
+        ]
+      }
+    ],
+    "8835200": [
+      {
+        "begin": 8835200,
+        "end": 8835253,
+        "unwind": 33665508,
+        "header": "0110050010011c0009f007d005c00000",
+        "prologue": 16,
+        "flags": 0,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 16,
+            "opcode": 1,
+            "info": 0,
+            "operand": 28
+          },
+          {
+            "slot": 2,
+            "offset": 9,
+            "opcode": 0,
+            "info": 15,
+            "operand": 0
+          },
+          {
+            "slot": 3,
+            "offset": 7,
+            "opcode": 0,
+            "info": 13,
+            "operand": 0
+          },
+          {
+            "slot": 4,
+            "offset": 5,
+            "opcode": 0,
+            "info": 12,
+            "operand": 0
+          }
+        ]
+      },
+      {
+        "begin": 8835253,
+        "end": 8836175,
+        "unwind": 33665524,
+        "header": "21391200399809002b880a001e780b0019680c0014e41a0010741b000c6422000854210004342000",
+        "prologue": 57,
+        "flags": 4,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 57,
+            "opcode": 8,
+            "info": 9,
+            "operand": 9
+          },
+          {
+            "slot": 2,
+            "offset": 43,
+            "opcode": 8,
+            "info": 8,
+            "operand": 10
+          },
+          {
+            "slot": 4,
+            "offset": 30,
+            "opcode": 8,
+            "info": 7,
+            "operand": 11
+          },
+          {
+            "slot": 6,
+            "offset": 25,
+            "opcode": 8,
+            "info": 6,
+            "operand": 12
+          },
+          {
+            "slot": 8,
+            "offset": 20,
+            "opcode": 4,
+            "info": 14,
+            "operand": 26
+          },
+          {
+            "slot": 10,
+            "offset": 16,
+            "opcode": 4,
+            "info": 7,
+            "operand": 27
+          },
+          {
+            "slot": 12,
+            "offset": 12,
+            "opcode": 4,
+            "info": 6,
+            "operand": 34
+          },
+          {
+            "slot": 14,
+            "offset": 8,
+            "opcode": 4,
+            "info": 5,
+            "operand": 33
+          },
+          {
+            "slot": 16,
+            "offset": 4,
+            "opcode": 4,
+            "info": 3,
+            "operand": 32
+          }
+        ],
+        "parent": [
+          8835200,
+          8835253,
+          33665508
+        ]
+      },
+      {
+        "begin": 8836175,
+        "end": 8836189,
+        "unwind": 33665576,
+        "header": "21000000",
+        "prologue": 0,
+        "flags": 4,
+        "codes": [],
+        "parent": [
+          8835200,
+          8835253,
+          33665508
+        ]
+      }
+    ],
+    "8836192": [
+      {
+        "begin": 8836192,
+        "end": 8836321,
+        "unwind": 33354264,
+        "header": "010a04000a3409000a520660",
+        "prologue": 10,
+        "flags": 0,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 10,
+            "opcode": 4,
+            "info": 3,
+            "operand": 9
+          },
+          {
+            "slot": 2,
+            "offset": 10,
+            "opcode": 2,
+            "info": 5,
+            "operand": 0
+          },
+          {
+            "slot": 3,
+            "offset": 6,
+            "opcode": 0,
+            "info": 6,
+            "operand": 0
+          }
+        ]
+      },
+      {
+        "begin": 8836321,
+        "end": 8836433,
+        "unwind": 33665592,
+        "header": "2105020005740800",
+        "prologue": 5,
+        "flags": 4,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 5,
+            "opcode": 4,
+            "info": 7,
+            "operand": 8
+          }
+        ],
+        "parent": [
+          8836192,
+          8836321,
+          33354264
+        ]
+      },
+      {
+        "begin": 8836433,
+        "end": 8836447,
+        "unwind": 33665612,
+        "header": "21000000",
+        "prologue": 0,
+        "flags": 4,
+        "codes": [],
+        "parent": [
+          8836192,
+          8836321,
+          33354264
+        ]
+      }
+    ],
+    "8836448": [
+      {
+        "begin": 8836448,
+        "end": 8836582,
+        "unwind": 33665628,
+        "header": "191f0600110123000570046003300250",
+        "prologue": 31,
+        "flags": 3,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 17,
+            "opcode": 1,
+            "info": 0,
+            "operand": 35
+          },
+          {
+            "slot": 2,
+            "offset": 5,
+            "opcode": 0,
+            "info": 7,
+            "operand": 0
+          },
+          {
+            "slot": 3,
+            "offset": 4,
+            "opcode": 0,
+            "info": 6,
+            "operand": 0
+          },
+          {
+            "slot": 4,
+            "offset": 3,
+            "opcode": 0,
+            "info": 3,
+            "operand": 0
+          },
+          {
+            "slot": 5,
+            "offset": 2,
+            "opcode": 0,
+            "info": 5,
+            "operand": 0
+          }
+        ],
+        "handler": 4520808,
+        "language_data": 33665648
+      },
+      {
+        "begin": 8836582,
+        "end": 8836884,
+        "unwind": 33665652,
+        "header": "21320c0032980d0029880e0020780f001868100010d42a0008c42800",
+        "prologue": 50,
+        "flags": 4,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 50,
+            "opcode": 8,
+            "info": 9,
+            "operand": 13
+          },
+          {
+            "slot": 2,
+            "offset": 41,
+            "opcode": 8,
+            "info": 8,
+            "operand": 14
+          },
+          {
+            "slot": 4,
+            "offset": 32,
+            "opcode": 8,
+            "info": 7,
+            "operand": 15
+          },
+          {
+            "slot": 6,
+            "offset": 24,
+            "opcode": 8,
+            "info": 6,
+            "operand": 16
+          },
+          {
+            "slot": 8,
+            "offset": 16,
+            "opcode": 4,
+            "info": 13,
+            "operand": 42
+          },
+          {
+            "slot": 10,
+            "offset": 8,
+            "opcode": 4,
+            "info": 12,
+            "operand": 40
+          }
+        ],
+        "parent": [
+          8836448,
+          8836582,
+          33665628
+        ]
+      },
+      {
+        "begin": 8836884,
+        "end": 8837532,
+        "unwind": 33665692,
+        "header": "2110040010f4220008e42b00",
+        "prologue": 16,
+        "flags": 4,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 16,
+            "opcode": 4,
+            "info": 15,
+            "operand": 34
+          },
+          {
+            "slot": 2,
+            "offset": 8,
+            "opcode": 4,
+            "info": 14,
+            "operand": 43
+          }
+        ],
+        "parent": [
+          8836582,
+          8836884,
+          33665652
+        ]
+      },
+      {
+        "begin": 8837532,
+        "end": 8837908,
+        "unwind": 33665716,
+        "header": "21000c0000980d0000880e0000780f000068100000f4220000e42b00",
+        "prologue": 0,
+        "flags": 4,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 0,
+            "opcode": 8,
+            "info": 9,
+            "operand": 13
+          },
+          {
+            "slot": 2,
+            "offset": 0,
+            "opcode": 8,
+            "info": 8,
+            "operand": 14
+          },
+          {
+            "slot": 4,
+            "offset": 0,
+            "opcode": 8,
+            "info": 7,
+            "operand": 15
+          },
+          {
+            "slot": 6,
+            "offset": 0,
+            "opcode": 8,
+            "info": 6,
+            "operand": 16
+          },
+          {
+            "slot": 8,
+            "offset": 0,
+            "opcode": 4,
+            "info": 15,
+            "operand": 34
+          },
+          {
+            "slot": 10,
+            "offset": 0,
+            "opcode": 4,
+            "info": 14,
+            "operand": 43
+          }
+        ],
+        "parent": [
+          8836448,
+          8836582,
+          33665628
+        ]
+      },
+      {
+        "begin": 8837908,
+        "end": 8837968,
+        "unwind": 33665756,
+        "header": "2100040000980d0000780f00",
+        "prologue": 0,
+        "flags": 4,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 0,
+            "opcode": 8,
+            "info": 9,
+            "operand": 13
+          },
+          {
+            "slot": 2,
+            "offset": 0,
+            "opcode": 8,
+            "info": 7,
+            "operand": 15
+          }
+        ],
+        "parent": [
+          8836448,
+          8836582,
+          33665628
+        ]
+      },
+      {
+        "begin": 8837968,
+        "end": 8837992,
+        "unwind": 33665780,
+        "header": "21000000",
+        "prologue": 0,
+        "flags": 4,
+        "codes": [],
+        "parent": [
+          8836448,
+          8836582,
+          33665628
+        ]
+      }
+    ],
+    "8838000": [
+      {
+        "begin": 8838000,
+        "end": 8838206,
+        "unwind": 33379480,
+        "header": "01180a0018641200185411001834100018b214f012e01070",
+        "prologue": 24,
+        "flags": 0,
+        "codes": [
+          {
+            "slot": 0,
+            "offset": 24,
+            "opcode": 4,
+            "info": 6,
+            "operand": 18
+          },
+          {
+            "slot": 2,
+            "offset": 24,
+            "opcode": 4,
+            "info": 5,
+            "operand": 17
+          },
+          {
+            "slot": 4,
+            "offset": 24,
+            "opcode": 4,
+            "info": 3,
+            "operand": 16
+          },
+          {
+            "slot": 6,
+            "offset": 24,
+            "opcode": 2,
+            "info": 11,
+            "operand": 0
+          },
+          {
+            "slot": 7,
+            "offset": 20,
+            "opcode": 0,
+            "info": 15,
+            "operand": 0
+          },
+          {
+            "slot": 8,
+            "offset": 18,
+            "opcode": 0,
+            "info": 14,
+            "operand": 0
+          },
+          {
+            "slot": 9,
+            "offset": 16,
+            "opcode": 0,
+            "info": 7,
+            "operand": 0
+          }
+        ]
+      }
+    ]
+  },
+  "indexed_objects": {
+    "8829152": {
+      "end": 8829531,
+      "primary_unwind": 33382980,
+      "kind": 0,
+      "child_starts": []
+    },
+    "8829536": {
+      "end": 8830297,
+      "primary_unwind": 33665296,
+      "kind": 0,
+      "child_starts": [
+        8829581,
+        8830275,
+        8830285
+      ]
+    },
+    "8831200": {
+      "end": 8834459,
+      "primary_unwind": 33665416,
+      "kind": 0,
+      "child_starts": []
+    },
+    "8835200": {
+      "end": 8836189,
+      "primary_unwind": 33665508,
+      "kind": 0,
+      "child_starts": [
+        8835253,
+        8836175
+      ]
+    },
+    "8836192": {
+      "end": 8836447,
+      "primary_unwind": 33354264,
+      "kind": 0,
+      "child_starts": [
+        8836321,
+        8836433
+      ]
+    },
+    "8836448": {
+      "end": 8837992,
+      "primary_unwind": 33665628,
+      "kind": 4,
+      "child_starts": [
+        8836582,
+        8836884,
+        8837532,
+        8837908,
+        8837968
+      ],
+      "handler": 4520808,
+      "language_words": [
+        200,
+        799265,
+        890930
+      ],
+      "trials": [
+        {
+          "kind": 2,
+          "reason": "FUNC_MAGICNUM(*funcInfo) == EH_MAGIC_NUMBER3",
+          "accepted": false
+        },
+        {
+          "kind": 1,
+          "reason": "table->Entries[i].LabelStart.ToPtr(image_base_address) >= reinterpret_cast<uint64_t*>(eh_info->begin)",
+          "accepted": false
+        },
+        {
+          "kind": 4,
+          "accepted": true
+        }
+      ]
+    },
+    "8830960": {
+      "end": 8831198,
+      "primary_unwind": 33356312,
+      "kind": 0,
+      "child_starts": []
+    },
+    "8838000": {
+      "end": 8838206,
+      "primary_unwind": 33379480,
+      "kind": 0,
+      "child_starts": []
+    }
+  },
+  "cases": [
+    {
+      "eighths": 0,
+      "retained": [
+        8835200,
+        8836448,
+        8836192,
+        8828656,
+        8829152,
+        8829536,
+        8831200
+      ],
+      "indexed": [
+        8829152,
+        8829536,
+        8831200,
+        8835200,
+        8836192,
+        8836448
+      ],
+      "without_source_row": [
+        8828656
+      ]
+    },
+    {
+      "eighths": 1,
+      "retained": [
+        8835200,
+        8836448,
+        8836192,
+        8828656,
+        8838000,
+        8830960,
+        8829152,
+        8829536,
+        8831200
+      ],
+      "indexed": [
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192,
+        8836448,
+        8838000
+      ],
+      "without_source_row": [
+        8828656
+      ]
+    },
+    {
+      "eighths": 4,
+      "retained": [
+        8835200,
+        8836448,
+        8836192,
+        8828656,
+        8838000,
+        8830960,
+        8829152,
+        8829536,
+        8831200
+      ],
+      "indexed": [
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192,
+        8836448,
+        8838000
+      ],
+      "without_source_row": [
+        8828656
+      ]
+    },
+    {
+      "eighths": 7,
+      "retained": [
+        8835200,
+        8836448,
+        8836192,
+        8828656,
+        8838000,
+        8830960,
+        8829152,
+        8829536,
+        8831200
+      ],
+      "indexed": [
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192,
+        8836448,
+        8838000
+      ],
+      "without_source_row": [
+        8828656
+      ]
+    },
+    {
+      "eighths": 8,
+      "retained": [
+        8836192,
+        8828656,
+        8829152,
+        8831200
+      ],
+      "indexed": [
+        8829152,
+        8831200,
+        8836192
+      ],
+      "without_source_row": [
+        8828656
+      ]
+    }
+  ],
+  "scope": [
+    "Full packaged exception directory traversed for each retained set and source base",
+    "Native candidate validation, source object construction, address indexing and release of child vectors",
+    "The emulator supplies CRT error strings, exception transfer to the verified catch continuation, and translator TLS",
+    "The supplied retained function starts come from the profile pipeline; translated unwind output is separate"
+  ]
+}

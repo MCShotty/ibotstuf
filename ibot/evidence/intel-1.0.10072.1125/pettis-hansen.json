@@ -1,0 +1,376 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "dispatch_to_pettis_hansen": {
+      "start_rva": 3681592,
+      "end_rva": 3681614,
+      "sha256": "d9fb130a28f2a52a1d50c1a9098825213293d9147cfe99442d517d0de4e27039",
+      "instructions": 4
+    },
+    "handoff_function_clusters_to_assignment": {
+      "start_rva": 3680050,
+      "end_rva": 3680079,
+      "sha256": "9ff0fd878e2f66380dba5255c249dd433b4f23d9975fac81c568a8b03a87bd1d",
+      "instructions": 6
+    },
+    "seed_select_and_join_function_clusters": {
+      "start_rva": 8819680,
+      "end_rva": 8823696,
+      "sha256": "b47bfbdc0947292a8230c27e0e9d1b032c45f88ae716196f0ef7d6c19a05d73f",
+      "instructions": 1010
+    },
+    "score_original_calls_at_function_cluster_ends": {
+      "start_rva": 8823696,
+      "end_rva": 8824086,
+      "sha256": "14bb2fd647fd85cc05673b972328eaff9696ae86572f212ff4343de3ca4ee5cb",
+      "instructions": 112
+    },
+    "rehash_cluster_pairs": {
+      "start_rva": 8824096,
+      "end_rva": 8824520,
+      "sha256": "97ec09da945c638748ab7ac3a91d6978ca2d754342c7092d4dfac1f059fb115e",
+      "instructions": 116
+    },
+    "insert_edge_under_ordered_cluster_pair": {
+      "start_rva": 8824528,
+      "end_rva": 8825190,
+      "sha256": "26fbd42f3460f3c5992c82d46699342d7e585222492e7a2bc21bfc922fd91134",
+      "instructions": 184
+    },
+    "append_clear_or_reverse_cluster_members": {
+      "start_rva": 8803200,
+      "end_rva": 8803408,
+      "sha256": "3f714d0b40b3e5a83ea09b002cfdb7989dc88b9f0f42c2375d1f4608d104c79f",
+      "instructions": 79
+    }
+  },
+  "max_cluster_size": 1048576,
+  "support_sha256": {
+    "0x273fc0": "f2f58464140d0ad3d7610307c7067a84e9d7f804d03701c49d59977e12cea2d8",
+    "0x275a50": "447042f7b43706373b063810c65f08437a8e85c36524897db632a609080dd4c7",
+    "0x283ad0": "a365bd4dc860e27f43753a855cc735af0aff5e12d69c2f37786d1e2720af0209",
+    "0x2af150": "85a4862e5bfe36c46af33f5e554f74fa7c277eb214335100cde21643887a9a02",
+    "0x384a70": "e012b13401bb8ffcf0a49d389c915ca6be04ce30676b310d9552cf3467668867",
+    "0x3b74b0": "cf4384308621f89ca06745b384c717762afe930ef5107367b313118130ecfdd2",
+    "0x86a970": "83d5eb4f996717206fa5d93f7196e9ce8470e7ac9390e872d8599f8b226d8122",
+    "0x172c660": "bb25b7df06bab2dbc8b2d54fb1df15e7b5cb1e9edcb553b06a82dde63998f27d"
+  },
+  "components": [
+    "function-order-options.json",
+    "hfsort-graph.json",
+    "function-emission-order.json"
+  ],
+  "synthetic_inputs": [
+    "original function counts, sizes and call samples",
+    "runtime allocation and copying"
+  ],
+  "comparison_scope": "Native clustered-edge hash link order is supplied to the reference for equal-weight ties.",
+  "comparison": {
+    "totals": {
+      "graphs": 54,
+      "sampled_functions": 746,
+      "candidate_scans": 748,
+      "candidate_edges": 19695,
+      "equal_weight_choices": 309,
+      "accepted_merges": 450,
+      "size_guard_declines": 298,
+      "clusters_at_limit": 18,
+      "writer_records": 1129
+    },
+    "result_sha256": "d059aaf98791c411148fb51f7b409ef0ac4674a2d64c6ebc36d9fa3c0a34dd09",
+    "examples": [
+      {
+        "calls": [
+          [
+            0,
+            1,
+            140,
+            0
+          ],
+          [
+            2,
+            3,
+            130,
+            0
+          ],
+          [
+            0,
+            2,
+            25,
+            0
+          ]
+        ],
+        "orientations": [
+          [
+            0,
+            1,
+            140.0,
+            [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ]
+          ],
+          [
+            2,
+            3,
+            130.0,
+            [
+              [
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ],
+          [
+            0,
+            2,
+            25.0,
+            [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          ]
+        ],
+        "clusters": [
+          [
+            1,
+            0,
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "calls": [
+          [
+            0,
+            1,
+            140,
+            0
+          ],
+          [
+            2,
+            3,
+            130,
+            0
+          ],
+          [
+            0,
+            3,
+            25,
+            0
+          ]
+        ],
+        "orientations": [
+          [
+            0,
+            1,
+            140.0,
+            [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ]
+          ],
+          [
+            2,
+            3,
+            130.0,
+            [
+              [
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ],
+          [
+            0,
+            2,
+            25.0,
+            [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          ]
+        ],
+        "clusters": [
+          [
+            1,
+            0,
+            3,
+            2
+          ]
+        ]
+      },
+      {
+        "calls": [
+          [
+            0,
+            1,
+            140,
+            0
+          ],
+          [
+            2,
+            3,
+            130,
+            0
+          ],
+          [
+            1,
+            2,
+            25,
+            0
+          ]
+        ],
+        "orientations": [
+          [
+            0,
+            1,
+            140.0,
+            [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ]
+          ],
+          [
+            2,
+            3,
+            130.0,
+            [
+              [
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ],
+          [
+            0,
+            2,
+            25.0,
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          ]
+        ],
+        "clusters": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "calls": [
+          [
+            0,
+            1,
+            140,
+            0
+          ],
+          [
+            2,
+            3,
+            130,
+            0
+          ],
+          [
+            1,
+            3,
+            25,
+            0
+          ]
+        ],
+        "orientations": [
+          [
+            0,
+            1,
+            140.0,
+            [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ]
+          ],
+          [
+            2,
+            3,
+            130.0,
+            [
+              [
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ],
+          [
+            0,
+            2,
+            25.0,
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          ]
+        ],
+        "clusters": [
+          [
+            0,
+            1,
+            3,
+            2
+          ]
+        ]
+      }
+    ]
+  }
+}

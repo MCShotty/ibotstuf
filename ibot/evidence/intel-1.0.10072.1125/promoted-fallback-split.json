@@ -1,0 +1,3939 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "promotion_block_constructor": {
+      "start_rva": 3510143,
+      "end_rva": 3510370,
+      "sha256": "97d6c81d99233da9fe4761ac5264642c3e97a7b9c70608de0838f9861eb2c428",
+      "instructions": 42
+    },
+    "protect_entry_before_split": {
+      "start_rva": 3646374,
+      "end_rva": 3646433,
+      "sha256": "fad6e271e880f37f010fed55c03abeb29799c75608cf87bd1ba930261c13ee90",
+      "instructions": 11
+    },
+    "assign_zero_count_to_cold_fragment": {
+      "start_rva": 3652944,
+      "end_rva": 3652993,
+      "sha256": "7cf3ac419699801d085b9e8dca7e3ff52381d0c0663a2a50ee2223a46d8e50e6",
+      "instructions": 11
+    },
+    "restore_protected_block_to_hot": {
+      "start_rva": 3646656,
+      "end_rva": 3646682,
+      "sha256": "3543cc2b3999f92da8f5bb45a9039394108492c0fed3ba9035ea17b1b02065d4",
+      "instructions": 7
+    }
+  },
+  "fixtures": [
+    "decoded register and memory calls, original profile counts and three private leaf definitions",
+    "fragment fields read from Intel's promotion block vector before copying to the inliner",
+    "zeroed source entry header and independently cleared eligibility controls",
+    "acyclic functions, native block ordering and dependency dispatch before native object-file split trials"
+  ],
+  "totals": {
+    "native_cases": 16,
+    "one_target": 8,
+    "two_targets": 8,
+    "fallback_split_trials": 8,
+    "fallback_split_kept": 2,
+    "fallback_split_reverted": 6,
+    "native_function_visits": 40,
+    "cleared_flag_controls": 2
+  },
+  "cases": [
+    {
+      "source_call_offset": 3,
+      "relative": false,
+      "target_rvas": [
+        65664,
+        65712
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30,
+        30,
+        0
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            4,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ],
+        [
+          5368774832,
+          []
+        ]
+      ],
+      "fallback": 5,
+      "fallback_count": 0,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 51,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                15
+              ],
+              [
+                15,
+                22
+              ],
+              [
+                22,
+                23
+              ],
+              [
+                23,
+                38
+              ],
+              [
+                38,
+                47
+              ],
+              [
+                47,
+                51
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bafcffffffffffffff4939c2",
+                "kind": 4,
+                "field": 2
+              },
+              {
+                "section": 0,
+                "instruction_offset": 15,
+                "encoding": "b90100000031d2c349bafcffffffffffffff4939c2",
+                "kind": 4,
+                "field": 10
+              }
+            ]
+          },
+          {
+            "hot": 51,
+            "cold": 7,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                15
+              ],
+              [
+                15,
+                22
+              ],
+              [
+                22,
+                23
+              ],
+              [
+                23,
+                42
+              ],
+              [
+                42,
+                51
+              ],
+              [
+                0,
+                7
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bafcffffffffffffff4939c2",
+                "kind": 4,
+                "field": 2
+              },
+              {
+                "section": 0,
+                "instruction_offset": 15,
+                "encoding": "b90100000031d2c349bafcffffffffffffff4939c2",
+                "kind": 4,
+                "field": 10
+              },
+              {
+                "section": 0,
+                "instruction_offset": 36,
+                "encoding": "0f85fcffffff",
+                "kind": 136,
+                "field": 2
+              },
+              {
+                "section": 1,
+                "instruction_offset": 2,
+                "encoding": "e9fcffffff",
+                "kind": 136,
+                "field": 1
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "leaf_measurements": [
+        1,
+        1
+      ],
+      "source_bytes": "ffd0",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": false,
+      "target_rvas": [
+        65664,
+        65712
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30,
+        30,
+        0
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            4,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ],
+        [
+          5368774832,
+          []
+        ]
+      ],
+      "fallback": 5,
+      "fallback_count": 0,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 51,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                15
+              ],
+              [
+                15,
+                22
+              ],
+              [
+                22,
+                23
+              ],
+              [
+                23,
+                38
+              ],
+              [
+                38,
+                47
+              ],
+              [
+                47,
+                51
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bafcffffffffffffff4939c2",
+                "kind": 4,
+                "field": 2
+              },
+              {
+                "section": 0,
+                "instruction_offset": 15,
+                "encoding": "b90100000031d2c349bafcffffffffffffff4939c2",
+                "kind": 4,
+                "field": 10
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "leaf_measurements": [
+        1,
+        1
+      ],
+      "source_bytes": "ffd0",
+      "preserved_eligibility": false
+    },
+    {
+      "source_call_offset": 3,
+      "relative": true,
+      "target_rvas": [
+        65664,
+        65712
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30,
+        30,
+        0
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            4,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ],
+        [
+          5368774832,
+          []
+        ]
+      ],
+      "fallback": 5,
+      "fallback_count": 0,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 45,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                12
+              ],
+              [
+                12,
+                19
+              ],
+              [
+                19,
+                20
+              ],
+              [
+                20,
+                32
+              ],
+              [
+                32,
+                41
+              ],
+              [
+                41,
+                45
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d15fcffffff4939c2",
+                "kind": 128,
+                "field": 3
+              },
+              {
+                "section": 0,
+                "instruction_offset": 12,
+                "encoding": "b90100000031d2c34c8d15fcffffff4939c2",
+                "kind": 128,
+                "field": 11
+              }
+            ]
+          },
+          {
+            "hot": 45,
+            "cold": 7,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                12
+              ],
+              [
+                12,
+                19
+              ],
+              [
+                19,
+                20
+              ],
+              [
+                20,
+                36
+              ],
+              [
+                36,
+                45
+              ],
+              [
+                0,
+                7
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d15fcffffff4939c2",
+                "kind": 128,
+                "field": 3
+              },
+              {
+                "section": 0,
+                "instruction_offset": 12,
+                "encoding": "b90100000031d2c34c8d15fcffffff4939c2",
+                "kind": 128,
+                "field": 11
+              },
+              {
+                "section": 0,
+                "instruction_offset": 30,
+                "encoding": "0f85fcffffff",
+                "kind": 136,
+                "field": 2
+              },
+              {
+                "section": 1,
+                "instruction_offset": 2,
+                "encoding": "e9fcffffff",
+                "kind": 136,
+                "field": 1
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "leaf_measurements": [
+        1,
+        1
+      ],
+      "source_bytes": "ffd0",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": true,
+      "target_rvas": [
+        65664,
+        65712
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30,
+        30,
+        0
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            4,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ],
+        [
+          5368774832,
+          []
+        ]
+      ],
+      "fallback": 5,
+      "fallback_count": 0,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 45,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                12
+              ],
+              [
+                12,
+                19
+              ],
+              [
+                19,
+                20
+              ],
+              [
+                20,
+                32
+              ],
+              [
+                32,
+                41
+              ],
+              [
+                41,
+                45
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d15fcffffff4939c2",
+                "kind": 128,
+                "field": 3
+              },
+              {
+                "section": 0,
+                "instruction_offset": 12,
+                "encoding": "b90100000031d2c34c8d15fcffffff4939c2",
+                "kind": 128,
+                "field": 11
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "leaf_measurements": [
+        1,
+        1
+      ],
+      "source_bytes": "ffd0",
+      "preserved_eligibility": false
+    },
+    {
+      "source_call_offset": 3,
+      "relative": false,
+      "target_rvas": [
+        65664
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ]
+      ],
+      "fallback": 3,
+      "fallback_count": 30,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 27,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "block_ranges": [
+              [
+                0,
+                15
+              ],
+              [
+                15,
+                22
+              ],
+              [
+                22,
+                23
+              ],
+              [
+                23,
+                27
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bafcffffffffffffff4939c2",
+                "kind": 4,
+                "field": 2
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "leaf_measurements": [
+        1
+      ],
+      "source_bytes": "ffd0",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": true,
+      "target_rvas": [
+        65664
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ]
+      ],
+      "fallback": 3,
+      "fallback_count": 30,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 24,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "block_ranges": [
+              [
+                0,
+                12
+              ],
+              [
+                12,
+                19
+              ],
+              [
+                19,
+                20
+              ],
+              [
+                20,
+                24
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d15fcffffff4939c2",
+                "kind": 128,
+                "field": 3
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "leaf_measurements": [
+        1
+      ],
+      "source_bytes": "ffd0",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": false,
+      "target_rvas": [
+        65664,
+        65712
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30,
+        30,
+        0
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            4,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ],
+        [
+          5368774832,
+          []
+        ]
+      ],
+      "fallback": 5,
+      "fallback_count": 0,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 52,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                15
+              ],
+              [
+                15,
+                22
+              ],
+              [
+                22,
+                23
+              ],
+              [
+                23,
+                38
+              ],
+              [
+                38,
+                47
+              ],
+              [
+                47,
+                52
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bbfcffffffffffffff4d39d3",
+                "kind": 4,
+                "field": 2
+              },
+              {
+                "section": 0,
+                "instruction_offset": 15,
+                "encoding": "b90100000031d2c349bbfcffffffffffffff4d39d3",
+                "kind": 4,
+                "field": 10
+              }
+            ]
+          },
+          {
+            "hot": 51,
+            "cold": 8,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                15
+              ],
+              [
+                15,
+                22
+              ],
+              [
+                22,
+                23
+              ],
+              [
+                23,
+                42
+              ],
+              [
+                42,
+                51
+              ],
+              [
+                0,
+                8
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bbfcffffffffffffff4d39d3",
+                "kind": 4,
+                "field": 2
+              },
+              {
+                "section": 0,
+                "instruction_offset": 15,
+                "encoding": "b90100000031d2c349bbfcffffffffffffff4d39d3",
+                "kind": 4,
+                "field": 10
+              },
+              {
+                "section": 0,
+                "instruction_offset": 36,
+                "encoding": "0f85fcffffff",
+                "kind": 136,
+                "field": 2
+              },
+              {
+                "section": 1,
+                "instruction_offset": 3,
+                "encoding": "e9fcffffff",
+                "kind": 136,
+                "field": 1
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "leaf_measurements": [
+        1,
+        1
+      ],
+      "source_bytes": "41ffd2",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": true,
+      "target_rvas": [
+        65664,
+        65712
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30,
+        30,
+        0
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            4,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ],
+        [
+          5368774832,
+          []
+        ]
+      ],
+      "fallback": 5,
+      "fallback_count": 0,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 46,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                12
+              ],
+              [
+                12,
+                19
+              ],
+              [
+                19,
+                20
+              ],
+              [
+                20,
+                32
+              ],
+              [
+                32,
+                41
+              ],
+              [
+                41,
+                46
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d1dfcffffff4d39d3",
+                "kind": 128,
+                "field": 3
+              },
+              {
+                "section": 0,
+                "instruction_offset": 12,
+                "encoding": "b90100000031d2c34c8d1dfcffffff4d39d3",
+                "kind": 128,
+                "field": 11
+              }
+            ]
+          },
+          {
+            "hot": 45,
+            "cold": 8,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                12
+              ],
+              [
+                12,
+                19
+              ],
+              [
+                19,
+                20
+              ],
+              [
+                20,
+                36
+              ],
+              [
+                36,
+                45
+              ],
+              [
+                0,
+                8
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d1dfcffffff4d39d3",
+                "kind": 128,
+                "field": 3
+              },
+              {
+                "section": 0,
+                "instruction_offset": 12,
+                "encoding": "b90100000031d2c34c8d1dfcffffff4d39d3",
+                "kind": 128,
+                "field": 11
+              },
+              {
+                "section": 0,
+                "instruction_offset": 30,
+                "encoding": "0f85fcffffff",
+                "kind": 136,
+                "field": 2
+              },
+              {
+                "section": 1,
+                "instruction_offset": 3,
+                "encoding": "e9fcffffff",
+                "kind": 136,
+                "field": 1
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "leaf_measurements": [
+        1,
+        1
+      ],
+      "source_bytes": "41ffd2",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": false,
+      "target_rvas": [
+        65664
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ]
+      ],
+      "fallback": 3,
+      "fallback_count": 30,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 28,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "block_ranges": [
+              [
+                0,
+                15
+              ],
+              [
+                15,
+                22
+              ],
+              [
+                22,
+                23
+              ],
+              [
+                23,
+                28
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bbfcffffffffffffff4d39d3",
+                "kind": 4,
+                "field": 2
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "leaf_measurements": [
+        1
+      ],
+      "source_bytes": "41ffd2",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": true,
+      "target_rvas": [
+        65664
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ]
+      ],
+      "fallback": 3,
+      "fallback_count": 30,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 25,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "block_ranges": [
+              [
+                0,
+                12
+              ],
+              [
+                12,
+                19
+              ],
+              [
+                19,
+                20
+              ],
+              [
+                20,
+                25
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d1dfcffffff4d39d3",
+                "kind": 128,
+                "field": 3
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "leaf_measurements": [
+        1
+      ],
+      "source_bytes": "41ffd2",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": false,
+      "target_rvas": [
+        65664,
+        65712
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30,
+        30,
+        0
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            4,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ],
+        [
+          5368774832,
+          []
+        ]
+      ],
+      "fallback": 5,
+      "fallback_count": 0,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 54,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                16
+              ],
+              [
+                16,
+                23
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                40
+              ],
+              [
+                40,
+                49
+              ],
+              [
+                49,
+                54
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bafcffffffffffffff4c3b5020",
+                "kind": 4,
+                "field": 2
+              },
+              {
+                "section": 0,
+                "instruction_offset": 16,
+                "encoding": "b90100000031d2c349bafcffffffffffffff4c3b5020",
+                "kind": 4,
+                "field": 10
+              }
+            ]
+          },
+          {
+            "hot": 53,
+            "cold": 8,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                16
+              ],
+              [
+                16,
+                23
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                44
+              ],
+              [
+                44,
+                53
+              ],
+              [
+                0,
+                8
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bafcffffffffffffff4c3b5020",
+                "kind": 4,
+                "field": 2
+              },
+              {
+                "section": 0,
+                "instruction_offset": 16,
+                "encoding": "b90100000031d2c349bafcffffffffffffff4c3b5020",
+                "kind": 4,
+                "field": 10
+              },
+              {
+                "section": 0,
+                "instruction_offset": 38,
+                "encoding": "0f85fcffffff",
+                "kind": 136,
+                "field": 2
+              },
+              {
+                "section": 1,
+                "instruction_offset": 3,
+                "encoding": "e9fcffffff",
+                "kind": 136,
+                "field": 1
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "leaf_measurements": [
+        1,
+        1
+      ],
+      "source_bytes": "ff5020",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": true,
+      "target_rvas": [
+        65664,
+        65712
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30,
+        30,
+        0
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            4,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ],
+        [
+          5368774832,
+          []
+        ]
+      ],
+      "fallback": 5,
+      "fallback_count": 0,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 48,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                13
+              ],
+              [
+                13,
+                20
+              ],
+              [
+                20,
+                21
+              ],
+              [
+                21,
+                34
+              ],
+              [
+                34,
+                43
+              ],
+              [
+                43,
+                48
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d15fcffffff4c3b5020",
+                "kind": 128,
+                "field": 3
+              },
+              {
+                "section": 0,
+                "instruction_offset": 13,
+                "encoding": "b90100000031d2c34c8d15fcffffff4c3b5020",
+                "kind": 128,
+                "field": 11
+              }
+            ]
+          },
+          {
+            "hot": 47,
+            "cold": 8,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                13
+              ],
+              [
+                13,
+                20
+              ],
+              [
+                20,
+                21
+              ],
+              [
+                21,
+                38
+              ],
+              [
+                38,
+                47
+              ],
+              [
+                0,
+                8
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d15fcffffff4c3b5020",
+                "kind": 128,
+                "field": 3
+              },
+              {
+                "section": 0,
+                "instruction_offset": 13,
+                "encoding": "b90100000031d2c34c8d15fcffffff4c3b5020",
+                "kind": 128,
+                "field": 11
+              },
+              {
+                "section": 0,
+                "instruction_offset": 32,
+                "encoding": "0f85fcffffff",
+                "kind": 136,
+                "field": 2
+              },
+              {
+                "section": 1,
+                "instruction_offset": 3,
+                "encoding": "e9fcffffff",
+                "kind": 136,
+                "field": 1
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "leaf_measurements": [
+        1,
+        1
+      ],
+      "source_bytes": "ff5020",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": false,
+      "target_rvas": [
+        65664
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ]
+      ],
+      "fallback": 3,
+      "fallback_count": 30,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 29,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "block_ranges": [
+              [
+                0,
+                16
+              ],
+              [
+                16,
+                23
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                29
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bafcffffffffffffff4c3b5020",
+                "kind": 4,
+                "field": 2
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "leaf_measurements": [
+        1
+      ],
+      "source_bytes": "ff5020",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": true,
+      "target_rvas": [
+        65664
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ]
+      ],
+      "fallback": 3,
+      "fallback_count": 30,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 26,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "block_ranges": [
+              [
+                0,
+                13
+              ],
+              [
+                13,
+                20
+              ],
+              [
+                20,
+                21
+              ],
+              [
+                21,
+                26
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d15fcffffff4c3b5020",
+                "kind": 128,
+                "field": 3
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "leaf_measurements": [
+        1
+      ],
+      "source_bytes": "ff5020",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": false,
+      "target_rvas": [
+        65664,
+        65712
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30,
+        30,
+        0
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            4,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ],
+        [
+          5368774832,
+          []
+        ]
+      ],
+      "fallback": 5,
+      "fallback_count": 0,
+      "fallback_fragment": 1,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 63,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                19
+              ],
+              [
+                19,
+                26
+              ],
+              [
+                26,
+                27
+              ],
+              [
+                27,
+                46
+              ],
+              [
+                46,
+                55
+              ],
+              [
+                55,
+                63
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bafcffffffffffffff4c3b9090000000",
+                "kind": 4,
+                "field": 2
+              },
+              {
+                "section": 0,
+                "instruction_offset": 19,
+                "encoding": "b90100000031d2c349bafcffffffffffffff4c3b9090000000",
+                "kind": 4,
+                "field": 10
+              }
+            ]
+          },
+          {
+            "hot": 59,
+            "cold": 11,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                19
+              ],
+              [
+                19,
+                26
+              ],
+              [
+                26,
+                27
+              ],
+              [
+                27,
+                50
+              ],
+              [
+                50,
+                59
+              ],
+              [
+                0,
+                11
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bafcffffffffffffff4c3b9090000000",
+                "kind": 4,
+                "field": 2
+              },
+              {
+                "section": 0,
+                "instruction_offset": 19,
+                "encoding": "b90100000031d2c349bafcffffffffffffff4c3b9090000000",
+                "kind": 4,
+                "field": 10
+              },
+              {
+                "section": 0,
+                "instruction_offset": 44,
+                "encoding": "0f85fcffffff",
+                "kind": 136,
+                "field": 2
+              },
+              {
+                "section": 1,
+                "instruction_offset": 6,
+                "encoding": "e9fcffffff",
+                "kind": 136,
+                "field": 1
+              }
+            ]
+          }
+        ],
+        "retained": true,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "leaf_measurements": [
+        1,
+        1
+      ],
+      "source_bytes": "ff9090000000",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": true,
+      "target_rvas": [
+        65664,
+        65712
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30,
+        30,
+        0
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            4,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ],
+        [
+          5368774832,
+          []
+        ]
+      ],
+      "fallback": 5,
+      "fallback_count": 0,
+      "fallback_fragment": 1,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 57,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                16
+              ],
+              [
+                16,
+                23
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                40
+              ],
+              [
+                40,
+                49
+              ],
+              [
+                49,
+                57
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d15fcffffff4c3b9090000000",
+                "kind": 128,
+                "field": 3
+              },
+              {
+                "section": 0,
+                "instruction_offset": 16,
+                "encoding": "b90100000031d2c34c8d15fcffffff4c3b9090000000",
+                "kind": 128,
+                "field": 11
+              }
+            ]
+          },
+          {
+            "hot": 53,
+            "cold": 11,
+            "fragments": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "block_ranges": [
+              [
+                0,
+                16
+              ],
+              [
+                16,
+                23
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                44
+              ],
+              [
+                44,
+                53
+              ],
+              [
+                0,
+                11
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d15fcffffff4c3b9090000000",
+                "kind": 128,
+                "field": 3
+              },
+              {
+                "section": 0,
+                "instruction_offset": 16,
+                "encoding": "b90100000031d2c34c8d15fcffffff4c3b9090000000",
+                "kind": 128,
+                "field": 11
+              },
+              {
+                "section": 0,
+                "instruction_offset": 38,
+                "encoding": "0f85fcffffff",
+                "kind": 136,
+                "field": 2
+              },
+              {
+                "section": 1,
+                "instruction_offset": 6,
+                "encoding": "e9fcffffff",
+                "kind": 136,
+                "field": 1
+              }
+            ]
+          }
+        ],
+        "retained": true,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "leaf_measurements": [
+        1,
+        1
+      ],
+      "source_bytes": "ff9090000000",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": false,
+      "target_rvas": [
+        65664
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ]
+      ],
+      "fallback": 3,
+      "fallback_count": 30,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 35,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "block_ranges": [
+              [
+                0,
+                19
+              ],
+              [
+                19,
+                26
+              ],
+              [
+                26,
+                27
+              ],
+              [
+                27,
+                35
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "49bafcffffffffffffff4c3b9090000000",
+                "kind": 4,
+                "field": 2
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "leaf_measurements": [
+        1
+      ],
+      "source_bytes": "ff9090000000",
+      "preserved_eligibility": true
+    },
+    {
+      "source_call_offset": 3,
+      "relative": true,
+      "target_rvas": [
+        65664
+      ],
+      "block_counts": [
+        100,
+        70,
+        100,
+        30
+      ],
+      "block_edges": [
+        [
+          [
+            3,
+            30,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            70,
+            0
+          ]
+        ],
+        [],
+        [
+          [
+            2,
+            30,
+            0
+          ]
+        ]
+      ],
+      "materialized_headers": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "block_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "loop_forests": [
+        [
+          5368774656,
+          []
+        ],
+        [
+          5368774784,
+          []
+        ]
+      ],
+      "fallback": 3,
+      "fallback_count": 30,
+      "fallback_fragment": 0,
+      "caller_split": {
+        "measured": [
+          {
+            "hot": 32,
+            "cold": 0,
+            "fragments": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "block_order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "block_ranges": [
+              [
+                0,
+                16
+              ],
+              [
+                16,
+                23
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                32
+              ]
+            ],
+            "branch_relocations": [
+              {
+                "section": 0,
+                "instruction_offset": 0,
+                "encoding": "4c8d15fcffffff4c3b9090000000",
+                "kind": 128,
+                "field": 3
+              }
+            ]
+          }
+        ],
+        "retained": false,
+        "final_fragments": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "final_order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "leaf_measurements": [
+        1
+      ],
+      "source_bytes": "ff9090000000",
+      "preserved_eligibility": true
+    }
+  ]
+}

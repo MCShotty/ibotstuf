@@ -1,0 +1,350 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "construct_callback_vector": {
+      "start_rva": 8531088,
+      "end_rva": 8531484,
+      "sha256": "452306b0a80a1112f04a60a687ec43421081e0464abffb1b8fb329a241677761",
+      "instructions": 117
+    },
+    "move_callback_vector": {
+      "start_rva": 8531936,
+      "end_rva": 8532111,
+      "sha256": "f034b56aa1167ebc1db3d80f430b0672e03ee57f83b15f6ddbc257bd3c78ad64",
+      "instructions": 51
+    },
+    "clone_primary_callback": {
+      "start_rva": 8531520,
+      "end_rva": 8531542,
+      "sha256": "b5bea27bbef9776dd19f6afd3cf3ea87b2fcc3123bcd6fc498fa759a5d4713cc",
+      "instructions": 6
+    },
+    "clone_alternate_callback": {
+      "start_rva": 8531584,
+      "end_rva": 8531606,
+      "sha256": "389a6ff2d558f67c55000352e6571e5a5e907b68528e0d753efd4fb38ec0b051",
+      "instructions": 6
+    },
+    "destroy_inline_callback": {
+      "start_rva": 2675152,
+      "end_rva": 2675167,
+      "sha256": "ed809d08821d1d5ae20f7985001013ceb4e5ba702013a1aec49e0ca4a54132c3",
+      "instructions": 5
+    },
+    "disabled_timer_path": {
+      "start_rva": 5758592,
+      "end_rva": 5758804,
+      "sha256": "5c99a226ca63004e3e084da838ae78c60411e4aa15da00f26fbec781759faf53",
+      "instructions": 50
+    },
+    "collect_postorder": {
+      "start_rva": 8505856,
+      "end_rva": 8507468,
+      "sha256": "e7b0664bb1c739e6cd86b1b6b23b32c9e5057a281634b287f1f7876f63ad2542",
+      "instructions": 402
+    },
+    "prepare_and_run_summary_queue": {
+      "start_rva": 18210320,
+      "end_rva": 18210518,
+      "sha256": "bee2c058b8d3ae11da6b53b14ba1ef33a34ba4a400bad5366c828300dcd83841",
+      "instructions": 53
+    },
+    "run_summary_queue": {
+      "start_rva": 18208368,
+      "end_rva": 18210296,
+      "sha256": "568e99f35fd9fffde1df7ba9b638ba2d42dbb2a7b7458a57c92154ffdb9ca43a",
+      "instructions": 484
+    },
+    "destroy_summary_queue": {
+      "start_rva": 3575312,
+      "end_rva": 3575497,
+      "sha256": "c812a0de57b29cedaae373a6ed4cdd36f1e1034f8cc30d01bbb2be4e7e8858df",
+      "instructions": 51
+    },
+    "erase_pending_range": {
+      "start_rva": 18210528,
+      "end_rva": 18210968,
+      "sha256": "bb9149387444af19f3d7be3f4ffe1e6e65c1ccc97ab3c7a74987e66d1d3eb74f",
+      "instructions": 128
+    },
+    "destroy_pending_tree": {
+      "start_rva": 2814288,
+      "end_rva": 2814373,
+      "sha256": "85a4862e5bfe36c46af33f5e554f74fa7c277eb214335100cde21643887a9a02",
+      "instructions": 25
+    },
+    "erase_pending_node_and_rebalance": {
+      "start_rva": 3110176,
+      "end_rva": 3111178,
+      "sha256": "8345bc7473ef4117e4f876de8e3d522f49425f8dd1442a106bc4eca0ada96d3f",
+      "instructions": 294
+    },
+    "rotate_pending_tree": {
+      "start_rva": 3109984,
+      "end_rva": 3110176,
+      "sha256": "b45d64f6129a1d5527d2a646de47f820f4c71c807b3302d17e0416b0567bee8b",
+      "instructions": 72
+    },
+    "constructor_dispatch": {
+      "start_rva": 8527635,
+      "end_rva": 8527892,
+      "sha256": "1ba9f9aacc03ed6e0e54b811fdbb8a4c798a2c381c5fe4fa2c4b752a1b7155d9",
+      "instructions": 67
+    }
+  },
+  "synthetic_inputs": [
+    "decoded functions",
+    "call graph",
+    "symbol associations",
+    "CRT and shared lock services"
+  ],
+  "comparison": {
+    "cases": 30,
+    "examples": {
+      "empty": {
+        "postorder": [],
+        "callback_results": []
+      },
+      "single": {
+        "postorder": [
+          0
+        ],
+        "callback_results": [
+          [
+            0,
+            false,
+            true
+          ],
+          [
+            0,
+            true,
+            true
+          ]
+        ]
+      },
+      "chain": {
+        "postorder": [
+          2,
+          1,
+          0
+        ],
+        "callback_results": [
+          [
+            2,
+            false,
+            true
+          ],
+          [
+            2,
+            true,
+            true
+          ],
+          [
+            1,
+            false,
+            true
+          ],
+          [
+            1,
+            true,
+            true
+          ],
+          [
+            0,
+            false,
+            true
+          ],
+          [
+            0,
+            true,
+            true
+          ]
+        ]
+      },
+      "shared_callee": {
+        "postorder": [
+          2,
+          1,
+          0
+        ],
+        "callback_results": [
+          [
+            2,
+            false,
+            true
+          ],
+          [
+            2,
+            true,
+            true
+          ],
+          [
+            1,
+            false,
+            true
+          ],
+          [
+            1,
+            true,
+            true
+          ],
+          [
+            0,
+            false,
+            true
+          ],
+          [
+            0,
+            true,
+            true
+          ]
+        ]
+      },
+      "mutual_calls": {
+        "postorder": [
+          0,
+          1
+        ],
+        "callback_results": [
+          [
+            0,
+            false,
+            true
+          ],
+          [
+            0,
+            true,
+            true
+          ],
+          [
+            1,
+            false,
+            true
+          ],
+          [
+            1,
+            true,
+            true
+          ],
+          [
+            0,
+            false,
+            false
+          ],
+          [
+            0,
+            true,
+            true
+          ],
+          [
+            1,
+            false,
+            false
+          ],
+          [
+            1,
+            true,
+            false
+          ]
+        ]
+      },
+      "self_and_duplicate_calls": {
+        "postorder": [
+          1,
+          0
+        ],
+        "callback_results": [
+          [
+            1,
+            false,
+            true
+          ],
+          [
+            1,
+            true,
+            true
+          ],
+          [
+            0,
+            false,
+            true
+          ],
+          [
+            0,
+            true,
+            true
+          ],
+          [
+            1,
+            false,
+            false
+          ],
+          [
+            1,
+            true,
+            false
+          ]
+        ]
+      },
+      "cycle_with_exit": {
+        "postorder": [
+          2,
+          0,
+          1
+        ],
+        "callback_results": [
+          [
+            2,
+            false,
+            true
+          ],
+          [
+            2,
+            true,
+            true
+          ],
+          [
+            0,
+            false,
+            true
+          ],
+          [
+            0,
+            true,
+            true
+          ],
+          [
+            1,
+            false,
+            true
+          ],
+          [
+            1,
+            true,
+            true
+          ],
+          [
+            0,
+            false,
+            false
+          ],
+          [
+            0,
+            true,
+            true
+          ],
+          [
+            1,
+            false,
+            false
+          ],
+          [
+            1,
+            true,
+            false
+          ]
+        ]
+      }
+    }
+  }
+}

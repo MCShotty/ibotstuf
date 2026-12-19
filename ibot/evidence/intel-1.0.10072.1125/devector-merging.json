@@ -1,0 +1,368 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "scan_blocks_for_merge": {
+      "start_rva": 3741891,
+      "end_rva": 3741984,
+      "sha256": "0ee32b0bb1854283393b2ceeb17681f76bb5c60918110f5234001e1dee6a7788",
+      "instructions": 24
+    },
+    "append_and_forward_block": {
+      "start_rva": 3742805,
+      "end_rva": 3742877,
+      "sha256": "620061a978cded72b1b30850c3fedac06f88f57c2186023128bfe7a50b65aaa5",
+      "instructions": 19
+    },
+    "insert_instruction_range": {
+      "start_rva": 3351600,
+      "end_rva": 3352152,
+      "sha256": "b965d38bb6ac3f9db6009ac4caadc406babeb3958a6f963202be171b8a795a9f",
+      "instructions": 151
+    },
+    "exception_state_source": {
+      "start_rva": 2728992,
+      "end_rva": 2729480,
+      "sha256": "694808635e3672ea211510a6b3ada4decd641b166af83b426d32f6df45e235cd",
+      "instructions": 113
+    }
+  },
+  "stop_before_combining_zero_definitions": 3741984,
+  "fixtures": [
+    "decoded CFG and profiled edges",
+    "exception state and fragment assignments",
+    "assembler metadata, allocation, and aligned memory services"
+  ],
+  "totals": {
+    "functions": 512,
+    "merges": 584,
+    "retired_blocks": 488,
+    "retired_code_bytes": 1872,
+    "cross_fragment_merges": 136,
+    "merges_retaining_anchored_blocks": 96,
+    "functions_with_retired_branch_labels": 48,
+    "integrated_functions": 4,
+    "integrated_merges": 2
+  },
+  "examples": [
+    {
+      "graph": "chain",
+      "reverse_owned_order": false,
+      "fragment_boundary": 0,
+      "merges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "retired": [
+        1,
+        2,
+        3
+      ],
+      "retained_branch_label_references": []
+    },
+    {
+      "graph": "chain",
+      "reverse_owned_order": false,
+      "fragment_boundary": 1,
+      "merges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "retired": [
+        1,
+        2,
+        3
+      ],
+      "retained_branch_label_references": []
+    },
+    {
+      "graph": "chain",
+      "reverse_owned_order": true,
+      "fragment_boundary": 0,
+      "merges": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "retired": [
+        3,
+        2,
+        1
+      ],
+      "retained_branch_label_references": []
+    },
+    {
+      "graph": "chain",
+      "reverse_owned_order": true,
+      "fragment_boundary": 1,
+      "merges": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "retired": [
+        3,
+        2,
+        1
+      ],
+      "retained_branch_label_references": []
+    },
+    {
+      "graph": "chain_to_conditional",
+      "reverse_owned_order": false,
+      "fragment_boundary": 0,
+      "merges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "retired": [
+        1
+      ],
+      "retained_branch_label_references": []
+    },
+    {
+      "graph": "chain_to_conditional",
+      "reverse_owned_order": false,
+      "fragment_boundary": 1,
+      "merges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "retired": [
+        1
+      ],
+      "retained_branch_label_references": []
+    },
+    {
+      "graph": "chain_to_conditional",
+      "reverse_owned_order": true,
+      "fragment_boundary": 0,
+      "merges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "retired": [
+        1
+      ],
+      "retained_branch_label_references": []
+    },
+    {
+      "graph": "chain_to_conditional",
+      "reverse_owned_order": true,
+      "fragment_boundary": 1,
+      "merges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "retired": [
+        1
+      ],
+      "retained_branch_label_references": []
+    },
+    {
+      "graph": "conditional_to_join",
+      "reverse_owned_order": false,
+      "fragment_boundary": 0,
+      "merges": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "retired": [
+        4,
+        5
+      ],
+      "retained_branch_label_references": []
+    },
+    {
+      "graph": "conditional_to_join",
+      "reverse_owned_order": false,
+      "fragment_boundary": 1,
+      "merges": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "retired": [
+        4,
+        5
+      ],
+      "retained_branch_label_references": []
+    },
+    {
+      "graph": "conditional_to_join",
+      "reverse_owned_order": true,
+      "fragment_boundary": 0,
+      "merges": [
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "retired": [
+        5,
+        4
+      ],
+      "retained_branch_label_references": []
+    },
+    {
+      "graph": "conditional_to_join",
+      "reverse_owned_order": true,
+      "fragment_boundary": 1,
+      "merges": [
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "retired": [
+        5,
+        4
+      ],
+      "retained_branch_label_references": []
+    },
+    {
+      "graph": "nonadjacent_predecessor",
+      "reverse_owned_order": false,
+      "fragment_boundary": 0,
+      "merges": [
+        [
+          0,
+          2
+        ]
+      ],
+      "retired": [
+        2
+      ],
+      "retained_branch_label_references": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "graph": "nonadjacent_predecessor",
+      "reverse_owned_order": false,
+      "fragment_boundary": 1,
+      "merges": [
+        [
+          0,
+          2
+        ]
+      ],
+      "retired": [
+        2
+      ],
+      "retained_branch_label_references": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "graph": "nonadjacent_predecessor",
+      "reverse_owned_order": true,
+      "fragment_boundary": 0,
+      "merges": [
+        [
+          0,
+          2
+        ]
+      ],
+      "retired": [
+        2
+      ],
+      "retained_branch_label_references": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "graph": "nonadjacent_predecessor",
+      "reverse_owned_order": true,
+      "fragment_boundary": 1,
+      "merges": [
+        [
+          0,
+          2
+        ]
+      ],
+      "retired": [
+        2
+      ],
+      "retained_branch_label_references": [
+        [
+          0,
+          2
+        ]
+      ]
+    }
+  ]
+}

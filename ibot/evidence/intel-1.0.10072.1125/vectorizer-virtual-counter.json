@@ -1,0 +1,373 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "phi_constructor_arguments_and_call": {
+      "start_rva": 8579396,
+      "end_rva": 8579410,
+      "sha256": "1aa1e174aabd13bc2e342638e3fb6b056f40460a0ba367f563cb661ad87772dc",
+      "instructions": 4
+    },
+    "select_prior_value_or_register": {
+      "start_rva": 8550483,
+      "end_rva": 8550521,
+      "sha256": "57ab921f85758c14a50ae470a73bab2d15033ccdfb55df60294180acc5bd954f",
+      "instructions": 11
+    },
+    "replace_a_use_of_the_prior_value": {
+      "start_rva": 8551014,
+      "end_rva": 8551017,
+      "sha256": "04a774146b2d02dae40e601adf56a4a1abd48e65d78d150cfaf7d9e790110376",
+      "instructions": 1
+    },
+    "visit_the_block_and_match_a_register": {
+      "start_rva": 8551175,
+      "end_rva": 8551232,
+      "sha256": "539506e0064ac4934b09814a71ec9ef8511a2ff91fdd330ce6863771c8c033e2",
+      "instructions": 12
+    },
+    "replace_the_matching_register_operand": {
+      "start_rva": 8551264,
+      "end_rva": 8551379,
+      "sha256": "48500653252e2005d1fffa03efd99a1c1409c4087c12a22bd67c1f50fd7d93ae",
+      "instructions": 31
+    },
+    "advance_or_finish_the_block": {
+      "start_rva": 8551415,
+      "end_rva": 8551442,
+      "sha256": "5433941e6e7725bf2e7d2fdb18de0712436c66b715ca3fa92f61fced20507df1",
+      "instructions": 8
+    }
+  },
+  "native_constructions": 8,
+  "caller_branch_polarities": 2,
+  "controls": 8,
+  "fixtures": [
+    "generated four-block callee from the original callee clone replay",
+    "unmodified normal return from nested count admission",
+    "one separate component call on each completed lifted graph"
+  ],
+  "witnesses": [
+    {
+      "caller_taken_exit": false,
+      "constructor": {
+        "counter": 400,
+        "block": "header",
+        "previous": null,
+        "replacement": "counter phi",
+        "return_rva": 8579410,
+        "header_nodes": 17,
+        "phi_in_header": false,
+        "register_scan_visits": 17,
+        "stop": "end of block",
+        "stores": [],
+        "latch_input": "preheader XOR",
+        "xor_uses": 3,
+        "phi_uses": 0
+      },
+      "nested": {
+        "blocks": 4,
+        "latch_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null
+      },
+      "control": {
+        "block": "header",
+        "previous": null,
+        "block_nodes": 18,
+        "phi_in_block": true,
+        "register_scan_visits": 1,
+        "register_scan_stop": "register definition",
+        "store_rva": 8551307,
+        "rewritten_operands": [
+          "phi entry",
+          "phi backedge"
+        ],
+        "latch_input": "preheader XOR"
+      }
+    },
+    {
+      "caller_taken_exit": false,
+      "constructor": {
+        "counter": 400,
+        "block": "header",
+        "previous": null,
+        "replacement": "counter phi",
+        "return_rva": 8579410,
+        "header_nodes": 17,
+        "phi_in_header": false,
+        "register_scan_visits": 17,
+        "stop": "end of block",
+        "stores": [],
+        "latch_input": "preheader XOR",
+        "xor_uses": 3,
+        "phi_uses": 0
+      },
+      "nested": {
+        "blocks": 4,
+        "latch_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null
+      },
+      "control": {
+        "block": "header",
+        "previous": "preheader XOR",
+        "block_nodes": 18,
+        "phi_in_block": true,
+        "register_scan_visits": 0,
+        "register_scan_stop": null,
+        "store_rva": 8551014,
+        "rewritten_operands": [
+          "phi entry"
+        ],
+        "latch_input": "preheader XOR"
+      }
+    },
+    {
+      "caller_taken_exit": false,
+      "constructor": {
+        "counter": 400,
+        "block": "header",
+        "previous": null,
+        "replacement": "counter phi",
+        "return_rva": 8579410,
+        "header_nodes": 17,
+        "phi_in_header": false,
+        "register_scan_visits": 17,
+        "stop": "end of block",
+        "stores": [],
+        "latch_input": "preheader XOR",
+        "xor_uses": 3,
+        "phi_uses": 0
+      },
+      "nested": {
+        "blocks": 4,
+        "latch_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null
+      },
+      "control": {
+        "block": "latch",
+        "previous": null,
+        "block_nodes": 3,
+        "phi_in_block": false,
+        "register_scan_visits": 1,
+        "register_scan_stop": "register definition",
+        "store_rva": 8551307,
+        "rewritten_operands": [
+          "latch ADD"
+        ],
+        "latch_input": "counter phi"
+      }
+    },
+    {
+      "caller_taken_exit": false,
+      "constructor": {
+        "counter": 400,
+        "block": "header",
+        "previous": null,
+        "replacement": "counter phi",
+        "return_rva": 8579410,
+        "header_nodes": 17,
+        "phi_in_header": false,
+        "register_scan_visits": 17,
+        "stop": "end of block",
+        "stores": [],
+        "latch_input": "preheader XOR",
+        "xor_uses": 3,
+        "phi_uses": 0
+      },
+      "nested": {
+        "blocks": 4,
+        "latch_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null
+      },
+      "control": {
+        "block": "latch",
+        "previous": "preheader XOR",
+        "block_nodes": 3,
+        "phi_in_block": false,
+        "register_scan_visits": 0,
+        "register_scan_stop": null,
+        "store_rva": 8551014,
+        "rewritten_operands": [
+          "latch ADD"
+        ],
+        "latch_input": "counter phi"
+      }
+    },
+    {
+      "caller_taken_exit": true,
+      "constructor": {
+        "counter": 400,
+        "block": "header",
+        "previous": null,
+        "replacement": "counter phi",
+        "return_rva": 8579410,
+        "header_nodes": 17,
+        "phi_in_header": false,
+        "register_scan_visits": 17,
+        "stop": "end of block",
+        "stores": [],
+        "latch_input": "preheader XOR",
+        "xor_uses": 3,
+        "phi_uses": 0
+      },
+      "nested": {
+        "blocks": 4,
+        "latch_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null
+      },
+      "control": {
+        "block": "header",
+        "previous": null,
+        "block_nodes": 18,
+        "phi_in_block": true,
+        "register_scan_visits": 1,
+        "register_scan_stop": "register definition",
+        "store_rva": 8551307,
+        "rewritten_operands": [
+          "phi entry",
+          "phi backedge"
+        ],
+        "latch_input": "preheader XOR"
+      }
+    },
+    {
+      "caller_taken_exit": true,
+      "constructor": {
+        "counter": 400,
+        "block": "header",
+        "previous": null,
+        "replacement": "counter phi",
+        "return_rva": 8579410,
+        "header_nodes": 17,
+        "phi_in_header": false,
+        "register_scan_visits": 17,
+        "stop": "end of block",
+        "stores": [],
+        "latch_input": "preheader XOR",
+        "xor_uses": 3,
+        "phi_uses": 0
+      },
+      "nested": {
+        "blocks": 4,
+        "latch_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null
+      },
+      "control": {
+        "block": "header",
+        "previous": "preheader XOR",
+        "block_nodes": 18,
+        "phi_in_block": true,
+        "register_scan_visits": 0,
+        "register_scan_stop": null,
+        "store_rva": 8551014,
+        "rewritten_operands": [
+          "phi entry"
+        ],
+        "latch_input": "preheader XOR"
+      }
+    },
+    {
+      "caller_taken_exit": true,
+      "constructor": {
+        "counter": 400,
+        "block": "header",
+        "previous": null,
+        "replacement": "counter phi",
+        "return_rva": 8579410,
+        "header_nodes": 17,
+        "phi_in_header": false,
+        "register_scan_visits": 17,
+        "stop": "end of block",
+        "stores": [],
+        "latch_input": "preheader XOR",
+        "xor_uses": 3,
+        "phi_uses": 0
+      },
+      "nested": {
+        "blocks": 4,
+        "latch_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null
+      },
+      "control": {
+        "block": "latch",
+        "previous": null,
+        "block_nodes": 3,
+        "phi_in_block": false,
+        "register_scan_visits": 1,
+        "register_scan_stop": "register definition",
+        "store_rva": 8551307,
+        "rewritten_operands": [
+          "latch ADD"
+        ],
+        "latch_input": "counter phi"
+      }
+    },
+    {
+      "caller_taken_exit": true,
+      "constructor": {
+        "counter": 400,
+        "block": "header",
+        "previous": null,
+        "replacement": "counter phi",
+        "return_rva": 8579410,
+        "header_nodes": 17,
+        "phi_in_header": false,
+        "register_scan_visits": 17,
+        "stop": "end of block",
+        "stores": [],
+        "latch_input": "preheader XOR",
+        "xor_uses": 3,
+        "phi_uses": 0
+      },
+      "nested": {
+        "blocks": 4,
+        "latch_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null
+      },
+      "control": {
+        "block": "latch",
+        "previous": "preheader XOR",
+        "block_nodes": 3,
+        "phi_in_block": false,
+        "register_scan_visits": 0,
+        "register_scan_stop": null,
+        "store_rva": 8551014,
+        "rewritten_operands": [
+          "latch ADD"
+        ],
+        "latch_input": "counter phi"
+      }
+    }
+  ]
+}

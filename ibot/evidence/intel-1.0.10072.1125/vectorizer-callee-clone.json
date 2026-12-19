@@ -1,0 +1,350 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "look_up_and_create_a_vector_callee": {
+      "start_rva": 3424400,
+      "end_rva": 3424740,
+      "sha256": "e3a8beb7f2a6cdccc14a5d63608b6390f8dcbd27302dcacc9177cf6797577e95",
+      "instructions": 89
+    },
+    "name_and_register_the_working_clone": {
+      "start_rva": 3420304,
+      "end_rva": 3420580,
+      "sha256": "f75e7694ba5be59729cb4d53c2b2bb894bfb120eeefbe29588275929dc0eb7c9",
+      "instructions": 50
+    },
+    "copy_one_source_block": {
+      "start_rva": 3420697,
+      "end_rva": 3420887,
+      "sha256": "fe3e8d6d5a1b0b1ef5d9b7a58ca3dc5e79a430642b3b7e7da7edce34604c74fd",
+      "instructions": 45
+    },
+    "insert_entry_and_initialize_the_loop_counter": {
+      "start_rva": 3422262,
+      "end_rva": 3422573,
+      "sha256": "fe2ba163cde4edee0d01e8c3b28ed7fa2143ad30a8bea2714adb0f615f2da66c",
+      "instructions": 71
+    },
+    "emit_increment_and_latch_compare": {
+      "start_rva": 3423014,
+      "end_rva": 3423322,
+      "sha256": "b9573f71123a05738af3097ef461f8396277261af78be11002fd090bf25fb037",
+      "instructions": 74
+    },
+    "discover_lift_and_lower_the_synthetic_loop": {
+      "start_rva": 3425594,
+      "end_rva": 3425873,
+      "sha256": "4061333efc61a0fd8e7ad70f725a99a597e4aa826048e6048fbb8a2ee262bb0c",
+      "instructions": 71
+    }
+  },
+  "methods": {
+    "28987288": 3823504,
+    "28988800": 3850384
+  },
+  "support": {
+    "0x141000": "211d038e1a9b10399cb2da220d69912dbc4ac563f28fa1d3680f15bad1ae7c73",
+    "0x216000": "232dc30933e9621b54f32ad3b5f2e541b7909bae5e89efe4abbd3baaae9a55c6",
+    "0x291000": "70288864e746e37732b4bb511dd6d30a9a43fca8f7e6add600003fe359e5487b",
+    "0x298000": "931171e467b7b51e483552dc0bbfe781bdc2777a1709c005836ccbc5ed949bb4",
+    "0x299000": "99e4c16144454b5633cfcee749b3c7dff4a090490ed55906e7b5cfc5aaf8c8f5",
+    "0x2a9000": "5401a7459b069295447c557137b40035b0fc882c3f6d1e1da65e98b507af44a6",
+    "0x2aa000": "84b6c525cf963103c34188a81476cdbacff1fbbe7ef8d9b5963e7f836f80d4d2",
+    "0x2ae000": "9da7e2cb686c8afdd166fd8176f267a86b16ac5afbbf4c618445eab819665d0c",
+    "0x2b8000": "2bfc44456a3e20b57f1eb24dc678584e434590c29e700c2cc92f8c5b00e0111b",
+    "0x2c2000": "7bfc43abbb6b8170538e070ff9028c929e50365d9d4eac7c58521686dcc27da4",
+    "0x2c5000": "18e641d4c541b876d795e11d7e75c043d3c3a412727517e014f842cad8ea1a4a",
+    "0x2ef000": "25530d6721fd34fcc7b0215cf8484afd54d6a009b4d13c016799fe8334a68dd6",
+    "0x2fa000": "fe6f6ba4eb49b40c8cff3ba3a1e069455d796dd7e9fc52715b5f8848bbd999b2",
+    "0x2fe000": "e80b29d14291e19b6686a3a307d9b58f292092eeca8ac8f55cc6213e20cbcc9a",
+    "0x2ff000": "389ffc466606634cd95af95efd7cc62c2e9423eff969ca992b16560574093f85",
+    "0x303000": "8aea9e5c072bdc0ad645ceaf4f97a20f1a8b27c9570e40f2896b9f2546ad7278",
+    "0x304000": "9fc68d6ce535cd4f466224cdde7cf6182fa7c5025335146219433c1af0f653fe",
+    "0x30d000": "8f330107e6f36d3ad91a3dcbe27524863113bce0a55869a54f22d46dd56726d8",
+    "0x311000": "5dc86fcafc6eeb3bf62a26190cc585e5515ffc5771272ff8f447cc2241c451b5",
+    "0x337000": "64c249c7d1f61c3720c74fb7210b6d1505f220dc5ea6427ff3f857c44e251a59",
+    "0x346000": "b381fd8b0f8ae9d0c966b9b873f8ea6350b649f73a9885a03afcbdf84282fcaa",
+    "0x39a000": "90426d8cf600daf552cac8b48387ba4ef285e69261687038ba23f702c12e84b1",
+    "0x3a2000": "68e892b5b4a5ffc94dc2e6d70b34f38b6913cded3d41e95edc32caaa6bafeb85",
+    "0x3ac000": "f8a1140836102c314f8db2bf8684982daf52f93036065d38509b4130219dd90a",
+    "0x453000": "93f1c8f89b685498703bb791da76a7bfa85cdb1451369d749428a92129f1aff5",
+    "0x481000": "058f816ca9b9b052737c9ae91029fbed11817c48ada8025d2833b4d38eabf508",
+    "0x4ae000": "fe0fe79e4a2f712bbb0b1c9e7b74d0bfd638d55e03fabb43d217df7ac9475d2a",
+    "0x4c2000": "4a9ba6920645446cfcbb44d80baee963037e7ce59898170b152f2ce94ec4e6d1",
+    "0x4ee000": "b807a5238f9f7c141baeb5bf0340cfff4547e0d4bcca6ca22c2e27d259970542",
+    "0x501000": "b5bacac7532d09b260751387605c04c958cb80a869184c2c442998e8d9cefc63",
+    "0x502000": "b9f98a13f49600ee72d28fd124b3d1e9823c919375414d55d425140b918c35dc",
+    "0x505000": "4fcd7b42a1009721c26bff5aed95ef61e262536fd8203232cfd8f35cdcfd6912",
+    "0x51a000": "5ebe8285506a7ff097161e4a44522f09df89debc98742e26369fadeea466299e",
+    "0x53e000": "dc28db69b5c29d91899347a44193c97d861899782f4d1b118a87d181ec392aae",
+    "0x55d000": "b8a841c1572c44c98cd020ae85f64a768f98ab04bbb1cd481941af9f7ebce819",
+    "0x5c4000": "a927d9911798e06999b0f56c1024f4b642e1e23a118eebabab1e502cad0b8dfd",
+    "0x613000": "902223dd691a3b1da58edbd8eb2f12ada794619436bb33acb3a0ec2f2c11daa7",
+    "0x7d1000": "189d477f29a07e3df2f45fe2321c5bb31886f98e6b4b634775718e98606a814f",
+    "0x826000": "99163f8821d209c23916e17c350cf8e9be7d6d50d7a0be132681859f0282d38b",
+    "0x828000": "6f451441cb876c6f978a4e2ce2718af8afee3e830779ef38b27ed20f1454d056",
+    "0x82a000": "39b4c597dc24190d8f6a7809612264fd4599983597ef7e7966f8f236be9c7dd3",
+    "0x82e000": "18ae2e48b2d261929f4fa7ea12b1eea0add5626846ab00b3c4dfec1ac4686a09",
+    "0x82f000": "0b9b59c7da47baf3529a4fa799f2cc9d5144e64c1601bd2db6fc918cf6c52368",
+    "0x831000": "4221c0089964bc7652c0abdcb5c8f0b1a15c36ca3a36aba2f2058ba499d865f4",
+    "0x832000": "71af60dc76baae8919a6c2cff05e7f19aa038c7b013ed8aaae12d4eefddd89d2",
+    "0x833000": "ced5adbf5477569636576ccb105dfdc17267cba44d927d0279c43a2b98a69a25",
+    "0x837000": "06f43f048e92ded5f982e76b0df413d386bff6452ce595bae363147867863a24",
+    "0x838000": "c8409506234fd196d3eaf350c1dabb9b50df436726da76102330dc62bf1cfa69",
+    "0x839000": "c591e50f952c0bc4f1774e71cca9653f56eb28077a3636dea4ab6e833e038b37",
+    "0x83b000": "b991d5e7825d421c643505326fd7bb5e410329e0b61ad0b0aee40b9db10db648",
+    "0xad7000": "58f74aac1870e124d1bf8a288354e82bbaaa0afcf02b1dd85892b66f467d2887",
+    "0xb1d000": "8f5f8c993f48bfe3675f9041cd82e5ef4225cad546a64fc6c769042dd2ba13a6",
+    "0xb5a000": "86c20a608f2051446e2ee55699bcc298b68b241503e9043d93fa1965ce4115b0",
+    "0xb5b000": "e1e01f0e40250405afb5691f506cae2b7fa36adecc32a6e8a5d85ec3e5258770",
+    "0x1753000": "83356e29b75789643bcb825f85c014a1d3cac25a756159b4bcf4d72422077d32",
+    "0x1efd000": "d63f2e2f16db8f22f80b242b26251698942ffff40d1cac9af0918d39b3b60f53",
+    "0x1f5f000": "bda9e68d50edd9656a5333f31aefb04e1b285633bf74d18df54c17202b866900",
+    "0x1f9a000": "73939c51017813ee5b22b8fc32e4b4d66121cbf2ebf8be96416846c38a0efaa4"
+  },
+  "zero_page": 35659776,
+  "fixtures": [
+    "original pass construction and admitted decoded signature from the vectorizer driver replay",
+    "section lookup, assembler name storage, and mutable symbol map for native function registration",
+    "one source helper with a straight-line body and a return, referenced three times by the selected loop",
+    "both caller branch polarities and two source helper addresses and profile counts"
+  ],
+  "cases": 8,
+  "cloned_functions": 8,
+  "nested_lowering_calls": 8,
+  "copied_instructions": 128,
+  "witnesses": [
+    {
+      "taken_exit": false,
+      "source_address": 1536,
+      "generated_address": 1537,
+      "generated_name": "VectorFUNCat0x601",
+      "source_profile": null,
+      "copied_profile": 0,
+      "cloned_instructions": 16,
+      "successors": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        []
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ],
+      "counter_register": 400,
+      "bound_register": 404,
+      "still_source_calls": 3
+    },
+    {
+      "taken_exit": false,
+      "source_address": 1536,
+      "generated_address": 1537,
+      "generated_name": "VectorFUNCat0x601",
+      "source_profile": 9600,
+      "copied_profile": 9600,
+      "cloned_instructions": 16,
+      "successors": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        []
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ],
+      "counter_register": 400,
+      "bound_register": 404,
+      "still_source_calls": 3
+    },
+    {
+      "taken_exit": false,
+      "source_address": 1708,
+      "generated_address": 1709,
+      "generated_name": "VectorFUNCat0x6ad",
+      "source_profile": null,
+      "copied_profile": 0,
+      "cloned_instructions": 16,
+      "successors": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        []
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ],
+      "counter_register": 400,
+      "bound_register": 404,
+      "still_source_calls": 3
+    },
+    {
+      "taken_exit": false,
+      "source_address": 1708,
+      "generated_address": 1709,
+      "generated_name": "VectorFUNCat0x6ad",
+      "source_profile": 9600,
+      "copied_profile": 9600,
+      "cloned_instructions": 16,
+      "successors": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        []
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ],
+      "counter_register": 400,
+      "bound_register": 404,
+      "still_source_calls": 3
+    },
+    {
+      "taken_exit": true,
+      "source_address": 1536,
+      "generated_address": 1537,
+      "generated_name": "VectorFUNCat0x601",
+      "source_profile": null,
+      "copied_profile": 0,
+      "cloned_instructions": 16,
+      "successors": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        []
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ],
+      "counter_register": 400,
+      "bound_register": 404,
+      "still_source_calls": 3
+    },
+    {
+      "taken_exit": true,
+      "source_address": 1536,
+      "generated_address": 1537,
+      "generated_name": "VectorFUNCat0x601",
+      "source_profile": 9600,
+      "copied_profile": 9600,
+      "cloned_instructions": 16,
+      "successors": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        []
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ],
+      "counter_register": 400,
+      "bound_register": 404,
+      "still_source_calls": 3
+    },
+    {
+      "taken_exit": true,
+      "source_address": 1708,
+      "generated_address": 1709,
+      "generated_name": "VectorFUNCat0x6ad",
+      "source_profile": null,
+      "copied_profile": 0,
+      "cloned_instructions": 16,
+      "successors": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        []
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ],
+      "counter_register": 400,
+      "bound_register": 404,
+      "still_source_calls": 3
+    },
+    {
+      "taken_exit": true,
+      "source_address": 1708,
+      "generated_address": 1709,
+      "generated_name": "VectorFUNCat0x6ad",
+      "source_profile": 9600,
+      "copied_profile": 9600,
+      "cloned_instructions": 16,
+      "successors": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        []
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ],
+      "counter_register": 400,
+      "bound_register": 404,
+      "still_source_calls": 3
+    }
+  ]
+}

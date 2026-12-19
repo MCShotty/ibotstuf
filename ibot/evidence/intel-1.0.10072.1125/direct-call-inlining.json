@@ -1,0 +1,385 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "initial_candidate_checks": {
+      "start_rva": 3572112,
+      "end_rva": 3572265,
+      "sha256": "03b7b32964af0b69365483190f13ee1ea1f6f3ab64d68b2955b51d4b766ca923",
+      "instructions": 28
+    },
+    "resolve_entry_and_read_block_count": {
+      "start_rva": 3568284,
+      "end_rva": 3568651,
+      "sha256": "f1ef55def63f5c9a7a71953acd914b2170c453638f35f29866134cc83abc1b08",
+      "instructions": 93
+    }
+  },
+  "components": [
+    "direct-call-profiles.json",
+    "inline-pass-multiblock.json"
+  ],
+  "fixtures": [
+    "jointly profiled, normalized native CFGs handed unchanged to original inliner pass",
+    "independently registered extra secondary entries, supplied allocator and compiler context",
+    "both schedule directions, original x64 candidate sizing and real scalar Count dictionary"
+  ],
+  "comparison": {
+    "totals": {
+      "passes": 192,
+      "native_function_visits": 384,
+      "clones": 24,
+      "missing_count_clones": 4,
+      "zero_count_clones": 4,
+      "secondary_targets": 96,
+      "primary_with_secondary": 64,
+      "zero_block_controls": 48
+    },
+    "result_sha256": "54eab68dc4801ac412eb4024b8ae2f87f18f93497676af589cc282c7fa65343f",
+    "witnesses": [
+      {
+        "target": 0,
+        "registered": [],
+        "profile": "missing",
+        "caller_entries": 73,
+        "other_entries": 23,
+        "top_down": false,
+        "block_count": 73,
+        "call_count": null,
+        "callee_count_before": 23,
+        "callee_candidate": [
+          10,
+          false
+        ],
+        "resolved_ordinal": 0,
+        "remaining_callee_count": 0,
+        "statistics": [
+          73,
+          0,
+          1,
+          1,
+          5
+        ],
+        "caller_after": [
+          [
+            "MOV64rr",
+            "JCC_1"
+          ],
+          [
+            "RET64"
+          ],
+          [
+            "MOV64rr"
+          ],
+          [
+            "MOV64rr"
+          ]
+        ],
+        "visit_order": [
+          5369233504,
+          5369233440
+        ]
+      },
+      {
+        "target": 0,
+        "registered": [],
+        "profile": "zero",
+        "caller_entries": 73,
+        "other_entries": 23,
+        "top_down": false,
+        "block_count": 73,
+        "call_count": 0,
+        "callee_count_before": 23,
+        "callee_candidate": [
+          10,
+          false
+        ],
+        "resolved_ordinal": 0,
+        "remaining_callee_count": 0,
+        "statistics": [
+          73,
+          0,
+          1,
+          1,
+          5
+        ],
+        "caller_after": [
+          [
+            "MOV64rr",
+            "JCC_1"
+          ],
+          [
+            "RET64"
+          ],
+          [
+            "MOV64rr"
+          ],
+          [
+            "MOV64rr"
+          ]
+        ],
+        "visit_order": [
+          5369233504,
+          5369233440
+        ]
+      },
+      {
+        "target": 0,
+        "registered": [],
+        "profile": "sampled",
+        "caller_entries": 73,
+        "other_entries": 23,
+        "top_down": false,
+        "block_count": 73,
+        "call_count": 17,
+        "callee_count_before": 40,
+        "callee_candidate": [
+          10,
+          false
+        ],
+        "resolved_ordinal": 0,
+        "remaining_callee_count": 0,
+        "statistics": [
+          73,
+          17,
+          1,
+          1,
+          5
+        ],
+        "caller_after": [
+          [
+            "MOV64rr",
+            "JCC_1"
+          ],
+          [
+            "RET64"
+          ],
+          [
+            "MOV64rr"
+          ],
+          [
+            "MOV64rr"
+          ]
+        ],
+        "visit_order": [
+          5369233504,
+          5369233440
+        ]
+      },
+      {
+        "target": 0,
+        "registered": [],
+        "profile": "above_entry",
+        "caller_entries": 73,
+        "other_entries": 23,
+        "top_down": false,
+        "block_count": 97,
+        "call_count": 97,
+        "callee_count_before": 120,
+        "callee_candidate": [
+          10,
+          false
+        ],
+        "resolved_ordinal": 0,
+        "remaining_callee_count": 23,
+        "statistics": [
+          97,
+          97,
+          1,
+          1,
+          5
+        ],
+        "caller_after": [
+          [
+            "MOV64rr",
+            "JCC_1"
+          ],
+          [
+            "RET64"
+          ],
+          [
+            "MOV64rr"
+          ],
+          [
+            "MOV64rr"
+          ]
+        ],
+        "visit_order": [
+          5369233504,
+          5369233440
+        ]
+      },
+      {
+        "target": 0,
+        "registered": [
+          2
+        ],
+        "profile": "sampled",
+        "caller_entries": 73,
+        "other_entries": 23,
+        "top_down": false,
+        "block_count": 73,
+        "call_count": 17,
+        "callee_count_before": 40,
+        "callee_candidate": null,
+        "resolved_ordinal": 0,
+        "remaining_callee_count": 40,
+        "statistics": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "caller_after": [
+          [
+            "MOV64rr",
+            "CALL64pcrel32",
+            "RET64"
+          ]
+        ],
+        "visit_order": [
+          5369233504,
+          5369233440
+        ]
+      },
+      {
+        "target": 0,
+        "registered": [
+          2,
+          6
+        ],
+        "profile": "sampled",
+        "caller_entries": 73,
+        "other_entries": 23,
+        "top_down": false,
+        "block_count": 73,
+        "call_count": 17,
+        "callee_count_before": 40,
+        "callee_candidate": null,
+        "resolved_ordinal": 0,
+        "remaining_callee_count": 40,
+        "statistics": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "caller_after": [
+          [
+            "MOV64rr",
+            "CALL64pcrel32",
+            "RET64"
+          ]
+        ],
+        "visit_order": [
+          5369233504,
+          5369233440
+        ]
+      },
+      {
+        "target": 2,
+        "registered": [
+          2
+        ],
+        "profile": "sampled",
+        "caller_entries": 73,
+        "other_entries": 23,
+        "top_down": false,
+        "block_count": 73,
+        "call_count": 17,
+        "callee_count_before": 23,
+        "callee_candidate": null,
+        "resolved_ordinal": 1,
+        "remaining_callee_count": 23,
+        "statistics": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "caller_after": [
+          [
+            "MOV64rr",
+            "CALL64pcrel32",
+            "RET64"
+          ]
+        ],
+        "visit_order": [
+          5369233504,
+          5369233440
+        ]
+      },
+      {
+        "target": 6,
+        "registered": [
+          6
+        ],
+        "profile": "sampled",
+        "caller_entries": 73,
+        "other_entries": 23,
+        "top_down": false,
+        "block_count": 73,
+        "call_count": 17,
+        "callee_count_before": 23,
+        "callee_candidate": null,
+        "resolved_ordinal": 1,
+        "remaining_callee_count": 23,
+        "statistics": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "caller_after": [
+          [
+            "MOV64rr",
+            "CALL64pcrel32",
+            "RET64"
+          ]
+        ],
+        "visit_order": [
+          5369233504,
+          5369233440
+        ]
+      },
+      {
+        "target": 6,
+        "registered": [
+          2,
+          6
+        ],
+        "profile": "sampled",
+        "caller_entries": 73,
+        "other_entries": 23,
+        "top_down": false,
+        "block_count": 73,
+        "call_count": 17,
+        "callee_count_before": 23,
+        "callee_candidate": null,
+        "resolved_ordinal": 2,
+        "remaining_callee_count": 23,
+        "statistics": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "caller_after": [
+          [
+            "MOV64rr",
+            "CALL64pcrel32",
+            "RET64"
+          ]
+        ],
+        "visit_order": [
+          5369233504,
+          5369233440
+        ]
+      }
+    ]
+  }
+}

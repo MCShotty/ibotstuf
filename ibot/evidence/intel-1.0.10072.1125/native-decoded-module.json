@@ -1,0 +1,292 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "x86-native-decode.json",
+    "profiled-inliner-execution.json",
+    "optimized-module-execution.json"
+  ],
+  "fixtures": [
+    "synthetic PE bytes and function extents",
+    "native decoded instructions adapted to the fixture's LLVM graph",
+    "constructed profiles at decoded transfer sites",
+    "native layout, writer and isolated x86 execution"
+  ],
+  "comparison": {
+    "totals": {
+      "decoded_blocks": 512,
+      "decoded_instructions": 1216,
+      "execution_pairs": 768,
+      "images": 64,
+      "native_inlining_operations": 64,
+      "fixups": 192,
+      "extents": 192
+    },
+    "result_sha256": "8b613b82f693bd64a211ebb4382d4bfbefa05ceb32d0f45e7c930475a9ee5c9f",
+    "witnesses": [
+      {
+        "edges": [
+          [
+            4096,
+            [
+              4110
+            ]
+          ],
+          [
+            4110,
+            []
+          ],
+          [
+            4160,
+            [
+              4172
+            ]
+          ],
+          [
+            4172,
+            []
+          ],
+          [
+            4192,
+            []
+          ],
+          [
+            4224,
+            [
+              4228,
+              4227
+            ]
+          ],
+          [
+            4227,
+            []
+          ],
+          [
+            4228,
+            []
+          ]
+        ],
+        "inliner_order": [
+          1,
+          0
+        ],
+        "inlined_misses": [
+          18446744073709551615,
+          1
+        ],
+        "function_extents": [
+          [
+            0,
+            18
+          ],
+          [
+            18,
+            31
+          ],
+          [
+            31,
+            32
+          ]
+        ],
+        "file_sha256": "ab48ac9b5018fca66bcdba28cd944160384b06e6eb4f974817d26ec9ceecca67"
+      },
+      {
+        "edges": [
+          [
+            4096,
+            [
+              4110
+            ]
+          ],
+          [
+            4110,
+            []
+          ],
+          [
+            4160,
+            [
+              4172
+            ]
+          ],
+          [
+            4172,
+            []
+          ],
+          [
+            4192,
+            []
+          ],
+          [
+            4224,
+            [
+              4228,
+              4227
+            ]
+          ],
+          [
+            4227,
+            []
+          ],
+          [
+            4228,
+            []
+          ]
+        ],
+        "inliner_order": [
+          1,
+          0
+        ],
+        "inlined_misses": [
+          18446744073709551615,
+          1
+        ],
+        "function_extents": [
+          [
+            0,
+            18
+          ],
+          [
+            18,
+            31
+          ],
+          [
+            31,
+            32
+          ]
+        ],
+        "file_sha256": "54edeb0d898c826100f9e02a105c3d83a5d446a3642dabe3627a9081bf40414d"
+      },
+      {
+        "edges": [
+          [
+            4096,
+            [
+              4110
+            ]
+          ],
+          [
+            4110,
+            []
+          ],
+          [
+            4160,
+            [
+              4172
+            ]
+          ],
+          [
+            4172,
+            []
+          ],
+          [
+            4192,
+            []
+          ],
+          [
+            4224,
+            [
+              4228,
+              4227
+            ]
+          ],
+          [
+            4227,
+            []
+          ],
+          [
+            4228,
+            []
+          ]
+        ],
+        "inliner_order": [
+          1,
+          0
+        ],
+        "inlined_misses": [
+          18446744073709551615,
+          1
+        ],
+        "function_extents": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            31
+          ],
+          [
+            31,
+            32
+          ]
+        ],
+        "file_sha256": "235a3a7061e8428a1687b68fa491d2568707cd33fe99489607ed54aa6924b8dc"
+      },
+      {
+        "edges": [
+          [
+            4096,
+            [
+              4110
+            ]
+          ],
+          [
+            4110,
+            []
+          ],
+          [
+            4160,
+            [
+              4172
+            ]
+          ],
+          [
+            4172,
+            []
+          ],
+          [
+            4192,
+            []
+          ],
+          [
+            4224,
+            [
+              4228,
+              4227
+            ]
+          ],
+          [
+            4227,
+            []
+          ],
+          [
+            4228,
+            []
+          ]
+        ],
+        "inliner_order": [
+          1,
+          0
+        ],
+        "inlined_misses": [
+          18446744073709551615,
+          1
+        ],
+        "function_extents": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            31
+          ],
+          [
+            31,
+            32
+          ]
+        ],
+        "file_sha256": "1ee11e3930cc97e61fc9de64752662aab2b91b50d48be3c5a26d2140c7591940"
+      }
+    ]
+  }
+}

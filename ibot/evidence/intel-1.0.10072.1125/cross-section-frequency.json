@@ -1,0 +1,434 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "frequency_threshold": 20,
+  "outer_calls": [
+    37142532,
+    37142580,
+    37142628,
+    37142676,
+    37142724
+  ],
+  "first_callee": 30176,
+  "inner_call": 30186,
+  "second_callee": 5040,
+  "callee_sizes": {
+    "30176": 22,
+    "5040": 102
+  },
+  "cases": [
+    {
+      "mode": "omit_outer_callers_section",
+      "observed_calls_at_each_level": 10,
+      "btf0_sha256": "74def637f7319863b1e9c18de497dd0c08f376808530c913413d10fa63bae811",
+      "source_counts": [
+        [
+          30186,
+          5040,
+          10,
+          0
+        ],
+        [
+          37142532,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142580,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142628,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142676,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142724,
+          30176,
+          2,
+          0
+        ]
+      ],
+      "cross_section_callee": {
+        "entry_count": 10,
+        "passed": false
+      },
+      "same_section_callee": {
+        "entry_count": 10,
+        "passed": false
+      }
+    },
+    {
+      "mode": "omit_outer_callers_section",
+      "observed_calls_at_each_level": 11,
+      "btf0_sha256": "7cb8dfd6319f81541f72e75348e81350f08445c2bff361c4ffcd030099b7d4ca",
+      "source_counts": [
+        [
+          30186,
+          5040,
+          11,
+          0
+        ],
+        [
+          37142532,
+          30176,
+          3,
+          0
+        ],
+        [
+          37142580,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142628,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142676,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142724,
+          30176,
+          2,
+          0
+        ]
+      ],
+      "cross_section_callee": {
+        "entry_count": 11,
+        "passed": false
+      },
+      "same_section_callee": {
+        "entry_count": 11,
+        "passed": false
+      }
+    },
+    {
+      "mode": "omit_outer_callers_section",
+      "observed_calls_at_each_level": 20,
+      "btf0_sha256": "fec1e05e37fe5acd71b4f243ce9e44652d6980f996037752b0ca49320932b429",
+      "source_counts": [
+        [
+          30186,
+          5040,
+          20,
+          0
+        ],
+        [
+          37142532,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142580,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142628,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142676,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142724,
+          30176,
+          4,
+          0
+        ]
+      ],
+      "cross_section_callee": {
+        "entry_count": 20,
+        "passed": false
+      },
+      "same_section_callee": {
+        "entry_count": 20,
+        "passed": false
+      }
+    },
+    {
+      "mode": "omit_outer_callers_section",
+      "observed_calls_at_each_level": 21,
+      "btf0_sha256": "2987aba1a8f42c7929d2ead2d74f67b1b6e822e16bf81ab8d0e5d4c4218b15b3",
+      "source_counts": [
+        [
+          30186,
+          5040,
+          21,
+          0
+        ],
+        [
+          37142532,
+          30176,
+          5,
+          0
+        ],
+        [
+          37142580,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142628,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142676,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142724,
+          30176,
+          4,
+          0
+        ]
+      ],
+      "cross_section_callee": {
+        "entry_count": 21,
+        "passed": true
+      },
+      "same_section_callee": {
+        "entry_count": 21,
+        "passed": true
+      }
+    },
+    {
+      "mode": "original_sections",
+      "observed_calls_at_each_level": 10,
+      "btf0_sha256": "74def637f7319863b1e9c18de497dd0c08f376808530c913413d10fa63bae811",
+      "source_counts": [
+        [
+          30186,
+          5040,
+          10,
+          0
+        ],
+        [
+          37142532,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142580,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142628,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142676,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142724,
+          30176,
+          2,
+          0
+        ]
+      ],
+      "cross_section_callee": {
+        "entry_count": 20,
+        "passed": false
+      },
+      "same_section_callee": {
+        "entry_count": 10,
+        "passed": false
+      }
+    },
+    {
+      "mode": "original_sections",
+      "observed_calls_at_each_level": 11,
+      "btf0_sha256": "7cb8dfd6319f81541f72e75348e81350f08445c2bff361c4ffcd030099b7d4ca",
+      "source_counts": [
+        [
+          30186,
+          5040,
+          11,
+          0
+        ],
+        [
+          37142532,
+          30176,
+          3,
+          0
+        ],
+        [
+          37142580,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142628,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142676,
+          30176,
+          2,
+          0
+        ],
+        [
+          37142724,
+          30176,
+          2,
+          0
+        ]
+      ],
+      "cross_section_callee": {
+        "entry_count": 22,
+        "passed": true
+      },
+      "same_section_callee": {
+        "entry_count": 11,
+        "passed": false
+      }
+    },
+    {
+      "mode": "original_sections",
+      "observed_calls_at_each_level": 20,
+      "btf0_sha256": "fec1e05e37fe5acd71b4f243ce9e44652d6980f996037752b0ca49320932b429",
+      "source_counts": [
+        [
+          30186,
+          5040,
+          20,
+          0
+        ],
+        [
+          37142532,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142580,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142628,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142676,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142724,
+          30176,
+          4,
+          0
+        ]
+      ],
+      "cross_section_callee": {
+        "entry_count": 40,
+        "passed": true
+      },
+      "same_section_callee": {
+        "entry_count": 20,
+        "passed": false
+      }
+    },
+    {
+      "mode": "original_sections",
+      "observed_calls_at_each_level": 21,
+      "btf0_sha256": "2987aba1a8f42c7929d2ead2d74f67b1b6e822e16bf81ab8d0e5d4c4218b15b3",
+      "source_counts": [
+        [
+          30186,
+          5040,
+          21,
+          0
+        ],
+        [
+          37142532,
+          30176,
+          5,
+          0
+        ],
+        [
+          37142580,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142628,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142676,
+          30176,
+          4,
+          0
+        ],
+        [
+          37142724,
+          30176,
+          4,
+          0
+        ]
+      ],
+      "cross_section_callee": {
+        "entry_count": 42,
+        "passed": true
+      },
+      "same_section_callee": {
+        "entry_count": 21,
+        "passed": true
+      }
+    }
+  ],
+  "scope": [
+    "Each controlled repetition executes two original call instructions and the intervening entry instructions to the second callee",
+    "The original PE flags and a header-only section-selection control receive identical profile rows with zero miss words",
+    "Native section aggregation, incoming address lookup and the complete frequency filter run on the same allocated profile",
+    "The fixture supplies both candidate functions and their entry blocks. Function discovery and later passes are outside this comparison"
+  ]
+}

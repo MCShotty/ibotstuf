@@ -1,0 +1,61 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "linearization_stage": {
+      "start_rva": 8790944,
+      "end_rva": 8791269,
+      "sha256": "0df0402d3ef0d15a53c2e04621c50ef91f3e402a5461f988d9ed3dc50cf15e24",
+      "instructions": 82
+    },
+    "topologically_order_region": {
+      "start_rva": 8791280,
+      "end_rva": 8792358,
+      "sha256": "af771408222826dbb745234de81610356d9485edd65796563f30fac78b8be7ef",
+      "instructions": 292
+    },
+    "find_visited_predecessor": {
+      "start_rva": 2693808,
+      "end_rva": 2693933,
+      "sha256": "150052f5a63cbde105dcfc29bccbdd6cb3e8c9c70df10e85f8cd961074d78624",
+      "instructions": 38
+    },
+    "insert_visited_node": {
+      "start_rva": 4526912,
+      "end_rva": 4527068,
+      "sha256": "f8f9e159011950dd31164cc62dac9fd67eee2b798ffc510567eb5efb6a5f0dc7",
+      "instructions": 51
+    },
+    "probe_visited_node_bucket": {
+      "start_rva": 4527072,
+      "end_rva": 4527197,
+      "sha256": "3e663191734f155b2f6748068f5d1ebcf419404d1442a46118627da13a4c6663",
+      "instructions": 38
+    },
+    "expand_visited_node_set": {
+      "start_rva": 4527392,
+      "end_rva": 4527694,
+      "sha256": "1f3dd2486b6f07fe2353e2403145ae825d259c612e754c356adc70c61857d52f",
+      "instructions": 91
+    },
+    "predicate_synthesis_boundary": {
+      "start_rva": 8794240,
+      "end_rva": 8794245,
+      "sha256": "098c8ddc676bc41f03074b3bea5caff2965136092c3121f156e5327b69aff44d",
+      "instructions": 1
+    }
+  },
+  "synthetic_inputs": [
+    "decoded branch graph, postdominators and runtime allocation",
+    "boundary nodes, region membership and predicate-stage return"
+  ],
+  "comparison": {
+    "cases": 160,
+    "ordered_nodes": 592,
+    "forward_links": 536,
+    "predicate_rejections": 80,
+    "external_predecessor_cases": 80,
+    "expanded_order_vectors": 64,
+    "native_predecessor_probes": 760,
+    "result_sha256": "58a3c0694303cbc3723a989fce9b5839cd30ed407178ef166f5dc4eaf1aa1946"
+  }
+}

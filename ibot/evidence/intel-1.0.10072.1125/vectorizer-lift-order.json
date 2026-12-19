@@ -1,0 +1,103 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "select_roots_and_walk_binary_blocks": {
+      "start_rva": 2723776,
+      "end_rva": 2726616,
+      "sha256": "73287ef2c7e5a964da7a55bb6c86b406ba639b5566f95d3c7d5a35202149382a",
+      "instructions": 687
+    },
+    "prepare_abstract_function_before_instruction_lift": {
+      "start_rva": 8561696,
+      "end_rva": 8561960,
+      "sha256": "3b4a7dd2634cf5ab8b42a40360264653019b4cb709fa6a4edbe2f145210c7c9e",
+      "instructions": 64
+    },
+    "sort_entry_blocks": {
+      "start_rva": 2816512,
+      "end_rva": 2816736,
+      "sha256": "818c7d94512c0b3268b95c9c0427133b07032071ae201582e2108e008b2d4013",
+      "instructions": 62
+    },
+    "lookup_alternate_entry": {
+      "start_rva": 2737840,
+      "end_rva": 2737949,
+      "sha256": "1bf65b1c80e3f33a10c857f475fd45d234f0971f062e771341aa982b93823609",
+      "instructions": 35
+    }
+  },
+  "fixtures": [
+    "decoded adjacency with empty instruction vectors",
+    "alternate entry and exception successor maps",
+    "initialized abstract-function object and runtime services"
+  ],
+  "totals": {
+    "cases": 24696,
+    "lift_prefixes": 12348,
+    "ordered_blocks": 65082,
+    "excluded_blocks": 9414,
+    "exception_inputs": 12348,
+    "alternate_entries": 24912
+  },
+  "witnesses": [
+    {
+      "extra_entries": [],
+      "exceptional": false,
+      "block_order": [
+        0,
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "extra_entries": [],
+      "exceptional": true,
+      "block_order": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "extra_entries": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "exceptional": false,
+      "block_order": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "extra_entries": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "exceptional": true,
+      "block_order": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        5
+      ]
+    }
+  ]
+}

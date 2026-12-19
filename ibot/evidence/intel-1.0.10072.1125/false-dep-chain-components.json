@@ -1,0 +1,94 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "prepare_dependency_components": {
+      "start_rva": 3626512,
+      "end_rva": 3628558,
+      "sha256": "590213e4f1b24688c220c67c73716e95ee235a799379ca2d95c3458bb59515d9",
+      "instructions": 509
+    },
+    "walk_forward_and_save_finish_order": {
+      "start_rva": 3625024,
+      "end_rva": 3626081,
+      "sha256": "0d380d98cddf1fa3bf2b49266f0fa11229cdb479e7688eb26499eebcc18d0d34",
+      "instructions": 255
+    },
+    "walk_reverse_and_collect_component": {
+      "start_rva": 3626096,
+      "end_rva": 3626511,
+      "sha256": "3b8c40154fc8a88b17a71f2ca3ddb0e4d45e58e4d9ad04834b45448206027072",
+      "instructions": 107
+    },
+    "lookup_register_definition": {
+      "start_rva": 3642240,
+      "end_rva": 3642432,
+      "sha256": "665e40e984b8b5baa998aa1f3135ffcec6233347a446d99ad102ffb7097b3080",
+      "instructions": 64
+    },
+    "lookup_reverse_edges": {
+      "start_rva": 3643760,
+      "end_rva": 3643952,
+      "sha256": "996393e8f1e2de0819d32fc7a9e44fa0b072495c192e7bd431dcf9143eb7a143",
+      "instructions": 70
+    },
+    "reverse_edges_for_writer": {
+      "start_rva": 3623040,
+      "end_rva": 3623283,
+      "sha256": "221ff134a1615ea5a05afc18eeafebe0ff9ed4e4ed9c19e09e64f07cff3475d9",
+      "instructions": 68
+    },
+    "grow_reverse_edge_map": {
+      "start_rva": 3623344,
+      "end_rva": 3624012,
+      "sha256": "87a3bf4864c4ba92d3293de715d44519f03e3c7b780eede808d92b6c593fa68f",
+      "instructions": 188
+    },
+    "advance_owned_block": {
+      "start_rva": 3601824,
+      "end_rva": 3601888,
+      "sha256": "5ab8a2b5e5df611e240437443ed08756a096ad82fe388c77f528ad05f5eb1bae",
+      "instructions": 29
+    },
+    "advance_normalized_register": {
+      "start_rva": 3589664,
+      "end_rva": 3589724,
+      "sha256": "2ea906706494bd52ae34e4e7ac837b53e1533ee8ae557689b54537c87c5d50a5",
+      "instructions": 17
+    },
+    "cut_edge_iterator": {
+      "start_rva": 3641072,
+      "end_rva": 3641232,
+      "sha256": "185ddd184539f96e65c4d40dd21b60cccbd7e1762e42cfcbc6f0d9c6abce23cb",
+      "instructions": 50
+    },
+    "stack_edge_is_cut": {
+      "start_rva": 3624672,
+      "end_rva": 3624768,
+      "sha256": "52abdb7c04d4f488978449509efa271b30d99b76760c9291f6b8308af4dc0232",
+      "instructions": 31
+    },
+    "grow_component_vector": {
+      "start_rva": 3642960,
+      "end_rva": 3643360,
+      "sha256": "fa63614ba3cc6739a9f8b1d896a40456b3d241da6729485aa16bf84937add723",
+      "instructions": 115
+    }
+  },
+  "synthetic_inputs": [
+    "decoded profiled blocks and ownership",
+    "incoming definitions",
+    "stack references",
+    "simulated edge cuts",
+    "runtime allocation and byte copy"
+  ],
+  "comparison": {
+    "cases": 192,
+    "groups": 170,
+    "members": 376,
+    "reverse_edges": 698,
+    "growth_cases": 6,
+    "cold_cases": 96,
+    "cut_cases": 144,
+    "result_sha256": "ea1d1d89224abda5da38b15ca8b08ede5461c5e92aad86da94785822d99fa6e5"
+  }
+}

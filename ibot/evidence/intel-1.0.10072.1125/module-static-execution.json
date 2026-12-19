@@ -1,0 +1,451 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "module-layout.json",
+    "branch-fixup.json",
+    "optimized-static-execution.json"
+  ],
+  "fixtures": [
+    "synthetic three-function layout and baseline PE",
+    "writer function order with fixture-selected 16-byte function starts",
+    "local symbol maps and same-section assembler callback",
+    "execution of each entry at two emulated base addresses"
+  ],
+  "comparison": {
+    "totals": {
+      "paired_executions": 2304,
+      "images": 96,
+      "emitted_functions": 288,
+      "internal_fixups": 192,
+      "forward_calls": 72,
+      "backward_calls": 24
+    },
+    "result_sha256": "0fa7fa95e7a55c2044a116aad2d533b8db2818ca41530e212612472edbf486a3",
+    "witnesses": [
+      {
+        "block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "count": 100,
+        "weight": 0,
+        "function_rvas": [
+          8256,
+          8192,
+          8288
+        ],
+        "section_rva": 65536,
+        "function_offsets": [
+          0,
+          16,
+          48
+        ],
+        "call_site": 7,
+        "call_target": 16,
+        "native_fixups": [
+          [
+            3,
+            1,
+            1,
+            32,
+            26,
+            27,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            31,
+            32,
+            33,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            16,
+            7,
+            8,
+            4
+          ]
+        ],
+        "file_sha256": "599bd56adbefb496824c8aeddb6e010759b45df5fc3fb4b47e31b1ffe523e4e9"
+      },
+      {
+        "block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "count": 100,
+        "weight": 300,
+        "function_rvas": [
+          8256,
+          8192,
+          8288
+        ],
+        "section_rva": 65536,
+        "function_offsets": [
+          0,
+          16,
+          48
+        ],
+        "call_site": 7,
+        "call_target": 16,
+        "native_fixups": [
+          [
+            3,
+            1,
+            1,
+            32,
+            26,
+            27,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            31,
+            32,
+            33,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            16,
+            7,
+            8,
+            4
+          ]
+        ],
+        "file_sha256": "599bd56adbefb496824c8aeddb6e010759b45df5fc3fb4b47e31b1ffe523e4e9"
+      },
+      {
+        "block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "count": 1500,
+        "weight": 0,
+        "function_rvas": [
+          8192,
+          8256,
+          8288
+        ],
+        "section_rva": 65536,
+        "function_offsets": [
+          0,
+          32,
+          48
+        ],
+        "call_site": 39,
+        "call_target": 0,
+        "native_fixups": [
+          [
+            3,
+            1,
+            1,
+            16,
+            10,
+            11,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            15,
+            16,
+            17,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            39,
+            40,
+            4
+          ]
+        ],
+        "file_sha256": "836a53a282ec7c4690312927cc88c4791d4eb0ceb6367909fbf579d4c81ea1ab"
+      },
+      {
+        "block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "count": 1500,
+        "weight": 300,
+        "function_rvas": [
+          8256,
+          8192,
+          8288
+        ],
+        "section_rva": 65536,
+        "function_offsets": [
+          0,
+          16,
+          48
+        ],
+        "call_site": 7,
+        "call_target": 16,
+        "native_fixups": [
+          [
+            3,
+            1,
+            1,
+            32,
+            26,
+            27,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            31,
+            32,
+            33,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            16,
+            7,
+            8,
+            4
+          ]
+        ],
+        "file_sha256": "599bd56adbefb496824c8aeddb6e010759b45df5fc3fb4b47e31b1ffe523e4e9"
+      },
+      {
+        "block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "count": 100,
+        "weight": 0,
+        "function_rvas": [
+          8256,
+          8192,
+          8288
+        ],
+        "section_rva": 65536,
+        "function_offsets": [
+          0,
+          16,
+          48
+        ],
+        "call_site": 7,
+        "call_target": 16,
+        "native_fixups": [
+          [
+            3,
+            1,
+            1,
+            32,
+            26,
+            27,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            35,
+            28,
+            29,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            16,
+            7,
+            8,
+            4
+          ]
+        ],
+        "file_sha256": "2164ef35be122e890912cfaa65a95649f037f871d0d1312721c558326d06143d"
+      },
+      {
+        "block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "count": 100,
+        "weight": 300,
+        "function_rvas": [
+          8256,
+          8192,
+          8288
+        ],
+        "section_rva": 65536,
+        "function_offsets": [
+          0,
+          16,
+          48
+        ],
+        "call_site": 7,
+        "call_target": 16,
+        "native_fixups": [
+          [
+            3,
+            1,
+            1,
+            32,
+            26,
+            27,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            35,
+            28,
+            29,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            16,
+            7,
+            8,
+            4
+          ]
+        ],
+        "file_sha256": "2164ef35be122e890912cfaa65a95649f037f871d0d1312721c558326d06143d"
+      },
+      {
+        "block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "count": 1500,
+        "weight": 0,
+        "function_rvas": [
+          8192,
+          8256,
+          8288
+        ],
+        "section_rva": 65536,
+        "function_offsets": [
+          0,
+          32,
+          48
+        ],
+        "call_site": 39,
+        "call_target": 0,
+        "native_fixups": [
+          [
+            3,
+            1,
+            1,
+            14,
+            10,
+            11,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            17,
+            12,
+            13,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            39,
+            40,
+            4
+          ]
+        ],
+        "file_sha256": "b2e8530e3300f2747898a23dba6e1f93ef6dc72f3fe86e17d0812bdbd156a891"
+      },
+      {
+        "block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "count": 1500,
+        "weight": 300,
+        "function_rvas": [
+          8256,
+          8192,
+          8288
+        ],
+        "section_rva": 65536,
+        "function_offsets": [
+          0,
+          16,
+          48
+        ],
+        "call_site": 7,
+        "call_target": 16,
+        "native_fixups": [
+          [
+            3,
+            1,
+            1,
+            30,
+            26,
+            27,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            33,
+            28,
+            29,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            16,
+            7,
+            8,
+            4
+          ]
+        ],
+        "file_sha256": "491c80556179c6a768dff202779829f976a58f06f1e51b077e372632f7cf8598"
+      }
+    ]
+  }
+}

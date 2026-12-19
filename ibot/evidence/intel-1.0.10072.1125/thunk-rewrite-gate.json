@@ -1,0 +1,2142 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "construct_image_reader": {
+      "start_rva": 1056640,
+      "end_rva": 1056869,
+      "sha256": "57db2c8e7566148d88455d95b51cbfb45d62630230914c4686e5642d6b8dac2d",
+      "instructions": 50
+    },
+    "construct_reader_path": {
+      "start_rva": 221104,
+      "end_rva": 221323,
+      "sha256": "655a913170ee161cbda2801274b1111805f7609cda3534533bd58b523098b4e9",
+      "instructions": 66
+    },
+    "measure_reader_path": {
+      "start_rva": 24302480,
+      "end_rva": 24302642,
+      "sha256": "3a6c6c786c7fd5620804025720762ab5e9f559fceac228e2416fa694f10c3d75",
+      "instructions": 55
+    },
+    "read_mapped_module_size": {
+      "start_rva": 1057763,
+      "end_rva": 1057818,
+      "sha256": "b628f41016b2ea799dcd7736e4b0c3c5a52ecacb194fb90024a38cd0e45ca734",
+      "instructions": 14
+    },
+    "prepare_rewrite_from_module_size": {
+      "start_rva": 844298,
+      "end_rva": 844836,
+      "sha256": "824e7773bb41ddeec2794c840eb9a494da5c894719734b64f6c10a79631164c7",
+      "instructions": 110
+    },
+    "clone_auxiliary_relocation_vector": {
+      "start_rva": 790272,
+      "end_rva": 790962,
+      "sha256": "ebe7bd4f2c24ce542a307629dd78b35854eaf02f230b34a57cbe253f9c9c3934",
+      "instructions": 140
+    },
+    "check_function_offsets": {
+      "start_rva": 846068,
+      "end_rva": 846126,
+      "sha256": "5644deab2351ea0272a18e6482f1cbf387c470295b60953793dec30c076e76fd",
+      "instructions": 14
+    },
+    "accept_empty_function_vector": {
+      "start_rva": 846324,
+      "end_rva": 846332,
+      "sha256": "90951ba462b1e362735817e2c2551e2ba13be0596286b30728db913695206e95",
+      "instructions": 2
+    },
+    "close_image_reader_and_call_writer": {
+      "start_rva": 845328,
+      "end_rva": 845360,
+      "sha256": "4256064466d76cc268f0a1a99be04cd606e343c8ef9a476e1951466f1a7207da",
+      "instructions": 7
+    },
+    "reject_and_remove_incompatible_file": {
+      "start_rva": 845963,
+      "end_rva": 846068,
+      "sha256": "6669691c4863158607b20846aaf803bc5852206c49891f219a6e57c957c9f673",
+      "instructions": 20
+    },
+    "destroy_image_reader": {
+      "start_rva": 1060464,
+      "end_rva": 1060625,
+      "sha256": "0babf1d27ff03f34be8bb10adc972b34477433d7465e1cca1346a5a26ab00ae1",
+      "instructions": 45
+    },
+    "destroy_reader_index": {
+      "start_rva": 1061264,
+      "end_rva": 1061637,
+      "sha256": "af9e15cb25c87cd29a6d4457e9969cf7e4b51cf333f8071501bf35e8ef6e2798",
+      "instructions": 108
+    },
+    "destroy_reader_sections": {
+      "start_rva": 648688,
+      "end_rva": 648866,
+      "sha256": "a5642729f307c8d4f93f269ef8b1669a7e554edb51ad4b404f8f33bed0b3d4bc",
+      "instructions": 59
+    },
+    "initialize_reader_index": {
+      "start_rva": 485008,
+      "end_rva": 485547,
+      "sha256": "9c2217321e5df5d64e6d8842ee83e8f9e07b95740b80f4e1767569654e4e6193",
+      "instructions": 156
+    },
+    "call_target_original_writer": {
+      "start_rva": 798368,
+      "end_rva": 798369,
+      "sha256": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+      "instructions": 1
+    },
+    "get_module_information_import_thunk": {
+      "start_rva": 24453792,
+      "end_rva": 24453798,
+      "sha256": "20e9c3586b7c68126521fbb6cde73a8423bd59eaccec15df50a929f398816399",
+      "instructions": 1
+    }
+  },
+  "cases": [
+    {
+      "identity_kind": 1,
+      "records": [],
+      "metadata_sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6",
+      "image_size": 0,
+      "compared": [],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 1,
+      "records": [],
+      "metadata_sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6",
+      "image_size": 2147483648,
+      "compared": [],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 1,
+      "records": [],
+      "metadata_sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6",
+      "image_size": 4294967295,
+      "compared": [],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 2,
+      "records": [],
+      "metadata_sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6",
+      "image_size": 0,
+      "compared": [],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 2,
+      "records": [],
+      "metadata_sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6",
+      "image_size": 2147483648,
+      "compared": [],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 2,
+      "records": [],
+      "metadata_sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6",
+      "image_size": 4294967295,
+      "compared": [],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "metadata_sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4",
+      "image_size": 0,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "metadata_sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4",
+      "image_size": 1408,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "metadata_sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4",
+      "image_size": 1409,
+      "compared": [
+        1408
+      ],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "metadata_sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4",
+      "image_size": 2147483648,
+      "compared": [
+        1408
+      ],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "metadata_sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4",
+      "image_size": 4294967295,
+      "compared": [
+        1408
+      ],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "metadata_sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4",
+      "image_size": 0,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "metadata_sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4",
+      "image_size": 1408,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "metadata_sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4",
+      "image_size": 1409,
+      "compared": [
+        1408
+      ],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "metadata_sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4",
+      "image_size": 2147483648,
+      "compared": [
+        1408
+      ],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "metadata_sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4",
+      "image_size": 4294967295,
+      "compared": [
+        1408
+      ],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 0,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1024,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1025,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1152,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1153,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1280,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1281,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1408,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1409,
+      "compared": [
+        1408,
+        1536
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1536,
+      "compared": [
+        1408,
+        1536
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1537,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1792,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1793,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792,
+        0,
+        2048
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 2048,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792,
+        0,
+        2048
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 2049,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792,
+        0,
+        2048
+      ],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 2147483648,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792,
+        0,
+        2048
+      ],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 1,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 4294967295,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792,
+        0,
+        2048
+      ],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 0,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1024,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1025,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1152,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1153,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1280,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1281,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1408,
+      "compared": [
+        1408
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1409,
+      "compared": [
+        1408,
+        1536
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1536,
+      "compared": [
+        1408,
+        1536
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1537,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1792,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 1793,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792,
+        0,
+        2048
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 2048,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792,
+        0,
+        2048
+      ],
+      "handed_off": false,
+      "file_operations": [
+        "get_attributes",
+        "clear_read_only",
+        "delete_file"
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 2049,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792,
+        0,
+        2048
+      ],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 2147483648,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792,
+        0,
+        2048
+      ],
+      "handed_off": true,
+      "file_operations": []
+    },
+    {
+      "identity_kind": 2,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "metadata_sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9",
+      "image_size": 4294967295,
+      "compared": [
+        1408,
+        1536,
+        1024,
+        1152,
+        1280,
+        1792,
+        0,
+        2048
+      ],
+      "handed_off": true,
+      "file_operations": []
+    }
+  ],
+  "comparison": {
+    "files": 52,
+    "accepted": 18,
+    "function_comparisons": 140
+  },
+  "fixtures": [
+    "native decompressed metadata and loaded function vector",
+    "mapped-module and file-attribute services simulated in memory",
+    "empty auxiliary image-reader storage",
+    "writer calls observed at their entry"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "build_region_conversion_pipeline": {
+      "start_rva": 3581328,
+      "end_rva": 3581736,
+      "sha256": "6545ddf9db4a35af74601ea29c891b306d30f4d3d1b3b52ac7df169135808170",
+      "instructions": 110
+    },
+    "construct_legality_linearization_and_mov_stages": {
+      "start_rva": 8789616,
+      "end_rva": 8789806,
+      "sha256": "91e646a6754ab197164455068ea22bbacd1c7813a35500d5ddb3dd3948836484",
+      "instructions": 61
+    },
+    "construct_memory_and_stack_stages": {
+      "start_rva": 8772576,
+      "end_rva": 8772830,
+      "sha256": "fb09b4c0e6fdc5320fb4ad9aa8be3e5e0c22891738a9232a2cfa0efe2796697d",
+      "instructions": 82
+    },
+    "construct_flags_stages": {
+      "start_rva": 8740480,
+      "end_rva": 8740606,
+      "sha256": "960613da017c1c79b6ce401c7197bd87c9dacb111bacb539a26302f601f32192",
+      "instructions": 40
+    },
+    "execute_stage_prefix": {
+      "start_rva": 3579728,
+      "end_rva": 3579780,
+      "sha256": "08dc1e6a8e1208a81c119a2dde1c67572da2c540141a898332292da72abf6159",
+      "instructions": 17
+    },
+    "assign_top_frame_slot_name": {
+      "start_rva": 259968,
+      "end_rva": 260284,
+      "sha256": "09c6f662a16abce50caf66a264beb7177378ba9c1a40e71c5b60cf410194c7b6",
+      "instructions": 93
+    }
+  },
+  "stages": [
+    "LegalityCheck",
+    "LinearizeRegion",
+    "ConvertSimpleMOV",
+    "SanitizeLoadStore",
+    "RestoreRegisters",
+    "AddComputeEFLAGS",
+    "SpillAndRestoreEFLAGS",
+    "OffsetStackRef",
+    "MoveStackPointer"
+  ],
+  "synthetic_inputs": [
+    "conditional CFG, postdominators, and branch profiles",
+    "cached liveness, dominance, and allocator"
+  ],
+  "comparison": {
+    "regions": 240,
+    "stage_rejections": 120,
+    "completed_staging": 120,
+    "lowering_rejections": 88,
+    "successful_cfg_rewrites": 32,
+    "attempts_with_direct_jcc_root": 80,
+    "compared_emitted_instructions": 432,
+    "predicated_load_regions": 8,
+    "restored_register_regions": 8,
+    "live_flag_rejections": 120,
+    "result_sha256": "bd7f9ba8bed6226c3faf84e23240fa87d21df481167cb8d6fa43907faa75ca73"
+  }
+}

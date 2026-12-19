@@ -1,0 +1,1096 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module": "zlib1.dll",
+  "module_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+  "package": "Debian libz-mingw-w64 1.3.1+dfsg-2",
+  "trace_agent_sha256": "c810ff30323b00896b6693918006889c7b40be9dc08ca98cfdef8ca976e29441",
+  "workload_load_bases": [
+    9692577792,
+    139637976727552
+  ],
+  "compiler_load_bases": [
+    5368709120,
+    139637976727552
+  ],
+  "llvm_version": "19.1.7",
+  "measured_workload": {
+    "cases": [
+      [
+        "text",
+        0,
+        6144,
+        6155,
+        "61a6c1e2151b468bc45ea37c1b5dd2a3e2e4792d110853af878fd77266e3ba8e",
+        true
+      ],
+      [
+        "text",
+        1,
+        6144,
+        127,
+        "12dfdb0d954d878186c5025bc877070c83bad78694b1efd86fb741fb53421e2d",
+        true
+      ],
+      [
+        "text",
+        6,
+        6144,
+        104,
+        "c778c6f065a705fa517f1c758ca146bc7ba88c5f5bd86f865be6b1d89a22f938",
+        true
+      ],
+      [
+        "text",
+        9,
+        6144,
+        104,
+        "744a939c7c188ed4ffc48afc45dac6afc0ee4b18163924d325202f3ce9e54ca8",
+        true
+      ],
+      [
+        "high_entropy",
+        0,
+        4096,
+        4107,
+        "997b231c3261687fe92f615d1e2f5e87a107c7b7a4f904076dc7a3d6bfbb924d",
+        true
+      ],
+      [
+        "high_entropy",
+        1,
+        4096,
+        4107,
+        "997b231c3261687fe92f615d1e2f5e87a107c7b7a4f904076dc7a3d6bfbb924d",
+        true
+      ],
+      [
+        "high_entropy",
+        6,
+        4096,
+        4107,
+        "7d88d72cc74f6f07ea4da91f459d92a625b7e917ecc3dda2d735ec85cfd84272",
+        true
+      ],
+      [
+        "high_entropy",
+        9,
+        4096,
+        4107,
+        "119840cc7545f4cf550f2843d7d33f0f0029fc3d324fe3f689c9a425e70e244b",
+        true
+      ],
+      [
+        "mixed",
+        0,
+        6120,
+        6131,
+        "2eeb3578e4472e3f124f4c284bb9e72cf8aa316dabbf6e3c63badce703c0dc79",
+        true
+      ],
+      [
+        "mixed",
+        1,
+        6120,
+        1998,
+        "bf0458a365d0e18bfd77885776c5464de0ae527d4a2344bbb7d9074cdc70232b",
+        true
+      ],
+      [
+        "mixed",
+        6,
+        6120,
+        1890,
+        "6f91c5f1be9947715673452a422fe3d428e0a83fa7880d2cb9de6126b0e8570e",
+        true
+      ],
+      [
+        "mixed",
+        9,
+        6120,
+        1889,
+        "4a9a470b6cc03fbaac6a0e1bac8b2b48e521dd67a845a9dd4b01bbde68f32300",
+        true
+      ]
+    ],
+    "instructions": 4434028,
+    "host_zlib": "1.3.2",
+    "imports": {
+      "free": 72,
+      "malloc": 72,
+      "memcpy": 60,
+      "memset": 12
+    }
+  },
+  "profile_sha256": "24e4a23d51f24362c9d1b5c77a5f8ce75e02d10d413f49a86b593df00ad381f2",
+  "profile_bytes": 49984,
+  "identity": {
+    "sha512": "b3a57ee925ef77281d54f1615f4343b699e4009b56a1ab3003967963c88072f751360a8d165b93751b2d90309b6179934d9850a443aeeb81eeff219e03741126",
+    "agent_verified": true,
+    "translator_matched": true,
+    "changed_digest_rejected": true,
+    "branch_rows": 602,
+    "branch_executions": 282502,
+    "interval_rows": 803,
+    "interval_executions": 282748
+  },
+  "original_scan_at_each_placement": [
+    {
+      "instruction_starts": {
+        "count": 26337,
+        "sha256": "80a02619b43e459f6d9be39094104168fa65e2884efcf96ae2b26b6cfe07eed0"
+      },
+      "intel_only_rvas": [
+        105085,
+        105111
+      ],
+      "portable_only": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "instruction_starts": {
+        "count": 26337,
+        "sha256": "4c619ccc5a6074a40367b757be564a40a1197a8a7637f66a8c8734a98cada1be"
+      },
+      "intel_only_rvas": [
+        105084,
+        105111
+      ],
+      "portable_only": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "result": {
+    "candidates": {
+      "count": 239,
+      "sha256": "365c358f0495f461b9d82b227df90246754dc87aeeb186e0a9ba9b8cbd0e58ae"
+    },
+    "filters": {
+      "decoded": {
+        "count": 41,
+        "sha256": "f71bcbc47612eeec255cdca94394f922c75d803a70489c53e8c12c3663a5bb6c"
+      },
+      "structurally_retained": {
+        "count": 41,
+        "sha256": "f71bcbc47612eeec255cdca94394f922c75d803a70489c53e8c12c3663a5bb6c"
+      },
+      "frequency_retained": {
+        "count": 23,
+        "sha256": "173f069f491c038b0a32709d433656333756294c47100fd63448b4f99067ec15"
+      },
+      "default_frequency": 20,
+      "exactly_at_threshold": 0,
+      "tables_after_frequency": 1
+    },
+    "discovery": {
+      "tables_after_frequency": [
+        {
+          "owner": 53696,
+          "jump": 53953,
+          "table": 124344,
+          "source_section": ".rdata",
+          "kind": 0,
+          "slots": 34,
+          "distinct_targets": 32,
+          "sampled_targets": 3,
+          "profiled_executions": 24,
+          "zero_replacements": [
+            [
+              31,
+              62754
+            ],
+            [
+              32,
+              62754
+            ],
+            [
+              33,
+              62754
+            ]
+          ],
+          "targets_sha256": "b978cd732f4a9150a3df4454fac995ba2a796636af18164d45c948044eb81717",
+          "relative_base_rva": 124344,
+          "section_bytes": 264
+        }
+      ],
+      "boundary_resizes": [],
+      "boundary_removals": [],
+      "nearby_targets": [],
+      "boundary_retained": {
+        "count": 23,
+        "sha256": "173f069f491c038b0a32709d433656333756294c47100fd63448b4f99067ec15"
+      },
+      "retained_table_jumps": [
+        53953
+      ]
+    },
+    "source_relocations": {
+      ".CRT": 3,
+      ".data": 6,
+      ".rdata": 50,
+      ".text": 1
+    },
+    "dispatch_input": {
+      "functions": 23,
+      "blocks": 1632,
+      "mc_instructions": 8792,
+      "layout_and_opcodes_sha256": "64dff1b0107046502b25ad24822132815ebfd58a75c34aed7fc12ed0a7b24ea7"
+    },
+    "passes": [
+      {
+        "site": 1532836,
+        "name": "RemoveNops",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1632,
+          "mc_instructions": 8613,
+          "layout_and_opcodes_sha256": "bf09df20bdee9f331cb7d016806aa19ae7fa612920248b98a9cadbf5864c807b"
+        },
+        "changed_function_rvas": [
+          4992,
+          7296,
+          10640,
+          11200,
+          14496,
+          16000,
+          46848,
+          53696,
+          65552,
+          69088,
+          69472,
+          71040,
+          72032,
+          72288,
+          76048,
+          76528
+        ],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "0ec72a69f5da4c2131b8468fa8a0fdc78fa41a53ff72669ea1c94b5c8d7e675d",
+          "ranked_functions": 0,
+          "distinct_ranks": 0,
+          "fragment_blocks": [
+            [
+              0,
+              1632
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              23
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1632
+            ]
+          ]
+        }
+      },
+      {
+        "site": 1533457,
+        "name": "NormalizeCFG",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1495,
+          "mc_instructions": 8613,
+          "layout_and_opcodes_sha256": "637708bdc318a4a1ed21d4d9d3b2facdac30f7c4a15412537523b2b839514eff"
+        },
+        "changed_function_rvas": [
+          7296,
+          10640,
+          11200,
+          14496,
+          16000,
+          46848,
+          53696,
+          65552,
+          69088,
+          69472,
+          71040,
+          72032,
+          72288,
+          76048,
+          76528
+        ],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "89fada26a0646c0a458297674bf5e222854b6aa63a95e0b539157a0bdabdd774",
+          "ranked_functions": 0,
+          "distinct_ranks": 0,
+          "fragment_blocks": [
+            [
+              0,
+              1495
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              23
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1495
+            ]
+          ]
+        }
+      },
+      {
+        "site": 1534056,
+        "name": "IndirectCallPromotion",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1495,
+          "mc_instructions": 8613,
+          "layout_and_opcodes_sha256": "637708bdc318a4a1ed21d4d9d3b2facdac30f7c4a15412537523b2b839514eff"
+        },
+        "changed_function_rvas": [],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "89fada26a0646c0a458297674bf5e222854b6aa63a95e0b539157a0bdabdd774",
+          "ranked_functions": 0,
+          "distinct_ranks": 0,
+          "fragment_blocks": [
+            [
+              0,
+              1495
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              23
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1495
+            ]
+          ]
+        }
+      },
+      {
+        "site": 1534168,
+        "name": "AngelFireInliner",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10375,
+          "layout_and_opcodes_sha256": "4aa9ac2e0f33613b9d4fcbac3e13c8fdfb1e5cf7470c1241a556da0ce2783640"
+        },
+        "changed_function_rvas": [
+          6592,
+          11200,
+          14496,
+          16000,
+          53696,
+          72288,
+          76528
+        ],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "0f59b5767a9e7051023a438af530e7808f491cebcbe71fafc57af4c1c4ade649",
+          "ranked_functions": 0,
+          "distinct_ranks": 0,
+          "fragment_blocks": [
+            [
+              0,
+              1734
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              23
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1734
+            ]
+          ]
+        }
+      },
+      {
+        "site": 1534282,
+        "name": "IBTMispredictOpt",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10375,
+          "layout_and_opcodes_sha256": "4aa9ac2e0f33613b9d4fcbac3e13c8fdfb1e5cf7470c1241a556da0ce2783640"
+        },
+        "changed_function_rvas": [],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "0f59b5767a9e7051023a438af530e7808f491cebcbe71fafc57af4c1c4ade649",
+          "ranked_functions": 0,
+          "distinct_ranks": 0,
+          "fragment_blocks": [
+            [
+              0,
+              1734
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              23
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1734
+            ]
+          ]
+        }
+      },
+      {
+        "site": 1534396,
+        "name": "ReorderBasicBlocks",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10375,
+          "layout_and_opcodes_sha256": "c9a8f1d5047db9c7867ab58fc1ad7184fb49c87b7b015f5f02560c1ac80f97ab"
+        },
+        "changed_function_rvas": [
+          4992,
+          6592,
+          7296,
+          10640,
+          11200,
+          14496,
+          16000,
+          46848,
+          53696,
+          65552,
+          69088,
+          69472,
+          71040,
+          72032,
+          72288,
+          75360,
+          76048,
+          76528
+        ],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "d589691a358c9cbf54fcd08621bc10f45dd2315d1255deecf0c53c8a13c9a1ca",
+          "ranked_functions": 0,
+          "distinct_ranks": 0,
+          "fragment_blocks": [
+            [
+              0,
+              1734
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              23
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1734
+            ]
+          ]
+        }
+      },
+      {
+        "site": 1534510,
+        "name": "AngelFireFalseDepBreaker",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10375,
+          "layout_and_opcodes_sha256": "c9a8f1d5047db9c7867ab58fc1ad7184fb49c87b7b015f5f02560c1ac80f97ab"
+        },
+        "changed_function_rvas": [],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "d589691a358c9cbf54fcd08621bc10f45dd2315d1255deecf0c53c8a13c9a1ca",
+          "ranked_functions": 0,
+          "distinct_ranks": 0,
+          "fragment_blocks": [
+            [
+              0,
+              1734
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              23
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1734
+            ]
+          ]
+        }
+      },
+      {
+        "site": 1534635,
+        "name": "SplitFunctions",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10424,
+          "layout_and_opcodes_sha256": "2d43ff1db5096b49eddfde1692ba98c65b7b4a062c28adcb89b1ee9acc40e207"
+        },
+        "changed_function_rvas": [
+          4992,
+          6592,
+          7296,
+          10640,
+          11200,
+          14496,
+          16000,
+          46848,
+          53696,
+          65552,
+          72288,
+          75360,
+          76048,
+          76528
+        ],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "9dabb622559f1add8d0ea6518563d20a0b4c1331dfefe3584fed3fb1524c7555",
+          "ranked_functions": 0,
+          "distinct_ranks": 0,
+          "fragment_blocks": [
+            [
+              0,
+              967
+            ],
+            [
+              1,
+              767
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              9
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              14
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1734
+            ]
+          ]
+        }
+      },
+      {
+        "site": 1535400,
+        "name": "ReorderFunctions",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10424,
+          "layout_and_opcodes_sha256": "2d43ff1db5096b49eddfde1692ba98c65b7b4a062c28adcb89b1ee9acc40e207"
+        },
+        "changed_function_rvas": [],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "b39a44494307397ad108364f714422efd90705f54bb6a898c6aec77d99abc2f2",
+          "ranked_functions": 23,
+          "distinct_ranks": 23,
+          "fragment_blocks": [
+            [
+              0,
+              967
+            ],
+            [
+              1,
+              767
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              9
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              14
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1734
+            ]
+          ]
+        }
+      },
+      {
+        "site": 1535513,
+        "name": "FixupBranches",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10423,
+          "layout_and_opcodes_sha256": "85295f2a65a5f22e168423596b7b68077a955e72d1572acb110c3577c0a3a783"
+        },
+        "changed_function_rvas": [
+          69088,
+          69472,
+          71040,
+          72032
+        ],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "b39a44494307397ad108364f714422efd90705f54bb6a898c6aec77d99abc2f2",
+          "ranked_functions": 23,
+          "distinct_ranks": 23,
+          "fragment_blocks": [
+            [
+              0,
+              967
+            ],
+            [
+              1,
+              767
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              9
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              14
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1734
+            ]
+          ]
+        }
+      },
+      {
+        "site": 1535619,
+        "name": "NormalizeCFG",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1731,
+          "mc_instructions": 10423,
+          "layout_and_opcodes_sha256": "c8092130b0bcfda1c28110ab89e203b5ec1bb343a1cf3a892fad7fe789da8a8f"
+        },
+        "changed_function_rvas": [
+          14496,
+          16000,
+          76528
+        ],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "a3e2e962eeffb734b0df95b8aba45450cf235054c646440dc363eb957ade75d6",
+          "ranked_functions": 23,
+          "distinct_ranks": 23,
+          "fragment_blocks": [
+            [
+              0,
+              964
+            ],
+            [
+              1,
+              767
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              9
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              14
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1731
+            ]
+          ]
+        }
+      },
+      {
+        "site": 1536525,
+        "name": "AngelFireTPause",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1731,
+          "mc_instructions": 10423,
+          "layout_and_opcodes_sha256": "c8092130b0bcfda1c28110ab89e203b5ec1bb343a1cf3a892fad7fe789da8a8f"
+        },
+        "changed_function_rvas": [],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "a3e2e962eeffb734b0df95b8aba45450cf235054c646440dc363eb957ade75d6",
+          "ranked_functions": 23,
+          "distinct_ranks": 23,
+          "fragment_blocks": [
+            [
+              0,
+              964
+            ],
+            [
+              1,
+              767
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              9
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              14
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1731
+            ]
+          ]
+        }
+      },
+      {
+        "site": 1536798,
+        "name": "AlignerPass",
+        "returned_error": false,
+        "after": {
+          "functions": 23,
+          "blocks": 1731,
+          "mc_instructions": 10423,
+          "layout_and_opcodes_sha256": "c8092130b0bcfda1c28110ab89e203b5ec1bb343a1cf3a892fad7fe789da8a8f"
+        },
+        "changed_function_rvas": [],
+        "layout_fields": {
+          "rank_fragment_alignment_sha256": "84b5c2c79d0a820069f9af2f31e3b1c4d263c9a287b25511b37e96db572b98b2",
+          "ranked_functions": 23,
+          "distinct_ranks": 23,
+          "fragment_blocks": [
+            [
+              0,
+              964
+            ],
+            [
+              1,
+              767
+            ]
+          ],
+          "function_fragment_sets": [
+            [
+              [
+                0
+              ],
+              9
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              14
+            ]
+          ],
+          "block_alignments": [
+            [
+              1,
+              0,
+              1683
+            ],
+            [
+              16,
+              3,
+              1
+            ],
+            [
+              16,
+              6,
+              1
+            ],
+            [
+              16,
+              8,
+              7
+            ],
+            [
+              16,
+              9,
+              3
+            ],
+            [
+              16,
+              10,
+              1
+            ],
+            [
+              16,
+              11,
+              2
+            ],
+            [
+              16,
+              15,
+              33
+            ]
+          ]
+        }
+      }
+    ],
+    "final_order": [
+      79232,
+      104808,
+      79216,
+      104832,
+      76048,
+      16000,
+      10640,
+      11200,
+      104848,
+      76528,
+      72288,
+      75360,
+      6592,
+      53696,
+      4992,
+      65552,
+      46848,
+      14496,
+      7296,
+      69088,
+      69472,
+      71040,
+      72032
+    ],
+    "block_placement": {
+      "functions": 23,
+      "blocks": 1734,
+      "instructions": 10375,
+      "reordered_functions": 18,
+      "changed_block_positions": 1602,
+      "distinct_llvm_forms": 3540,
+      "routes": {
+        "extended": 16,
+        "precise": 7
+      },
+      "single_block_precise_calls": 5,
+      "skipped": [],
+      "extended_nodes": 1715,
+      "extended_edges": 2757,
+      "minimum_execution_count": 0,
+      "precise_block_limit": 10,
+      "input_sha256": "a25cd4da04c2f2a4c7a43483f4a542d142be443dbd83f9d93435e82826fdc31f",
+      "solver_inputs_sha256": "cc1322fa239cf87b7267cb0768691907322ac275727c0572061dc4e1a47f6b83",
+      "all_orders_sha256": "68ea0f5066967a6d2ab893b5b1cbf7c69695932f3095898a24b8c79dfabfd573",
+      "largest_functions": [
+        {
+          "rva": 53696,
+          "blocks": 503,
+          "moved": 494,
+          "method": "extended"
+        },
+        {
+          "rva": 76528,
+          "blocks": 245,
+          "moved": 243,
+          "method": "extended"
+        },
+        {
+          "rva": 65552,
+          "blocks": 212,
+          "moved": 190,
+          "method": "extended"
+        },
+        {
+          "rva": 46848,
+          "blocks": 172,
+          "moved": 164,
+          "method": "extended"
+        },
+        {
+          "rva": 72288,
+          "blocks": 149,
+          "moved": 136,
+          "method": "extended"
+        }
+      ]
+    },
+    "regions": {
+      "hot_code": 27073,
+      "table_data": 136,
+      "hot_unwind": 636,
+      "cold_code": 15719,
+      "cold_unwind": 224
+    },
+    "function_records_sha256": "ee153ac3edfc6c890a6d0c58b9ad68d9b781fd632fce97ec9b1ec24bc90fbfda",
+    "layout_relocations": {
+      "count": 1580,
+      "kinds": [
+        [
+          1,
+          1164
+        ],
+        [
+          3,
+          385
+        ],
+        [
+          6,
+          31
+        ]
+      ],
+      "sha256": "f5f7fde8bdfbc26e4a17619e55e7e20cfae3cee285aadc427675692779532582"
+    },
+    "external_relocations": {
+      "count": 94,
+      "kinds": [
+        [
+          1,
+          94
+        ]
+      ],
+      "sha256": "80bb8415d7cfe6e6edc10300ee9a57ee81502bce263760be11cb2b72fe394750"
+    },
+    "switch_output": {
+      "tables": 1,
+      "owners": 1,
+      "slots": 34,
+      "bound_slots": 31,
+      "unbound_slots": [
+        {
+          "table_rva": 124344,
+          "slot_indices": [
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "distinct_bound_destinations": 31,
+      "source_to_placed_sha256": "c7c316b6ff2693999786750f2d895842847b33c5a009698df8c2dce7898b0298",
+      "table_base_fields": 7,
+      "data_offset": 42792,
+      "table_bytes": 136,
+      "following_source_pointers": [],
+      "gaps_before_tables": [
+        [
+          "",
+          1
+        ]
+      ],
+      "table_offsets": [
+        [
+          124344,
+          42792
+        ]
+      ],
+      "unlinked_sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33",
+      "linked_sha256": "9128d2acbfebedfd3677122c2d1cc5f729d3e5358bd7a9439a0690a6cd9268f9"
+    },
+    "private_output_rva": 196608,
+    "output_bytes": 43788,
+    "unlinked_sha256": "94f124831b5c5fd167f7fc6350ea8413932496efd2e990d6c53f77343678dcac",
+    "linked_sha256": "8319c99d668282971f45f18dfcad2e757aa7e93847cba6895768c9cd6dcfb1c4",
+    "execution": {
+      "cases": {
+        "adler32": 69,
+        "adler32_z": 69,
+        "crc32_z": 69,
+        "inflate": 12
+      },
+      "distinct_instruction_addresses": 3183,
+      "instruction_visits": {
+        "cold": 3066,
+        "hot": 1651115
+      }
+    }
+  },
+  "scope": [
+    "The original Windows zlib exports run in a private machine with modeled C runtime imports. The profile counts observed in-module taken branches and straight-line intervals. Hardware misprediction counts are unavailable and set to zero.",
+    "Intel performs discovery, lifting, all default passes, writing and linking. The portable model predicts block ordering from the original pass input, stages the switch table from placed case symbols, and independently applies the original relocation vectors.",
+    "The original and translated checksum and inflate functions run directly at their own entries. Compression, decompression and checksums are compared against host zlib."
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "module-layout.json",
+    "module-writer-layout.json",
+    "module-writer-relocations.json"
+  ],
+  "fixtures": [
+    "synthetic caller, callee, and companion functions with supplied branch and function profiles",
+    "native function order copied as indices and native decoded blocks copied as instructions",
+    "symbolic labels reconstructed in the writer context",
+    "PE bytes executed at two emulated bases"
+  ],
+  "comparison": {
+    "totals": {
+      "execution_pairs": 2304,
+      "images": 96,
+      "changed_block_orders": 96,
+      "function_joins": 48,
+      "relocations": 288,
+      "extents": 288,
+      "optional_block_alignments": 36,
+      "padding_jumps": 0
+    },
+    "result_sha256": "45e5d0787c639d01c02a3251fedcefe615f1f6bbad1c3c1e6116ff92e92c6248",
+    "witnesses": [
+      {
+        "callee_edge_counts": [
+          30,
+          4
+        ],
+        "function_samples": 100,
+        "call_weight": 0,
+        "block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "late_block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "function_rvas": [
+          4160,
+          4096,
+          4192
+        ],
+        "function_extents": [
+          [
+            0,
+            16
+          ],
+          [
+            16,
+            34
+          ],
+          [
+            34,
+            35
+          ]
+        ],
+        "relocations": [
+          [
+            1,
+            1,
+            1,
+            16,
+            7,
+            8,
+            4
+          ],
+          [
+            3,
+            1,
+            1,
+            32,
+            26,
+            27,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            31,
+            32,
+            33,
+            1
+          ]
+        ],
+        "file_sha256": "8265b1054d475579dc91a3d358f5e327e41bd3c543f62c03715a1eb6f8e83b32"
+      },
+      {
+        "callee_edge_counts": [
+          30,
+          4
+        ],
+        "function_samples": 100,
+        "call_weight": 300,
+        "block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "late_block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "function_rvas": [
+          4160,
+          4096,
+          4192
+        ],
+        "function_extents": [
+          [
+            0,
+            16
+          ],
+          [
+            16,
+            34
+          ],
+          [
+            34,
+            35
+          ]
+        ],
+        "relocations": [
+          [
+            1,
+            1,
+            1,
+            16,
+            7,
+            8,
+            4
+          ],
+          [
+            3,
+            1,
+            1,
+            32,
+            26,
+            27,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            31,
+            32,
+            33,
+            1
+          ]
+        ],
+        "file_sha256": "8265b1054d475579dc91a3d358f5e327e41bd3c543f62c03715a1eb6f8e83b32"
+      },
+      {
+        "callee_edge_counts": [
+          30,
+          4
+        ],
+        "function_samples": 1500,
+        "call_weight": 0,
+        "block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "late_block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "function_rvas": [
+          4096,
+          4160,
+          4192
+        ],
+        "function_extents": [
+          [
+            0,
+            18
+          ],
+          [
+            18,
+            31
+          ],
+          [
+            31,
+            32
+          ]
+        ],
+        "relocations": [
+          [
+            3,
+            1,
+            1,
+            16,
+            10,
+            11,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            15,
+            16,
+            17,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            25,
+            26,
+            4
+          ]
+        ],
+        "file_sha256": "775657f5409ca1485db7ead7ae5f95d1c0bd7953e6627176771e06d0daaf8fc3"
+      },
+      {
+        "callee_edge_counts": [
+          30,
+          4
+        ],
+        "function_samples": 1500,
+        "call_weight": 300,
+        "block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "late_block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "function_rvas": [
+          4160,
+          4096,
+          4192
+        ],
+        "function_extents": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            31
+          ],
+          [
+            31,
+            32
+          ]
+        ],
+        "relocations": [
+          [
+            1,
+            1,
+            1,
+            13,
+            7,
+            8,
+            4
+          ],
+          [
+            3,
+            1,
+            1,
+            29,
+            23,
+            24,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            28,
+            29,
+            30,
+            1
+          ]
+        ],
+        "file_sha256": "8e3984ed7b2caf6544e1fc5c0aa6ce5cd66ef75b8c7ad64298813f3b69df0baf"
+      },
+      {
+        "callee_edge_counts": [
+          4,
+          30
+        ],
+        "function_samples": 100,
+        "call_weight": 0,
+        "block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "late_block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "function_rvas": [
+          4160,
+          4096,
+          4192
+        ],
+        "function_extents": [
+          [
+            0,
+            16
+          ],
+          [
+            16,
+            36
+          ],
+          [
+            36,
+            37
+          ]
+        ],
+        "relocations": [
+          [
+            1,
+            1,
+            1,
+            16,
+            7,
+            8,
+            4
+          ],
+          [
+            3,
+            1,
+            1,
+            32,
+            26,
+            27,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            35,
+            28,
+            29,
+            1
+          ]
+        ],
+        "file_sha256": "e1d9794c687481156ab1271ab175ed275db05793319d289a5cfcc4ddb7d592ef"
+      },
+      {
+        "callee_edge_counts": [
+          4,
+          30
+        ],
+        "function_samples": 100,
+        "call_weight": 300,
+        "block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "late_block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "function_rvas": [
+          4160,
+          4096,
+          4192
+        ],
+        "function_extents": [
+          [
+            0,
+            16
+          ],
+          [
+            16,
+            36
+          ],
+          [
+            36,
+            37
+          ]
+        ],
+        "relocations": [
+          [
+            1,
+            1,
+            1,
+            16,
+            7,
+            8,
+            4
+          ],
+          [
+            3,
+            1,
+            1,
+            32,
+            26,
+            27,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            35,
+            28,
+            29,
+            1
+          ]
+        ],
+        "file_sha256": "e1d9794c687481156ab1271ab175ed275db05793319d289a5cfcc4ddb7d592ef"
+      },
+      {
+        "callee_edge_counts": [
+          4,
+          30
+        ],
+        "function_samples": 1500,
+        "call_weight": 0,
+        "block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "late_block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "function_rvas": [
+          4096,
+          4160,
+          4192
+        ],
+        "function_extents": [
+          [
+            0,
+            18
+          ],
+          [
+            18,
+            31
+          ],
+          [
+            31,
+            32
+          ]
+        ],
+        "relocations": [
+          [
+            3,
+            1,
+            1,
+            14,
+            10,
+            11,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            17,
+            12,
+            13,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            25,
+            26,
+            4
+          ]
+        ],
+        "file_sha256": "4328bfb94ef9eeed1a725b8da5a3bf548be1d85480e42253600a5cec8927f8ed"
+      },
+      {
+        "callee_edge_counts": [
+          4,
+          30
+        ],
+        "function_samples": 1500,
+        "call_weight": 300,
+        "block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "late_block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "function_rvas": [
+          4160,
+          4096,
+          4192
+        ],
+        "function_extents": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            31
+          ],
+          [
+            31,
+            32
+          ]
+        ],
+        "relocations": [
+          [
+            1,
+            1,
+            1,
+            13,
+            7,
+            8,
+            4
+          ],
+          [
+            3,
+            1,
+            1,
+            27,
+            23,
+            24,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            30,
+            25,
+            26,
+            1
+          ]
+        ],
+        "file_sha256": "762608e4f8879a474ccf3ef74e85928576ff01ad71089c654efb29f87cd613bf"
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "native_workers": [
+    3352464,
+    3341952,
+    3567840
+  ],
+  "audited_components": [
+    "early-cfg.json",
+    "inline-pipeline.json"
+  ],
+  "comparisons": {
+    "cases": 384,
+    "removed_padding_blocks": 48,
+    "cloned_calls": 1024,
+    "popped_blocks": 2384,
+    "instruction_visits": 5088,
+    "total_post_cfg_slots": 1872
+  },
+  "competing_call_witnesses": [
+    {
+      "padding": "nop",
+      "counts": [
+        19,
+        19,
+        38,
+        38,
+        38
+      ],
+      "starting_layout": [
+        0,
+        1,
+        4,
+        2,
+        3
+      ],
+      "normalized_layout": [
+        0,
+        4,
+        2,
+        3
+      ],
+      "call_sequence": [
+        22,
+        4,
+        15
+      ],
+      "clone_statistics": [
+        114,
+        23,
+        3,
+        18446744073709551614
+      ]
+    },
+    {
+      "padding": "mov",
+      "counts": [
+        19,
+        19,
+        38,
+        38,
+        38
+      ],
+      "starting_layout": [
+        0,
+        1,
+        4,
+        2,
+        3
+      ],
+      "normalized_layout": [
+        0,
+        1,
+        4,
+        2,
+        3
+      ],
+      "call_sequence": [
+        15,
+        4,
+        22
+      ],
+      "clone_statistics": [
+        114,
+        23,
+        3,
+        18446744073709551614
+      ]
+    }
+  ]
+}

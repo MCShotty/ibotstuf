@@ -1,0 +1,6469 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module": "zlib1.dll",
+  "module_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "measured_workload": {
+    "cases": [
+      [
+        "text",
+        0,
+        6144,
+        6155,
+        "61a6c1e2151b468bc45ea37c1b5dd2a3e2e4792d110853af878fd77266e3ba8e",
+        true
+      ],
+      [
+        "text",
+        1,
+        6144,
+        127,
+        "12dfdb0d954d878186c5025bc877070c83bad78694b1efd86fb741fb53421e2d",
+        true
+      ],
+      [
+        "text",
+        6,
+        6144,
+        104,
+        "c778c6f065a705fa517f1c758ca146bc7ba88c5f5bd86f865be6b1d89a22f938",
+        true
+      ],
+      [
+        "text",
+        9,
+        6144,
+        104,
+        "744a939c7c188ed4ffc48afc45dac6afc0ee4b18163924d325202f3ce9e54ca8",
+        true
+      ],
+      [
+        "high_entropy",
+        0,
+        4096,
+        4107,
+        "997b231c3261687fe92f615d1e2f5e87a107c7b7a4f904076dc7a3d6bfbb924d",
+        true
+      ],
+      [
+        "high_entropy",
+        1,
+        4096,
+        4107,
+        "997b231c3261687fe92f615d1e2f5e87a107c7b7a4f904076dc7a3d6bfbb924d",
+        true
+      ],
+      [
+        "high_entropy",
+        6,
+        4096,
+        4107,
+        "7d88d72cc74f6f07ea4da91f459d92a625b7e917ecc3dda2d735ec85cfd84272",
+        true
+      ],
+      [
+        "high_entropy",
+        9,
+        4096,
+        4107,
+        "119840cc7545f4cf550f2843d7d33f0f0029fc3d324fe3f689c9a425e70e244b",
+        true
+      ],
+      [
+        "mixed",
+        0,
+        6120,
+        6131,
+        "2eeb3578e4472e3f124f4c284bb9e72cf8aa316dabbf6e3c63badce703c0dc79",
+        true
+      ],
+      [
+        "mixed",
+        1,
+        6120,
+        1998,
+        "bf0458a365d0e18bfd77885776c5464de0ae527d4a2344bbb7d9074cdc70232b",
+        true
+      ],
+      [
+        "mixed",
+        6,
+        6120,
+        1890,
+        "6f91c5f1be9947715673452a422fe3d428e0a83fa7880d2cb9de6126b0e8570e",
+        true
+      ],
+      [
+        "mixed",
+        9,
+        6120,
+        1889,
+        "4a9a470b6cc03fbaac6a0e1bac8b2b48e521dd67a845a9dd4b01bbde68f32300",
+        true
+      ]
+    ],
+    "instructions": 4434028,
+    "host_zlib": "1.3.2",
+    "imports": {
+      "free": 72,
+      "malloc": 72,
+      "memcpy": 60,
+      "memset": 12
+    }
+  },
+  "profile": {
+    "measurement_base": 9692577792,
+    "measured_sha256": "24e4a23d51f24362c9d1b5c77a5f8ce75e02d10d413f49a86b593df00ad381f2",
+    "sha256": "b898270c1f5f32f9591ee8a57f2d6b98c77903e8c9d4575114005be6d7a1ca23",
+    "bytes": 49984,
+    "repetitions": 4096,
+    "observed_conditionals": 615,
+    "conditionals_with_taken_rows": 332,
+    "controlled_taken_rows": 0,
+    "observed_only_fallthrough": 283,
+    "branch_rows": 602,
+    "interval_rows": 803,
+    "branch_executions": 1157128192,
+    "interval_executions": 1158135808,
+    "branches": {
+      "5028": {
+        "target_rva": 5834,
+        "condition": "je",
+        "measured_visits": 63,
+        "measured_taken": 0,
+        "scaled_visits": 258048,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "5037": {
+        "target_rva": 6557,
+        "condition": "je",
+        "measured_visits": 63,
+        "measured_taken": 36,
+        "scaled_visits": 258048,
+        "scaled_taken": 147456,
+        "controlled_misses": 0
+      },
+      "5047": {
+        "target_rva": 5447,
+        "condition": "jbe",
+        "measured_visits": 27,
+        "measured_taken": 0,
+        "scaled_visits": 110592,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "5072": {
+        "target_rva": 5895,
+        "condition": "jbe",
+        "measured_visits": 27,
+        "measured_taken": 9,
+        "scaled_visits": 110592,
+        "scaled_taken": 36864,
+        "controlled_misses": 0
+      },
+      "5315": {
+        "target_rva": 5120,
+        "condition": "jne",
+        "measured_visits": 6246,
+        "measured_taken": 6228,
+        "scaled_visits": 25583616,
+        "scaled_taken": 25509888,
+        "controlled_misses": 0
+      },
+      "5400": {
+        "target_rva": 5078,
+        "condition": "ja",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "5414": {
+        "target_rva": 5885,
+        "condition": "jne",
+        "measured_visits": 18,
+        "measured_taken": 18,
+        "scaled_visits": 73728,
+        "scaled_taken": 73728,
+        "controlled_misses": 0
+      },
+      "5889": {
+        "target_rva": 6567,
+        "condition": "jbe",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "6125": {
+        "target_rva": 5935,
+        "condition": "jne",
+        "measured_visits": 2952,
+        "measured_taken": 2925,
+        "scaled_visits": 12091392,
+        "scaled_taken": 11980800,
+        "controlled_misses": 0
+      },
+      "6163": {
+        "target_rva": 6500,
+        "condition": "je",
+        "measured_visits": 27,
+        "measured_taken": 18,
+        "scaled_visits": 110592,
+        "scaled_taken": 73728,
+        "controlled_misses": 0
+      },
+      "6192": {
+        "target_rva": 6500,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "6216": {
+        "target_rva": 6500,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "6240": {
+        "target_rva": 6500,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "6264": {
+        "target_rva": 6500,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "6288": {
+        "target_rva": 6500,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "6312": {
+        "target_rva": 6500,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "6336": {
+        "target_rva": 6500,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "6360": {
+        "target_rva": 6500,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 9,
+        "scaled_visits": 36864,
+        "scaled_taken": 36864,
+        "controlled_misses": 0
+      },
+      "7049": {
+        "target_rva": 7184,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "7110": {
+        "target_rva": 7162,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "7125": {
+        "target_rva": 7133,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "7135": {
+        "target_rva": 7088,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "7318": {
+        "target_rva": 9809,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "7330": {
+        "target_rva": 8865,
+        "condition": "jbe",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "7339": {
+        "target_rva": 9876,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "8103": {
+        "target_rva": 7440,
+        "condition": "jne",
+        "measured_visits": 405,
+        "measured_taken": 402,
+        "scaled_visits": 1658880,
+        "scaled_taken": 1646592,
+        "controlled_misses": 0
+      },
+      "8869": {
+        "target_rva": 9611,
+        "condition": "jbe",
+        "measured_visits": 3,
+        "measured_taken": 1,
+        "scaled_visits": 12288,
+        "scaled_taken": 4096,
+        "controlled_misses": 0
+      },
+      "9022": {
+        "target_rva": 9598,
+        "condition": "jbe",
+        "measured_visits": 2,
+        "measured_taken": 0,
+        "scaled_visits": 8192,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "9169": {
+        "target_rva": 9598,
+        "condition": "jbe",
+        "measured_visits": 2,
+        "measured_taken": 1,
+        "scaled_visits": 8192,
+        "scaled_taken": 4096,
+        "controlled_misses": 0
+      },
+      "9316": {
+        "target_rva": 9598,
+        "condition": "jbe",
+        "measured_visits": 1,
+        "measured_taken": 1,
+        "scaled_visits": 4096,
+        "scaled_taken": 4096,
+        "controlled_misses": 0
+      },
+      "9614": {
+        "target_rva": 9788,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "9848": {
+        "target_rva": 9863,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "10765": {
+        "target_rva": 10771,
+        "condition": "jb",
+        "measured_visits": 1861,
+        "measured_taken": 1694,
+        "scaled_visits": 7622656,
+        "scaled_taken": 6938624,
+        "controlled_misses": 0
+      },
+      "10809": {
+        "target_rva": 11083,
+        "condition": "jae",
+        "measured_visits": 9195,
+        "measured_taken": 1350,
+        "scaled_visits": 37662720,
+        "scaled_taken": 5529600,
+        "controlled_misses": 0
+      },
+      "10819": {
+        "target_rva": 11083,
+        "condition": "je",
+        "measured_visits": 9245,
+        "measured_taken": 2,
+        "scaled_visits": 37867520,
+        "scaled_taken": 8192,
+        "controlled_misses": 0
+      },
+      "10837": {
+        "target_rva": 10800,
+        "condition": "jne",
+        "measured_visits": 11104,
+        "measured_taken": 8642,
+        "scaled_visits": 45481984,
+        "scaled_taken": 35397632,
+        "controlled_misses": 0
+      },
+      "10844": {
+        "target_rva": 10800,
+        "condition": "jne",
+        "measured_visits": 2462,
+        "measured_taken": 349,
+        "scaled_visits": 10084352,
+        "scaled_taken": 1429504,
+        "controlled_misses": 0
+      },
+      "10854": {
+        "target_rva": 10800,
+        "condition": "jne",
+        "measured_visits": 2113,
+        "measured_taken": 202,
+        "scaled_visits": 8654848,
+        "scaled_taken": 827392,
+        "controlled_misses": 0
+      },
+      "10866": {
+        "target_rva": 10800,
+        "condition": "jne",
+        "measured_visits": 1911,
+        "measured_taken": 0,
+        "scaled_visits": 7827456,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "10896": {
+        "target_rva": 11113,
+        "condition": "jne",
+        "measured_visits": 8787,
+        "measured_taken": 680,
+        "scaled_visits": 35991552,
+        "scaled_taken": 2785280,
+        "controlled_misses": 0
+      },
+      "10910": {
+        "target_rva": 11123,
+        "condition": "jne",
+        "measured_visits": 8107,
+        "measured_taken": 3,
+        "scaled_visits": 33206272,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "10924": {
+        "target_rva": 11133,
+        "condition": "jne",
+        "measured_visits": 8104,
+        "measured_taken": 0,
+        "scaled_visits": 33193984,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "10938": {
+        "target_rva": 11156,
+        "condition": "jne",
+        "measured_visits": 8104,
+        "measured_taken": 3,
+        "scaled_visits": 33193984,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "10952": {
+        "target_rva": 11143,
+        "condition": "jne",
+        "measured_visits": 8101,
+        "measured_taken": 1116,
+        "scaled_visits": 33181696,
+        "scaled_taken": 4571136,
+        "controlled_misses": 0
+      },
+      "10966": {
+        "target_rva": 11169,
+        "condition": "jne",
+        "measured_visits": 6985,
+        "measured_taken": 2,
+        "scaled_visits": 28610560,
+        "scaled_taken": 8192,
+        "controlled_misses": 0
+      },
+      "10986": {
+        "target_rva": 11107,
+        "condition": "jne",
+        "measured_visits": 6983,
+        "measured_taken": 0,
+        "scaled_visits": 28602368,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "10991": {
+        "target_rva": 11107,
+        "condition": "jae",
+        "measured_visits": 6983,
+        "measured_taken": 69,
+        "scaled_visits": 28602368,
+        "scaled_taken": 282624,
+        "controlled_misses": 0
+      },
+      "11001": {
+        "target_rva": 10888,
+        "condition": "je",
+        "measured_visits": 8825,
+        "measured_taken": 8787,
+        "scaled_visits": 36147200,
+        "scaled_taken": 35991552,
+        "controlled_misses": 0
+      },
+      "11028": {
+        "target_rva": 10800,
+        "condition": "jge",
+        "measured_visits": 1911,
+        "measured_taken": 2,
+        "scaled_visits": 7827456,
+        "scaled_taken": 8192,
+        "controlled_misses": 0
+      },
+      "11046": {
+        "target_rva": 11182,
+        "condition": "jge",
+        "measured_visits": 1909,
+        "measured_taken": 301,
+        "scaled_visits": 7819264,
+        "scaled_taken": 1232896,
+        "controlled_misses": 0
+      },
+      "11077": {
+        "target_rva": 10815,
+        "condition": "jb",
+        "measured_visits": 1608,
+        "measured_taken": 1400,
+        "scaled_visits": 6586368,
+        "scaled_taken": 5734400,
+        "controlled_misses": 0
+      },
+      "11281": {
+        "target_rva": 12168,
+        "condition": "je",
+        "measured_visits": 1035,
+        "measured_taken": 1026,
+        "scaled_visits": 4239360,
+        "scaled_taken": 4202496,
+        "controlled_misses": 0
+      },
+      "11303": {
+        "target_rva": 11382,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "11353": {
+        "target_rva": 12448,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 9,
+        "scaled_visits": 36864,
+        "scaled_taken": 36864,
+        "controlled_misses": 0
+      },
+      "11403": {
+        "target_rva": 12256,
+        "condition": "ja",
+        "measured_visits": 9,
+        "measured_taken": 9,
+        "scaled_visits": 36864,
+        "scaled_taken": 36864,
+        "controlled_misses": 0
+      },
+      "11415": {
+        "target_rva": 12168,
+        "condition": "ja",
+        "measured_visits": 9,
+        "measured_taken": 9,
+        "scaled_visits": 36864,
+        "scaled_taken": 36864,
+        "controlled_misses": 0
+      },
+      "11463": {
+        "target_rva": 11272,
+        "condition": "jb",
+        "measured_visits": 1035,
+        "measured_taken": 1035,
+        "scaled_visits": 4239360,
+        "scaled_taken": 4239360,
+        "controlled_misses": 0
+      },
+      "12179": {
+        "target_rva": 12219,
+        "condition": "jae",
+        "measured_visits": 1035,
+        "measured_taken": 0,
+        "scaled_visits": 4239360,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "12198": {
+        "target_rva": 12536,
+        "condition": "jb",
+        "measured_visits": 1035,
+        "measured_taken": 9,
+        "scaled_visits": 4239360,
+        "scaled_taken": 36864,
+        "controlled_misses": 0
+      },
+      "12213": {
+        "target_rva": 12606,
+        "condition": "jb",
+        "measured_visits": 1026,
+        "measured_taken": 0,
+        "scaled_visits": 4202496,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "12428": {
+        "target_rva": 12336,
+        "condition": "jne",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "12561": {
+        "target_rva": 12650,
+        "condition": "jae",
+        "measured_visits": 9,
+        "measured_taken": 9,
+        "scaled_visits": 36864,
+        "scaled_taken": 36864,
+        "controlled_misses": 0
+      },
+      "12806": {
+        "target_rva": 13528,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "12826": {
+        "target_rva": 13528,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "12948": {
+        "target_rva": 13035,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "13025": {
+        "target_rva": 13035,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "13041": {
+        "target_rva": 13432,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "13052": {
+        "target_rva": 13168,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "13079": {
+        "target_rva": 13528,
+        "condition": "jb",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "13129": {
+        "target_rva": 12792,
+        "condition": "jb",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "13184": {
+        "target_rva": 13254,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "13222": {
+        "target_rva": 13848,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "13298": {
+        "target_rva": 13062,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "13317": {
+        "target_rva": 13544,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "13333": {
+        "target_rva": 14112,
+        "condition": "jae",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "13355": {
+        "target_rva": 14366,
+        "condition": "jae",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "13556": {
+        "target_rva": 13564,
+        "condition": "jae",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "13566": {
+        "target_rva": 14096,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "14551": {
+        "target_rva": 15281,
+        "condition": "jbe",
+        "measured_visits": 262,
+        "measured_taken": 15,
+        "scaled_visits": 1073152,
+        "scaled_taken": 61440,
+        "controlled_misses": 0
+      },
+      "14625": {
+        "target_rva": 14656,
+        "condition": "je",
+        "measured_visits": 5845,
+        "measured_taken": 5293,
+        "scaled_visits": 23941120,
+        "scaled_taken": 21680128,
+        "controlled_misses": 0
+      },
+      "14641": {
+        "target_rva": 15392,
+        "condition": "jae",
+        "measured_visits": 552,
+        "measured_taken": 552,
+        "scaled_visits": 2260992,
+        "scaled_taken": 2260992,
+        "controlled_misses": 0
+      },
+      "14682": {
+        "target_rva": 15136,
+        "condition": "jbe",
+        "measured_visits": 5849,
+        "measured_taken": 5590,
+        "scaled_visits": 23957504,
+        "scaled_taken": 22896640,
+        "controlled_misses": 0
+      },
+      "14800": {
+        "target_rva": 15360,
+        "condition": "ja",
+        "measured_visits": 259,
+        "measured_taken": 127,
+        "scaled_visits": 1060864,
+        "scaled_taken": 520192,
+        "controlled_misses": 0
+      },
+      "14892": {
+        "target_rva": 14904,
+        "condition": "jb",
+        "measured_visits": 259,
+        "measured_taken": 253,
+        "scaled_visits": 1060864,
+        "scaled_taken": 1036288,
+        "controlled_misses": 0
+      },
+      "14898": {
+        "target_rva": 15416,
+        "condition": "ja",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "14957": {
+        "target_rva": 14544,
+        "condition": "jne",
+        "measured_visits": 259,
+        "measured_taken": 259,
+        "scaled_visits": 1060864,
+        "scaled_taken": 1060864,
+        "controlled_misses": 0
+      },
+      "15262": {
+        "target_rva": 14963,
+        "condition": "je",
+        "measured_visits": 5590,
+        "measured_taken": 0,
+        "scaled_visits": 22896640,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "15275": {
+        "target_rva": 14557,
+        "condition": "ja",
+        "measured_visits": 5590,
+        "measured_taken": 5264,
+        "scaled_visits": 22896640,
+        "scaled_taken": 21561344,
+        "controlled_misses": 0
+      },
+      "15300": {
+        "target_rva": 14557,
+        "condition": "ja",
+        "measured_visits": 341,
+        "measured_taken": 3,
+        "scaled_visits": 1396736,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "15317": {
+        "target_rva": 15129,
+        "condition": "je",
+        "measured_visits": 338,
+        "measured_taken": 0,
+        "scaled_visits": 1384448,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "15331": {
+        "target_rva": 15576,
+        "condition": "je",
+        "measured_visits": 338,
+        "measured_taken": 3,
+        "scaled_visits": 1384448,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "15340": {
+        "target_rva": 14656,
+        "condition": "jbe",
+        "measured_visits": 335,
+        "measured_taken": 4,
+        "scaled_visits": 1372160,
+        "scaled_taken": 16384,
+        "controlled_misses": 0
+      },
+      "15544": {
+        "target_rva": 15472,
+        "condition": "jne",
+        "measured_visits": 14,
+        "measured_taken": 8,
+        "scaled_visits": 57344,
+        "scaled_taken": 32768,
+        "controlled_misses": 0
+      },
+      "15604": {
+        "target_rva": 15722,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "15737": {
+        "target_rva": 15746,
+        "condition": "js",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "15800": {
+        "target_rva": 15836,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "15901": {
+        "target_rva": 15802,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "16054": {
+        "target_rva": 16728,
+        "condition": "jbe",
+        "measured_visits": 12037,
+        "measured_taken": 694,
+        "scaled_visits": 49303552,
+        "scaled_taken": 2842624,
+        "controlled_misses": 0
+      },
+      "16166": {
+        "target_rva": 16181,
+        "condition": "je",
+        "measured_visits": 12023,
+        "measured_taken": 10574,
+        "scaled_visits": 49246208,
+        "scaled_taken": 43311104,
+        "controlled_misses": 0
+      },
+      "16175": {
+        "target_rva": 17080,
+        "condition": "jb",
+        "measured_visits": 1449,
+        "measured_taken": 1309,
+        "scaled_visits": 5935104,
+        "scaled_taken": 5361664,
+        "controlled_misses": 0
+      },
+      "16185": {
+        "target_rva": 16833,
+        "condition": "jbe",
+        "measured_visits": 10722,
+        "measured_taken": 10574,
+        "scaled_visits": 43917312,
+        "scaled_taken": 43311104,
+        "controlled_misses": 0
+      },
+      "16314": {
+        "target_rva": 17344,
+        "condition": "ja",
+        "measured_visits": 425,
+        "measured_taken": 160,
+        "scaled_visits": 1740800,
+        "scaled_taken": 655360,
+        "controlled_misses": 0
+      },
+      "16417": {
+        "target_rva": 16483,
+        "condition": "jb",
+        "measured_visits": 20689,
+        "measured_taken": 4,
+        "scaled_visits": 84742144,
+        "scaled_taken": 16384,
+        "controlled_misses": 0
+      },
+      "16500": {
+        "target_rva": 16408,
+        "condition": "jne",
+        "measured_visits": 20689,
+        "measured_taken": 20264,
+        "scaled_visits": 84742144,
+        "scaled_taken": 83001344,
+        "controlled_misses": 0
+      },
+      "16532": {
+        "target_rva": 16048,
+        "condition": "jne",
+        "measured_visits": 425,
+        "measured_taken": 425,
+        "scaled_visits": 1740800,
+        "scaled_taken": 1740800,
+        "controlled_misses": 0
+      },
+      "16748": {
+        "target_rva": 16060,
+        "condition": "ja",
+        "measured_visits": 694,
+        "measured_taken": 6,
+        "scaled_visits": 2842624,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "16756": {
+        "target_rva": 17008,
+        "condition": "je",
+        "measured_visits": 688,
+        "measured_taken": 0,
+        "scaled_visits": 2818048,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "16770": {
+        "target_rva": 17424,
+        "condition": "je",
+        "measured_visits": 688,
+        "measured_taken": 6,
+        "scaled_visits": 2818048,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "16793": {
+        "target_rva": 16080,
+        "condition": "ja",
+        "measured_visits": 682,
+        "measured_taken": 674,
+        "scaled_visits": 2793472,
+        "scaled_taken": 2760704,
+        "controlled_misses": 0
+      },
+      "16827": {
+        "target_rva": 16192,
+        "condition": "ja",
+        "measured_visits": 8,
+        "measured_taken": 0,
+        "scaled_visits": 32768,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "16843": {
+        "target_rva": 17040,
+        "condition": "je",
+        "measured_visits": 11606,
+        "measured_taken": 429,
+        "scaled_visits": 47538176,
+        "scaled_taken": 1757184,
+        "controlled_misses": 0
+      },
+      "16964": {
+        "target_rva": 17168,
+        "condition": "je",
+        "measured_visits": 11177,
+        "measured_taken": 0,
+        "scaled_visits": 45780992,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "17002": {
+        "target_rva": 16048,
+        "condition": "jne",
+        "measured_visits": 11177,
+        "measured_taken": 11177,
+        "scaled_visits": 45780992,
+        "scaled_taken": 45780992,
+        "controlled_misses": 0
+      },
+      "17094": {
+        "target_rva": 16181,
+        "condition": "jb",
+        "measured_visits": 1309,
+        "measured_taken": 0,
+        "scaled_visits": 5361664,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "17117": {
+        "target_rva": 17141,
+        "condition": "ja",
+        "measured_visits": 1309,
+        "measured_taken": 685,
+        "scaled_visits": 5361664,
+        "scaled_taken": 2805760,
+        "controlled_misses": 0
+      },
+      "17126": {
+        "target_rva": 17388,
+        "condition": "je",
+        "measured_visits": 624,
+        "measured_taken": 0,
+        "scaled_visits": 2555904,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "17135": {
+        "target_rva": 17369,
+        "condition": "je",
+        "measured_visits": 624,
+        "measured_taken": 8,
+        "scaled_visits": 2555904,
+        "scaled_taken": 32768,
+        "controlled_misses": 0
+      },
+      "17145": {
+        "target_rva": 16833,
+        "condition": "jbe",
+        "measured_visits": 1301,
+        "measured_taken": 1023,
+        "scaled_visits": 5328896,
+        "scaled_taken": 4190208,
+        "controlled_misses": 0
+      },
+      "17154": {
+        "target_rva": 16833,
+        "condition": "jb",
+        "measured_visits": 278,
+        "measured_taken": 1,
+        "scaled_visits": 1138688,
+        "scaled_taken": 4096,
+        "controlled_misses": 0
+      },
+      "17382": {
+        "target_rva": 16181,
+        "condition": "jbe",
+        "measured_visits": 8,
+        "measured_taken": 8,
+        "scaled_visits": 32768,
+        "scaled_taken": 32768,
+        "controlled_misses": 0
+      },
+      "17432": {
+        "target_rva": 17654,
+        "condition": "jne",
+        "measured_visits": 6,
+        "measured_taken": 4,
+        "scaled_visits": 24576,
+        "scaled_taken": 16384,
+        "controlled_misses": 0
+      },
+      "17457": {
+        "target_rva": 17778,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "17794": {
+        "target_rva": 17803,
+        "condition": "js",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "17857": {
+        "target_rva": 17934,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "17924": {
+        "target_rva": 17934,
+        "condition": "jne",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "18876": {
+        "target_rva": 19088,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "18887": {
+        "target_rva": 19088,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "18898": {
+        "target_rva": 19088,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "18916": {
+        "target_rva": 19077,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "18925": {
+        "target_rva": 19077,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "18937": {
+        "target_rva": 18977,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "19026": {
+        "target_rva": 19033,
+        "condition": "jns",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "19036": {
+        "target_rva": 19104,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "20861": {
+        "target_rva": 20896,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "20868": {
+        "target_rva": 20896,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "20875": {
+        "target_rva": 20896,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "20889": {
+        "target_rva": 20896,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "20894": {
+        "target_rva": 20928,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "20934": {
+        "target_rva": 20974,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "20977": {
+        "target_rva": 20896,
+        "condition": "ja",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "20984": {
+        "target_rva": 26908,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "20995": {
+        "target_rva": 21007,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21001": {
+        "target_rva": 26908,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21018": {
+        "target_rva": 21028,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "21035": {
+        "target_rva": 21745,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21060": {
+        "target_rva": 24224,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21068": {
+        "target_rva": 21680,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21079": {
+        "target_rva": 21745,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21088": {
+        "target_rva": 23435,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21106": {
+        "target_rva": 23056,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "21126": {
+        "target_rva": 21168,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "21182": {
+        "target_rva": 25008,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 3,
+        "scaled_visits": 49152,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "21202": {
+        "target_rva": 22540,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21211": {
+        "target_rva": 25744,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21246": {
+        "target_rva": 24976,
+        "condition": "jbe",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "21407": {
+        "target_rva": 22415,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21428": {
+        "target_rva": 20901,
+        "condition": "jle",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21460": {
+        "target_rva": 25496,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21559": {
+        "target_rva": 21636,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21626": {
+        "target_rva": 21636,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "21646": {
+        "target_rva": 21653,
+        "condition": "jle",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "22083": {
+        "target_rva": 24952,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "22092": {
+        "target_rva": 25728,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "22101": {
+        "target_rva": 25654,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "22110": {
+        "target_rva": 21119,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "23077": {
+        "target_rva": 25064,
+        "condition": "jle",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "23098": {
+        "target_rva": 23103,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "23187": {
+        "target_rva": 23283,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "23337": {
+        "target_rva": 23414,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "23408": {
+        "target_rva": 25392,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "23426": {
+        "target_rva": 22408,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "23438": {
+        "target_rva": 22080,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "24991": {
+        "target_rva": 21404,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "25073": {
+        "target_rva": 23083,
+        "condition": "jle",
+        "measured_visits": 12,
+        "measured_taken": 6,
+        "scaled_visits": 49152,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "25082": {
+        "target_rva": 26704,
+        "condition": "jg",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "28652": {
+        "target_rva": 28912,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "28663": {
+        "target_rva": 28912,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "28676": {
+        "target_rva": 28912,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "28694": {
+        "target_rva": 28893,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "28703": {
+        "target_rva": 28893,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "28715": {
+        "target_rva": 28763,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "28720": {
+        "target_rva": 28763,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "28725": {
+        "target_rva": 28928,
+        "condition": "jg",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "28770": {
+        "target_rva": 28789,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "28796": {
+        "target_rva": 28815,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "28822": {
+        "target_rva": 28841,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "28848": {
+        "target_rva": 28867,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "28934": {
+        "target_rva": 28893,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "29935": {
+        "target_rva": 30576,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "29945": {
+        "target_rva": 30576,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "29955": {
+        "target_rva": 30576,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "29964": {
+        "target_rva": 30640,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "29985": {
+        "target_rva": 30528,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "30005": {
+        "target_rva": 30336,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "30014": {
+        "target_rva": 30640,
+        "condition": "ja",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "30043": {
+        "target_rva": 30622,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "30233": {
+        "target_rva": 30592,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "30244": {
+        "target_rva": 30592,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "30255": {
+        "target_rva": 30592,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "30264": {
+        "target_rva": 30592,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "30324": {
+        "target_rva": 30352,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "30552": {
+        "target_rva": 30002,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "47048": {
+        "target_rva": 47082,
+        "condition": "ja",
+        "measured_visits": 4949,
+        "measured_taken": 2444,
+        "scaled_visits": 20271104,
+        "scaled_taken": 10010624,
+        "controlled_misses": 0
+      },
+      "47099": {
+        "target_rva": 47352,
+        "condition": "jne",
+        "measured_visits": 773,
+        "measured_taken": 658,
+        "scaled_visits": 3166208,
+        "scaled_taken": 2695168,
+        "controlled_misses": 0
+      },
+      "47108": {
+        "target_rva": 47552,
+        "condition": "jne",
+        "measured_visits": 115,
+        "measured_taken": 0,
+        "scaled_visits": 471040,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "47154": {
+        "target_rva": 47096,
+        "condition": "jne",
+        "measured_visits": 5064,
+        "measured_taken": 773,
+        "scaled_visits": 20742144,
+        "scaled_taken": 3166208,
+        "controlled_misses": 0
+      },
+      "47177": {
+        "target_rva": 47200,
+        "condition": "jae",
+        "measured_visits": 4949,
+        "measured_taken": 0,
+        "scaled_visits": 20271104,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "47187": {
+        "target_rva": 47045,
+        "condition": "jb",
+        "measured_visits": 4949,
+        "measured_taken": 4943,
+        "scaled_visits": 20271104,
+        "scaled_taken": 20246528,
+        "controlled_misses": 0
+      },
+      "47243": {
+        "target_rva": 47616,
+        "condition": "jae",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "47266": {
+        "target_rva": 47592,
+        "condition": "jae",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "47360": {
+        "target_rva": 47406,
+        "condition": "je",
+        "measured_visits": 658,
+        "measured_taken": 335,
+        "scaled_visits": 2695168,
+        "scaled_taken": 1372160,
+        "controlled_misses": 0
+      },
+      "47367": {
+        "target_rva": 47386,
+        "condition": "jae",
+        "measured_visits": 323,
+        "measured_taken": 323,
+        "scaled_visits": 1323008,
+        "scaled_taken": 1323008,
+        "controlled_misses": 0
+      },
+      "47409": {
+        "target_rva": 47632,
+        "condition": "jbe",
+        "measured_visits": 658,
+        "measured_taken": 223,
+        "scaled_visits": 2695168,
+        "scaled_taken": 913408,
+        "controlled_misses": 0
+      },
+      "47458": {
+        "target_rva": 47517,
+        "condition": "je",
+        "measured_visits": 658,
+        "measured_taken": 0,
+        "scaled_visits": 2695168,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "47687": {
+        "target_rva": 47716,
+        "condition": "jae",
+        "measured_visits": 658,
+        "measured_taken": 658,
+        "scaled_visits": 2695168,
+        "scaled_taken": 2695168,
+        "controlled_misses": 0
+      },
+      "47753": {
+        "target_rva": 49083,
+        "condition": "jae",
+        "measured_visits": 658,
+        "measured_taken": 658,
+        "scaled_visits": 2695168,
+        "scaled_taken": 2695168,
+        "controlled_misses": 0
+      },
+      "49100": {
+        "target_rva": 49139,
+        "condition": "jbe",
+        "measured_visits": 658,
+        "measured_taken": 439,
+        "scaled_visits": 2695168,
+        "scaled_taken": 1798144,
+        "controlled_misses": 0
+      },
+      "49113": {
+        "target_rva": 49392,
+        "condition": "jle",
+        "measured_visits": 219,
+        "measured_taken": 219,
+        "scaled_visits": 897024,
+        "scaled_taken": 897024,
+        "controlled_misses": 0
+      },
+      "49185": {
+        "target_rva": 49136,
+        "condition": "ja",
+        "measured_visits": 1878,
+        "measured_taken": 1439,
+        "scaled_visits": 7692288,
+        "scaled_taken": 5894144,
+        "controlled_misses": 0
+      },
+      "49190": {
+        "target_rva": 47169,
+        "condition": "je",
+        "measured_visits": 658,
+        "measured_taken": 256,
+        "scaled_visits": 2695168,
+        "scaled_taken": 1048576,
+        "controlled_misses": 0
+      },
+      "49211": {
+        "target_rva": 47169,
+        "condition": "jne",
+        "measured_visits": 402,
+        "measured_taken": 82,
+        "scaled_visits": 1646592,
+        "scaled_taken": 335872,
+        "controlled_misses": 0
+      },
+      "49570": {
+        "target_rva": 49504,
+        "condition": "jne",
+        "measured_visits": 495,
+        "measured_taken": 276,
+        "scaled_visits": 2027520,
+        "scaled_taken": 1130496,
+        "controlled_misses": 0
+      },
+      "49606": {
+        "target_rva": 51124,
+        "condition": "je",
+        "measured_visits": 219,
+        "measured_taken": 150,
+        "scaled_visits": 897024,
+        "scaled_taken": 614400,
+        "controlled_misses": 0
+      },
+      "49650": {
+        "target_rva": 51113,
+        "condition": "jbe",
+        "measured_visits": 69,
+        "measured_taken": 0,
+        "scaled_visits": 282624,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "49696": {
+        "target_rva": 51095,
+        "condition": "jbe",
+        "measured_visits": 69,
+        "measured_taken": 0,
+        "scaled_visits": 282624,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "49746": {
+        "target_rva": 49187,
+        "condition": "jbe",
+        "measured_visits": 69,
+        "measured_taken": 0,
+        "scaled_visits": 282624,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "49792": {
+        "target_rva": 51077,
+        "condition": "jbe",
+        "measured_visits": 69,
+        "measured_taken": 0,
+        "scaled_visits": 282624,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "49842": {
+        "target_rva": 49187,
+        "condition": "jbe",
+        "measured_visits": 69,
+        "measured_taken": 0,
+        "scaled_visits": 282624,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "49888": {
+        "target_rva": 51542,
+        "condition": "jbe",
+        "measured_visits": 69,
+        "measured_taken": 69,
+        "scaled_visits": 282624,
+        "scaled_taken": 282624,
+        "controlled_misses": 0
+      },
+      "52179": {
+        "target_rva": 52408,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "52190": {
+        "target_rva": 52408,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "52201": {
+        "target_rva": 52408,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "52219": {
+        "target_rva": 52243,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "52224": {
+        "target_rva": 52243,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "52241": {
+        "target_rva": 52256,
+        "condition": "jbe",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "52305": {
+        "target_rva": 52313,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53228": {
+        "target_rva": 53504,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53237": {
+        "target_rva": 53504,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53247": {
+        "target_rva": 53504,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53256": {
+        "target_rva": 53521,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53277": {
+        "target_rva": 53400,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "53313": {
+        "target_rva": 53511,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53350": {
+        "target_rva": 53456,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53355": {
+        "target_rva": 53456,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53385": {
+        "target_rva": 53488,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53426": {
+        "target_rva": 53294,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53733": {
+        "target_rva": 53764,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53740": {
+        "target_rva": 53764,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53747": {
+        "target_rva": 53764,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53756": {
+        "target_rva": 53764,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53762": {
+        "target_rva": 53808,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "53822": {
+        "target_rva": 53764,
+        "condition": "ja",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53831": {
+        "target_rva": 53764,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53846": {
+        "target_rva": 55104,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "53858": {
+        "target_rva": 53874,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "53940": {
+        "target_rva": 53764,
+        "condition": "ja",
+        "measured_visits": 24,
+        "measured_taken": 0,
+        "scaled_visits": 98304,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54205": {
+        "target_rva": 58392,
+        "condition": "jbe",
+        "measured_visits": 24,
+        "measured_taken": 0,
+        "scaled_visits": 98304,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54219": {
+        "target_rva": 57312,
+        "condition": "je",
+        "measured_visits": 24,
+        "measured_taken": 12,
+        "scaled_visits": 98304,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "54255": {
+        "target_rva": 57944,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54264": {
+        "target_rva": 61966,
+        "condition": "ja",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54272": {
+        "target_rva": 60991,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54303": {
+        "target_rva": 61310,
+        "condition": "ja",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54312": {
+        "target_rva": 61320,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54341": {
+        "target_rva": 61310,
+        "condition": "ja",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54350": {
+        "target_rva": 61320,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54379": {
+        "target_rva": 61310,
+        "condition": "ja",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54388": {
+        "target_rva": 61320,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54439": {
+        "target_rva": 61048,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54448": {
+        "target_rva": 61330,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "54456": {
+        "target_rva": 61048,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54473": {
+        "target_rva": 54477,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54482": {
+        "target_rva": 61048,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "54588": {
+        "target_rva": 57984,
+        "condition": "jbe",
+        "measured_visits": 230,
+        "measured_taken": 6,
+        "scaled_visits": 942080,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "54603": {
+        "target_rva": 57984,
+        "condition": "jbe",
+        "measured_visits": 224,
+        "measured_taken": 218,
+        "scaled_visits": 917504,
+        "scaled_taken": 892928,
+        "controlled_misses": 0
+      },
+      "54688": {
+        "target_rva": 59760,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54712": {
+        "target_rva": 59784,
+        "condition": "jne",
+        "measured_visits": 26,
+        "measured_taken": 26,
+        "scaled_visits": 106496,
+        "scaled_taken": 106496,
+        "controlled_misses": 0
+      },
+      "54733": {
+        "target_rva": 61828,
+        "condition": "je",
+        "measured_visits": 26,
+        "measured_taken": 0,
+        "scaled_visits": 106496,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "54756": {
+        "target_rva": 59352,
+        "condition": "jae",
+        "measured_visits": 26,
+        "measured_taken": 26,
+        "scaled_visits": 106496,
+        "scaled_taken": 106496,
+        "controlled_misses": 0
+      },
+      "54855": {
+        "target_rva": 59408,
+        "condition": "jne",
+        "measured_visits": 26,
+        "measured_taken": 14,
+        "scaled_visits": 106496,
+        "scaled_taken": 57344,
+        "controlled_misses": 0
+      },
+      "54938": {
+        "target_rva": 55023,
+        "condition": "jae",
+        "measured_visits": 26,
+        "measured_taken": 18,
+        "scaled_visits": 106496,
+        "scaled_taken": 73728,
+        "controlled_misses": 0
+      },
+      "54942": {
+        "target_rva": 58392,
+        "condition": "je",
+        "measured_visits": 8,
+        "measured_taken": 0,
+        "scaled_visits": 32768,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "55015": {
+        "target_rva": 54960,
+        "condition": "jb",
+        "measured_visits": 8,
+        "measured_taken": 0,
+        "scaled_visits": 32768,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "55029": {
+        "target_rva": 60142,
+        "condition": "jbe",
+        "measured_visits": 26,
+        "measured_taken": 0,
+        "scaled_visits": 106496,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "55066": {
+        "target_rva": 59728,
+        "condition": "je",
+        "measured_visits": 26,
+        "measured_taken": 26,
+        "scaled_visits": 106496,
+        "scaled_taken": 106496,
+        "controlled_misses": 0
+      },
+      "55171": {
+        "target_rva": 55216,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "55179": {
+        "target_rva": 55250,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "55274": {
+        "target_rva": 55281,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "55279": {
+        "target_rva": 55400,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "55312": {
+        "target_rva": 55392,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "55348": {
+        "target_rva": 55364,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "55358": {
+        "target_rva": 53770,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "55514": {
+        "target_rva": 55605,
+        "condition": "ja",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "55518": {
+        "target_rva": 55120,
+        "condition": "je",
+        "measured_visits": 36,
+        "measured_taken": 0,
+        "scaled_visits": 147456,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "55588": {
+        "target_rva": 60720,
+        "condition": "je",
+        "measured_visits": 104,
+        "measured_taken": 6,
+        "scaled_visits": 425984,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "55603": {
+        "target_rva": 55516,
+        "condition": "jbe",
+        "measured_visits": 98,
+        "measured_taken": 36,
+        "scaled_visits": 401408,
+        "scaled_taken": 147456,
+        "controlled_misses": 0
+      },
+      "55907": {
+        "target_rva": 55988,
+        "condition": "jae",
+        "measured_visits": 899,
+        "measured_taken": 605,
+        "scaled_visits": 3682304,
+        "scaled_taken": 2478080,
+        "controlled_misses": 0
+      },
+      "55911": {
+        "target_rva": 58392,
+        "condition": "je",
+        "measured_visits": 294,
+        "measured_taken": 0,
+        "scaled_visits": 1204224,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "55978": {
+        "target_rva": 55928,
+        "condition": "jb",
+        "measured_visits": 294,
+        "measured_taken": 0,
+        "scaled_visits": 1204224,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "55993": {
+        "target_rva": 59552,
+        "condition": "ja",
+        "measured_visits": 899,
+        "measured_taken": 78,
+        "scaled_visits": 3682304,
+        "scaled_taken": 319488,
+        "controlled_misses": 0
+      },
+      "56031": {
+        "target_rva": 55884,
+        "condition": "jb",
+        "measured_visits": 899,
+        "measured_taken": 893,
+        "scaled_visits": 3682304,
+        "scaled_taken": 3657728,
+        "controlled_misses": 0
+      },
+      "56051": {
+        "target_rva": 62421,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "56067": {
+        "target_rva": 62249,
+        "condition": "jne",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "56120": {
+        "target_rva": 58192,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 6,
+        "scaled_visits": 49152,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "56145": {
+        "target_rva": 62123,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "56234": {
+        "target_rva": 57944,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "56248": {
+        "target_rva": 57944,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "56743": {
+        "target_rva": 59900,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "57315": {
+        "target_rva": 61672,
+        "condition": "ja",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57323": {
+        "target_rva": 61798,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57372": {
+        "target_rva": 57646,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 6,
+        "scaled_visits": 49152,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "57381": {
+        "target_rva": 60682,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57390": {
+        "target_rva": 54524,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57438": {
+        "target_rva": 61640,
+        "condition": "ja",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57446": {
+        "target_rva": 58392,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57477": {
+        "target_rva": 60566,
+        "condition": "ja",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57486": {
+        "target_rva": 60474,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57515": {
+        "target_rva": 60566,
+        "condition": "ja",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57524": {
+        "target_rva": 60474,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57553": {
+        "target_rva": 60566,
+        "condition": "ja",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57562": {
+        "target_rva": 61155,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57609": {
+        "target_rva": 60433,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "57675": {
+        "target_rva": 61648,
+        "condition": "ja",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57683": {
+        "target_rva": 58392,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57714": {
+        "target_rva": 61818,
+        "condition": "ja",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57723": {
+        "target_rva": 59517,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57818": {
+        "target_rva": 57829,
+        "condition": "ja",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "57823": {
+        "target_rva": 61166,
+        "condition": "jbe",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "57893": {
+        "target_rva": 62139,
+        "condition": "je",
+        "measured_visits": 192,
+        "measured_taken": 0,
+        "scaled_visits": 786432,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "58045": {
+        "target_rva": 58128,
+        "condition": "jae",
+        "measured_visits": 224,
+        "measured_taken": 12,
+        "scaled_visits": 917504,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "58049": {
+        "target_rva": 58392,
+        "condition": "je",
+        "measured_visits": 212,
+        "measured_taken": 0,
+        "scaled_visits": 868352,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "58066": {
+        "target_rva": 55120,
+        "condition": "je",
+        "measured_visits": 2,
+        "measured_taken": 0,
+        "scaled_visits": 8192,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "58118": {
+        "target_rva": 58064,
+        "condition": "jb",
+        "measured_visits": 214,
+        "measured_taken": 2,
+        "scaled_visits": 876544,
+        "scaled_taken": 8192,
+        "controlled_misses": 0
+      },
+      "58130": {
+        "target_rva": 57860,
+        "condition": "je",
+        "measured_visits": 224,
+        "measured_taken": 192,
+        "scaled_visits": 917504,
+        "scaled_taken": 786432,
+        "controlled_misses": 0
+      },
+      "58139": {
+        "target_rva": 61395,
+        "condition": "jbe",
+        "measured_visits": 32,
+        "measured_taken": 3,
+        "scaled_visits": 131072,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "58168": {
+        "target_rva": 61011,
+        "condition": "je",
+        "measured_visits": 32,
+        "measured_taken": 26,
+        "scaled_visits": 131072,
+        "scaled_taken": 106496,
+        "controlled_misses": 0
+      },
+      "58295": {
+        "target_rva": 58317,
+        "condition": "jbe",
+        "measured_visits": 26,
+        "measured_taken": 0,
+        "scaled_visits": 106496,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "58311": {
+        "target_rva": 59056,
+        "condition": "ja",
+        "measured_visits": 26,
+        "measured_taken": 26,
+        "scaled_visits": 106496,
+        "scaled_taken": 106496,
+        "controlled_misses": 0
+      },
+      "58361": {
+        "target_rva": 54576,
+        "condition": "je",
+        "measured_visits": 26,
+        "measured_taken": 26,
+        "scaled_visits": 106496,
+        "scaled_taken": 106496,
+        "controlled_misses": 0
+      },
+      "59060": {
+        "target_rva": 61616,
+        "condition": "jbe",
+        "measured_visits": 26,
+        "measured_taken": 12,
+        "scaled_visits": 106496,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "59109": {
+        "target_rva": 59088,
+        "condition": "jb",
+        "measured_visits": 51,
+        "measured_taken": 37,
+        "scaled_visits": 208896,
+        "scaled_taken": 151552,
+        "controlled_misses": 0
+      },
+      "59159": {
+        "target_rva": 58349,
+        "condition": "je",
+        "measured_visits": 14,
+        "measured_taken": 11,
+        "scaled_visits": 57344,
+        "scaled_taken": 45056,
+        "controlled_misses": 0
+      },
+      "59175": {
+        "target_rva": 59218,
+        "condition": "jbe",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59212": {
+        "target_rva": 58349,
+        "condition": "je",
+        "measured_visits": 15,
+        "measured_taken": 12,
+        "scaled_visits": 61440,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "59235": {
+        "target_rva": 58349,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59253": {
+        "target_rva": 58349,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59271": {
+        "target_rva": 58349,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59289": {
+        "target_rva": 58349,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59307": {
+        "target_rva": 58349,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "59410": {
+        "target_rva": 59457,
+        "condition": "jae",
+        "measured_visits": 14,
+        "measured_taken": 11,
+        "scaled_visits": 57344,
+        "scaled_taken": 45056,
+        "controlled_misses": 0
+      },
+      "59414": {
+        "target_rva": 58392,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59453": {
+        "target_rva": 59424,
+        "condition": "jb",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59557": {
+        "target_rva": 61197,
+        "condition": "je",
+        "measured_visits": 78,
+        "measured_taken": 43,
+        "scaled_visits": 319488,
+        "scaled_taken": 176128,
+        "controlled_misses": 0
+      },
+      "59568": {
+        "target_rva": 60587,
+        "condition": "je",
+        "measured_visits": 35,
+        "measured_taken": 17,
+        "scaled_visits": 143360,
+        "scaled_taken": 69632,
+        "controlled_misses": 0
+      },
+      "59581": {
+        "target_rva": 59636,
+        "condition": "jae",
+        "measured_visits": 18,
+        "measured_taken": 5,
+        "scaled_visits": 73728,
+        "scaled_taken": 20480,
+        "controlled_misses": 0
+      },
+      "59585": {
+        "target_rva": 58392,
+        "condition": "je",
+        "measured_visits": 13,
+        "measured_taken": 0,
+        "scaled_visits": 53248,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59632": {
+        "target_rva": 59600,
+        "condition": "jb",
+        "measured_visits": 13,
+        "measured_taken": 0,
+        "scaled_visits": 53248,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59668": {
+        "target_rva": 62429,
+        "condition": "jb",
+        "measured_visits": 78,
+        "measured_taken": 0,
+        "scaled_visits": 319488,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59713": {
+        "target_rva": 59696,
+        "condition": "jne",
+        "measured_visits": 982,
+        "measured_taken": 904,
+        "scaled_visits": 4022272,
+        "scaled_taken": 3702784,
+        "controlled_misses": 0
+      },
+      "59787": {
+        "target_rva": 59842,
+        "condition": "jae",
+        "measured_visits": 26,
+        "measured_taken": 7,
+        "scaled_visits": 106496,
+        "scaled_taken": 28672,
+        "controlled_misses": 0
+      },
+      "59791": {
+        "target_rva": 58392,
+        "condition": "je",
+        "measured_visits": 19,
+        "measured_taken": 0,
+        "scaled_visits": 77824,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59810": {
+        "target_rva": 55120,
+        "condition": "je",
+        "measured_visits": 1,
+        "measured_taken": 0,
+        "scaled_visits": 4096,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59838": {
+        "target_rva": 59808,
+        "condition": "jb",
+        "measured_visits": 20,
+        "measured_taken": 1,
+        "scaled_visits": 81920,
+        "scaled_taken": 4096,
+        "controlled_misses": 0
+      },
+      "59903": {
+        "target_rva": 62157,
+        "condition": "ja",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59911": {
+        "target_rva": 58392,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59942": {
+        "target_rva": 62165,
+        "condition": "ja",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59951": {
+        "target_rva": 59371,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "59978": {
+        "target_rva": 59993,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "60001": {
+        "target_rva": 60010,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "60012": {
+        "target_rva": 61114,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "60070": {
+        "target_rva": 61114,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "60085": {
+        "target_rva": 62175,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "60455": {
+        "target_rva": 62697,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "60592": {
+        "target_rva": 60651,
+        "condition": "jae",
+        "measured_visits": 17,
+        "measured_taken": 10,
+        "scaled_visits": 69632,
+        "scaled_taken": 40960,
+        "controlled_misses": 0
+      },
+      "60596": {
+        "target_rva": 58392,
+        "condition": "je",
+        "measured_visits": 7,
+        "measured_taken": 0,
+        "scaled_visits": 28672,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "60647": {
+        "target_rva": 60616,
+        "condition": "jb",
+        "measured_visits": 7,
+        "measured_taken": 0,
+        "scaled_visits": 28672,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "60731": {
+        "target_rva": 60812,
+        "condition": "ja",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "60798": {
+        "target_rva": 60776,
+        "condition": "jne",
+        "measured_visits": 10,
+        "measured_taken": 4,
+        "scaled_visits": 40960,
+        "scaled_taken": 16384,
+        "controlled_misses": 0
+      },
+      "60896": {
+        "target_rva": 61915,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "61014": {
+        "target_rva": 61680,
+        "condition": "je",
+        "measured_visits": 26,
+        "measured_taken": 26,
+        "scaled_visits": 106496,
+        "scaled_taken": 106496,
+        "controlled_misses": 0
+      },
+      "61204": {
+        "target_rva": 61260,
+        "condition": "jae",
+        "measured_visits": 43,
+        "measured_taken": 31,
+        "scaled_visits": 176128,
+        "scaled_taken": 126976,
+        "controlled_misses": 0
+      },
+      "61208": {
+        "target_rva": 58392,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "61256": {
+        "target_rva": 61224,
+        "condition": "jb",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "61270": {
+        "target_rva": 62429,
+        "condition": "je",
+        "measured_visits": 43,
+        "measured_taken": 0,
+        "scaled_visits": 176128,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "61356": {
+        "target_rva": 61900,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "61460": {
+        "target_rva": 61568,
+        "condition": "jae",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "61599": {
+        "target_rva": 58165,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "61792": {
+        "target_rva": 54576,
+        "condition": "jne",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "61952": {
+        "target_rva": 56057,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "62195": {
+        "target_rva": 62457,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "62350": {
+        "target_rva": 62585,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "62460": {
+        "target_rva": 62215,
+        "condition": "ja",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "62468": {
+        "target_rva": 62215,
+        "condition": "jb",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "62528": {
+        "target_rva": 62732,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "62663": {
+        "target_rva": 61775,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "62779": {
+        "target_rva": 62904,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "62786": {
+        "target_rva": 62904,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "62795": {
+        "target_rva": 62904,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "62809": {
+        "target_rva": 62833,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "62814": {
+        "target_rva": 62833,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "62831": {
+        "target_rva": 62848,
+        "condition": "jbe",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "62855": {
+        "target_rva": 62874,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "65607": {
+        "target_rva": 65642,
+        "condition": "je",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "65640": {
+        "target_rva": 65624,
+        "condition": "jne",
+        "measured_visits": 1917,
+        "measured_taken": 1899,
+        "scaled_visits": 7852032,
+        "scaled_taken": 7778304,
+        "controlled_misses": 0
+      },
+      "65662": {
+        "target_rva": 65921,
+        "condition": "jne",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "65674": {
+        "target_rva": 68079,
+        "condition": "jne",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "65686": {
+        "target_rva": 68186,
+        "condition": "jne",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "65698": {
+        "target_rva": 68221,
+        "condition": "jne",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "65710": {
+        "target_rva": 68291,
+        "condition": "jne",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "65722": {
+        "target_rva": 68256,
+        "condition": "jne",
+        "measured_visits": 18,
+        "measured_taken": 3,
+        "scaled_visits": 73728,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "65734": {
+        "target_rva": 68326,
+        "condition": "jne",
+        "measured_visits": 15,
+        "measured_taken": 0,
+        "scaled_visits": 61440,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "65746": {
+        "target_rva": 68396,
+        "condition": "jne",
+        "measured_visits": 15,
+        "measured_taken": 0,
+        "scaled_visits": 61440,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "65758": {
+        "target_rva": 68361,
+        "condition": "jne",
+        "measured_visits": 15,
+        "measured_taken": 3,
+        "scaled_visits": 61440,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "65770": {
+        "target_rva": 68540,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 6,
+        "scaled_visits": 49152,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "65782": {
+        "target_rva": 68476,
+        "condition": "jne",
+        "measured_visits": 6,
+        "measured_taken": 3,
+        "scaled_visits": 24576,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "65794": {
+        "target_rva": 68585,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 1,
+        "scaled_visits": 12288,
+        "scaled_taken": 4096,
+        "controlled_misses": 0
+      },
+      "65806": {
+        "target_rva": 68110,
+        "condition": "jne",
+        "measured_visits": 2,
+        "measured_taken": 0,
+        "scaled_visits": 8192,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "65818": {
+        "target_rva": 68627,
+        "condition": "jne",
+        "measured_visits": 2,
+        "measured_taken": 2,
+        "scaled_visits": 8192,
+        "scaled_taken": 8192,
+        "controlled_misses": 0
+      },
+      "65958": {
+        "target_rva": 68511,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 9,
+        "scaled_visits": 49152,
+        "scaled_taken": 36864,
+        "controlled_misses": 0
+      },
+      "65967": {
+        "target_rva": 68575,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "65979": {
+        "target_rva": 68620,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "65988": {
+        "target_rva": 68701,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66000": {
+        "target_rva": 68691,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "66247": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66264": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66281": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66301": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66321": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66341": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66364": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66387": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66410": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66433": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66456": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66479": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66502": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66513": {
+        "target_rva": 66832,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66519": {
+        "target_rva": 66539,
+        "condition": "je",
+        "measured_visits": 18,
+        "measured_taken": 18,
+        "scaled_visits": 73728,
+        "scaled_taken": 73728,
+        "controlled_misses": 0
+      },
+      "66716": {
+        "target_rva": 68431,
+        "condition": "je",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "66760": {
+        "target_rva": 66782,
+        "condition": "je",
+        "measured_visits": 1917,
+        "measured_taken": 934,
+        "scaled_visits": 7852032,
+        "scaled_taken": 3825664,
+        "controlled_misses": 0
+      },
+      "66789": {
+        "target_rva": 66752,
+        "condition": "jne",
+        "measured_visits": 1917,
+        "measured_taken": 1899,
+        "scaled_visits": 7852032,
+        "scaled_taken": 7778304,
+        "controlled_misses": 0
+      },
+      "66794": {
+        "target_rva": 66904,
+        "condition": "je",
+        "measured_visits": 18,
+        "measured_taken": 6,
+        "scaled_visits": 73728,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "66800": {
+        "target_rva": 66842,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 6,
+        "scaled_visits": 49152,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "66810": {
+        "target_rva": 69034,
+        "condition": "jbe",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "66864": {
+        "target_rva": 66870,
+        "condition": "jbe",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "67028": {
+        "target_rva": 67060,
+        "condition": "jb",
+        "measured_visits": 983,
+        "measured_taken": 884,
+        "scaled_visits": 4026368,
+        "scaled_taken": 3620864,
+        "controlled_misses": 0
+      },
+      "67032": {
+        "target_rva": 67264,
+        "condition": "jb",
+        "measured_visits": 99,
+        "measured_taken": 6,
+        "scaled_visits": 405504,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "67126": {
+        "target_rva": 67104,
+        "condition": "jne",
+        "measured_visits": 2457,
+        "measured_taken": 1474,
+        "scaled_visits": 10063872,
+        "scaled_taken": 6037504,
+        "controlled_misses": 0
+      },
+      "67143": {
+        "target_rva": 67248,
+        "condition": "je",
+        "measured_visits": 983,
+        "measured_taken": 513,
+        "scaled_visits": 4026368,
+        "scaled_taken": 2101248,
+        "controlled_misses": 0
+      },
+      "67157": {
+        "target_rva": 67152,
+        "condition": "jne",
+        "measured_visits": 965,
+        "measured_taken": 495,
+        "scaled_visits": 3952640,
+        "scaled_taken": 2027520,
+        "controlled_misses": 0
+      },
+      "67161": {
+        "target_rva": 67248,
+        "condition": "jne",
+        "measured_visits": 470,
+        "measured_taken": 452,
+        "scaled_visits": 1925120,
+        "scaled_taken": 1851392,
+        "controlled_misses": 0
+      },
+      "67177": {
+        "target_rva": 67214,
+        "condition": "jne",
+        "measured_visits": 983,
+        "measured_taken": 904,
+        "scaled_visits": 4026368,
+        "scaled_taken": 3702784,
+        "controlled_misses": 0
+      },
+      "67181": {
+        "target_rva": 68029,
+        "condition": "je",
+        "measured_visits": 79,
+        "measured_taken": 18,
+        "scaled_visits": 323584,
+        "scaled_taken": 73728,
+        "controlled_misses": 0
+      },
+      "67220": {
+        "target_rva": 67239,
+        "condition": "jae",
+        "measured_visits": 965,
+        "measured_taken": 899,
+        "scaled_visits": 3952640,
+        "scaled_taken": 3682304,
+        "controlled_misses": 0
+      },
+      "67237": {
+        "target_rva": 67280,
+        "condition": "jne",
+        "measured_visits": 66,
+        "measured_taken": 33,
+        "scaled_visits": 270336,
+        "scaled_taken": 135168,
+        "controlled_misses": 0
+      },
+      "67310": {
+        "target_rva": 67912,
+        "condition": "jae",
+        "measured_visits": 33,
+        "measured_taken": 33,
+        "scaled_visits": 135168,
+        "scaled_taken": 135168,
+        "controlled_misses": 0
+      },
+      "67934": {
+        "target_rva": 67947,
+        "condition": "jbe",
+        "measured_visits": 33,
+        "measured_taken": 33,
+        "scaled_visits": 135168,
+        "scaled_taken": 135168,
+        "controlled_misses": 0
+      },
+      "67955": {
+        "target_rva": 67968,
+        "condition": "jbe",
+        "measured_visits": 33,
+        "measured_taken": 33,
+        "scaled_visits": 135168,
+        "scaled_taken": 135168,
+        "controlled_misses": 0
+      },
+      "68031": {
+        "target_rva": 68050,
+        "condition": "je",
+        "measured_visits": 18,
+        "measured_taken": 18,
+        "scaled_visits": 73728,
+        "scaled_taken": 73728,
+        "controlled_misses": 0
+      },
+      "68170": {
+        "target_rva": 65899,
+        "condition": "js",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "68275": {
+        "target_rva": 68944,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "68380": {
+        "target_rva": 68984,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 2,
+        "scaled_visits": 12288,
+        "scaled_taken": 8192,
+        "controlled_misses": 0
+      },
+      "68495": {
+        "target_rva": 69014,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "68559": {
+        "target_rva": 68954,
+        "condition": "jne",
+        "measured_visits": 6,
+        "measured_taken": 2,
+        "scaled_visits": 24576,
+        "scaled_taken": 8192,
+        "controlled_misses": 0
+      },
+      "68604": {
+        "target_rva": 69024,
+        "condition": "jne",
+        "measured_visits": 1,
+        "measured_taken": 0,
+        "scaled_visits": 4096,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "68651": {
+        "target_rva": 68150,
+        "condition": "jne",
+        "measured_visits": 2,
+        "measured_taken": 2,
+        "scaled_visits": 8192,
+        "scaled_taken": 8192,
+        "controlled_misses": 0
+      },
+      "69140": {
+        "target_rva": 69297,
+        "condition": "js",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "69170": {
+        "target_rva": 69220,
+        "condition": "je",
+        "measured_visits": 2530,
+        "measured_taken": 1652,
+        "scaled_visits": 10362880,
+        "scaled_taken": 6766592,
+        "controlled_misses": 0
+      },
+      "69175": {
+        "target_rva": 69304,
+        "condition": "jge",
+        "measured_visits": 878,
+        "measured_taken": 121,
+        "scaled_visits": 3596288,
+        "scaled_taken": 495616,
+        "controlled_misses": 0
+      },
+      "69227": {
+        "target_rva": 69297,
+        "condition": "je",
+        "measured_visits": 2534,
+        "measured_taken": 18,
+        "scaled_visits": 10379264,
+        "scaled_taken": 73728,
+        "controlled_misses": 0
+      },
+      "69241": {
+        "target_rva": 69168,
+        "condition": "jl",
+        "measured_visits": 2580,
+        "measured_taken": 2530,
+        "scaled_visits": 10567680,
+        "scaled_taken": 10362880,
+        "controlled_misses": 0
+      },
+      "69246": {
+        "target_rva": 69304,
+        "condition": "jge",
+        "measured_visits": 50,
+        "measured_taken": 50,
+        "scaled_visits": 204800,
+        "scaled_taken": 204800,
+        "controlled_misses": 0
+      },
+      "69266": {
+        "target_rva": 69448,
+        "condition": "jne",
+        "measured_visits": 136,
+        "measured_taken": 90,
+        "scaled_visits": 557056,
+        "scaled_taken": 368640,
+        "controlled_misses": 0
+      },
+      "69295": {
+        "target_rva": 69229,
+        "condition": "jne",
+        "measured_visits": 46,
+        "measured_taken": 46,
+        "scaled_visits": 188416,
+        "scaled_taken": 188416,
+        "controlled_misses": 0
+      },
+      "69306": {
+        "target_rva": 69360,
+        "condition": "je",
+        "measured_visits": 171,
+        "measured_taken": 35,
+        "scaled_visits": 700416,
+        "scaled_taken": 143360,
+        "controlled_misses": 0
+      },
+      "69310": {
+        "target_rva": 69325,
+        "condition": "je",
+        "measured_visits": 136,
+        "measured_taken": 30,
+        "scaled_visits": 557056,
+        "scaled_taken": 122880,
+        "controlled_misses": 0
+      },
+      "69336": {
+        "target_rva": 69264,
+        "condition": "jne",
+        "measured_visits": 136,
+        "measured_taken": 136,
+        "scaled_visits": 557056,
+        "scaled_taken": 557056,
+        "controlled_misses": 0
+      },
+      "69363": {
+        "target_rva": 69408,
+        "condition": "jg",
+        "measured_visits": 35,
+        "measured_taken": 18,
+        "scaled_visits": 143360,
+        "scaled_taken": 73728,
+        "controlled_misses": 0
+      },
+      "69376": {
+        "target_rva": 69421,
+        "condition": "jne",
+        "measured_visits": 17,
+        "measured_taken": 17,
+        "scaled_visits": 69632,
+        "scaled_taken": 69632,
+        "controlled_misses": 0
+      },
+      "69419": {
+        "target_rva": 69378,
+        "condition": "je",
+        "measured_visits": 18,
+        "measured_taken": 0,
+        "scaled_visits": 73728,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "69516": {
+        "target_rva": 70318,
+        "condition": "js",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "69563": {
+        "target_rva": 69698,
+        "condition": "je",
+        "measured_visits": 43,
+        "measured_taken": 0,
+        "scaled_visits": 176128,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "69607": {
+        "target_rva": 70896,
+        "condition": "jge",
+        "measured_visits": 43,
+        "measured_taken": 35,
+        "scaled_visits": 176128,
+        "scaled_taken": 143360,
+        "controlled_misses": 0
+      },
+      "69736": {
+        "target_rva": 69815,
+        "condition": "jge",
+        "measured_visits": 43,
+        "measured_taken": 30,
+        "scaled_visits": 176128,
+        "scaled_taken": 122880,
+        "controlled_misses": 0
+      },
+      "69832": {
+        "target_rva": 70832,
+        "condition": "jle",
+        "measured_visits": 43,
+        "measured_taken": 38,
+        "scaled_visits": 176128,
+        "scaled_taken": 155648,
+        "controlled_misses": 0
+      },
+      "69938": {
+        "target_rva": 70608,
+        "condition": "je",
+        "measured_visits": 617,
+        "measured_taken": 70,
+        "scaled_visits": 2527232,
+        "scaled_taken": 286720,
+        "controlled_misses": 0
+      },
+      "69946": {
+        "target_rva": 70864,
+        "condition": "jne",
+        "measured_visits": 547,
+        "measured_taken": 546,
+        "scaled_visits": 2240512,
+        "scaled_taken": 2236416,
+        "controlled_misses": 0
+      },
+      "69983": {
+        "target_rva": 70318,
+        "condition": "je",
+        "measured_visits": 1803,
+        "measured_taken": 12,
+        "scaled_visits": 7385088,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "70001": {
+        "target_rva": 70011,
+        "condition": "jne",
+        "measured_visits": 1803,
+        "measured_taken": 651,
+        "scaled_visits": 7385088,
+        "scaled_taken": 2666496,
+        "controlled_misses": 0
+      },
+      "70005": {
+        "target_rva": 70920,
+        "condition": "jl",
+        "measured_visits": 1152,
+        "measured_taken": 1151,
+        "scaled_visits": 4718592,
+        "scaled_taken": 4714496,
+        "controlled_misses": 0
+      },
+      "70028": {
+        "target_rva": 70640,
+        "condition": "jl",
+        "measured_visits": 652,
+        "measured_taken": 574,
+        "scaled_visits": 2670592,
+        "scaled_taken": 2351104,
+        "controlled_misses": 0
+      },
+      "70036": {
+        "target_rva": 69560,
+        "condition": "jne",
+        "measured_visits": 78,
+        "measured_taken": 43,
+        "scaled_visits": 319488,
+        "scaled_taken": 176128,
+        "controlled_misses": 0
+      },
+      "70045": {
+        "target_rva": 70336,
+        "condition": "jg",
+        "measured_visits": 35,
+        "measured_taken": 18,
+        "scaled_visits": 143360,
+        "scaled_taken": 73728,
+        "controlled_misses": 0
+      },
+      "70074": {
+        "target_rva": 71024,
+        "condition": "jge",
+        "measured_visits": 17,
+        "measured_taken": 15,
+        "scaled_visits": 69632,
+        "scaled_taken": 61440,
+        "controlled_misses": 0
+      },
+      "70170": {
+        "target_rva": 70976,
+        "condition": "jle",
+        "measured_visits": 17,
+        "measured_taken": 15,
+        "scaled_visits": 69632,
+        "scaled_taken": 61440,
+        "controlled_misses": 0
+      },
+      "70282": {
+        "target_rva": 70583,
+        "condition": "jne",
+        "measured_visits": 2,
+        "measured_taken": 2,
+        "scaled_visits": 8192,
+        "scaled_taken": 8192,
+        "controlled_misses": 0
+      },
+      "70373": {
+        "target_rva": 70451,
+        "condition": "jge",
+        "measured_visits": 18,
+        "measured_taken": 11,
+        "scaled_visits": 73728,
+        "scaled_taken": 45056,
+        "controlled_misses": 0
+      },
+      "70462": {
+        "target_rva": 70928,
+        "condition": "jle",
+        "measured_visits": 18,
+        "measured_taken": 11,
+        "scaled_visits": 73728,
+        "scaled_taken": 45056,
+        "controlled_misses": 0
+      },
+      "70577": {
+        "target_rva": 70288,
+        "condition": "je",
+        "measured_visits": 7,
+        "measured_taken": 0,
+        "scaled_visits": 28672,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "70686": {
+        "target_rva": 70800,
+        "condition": "jge",
+        "measured_visits": 778,
+        "measured_taken": 660,
+        "scaled_visits": 3186688,
+        "scaled_taken": 2703360,
+        "controlled_misses": 0
+      },
+      "70783": {
+        "target_rva": 70656,
+        "condition": "jne",
+        "measured_visits": 118,
+        "measured_taken": 33,
+        "scaled_visits": 483328,
+        "scaled_taken": 135168,
+        "controlled_misses": 0
+      },
+      "70820": {
+        "target_rva": 70656,
+        "condition": "jne",
+        "measured_visits": 660,
+        "measured_taken": 171,
+        "scaled_visits": 2703360,
+        "scaled_taken": 700416,
+        "controlled_misses": 0
+      },
+      "70962": {
+        "target_rva": 70288,
+        "condition": "je",
+        "measured_visits": 11,
+        "measured_taken": 0,
+        "scaled_visits": 45056,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "71006": {
+        "target_rva": 70288,
+        "condition": "je",
+        "measured_visits": 15,
+        "measured_taken": 0,
+        "scaled_visits": 61440,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "71081": {
+        "target_rva": 71728,
+        "condition": "je",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "71143": {
+        "target_rva": 71880,
+        "condition": "jl",
+        "measured_visits": 4483,
+        "measured_taken": 2219,
+        "scaled_visits": 18362368,
+        "scaled_taken": 9089024,
+        "controlled_misses": 0
+      },
+      "71162": {
+        "target_rva": 71728,
+        "condition": "jae",
+        "measured_visits": 4741,
+        "measured_taken": 6,
+        "scaled_visits": 19419136,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "71210": {
+        "target_rva": 71104,
+        "condition": "je",
+        "measured_visits": 5167,
+        "measured_taken": 4483,
+        "scaled_visits": 21164032,
+        "scaled_taken": 18362368,
+        "controlled_misses": 0
+      },
+      "71265": {
+        "target_rva": 71344,
+        "condition": "jge",
+        "measured_visits": 684,
+        "measured_taken": 454,
+        "scaled_visits": 2801664,
+        "scaled_taken": 1859584,
+        "controlled_misses": 0
+      },
+      "71364": {
+        "target_rva": 71483,
+        "condition": "je",
+        "measured_visits": 684,
+        "measured_taken": 347,
+        "scaled_visits": 2801664,
+        "scaled_taken": 1421312,
+        "controlled_misses": 0
+      },
+      "71398": {
+        "target_rva": 72016,
+        "condition": "jge",
+        "measured_visits": 337,
+        "measured_taken": 286,
+        "scaled_visits": 1380352,
+        "scaled_taken": 1171456,
+        "controlled_misses": 0
+      },
+      "71492": {
+        "target_rva": 71976,
+        "condition": "ja",
+        "measured_visits": 684,
+        "measured_taken": 287,
+        "scaled_visits": 2801664,
+        "scaled_taken": 1175552,
+        "controlled_misses": 0
+      },
+      "71548": {
+        "target_rva": 71627,
+        "condition": "jge",
+        "measured_visits": 684,
+        "measured_taken": 596,
+        "scaled_visits": 2801664,
+        "scaled_taken": 2441216,
+        "controlled_misses": 0
+      },
+      "71654": {
+        "target_rva": 71710,
+        "condition": "je",
+        "measured_visits": 684,
+        "measured_taken": 0,
+        "scaled_visits": 2801664,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "71694": {
+        "target_rva": 71880,
+        "condition": "jl",
+        "measured_visits": 684,
+        "measured_taken": 258,
+        "scaled_visits": 2801664,
+        "scaled_taken": 1056768,
+        "controlled_misses": 0
+      },
+      "71719": {
+        "target_rva": 71168,
+        "condition": "jb",
+        "measured_visits": 426,
+        "measured_taken": 426,
+        "scaled_visits": 1744896,
+        "scaled_taken": 1744896,
+        "controlled_misses": 0
+      },
+      "71770": {
+        "target_rva": 71847,
+        "condition": "jge",
+        "measured_visits": 6,
+        "measured_taken": 5,
+        "scaled_visits": 24576,
+        "scaled_taken": 20480,
+        "controlled_misses": 0
+      },
+      "72066": {
+        "target_rva": 72266,
+        "condition": "jle",
+        "measured_visits": 3502,
+        "measured_taken": 54,
+        "scaled_visits": 14344192,
+        "scaled_taken": 221184,
+        "controlled_misses": 0
+      },
+      "72112": {
+        "target_rva": 72206,
+        "condition": "jg",
+        "measured_visits": 17570,
+        "measured_taken": 2874,
+        "scaled_visits": 71966720,
+        "scaled_taken": 11771904,
+        "controlled_misses": 0
+      },
+      "72137": {
+        "target_rva": 72176,
+        "condition": "jle",
+        "measured_visits": 18144,
+        "measured_taken": 255,
+        "scaled_visits": 74317824,
+        "scaled_taken": 1044480,
+        "controlled_misses": 0
+      },
+      "72165": {
+        "target_rva": 72232,
+        "condition": "jb",
+        "measured_visits": 17889,
+        "measured_taken": 3255,
+        "scaled_visits": 73273344,
+        "scaled_taken": 13332480,
+        "controlled_misses": 0
+      },
+      "72167": {
+        "target_rva": 72240,
+        "condition": "je",
+        "measured_visits": 14634,
+        "measured_taken": 7494,
+        "scaled_visits": 59940864,
+        "scaled_taken": 30695424,
+        "controlled_misses": 0
+      },
+      "72180": {
+        "target_rva": 72206,
+        "condition": "jb",
+        "measured_visits": 18144,
+        "measured_taken": 390,
+        "scaled_visits": 74317824,
+        "scaled_taken": 1597440,
+        "controlled_misses": 0
+      },
+      "72182": {
+        "target_rva": 72096,
+        "condition": "jne",
+        "measured_visits": 17754,
+        "measured_taken": 17364,
+        "scaled_visits": 72720384,
+        "scaled_taken": 71122944,
+        "controlled_misses": 0
+      },
+      "72204": {
+        "target_rva": 72096,
+        "condition": "jb",
+        "measured_visits": 390,
+        "measured_taken": 206,
+        "scaled_visits": 1597440,
+        "scaled_taken": 843776,
+        "controlled_misses": 0
+      },
+      "72349": {
+        "target_rva": 75244,
+        "condition": "jle",
+        "measured_visits": 27,
+        "measured_taken": 0,
+        "scaled_visits": 110592,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "72417": {
+        "target_rva": 72445,
+        "condition": "je",
+        "measured_visits": 1772,
+        "measured_taken": 6,
+        "scaled_visits": 7258112,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "72425": {
+        "target_rva": 72376,
+        "condition": "jne",
+        "measured_visits": 3015,
+        "measured_taken": 1772,
+        "scaled_visits": 12349440,
+        "scaled_taken": 7258112,
+        "controlled_misses": 0
+      },
+      "72443": {
+        "target_rva": 72419,
+        "condition": "jne",
+        "measured_visits": 1243,
+        "measured_taken": 1222,
+        "scaled_visits": 5091328,
+        "scaled_taken": 5005312,
+        "controlled_misses": 0
+      },
+      "72449": {
+        "target_rva": 75261,
+        "condition": "jg",
+        "measured_visits": 27,
+        "measured_taken": 24,
+        "scaled_visits": 110592,
+        "scaled_taken": 98304,
+        "controlled_misses": 0
+      },
+      "72467": {
+        "target_rva": 75015,
+        "condition": "je",
+        "measured_visits": 3,
+        "measured_taken": 0,
+        "scaled_visits": 12288,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "72500": {
+        "target_rva": 72736,
+        "condition": "jle",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "72569": {
+        "target_rva": 72770,
+        "condition": "jg",
+        "measured_visits": 6,
+        "measured_taken": 3,
+        "scaled_visits": 24576,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "72583": {
+        "target_rva": 72759,
+        "condition": "jle",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "72904": {
+        "target_rva": 74924,
+        "condition": "jg",
+        "measured_visits": 881,
+        "measured_taken": 0,
+        "scaled_visits": 3608576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "72958": {
+        "target_rva": 74704,
+        "condition": "jg",
+        "measured_visits": 1160,
+        "measured_taken": 517,
+        "scaled_visits": 4751360,
+        "scaled_taken": 2117632,
+        "controlled_misses": 0
+      },
+      "72991": {
+        "target_rva": 73040,
+        "condition": "jle",
+        "measured_visits": 1524,
+        "measured_taken": 13,
+        "scaled_visits": 6242304,
+        "scaled_taken": 53248,
+        "controlled_misses": 0
+      },
+      "73019": {
+        "target_rva": 74656,
+        "condition": "jb",
+        "measured_visits": 1511,
+        "measured_taken": 556,
+        "scaled_visits": 6189056,
+        "scaled_taken": 2277376,
+        "controlled_misses": 0
+      },
+      "73025": {
+        "target_rva": 74672,
+        "condition": "je",
+        "measured_visits": 955,
+        "measured_taken": 238,
+        "scaled_visits": 3911680,
+        "scaled_taken": 974848,
+        "controlled_misses": 0
+      },
+      "73044": {
+        "target_rva": 73070,
+        "condition": "jb",
+        "measured_visits": 1524,
+        "measured_taken": 198,
+        "scaled_visits": 6242304,
+        "scaled_taken": 811008,
+        "controlled_misses": 0
+      },
+      "73046": {
+        "target_rva": 72944,
+        "condition": "jne",
+        "measured_visits": 1326,
+        "measured_taken": 1160,
+        "scaled_visits": 5431296,
+        "scaled_taken": 4751360,
+        "controlled_misses": 0
+      },
+      "73068": {
+        "target_rva": 72944,
+        "condition": "jb",
+        "measured_visits": 166,
+        "measured_taken": 0,
+        "scaled_visits": 679936,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "73099": {
+        "target_rva": 72888,
+        "condition": "jne",
+        "measured_visits": 881,
+        "measured_taken": 854,
+        "scaled_visits": 3608576,
+        "scaled_taken": 3497984,
+        "controlled_misses": 0
+      },
+      "73348": {
+        "target_rva": 73152,
+        "condition": "jg",
+        "measured_visits": 1751,
+        "measured_taken": 1724,
+        "scaled_visits": 7172096,
+        "scaled_taken": 7061504,
+        "controlled_misses": 0
+      },
+      "73457": {
+        "target_rva": 74240,
+        "condition": "jg",
+        "measured_visits": 27,
+        "measured_taken": 0,
+        "scaled_visits": 110592,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "73480": {
+        "target_rva": 74128,
+        "condition": "je",
+        "measured_visits": 27,
+        "measured_taken": 9,
+        "scaled_visits": 110592,
+        "scaled_taken": 36864,
+        "controlled_misses": 0
+      },
+      "73522": {
+        "target_rva": 73530,
+        "condition": "jge",
+        "measured_visits": 3360,
+        "measured_taken": 3360,
+        "scaled_visits": 13762560,
+        "scaled_taken": 13762560,
+        "controlled_misses": 0
+      },
+      "73538": {
+        "target_rva": 73625,
+        "condition": "jl",
+        "measured_visits": 3360,
+        "measured_taken": 1662,
+        "scaled_visits": 13762560,
+        "scaled_taken": 6807552,
+        "controlled_misses": 0
+      },
+      "73558": {
+        "target_rva": 73572,
+        "condition": "jg",
+        "measured_visits": 1698,
+        "measured_taken": 1599,
+        "scaled_visits": 6955008,
+        "scaled_taken": 6549504,
+        "controlled_misses": 0
+      },
+      "73636": {
+        "target_rva": 73488,
+        "condition": "jle",
+        "measured_visits": 3360,
+        "measured_taken": 3342,
+        "scaled_visits": 13762560,
+        "scaled_taken": 13688832,
+        "controlled_misses": 0
+      },
+      "73645": {
+        "target_rva": 74240,
+        "condition": "je",
+        "measured_visits": 18,
+        "measured_taken": 18,
+        "scaled_visits": 73728,
+        "scaled_taken": 73728,
+        "controlled_misses": 0
+      },
+      "73757": {
+        "target_rva": 74883,
+        "condition": "jne",
+        "measured_visits": 1,
+        "measured_taken": 1,
+        "scaled_visits": 4096,
+        "scaled_taken": 4096,
+        "controlled_misses": 0
+      },
+      "74091": {
+        "target_rva": 74726,
+        "condition": "jle",
+        "measured_visits": 1,
+        "measured_taken": 1,
+        "scaled_visits": 4096,
+        "scaled_taken": 4096,
+        "controlled_misses": 0
+      },
+      "74107": {
+        "target_rva": 73744,
+        "condition": "je",
+        "measured_visits": 1,
+        "measured_taken": 1,
+        "scaled_visits": 4096,
+        "scaled_taken": 4096,
+        "controlled_misses": 0
+      },
+      "74157": {
+        "target_rva": 74165,
+        "condition": "jge",
+        "measured_visits": 142,
+        "measured_taken": 140,
+        "scaled_visits": 581632,
+        "scaled_taken": 573440,
+        "controlled_misses": 0
+      },
+      "74172": {
+        "target_rva": 74215,
+        "condition": "jl",
+        "measured_visits": 142,
+        "measured_taken": 62,
+        "scaled_visits": 581632,
+        "scaled_taken": 253952,
+        "controlled_misses": 0
+      },
+      "74189": {
+        "target_rva": 74201,
+        "condition": "jg",
+        "measured_visits": 80,
+        "measured_taken": 0,
+        "scaled_visits": 327680,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "74226": {
+        "target_rva": 74128,
+        "condition": "jle",
+        "measured_visits": 142,
+        "measured_taken": 133,
+        "scaled_visits": 581632,
+        "scaled_taken": 544768,
+        "controlled_misses": 0
+      },
+      "74231": {
+        "target_rva": 73651,
+        "condition": "jne",
+        "measured_visits": 9,
+        "measured_taken": 1,
+        "scaled_visits": 36864,
+        "scaled_taken": 4096,
+        "controlled_misses": 0
+      },
+      "74541": {
+        "target_rva": 74639,
+        "condition": "js",
+        "measured_visits": 27,
+        "measured_taken": 0,
+        "scaled_visits": 110592,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "74567": {
+        "target_rva": 74639,
+        "condition": "je",
+        "measured_visits": 964,
+        "measured_taken": 0,
+        "scaled_visits": 3948544,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "74575": {
+        "target_rva": 74560,
+        "condition": "je",
+        "measured_visits": 2742,
+        "measured_taken": 964,
+        "scaled_visits": 11231232,
+        "scaled_taken": 3948544,
+        "controlled_misses": 0
+      },
+      "74625": {
+        "target_rva": 74608,
+        "condition": "jne",
+        "measured_visits": 13778,
+        "measured_taken": 12000,
+        "scaled_visits": 56434688,
+        "scaled_taken": 49152000,
+        "controlled_misses": 0
+      },
+      "74637": {
+        "target_rva": 74569,
+        "condition": "jne",
+        "measured_visits": 1778,
+        "measured_taken": 1751,
+        "scaled_visits": 7282688,
+        "scaled_taken": 7172096,
+        "controlled_misses": 0
+      },
+      "74743": {
+        "target_rva": 74240,
+        "condition": "je",
+        "measured_visits": 1,
+        "measured_taken": 0,
+        "scaled_visits": 4096,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "74771": {
+        "target_rva": 74864,
+        "condition": "je",
+        "measured_visits": 7,
+        "measured_taken": 1,
+        "scaled_visits": 28672,
+        "scaled_taken": 4096,
+        "controlled_misses": 0
+      },
+      "74796": {
+        "target_rva": 74822,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 10,
+        "scaled_visits": 49152,
+        "scaled_taken": 40960,
+        "controlled_misses": 0
+      },
+      "74830": {
+        "target_rva": 74864,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 6,
+        "scaled_visits": 49152,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "74846": {
+        "target_rva": 74784,
+        "condition": "jge",
+        "measured_visits": 21,
+        "measured_taken": 12,
+        "scaled_visits": 86016,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "74872": {
+        "target_rva": 74240,
+        "condition": "je",
+        "measured_visits": 7,
+        "measured_taken": 1,
+        "scaled_visits": 28672,
+        "scaled_taken": 4096,
+        "controlled_misses": 0
+      },
+      "75495": {
+        "target_rva": 75472,
+        "condition": "jne",
+        "measured_visits": 1716,
+        "measured_taken": 1704,
+        "scaled_visits": 7028736,
+        "scaled_taken": 6979584,
+        "controlled_misses": 0
+      },
+      "75517": {
+        "target_rva": 75536,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "75559": {
+        "target_rva": 75536,
+        "condition": "jne",
+        "measured_visits": 180,
+        "measured_taken": 168,
+        "scaled_visits": 737280,
+        "scaled_taken": 688128,
+        "controlled_misses": 0
+      },
+      "75581": {
+        "target_rva": 75600,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "75598": {
+        "target_rva": 75625,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "75623": {
+        "target_rva": 75600,
+        "condition": "jne",
+        "measured_visits": 108,
+        "measured_taken": 96,
+        "scaled_visits": 442368,
+        "scaled_taken": 393216,
+        "controlled_misses": 0
+      },
+      "75724": {
+        "target_rva": 75801,
+        "condition": "jle",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "75837": {
+        "target_rva": 75984,
+        "condition": "jle",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "75971": {
+        "target_rva": 76008,
+        "condition": "jne",
+        "measured_visits": 6,
+        "measured_taken": 3,
+        "scaled_visits": 24576,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "75987": {
+        "target_rva": 75882,
+        "condition": "jle",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "76060": {
+        "target_rva": 76112,
+        "condition": "je",
+        "measured_visits": 36,
+        "measured_taken": 0,
+        "scaled_visits": 147456,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "76065": {
+        "target_rva": 76109,
+        "condition": "jle",
+        "measured_visits": 36,
+        "measured_taken": 36,
+        "scaled_visits": 147456,
+        "scaled_taken": 147456,
+        "controlled_misses": 0
+      },
+      "76575": {
+        "target_rva": 78151,
+        "condition": "jle",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "76596": {
+        "target_rva": 77677,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 9,
+        "scaled_visits": 36864,
+        "scaled_taken": 36864,
+        "controlled_misses": 0
+      },
+      "76698": {
+        "target_rva": 78419,
+        "condition": "jne",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "76712": {
+        "target_rva": 78433,
+        "condition": "jne",
+        "measured_visits": 9,
+        "measured_taken": 7,
+        "scaled_visits": 36864,
+        "scaled_taken": 28672,
+        "controlled_misses": 0
+      },
+      "76726": {
+        "target_rva": 78406,
+        "condition": "jne",
+        "measured_visits": 2,
+        "measured_taken": 0,
+        "scaled_visits": 8192,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "76740": {
+        "target_rva": 78440,
+        "condition": "jne",
+        "measured_visits": 2,
+        "measured_taken": 2,
+        "scaled_visits": 8192,
+        "scaled_taken": 8192,
+        "controlled_misses": 0
+      },
+      "76959": {
+        "target_rva": 77801,
+        "condition": "jae",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "76972": {
+        "target_rva": 77801,
+        "condition": "je",
+        "measured_visits": 9,
+        "measured_taken": 0,
+        "scaled_visits": 36864,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "76981": {
+        "target_rva": 76992,
+        "condition": "jb",
+        "measured_visits": 9,
+        "measured_taken": 6,
+        "scaled_visits": 36864,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "76986": {
+        "target_rva": 78187,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "77016": {
+        "target_rva": 78366,
+        "condition": "jle",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "77129": {
+        "target_rva": 78339,
+        "condition": "jle",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "77238": {
+        "target_rva": 78321,
+        "condition": "jle",
+        "measured_visits": 6,
+        "measured_taken": 6,
+        "scaled_visits": 24576,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "77354": {
+        "target_rva": 78307,
+        "condition": "jle",
+        "measured_visits": 6,
+        "measured_taken": 0,
+        "scaled_visits": 24576,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "77579": {
+        "target_rva": 77633,
+        "condition": "je",
+        "measured_visits": 18,
+        "measured_taken": 2,
+        "scaled_visits": 73728,
+        "scaled_taken": 8192,
+        "controlled_misses": 0
+      },
+      "77610": {
+        "target_rva": 77488,
+        "condition": "jg",
+        "measured_visits": 104,
+        "measured_taken": 18,
+        "scaled_visits": 425984,
+        "scaled_taken": 73728,
+        "controlled_misses": 0
+      },
+      "77631": {
+        "target_rva": 77581,
+        "condition": "jne",
+        "measured_visits": 86,
+        "measured_taken": 82,
+        "scaled_visits": 352256,
+        "scaled_taken": 335872,
+        "controlled_misses": 0
+      },
+      "77699": {
+        "target_rva": 77711,
+        "condition": "je",
+        "measured_visits": 102,
+        "measured_taken": 27,
+        "scaled_visits": 417792,
+        "scaled_taken": 110592,
+        "controlled_misses": 0
+      },
+      "77705": {
+        "target_rva": 78395,
+        "condition": "jne",
+        "measured_visits": 75,
+        "measured_taken": 6,
+        "scaled_visits": 307200,
+        "scaled_taken": 24576,
+        "controlled_misses": 0
+      },
+      "77720": {
+        "target_rva": 77696,
+        "condition": "jne",
+        "measured_visits": 96,
+        "measured_taken": 93,
+        "scaled_visits": 393216,
+        "scaled_taken": 380928,
+        "controlled_misses": 0
+      },
+      "77744": {
+        "target_rva": 77792,
+        "condition": "jne",
+        "measured_visits": 3,
+        "measured_taken": 3,
+        "scaled_visits": 12288,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "77989": {
+        "target_rva": 77968,
+        "condition": "jne",
+        "measured_visits": 1287,
+        "measured_taken": 1278,
+        "scaled_visits": 5271552,
+        "scaled_taken": 5234688,
+        "controlled_misses": 0
+      },
+      "78031": {
+        "target_rva": 78008,
+        "condition": "jne",
+        "measured_visits": 135,
+        "measured_taken": 126,
+        "scaled_visits": 552960,
+        "scaled_taken": 516096,
+        "controlled_misses": 0
+      },
+      "78085": {
+        "target_rva": 78064,
+        "condition": "jne",
+        "measured_visits": 81,
+        "measured_taken": 72,
+        "scaled_visits": 331776,
+        "scaled_taken": 294912,
+        "controlled_misses": 0
+      },
+      "78132": {
+        "target_rva": 78209,
+        "condition": "jne",
+        "measured_visits": 9,
+        "measured_taken": 9,
+        "scaled_visits": 36864,
+        "scaled_taken": 36864,
+        "controlled_misses": 0
+      },
+      "78218": {
+        "target_rva": 78273,
+        "condition": "jg",
+        "measured_visits": 9,
+        "measured_taken": 4,
+        "scaled_visits": 36864,
+        "scaled_taken": 16384,
+        "controlled_misses": 0
+      },
+      "78222": {
+        "target_rva": 78249,
+        "condition": "jle",
+        "measured_visits": 5,
+        "measured_taken": 3,
+        "scaled_visits": 20480,
+        "scaled_taken": 12288,
+        "controlled_misses": 0
+      },
+      "78771": {
+        "target_rva": 79016,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "78845": {
+        "target_rva": 78989,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "78892": {
+        "target_rva": 78932,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "78900": {
+        "target_rva": 78908,
+        "condition": "jne",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "78914": {
+        "target_rva": 78872,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      },
+      "78958": {
+        "target_rva": 79040,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 0,
+        "scaled_visits": 49152,
+        "scaled_taken": 0,
+        "controlled_misses": 0
+      },
+      "78974": {
+        "target_rva": 78989,
+        "condition": "je",
+        "measured_visits": 12,
+        "measured_taken": 12,
+        "scaled_visits": 49152,
+        "scaled_taken": 49152,
+        "controlled_misses": 0
+      }
+    }
+  },
+  "result": {
+    "selection": {
+      "admissions": 0,
+      "reached_size": 0,
+      "entered_stages": 0,
+      "installed": 0,
+      "rejected_at_size": 0,
+      "rejected_at_stack": 0,
+      "rejected_at_lowering": 0,
+      "emitted_as_own_head": 0,
+      "emitted_with_containing_region": 0,
+      "emitted_heads_exercised": 0
+    },
+    "source": {
+      "branch_rows": 602,
+      "range_rows": 803,
+      "candidates": {
+        "count": 239,
+        "sha256": "365c358f0495f461b9d82b227df90246754dc87aeeb186e0a9ba9b8cbd0e58ae"
+      },
+      "admitted": {
+        "count": 41,
+        "sha256": "f71bcbc47612eeec255cdca94394f922c75d803a70489c53e8c12c3663a5bb6c"
+      },
+      "admitted_import_thunks": 8,
+      "selected": {
+        "count": 36,
+        "sha256": "93d225c0a205de0f5d6c74fd1ffebbcc0ca3d1588198314f6f1aa6aac3125470"
+      },
+      "selected_import_thunks": 4,
+      "blocks": 2185,
+      "edges": 3353,
+      "instructions": 11671,
+      "symbolic_operands": 1892,
+      "committed_range_edges": 1309,
+      "direct_count_sites": 58,
+      "indirect_profile_sites": 14,
+      "switches": [
+        {
+          "owner": 53696,
+          "jump": 53953,
+          "table": 124344,
+          "slots": 34,
+          "relative_base_rva": 124344,
+          "targets_sha256": "b978cd732f4a9150a3df4454fac995ba2a796636af18164d45c948044eb81717",
+          "zero_replacements": [
+            [
+              31,
+              62754
+            ],
+            [
+              32,
+              62754
+            ],
+            [
+              33,
+              62754
+            ]
+          ]
+        }
+      ]
+    },
+    "stages": [
+      {
+        "name": "input",
+        "shape": {
+          "functions": 36,
+          "blocks": 2185,
+          "mc_instructions": 11671,
+          "layout_and_opcodes_sha256": "632f8e41a470994424da5bae3c03b1b9c975cb59de9364b48f04abb2644eba88"
+        },
+        "rank_fragment_alignment_sha256": "ad3113c21382b845587ed5550532681438c925d149cb258bc9015ab277b0b40e"
+      },
+      {
+        "name": "RemoveNops",
+        "shape": {
+          "functions": 36,
+          "blocks": 2185,
+          "mc_instructions": 11420,
+          "layout_and_opcodes_sha256": "55a2b884609a6f5bf21e9acfbb57c3b77dc56ff64573405c6f571ab6f7c5e86c"
+        },
+        "rank_fragment_alignment_sha256": "ad3113c21382b845587ed5550532681438c925d149cb258bc9015ab277b0b40e"
+      },
+      {
+        "name": "NormalizeCFG",
+        "shape": {
+          "functions": 36,
+          "blocks": 1977,
+          "mc_instructions": 11420,
+          "layout_and_opcodes_sha256": "de47cf137157867710e51d89132b3cf4095f078933d0462915f451dad439cd65"
+        },
+        "rank_fragment_alignment_sha256": "548abc4639eca15144c888f4a8a9592ce36ca1d49988522253764119dff9fde8"
+      },
+      {
+        "name": "IndirectCallPromotion",
+        "shape": {
+          "functions": 36,
+          "blocks": 2021,
+          "mc_instructions": 11496,
+          "layout_and_opcodes_sha256": "ff43ffad6f9487d53c36af36a34b91e76480fbaafe5b8fe9bd3ad66f94178d15"
+        },
+        "rank_fragment_alignment_sha256": "8eae8358492e8aca7c7c8c9ee2be3375ed369589096d8a71c2805bd21bdab038"
+      },
+      {
+        "name": "AngelFireInliner",
+        "shape": {
+          "functions": 36,
+          "blocks": 2247,
+          "mc_instructions": 13050,
+          "layout_and_opcodes_sha256": "feada5ed21519f075a4991086b83e32d365362c96c4d63bd9f9f396d7f94ddca"
+        },
+        "rank_fragment_alignment_sha256": "187a2b35b843ba1f9613864dfc1758f730ffbe7df88bae7d048155fdcada0ddb"
+      },
+      {
+        "name": "IBTMispredictOpt",
+        "shape": {
+          "functions": 36,
+          "blocks": 2247,
+          "mc_instructions": 13050,
+          "layout_and_opcodes_sha256": "feada5ed21519f075a4991086b83e32d365362c96c4d63bd9f9f396d7f94ddca"
+        },
+        "rank_fragment_alignment_sha256": "187a2b35b843ba1f9613864dfc1758f730ffbe7df88bae7d048155fdcada0ddb"
+      },
+      {
+        "name": "ReorderBasicBlocks",
+        "shape": {
+          "functions": 36,
+          "blocks": 2247,
+          "mc_instructions": 13050,
+          "layout_and_opcodes_sha256": "a5a20639acccf64d3ee3734f7e8477e05d3e74a0b952ac956b10801010e9cccf"
+        },
+        "rank_fragment_alignment_sha256": "f73ece1d7676a8fb4a6404042576d91acde96c8a6ea1e63d959c6be6b5a57408"
+      },
+      {
+        "name": "AngelFireFalseDepBreaker",
+        "shape": {
+          "functions": 36,
+          "blocks": 2247,
+          "mc_instructions": 13050,
+          "layout_and_opcodes_sha256": "a5a20639acccf64d3ee3734f7e8477e05d3e74a0b952ac956b10801010e9cccf"
+        },
+        "rank_fragment_alignment_sha256": "f73ece1d7676a8fb4a6404042576d91acde96c8a6ea1e63d959c6be6b5a57408"
+      },
+      {
+        "name": "SplitFunctions",
+        "shape": {
+          "functions": 36,
+          "blocks": 2247,
+          "mc_instructions": 13105,
+          "layout_and_opcodes_sha256": "cc80390b9e01dc5d2916c060c1c60f97e6dfdbcf87c9e841a431bb54205c5d72"
+        },
+        "rank_fragment_alignment_sha256": "a87afc9c2657c319503d69459ba410f99be72bbe49e371cd8dcc8ac8be34aa8d"
+      },
+      {
+        "name": "ReorderFunctions",
+        "shape": {
+          "functions": 36,
+          "blocks": 2247,
+          "mc_instructions": 13105,
+          "layout_and_opcodes_sha256": "cc80390b9e01dc5d2916c060c1c60f97e6dfdbcf87c9e841a431bb54205c5d72"
+        },
+        "rank_fragment_alignment_sha256": "88febc4f314818c8b41ed92981821038201867638ca66bdeddd60b37c2f65e6b"
+      },
+      {
+        "name": "FixupBranches",
+        "shape": {
+          "functions": 36,
+          "blocks": 2247,
+          "mc_instructions": 13104,
+          "layout_and_opcodes_sha256": "b4c16e98994bdcb67f1c14fae108f8203488fbf31e891429190aea558c16bb0c"
+        },
+        "rank_fragment_alignment_sha256": "88febc4f314818c8b41ed92981821038201867638ca66bdeddd60b37c2f65e6b"
+      },
+      {
+        "name": "NormalizeCFG",
+        "shape": {
+          "functions": 36,
+          "blocks": 2241,
+          "mc_instructions": 13104,
+          "layout_and_opcodes_sha256": "4450fc502f62cf7e94fd18abb3660de61a31c814b2fb4d15ff0dca5a0ac778ef"
+        },
+        "rank_fragment_alignment_sha256": "77931ebb1bfc0d4fc581b912c65d5abaac72ad38bd4dbdaebab1df01d6534bdd"
+      },
+      {
+        "name": "AngelFireTPause",
+        "shape": {
+          "functions": 36,
+          "blocks": 2241,
+          "mc_instructions": 13104,
+          "layout_and_opcodes_sha256": "4450fc502f62cf7e94fd18abb3660de61a31c814b2fb4d15ff0dca5a0ac778ef"
+        },
+        "rank_fragment_alignment_sha256": "77931ebb1bfc0d4fc581b912c65d5abaac72ad38bd4dbdaebab1df01d6534bdd"
+      },
+      {
+        "name": "AlignerPass",
+        "shape": {
+          "functions": 36,
+          "blocks": 2241,
+          "mc_instructions": 13104,
+          "layout_and_opcodes_sha256": "4450fc502f62cf7e94fd18abb3660de61a31c814b2fb4d15ff0dca5a0ac778ef"
+        },
+        "rank_fragment_alignment_sha256": "5c5df567775a46723524e568b7dcdfe5a21ebf474cc27b09d2091c32be6ef69c"
+      }
+    ],
+    "decisions": {
+      "indirect_transfers": {
+        "switch_tables": 1,
+        "profile_sites": 14,
+        "ranked_sites": 14,
+        "budget": 717742,
+        "marked_sites": 14,
+        "rewritten_sites": 14,
+        "added_blocks": 44
+      },
+      "inlined_sites": 32,
+      "conditional_blocks": 1334,
+      "misprediction_regions": 0,
+      "false_dependency": {
+        "natural_loops": 113,
+        "admitted_loops": [
+          {
+            "rva": 4992,
+            "backedges": 11980800,
+            "blocks": 1,
+            "instructions": 57
+          },
+          {
+            "rva": 4992,
+            "backedges": 25509888,
+            "blocks": 1,
+            "instructions": 57
+          },
+          {
+            "rva": 7296,
+            "backedges": 1646592,
+            "blocks": 1,
+            "instructions": 153
+          },
+          {
+            "rva": 10640,
+            "backedges": 28319744,
+            "blocks": 9,
+            "instructions": 28
+          },
+          {
+            "rva": 14496,
+            "backedges": 32768,
+            "blocks": 1,
+            "instructions": 19
+          },
+          {
+            "rva": 16000,
+            "backedges": 83001344,
+            "blocks": 3,
+            "instructions": 26
+          },
+          {
+            "rva": 18864,
+            "backedges": 393216,
+            "blocks": 1,
+            "instructions": 7
+          },
+          {
+            "rva": 18864,
+            "backedges": 688128,
+            "blocks": 1,
+            "instructions": 7
+          },
+          {
+            "rva": 18864,
+            "backedges": 6979584,
+            "blocks": 1,
+            "instructions": 7
+          },
+          {
+            "rva": 46848,
+            "backedges": 471040,
+            "blocks": 4,
+            "instructions": 19
+          },
+          {
+            "rva": 46848,
+            "backedges": 1130496,
+            "blocks": 1,
+            "instructions": 16
+          },
+          {
+            "rva": 46848,
+            "backedges": 5894144,
+            "blocks": 2,
+            "instructions": 14
+          },
+          {
+            "rva": 53696,
+            "backedges": 16384,
+            "blocks": 1,
+            "instructions": 6
+          },
+          {
+            "rva": 53696,
+            "backedges": 3702784,
+            "blocks": 1,
+            "instructions": 5
+          },
+          {
+            "rva": 53696,
+            "backedges": 151552,
+            "blocks": 1,
+            "instructions": 6
+          },
+          {
+            "rva": 65552,
+            "backedges": 6037504,
+            "blocks": 1,
+            "instructions": 7
+          },
+          {
+            "rva": 65552,
+            "backedges": 2027520,
+            "blocks": 1,
+            "instructions": 3
+          },
+          {
+            "rva": 65552,
+            "backedges": 7778304,
+            "blocks": 3,
+            "instructions": 10
+          },
+          {
+            "rva": 65552,
+            "backedges": 7778304,
+            "blocks": 1,
+            "instructions": 5
+          },
+          {
+            "rva": 72288,
+            "backedges": 49152000,
+            "blocks": 1,
+            "instructions": 7
+          },
+          {
+            "rva": 72288,
+            "backedges": 61440,
+            "blocks": 6,
+            "instructions": 19
+          },
+          {
+            "rva": 72288,
+            "backedges": 544768,
+            "blocks": 7,
+            "instructions": 26
+          },
+          {
+            "rva": 72288,
+            "backedges": 13688832,
+            "blocks": 7,
+            "instructions": 37
+          },
+          {
+            "rva": 72288,
+            "backedges": 30097408,
+            "blocks": 10,
+            "instructions": 36
+          },
+          {
+            "rva": 72288,
+            "backedges": 30097408,
+            "blocks": 10,
+            "instructions": 36
+          },
+          {
+            "rva": 72288,
+            "backedges": 2633728,
+            "blocks": 11,
+            "instructions": 36
+          },
+          {
+            "rva": 72288,
+            "backedges": 12288,
+            "blocks": 6,
+            "instructions": 29
+          },
+          {
+            "rva": 72288,
+            "backedges": 12238848,
+            "blocks": 3,
+            "instructions": 16
+          },
+          {
+            "rva": 76528,
+            "backedges": 294912,
+            "blocks": 1,
+            "instructions": 7
+          },
+          {
+            "rva": 76528,
+            "backedges": 516096,
+            "blocks": 1,
+            "instructions": 7
+          },
+          {
+            "rva": 76528,
+            "backedges": 5234688,
+            "blocks": 1,
+            "instructions": 7
+          },
+          {
+            "rva": 76528,
+            "backedges": 21139456,
+            "blocks": 20,
+            "instructions": 182
+          },
+          {
+            "rva": 76528,
+            "backedges": 417792,
+            "blocks": 3,
+            "instructions": 38
+          },
+          {
+            "rva": 76528,
+            "backedges": 417792,
+            "blocks": 3,
+            "instructions": 38
+          },
+          {
+            "rva": 76528,
+            "backedges": 401408,
+            "blocks": 4,
+            "instructions": 35
+          },
+          {
+            "rva": 76528,
+            "backedges": 5246976,
+            "blocks": 20,
+            "instructions": 75
+          },
+          {
+            "rva": 76528,
+            "backedges": 5246976,
+            "blocks": 20,
+            "instructions": 75
+          },
+          {
+            "rva": 76528,
+            "backedges": 380928,
+            "blocks": 3,
+            "instructions": 8
+          }
+        ]
+      },
+      "wait_replacements": 0
+    },
+    "function_order": [
+      28640,
+      104808,
+      20832,
+      104848,
+      16000,
+      10640,
+      11200,
+      12720,
+      75680,
+      14496,
+      76528,
+      72288,
+      29920,
+      104832,
+      104864,
+      18864,
+      78736,
+      62768,
+      53216,
+      53696,
+      4992,
+      65552,
+      46848,
+      7296,
+      6592,
+      6960,
+      52176,
+      69088,
+      69472,
+      71040,
+      72032,
+      75360,
+      76048,
+      79104,
+      79216,
+      79232
+    ],
+    "symbolic_inputs_sha256": "9b662b38b9ebdd90a9f28777a7354431f2ffc2155523bebb43e26c585d91d715",
+    "writer": {
+      "functions": 36,
+      "blocks": 2241,
+      "instructions": 13104,
+      "llvm_forms_with_width_alternatives": 4254,
+      "branches": 1903,
+      "branch_targets": {
+        "block": 1900,
+        "function": 3
+      },
+      "widths": [
+        [
+          "JCC_1",
+          "JCC_1",
+          320
+        ],
+        [
+          "JCC_1",
+          "JCC_4",
+          205
+        ],
+        [
+          "JCC_4",
+          "JCC_1",
+          76
+        ],
+        [
+          "JCC_4",
+          "JCC_4",
+          733
+        ],
+        [
+          "JMP_1",
+          "JMP_1",
+          74
+        ],
+        [
+          "JMP_1",
+          "JMP_4",
+          492
+        ],
+        [
+          "JMP_4",
+          "JMP_4",
+          3
+        ]
+      ],
+      "changed_widths": 773,
+      "symbolic_instruction_fields": 2182,
+      "llvm_fixup_kinds": [
+        [
+          4,
+          14
+        ],
+        [
+          6,
+          470
+        ],
+        [
+          128,
+          87
+        ],
+        [
+          129,
+          22
+        ],
+        [
+          136,
+          1589
+        ]
+      ],
+      "table_slots_with_relocations": 31,
+      "handler_jumps": 0,
+      "block_positions_sha256": "a5fa33f96e0edfaafdd27ba43de933ab0ca2413e2dd648df2bed6efbfd4f94c0",
+      "image_bytes": 55424,
+      "unlinked_sha256": "f294ca78a1d63e49000e3ab49bbbc8c198f535f08ddaa3416f95d64494d559e5",
+      "initial_descriptors_sha256": "2ccc96899e8d0e297c3f2ab4de8c2d1928163749d1645faa1022586c63d4f952",
+      "initial_aligned_blocks": 82,
+      "layout_relocations": 2070,
+      "source_relocations": 143,
+      "layout_relocations_sha256": "2eca25f755aa1b4bd325e6a8a1194adfdd562679ea59f31cc37feb25b0b77fe6",
+      "source_relocations_sha256": "8e1b47c8e06ab2cd247a73fd5119ef98179e3db158e909abdc5965ae2584845c"
+    },
+    "fragment_ranges_compared": 36,
+    "execution": {
+      "cases": {
+        "adler32": 69,
+        "adler32_z": 69,
+        "crc32_z": 69,
+        "inflate": 12
+      },
+      "distinct_instruction_addresses": 2854,
+      "instruction_visits": {
+        "cold": 3066,
+        "hot": 1651181
+      }
+    },
+    "workload": {
+      "matches_source": true,
+      "cases": [
+        [
+          "text",
+          0,
+          6144,
+          6155,
+          "61a6c1e2151b468bc45ea37c1b5dd2a3e2e4792d110853af878fd77266e3ba8e",
+          true
+        ],
+        [
+          "text",
+          1,
+          6144,
+          127,
+          "12dfdb0d954d878186c5025bc877070c83bad78694b1efd86fb741fb53421e2d",
+          true
+        ],
+        [
+          "text",
+          6,
+          6144,
+          104,
+          "c778c6f065a705fa517f1c758ca146bc7ba88c5f5bd86f865be6b1d89a22f938",
+          true
+        ],
+        [
+          "text",
+          9,
+          6144,
+          104,
+          "744a939c7c188ed4ffc48afc45dac6afc0ee4b18163924d325202f3ce9e54ca8",
+          true
+        ],
+        [
+          "high_entropy",
+          0,
+          4096,
+          4107,
+          "997b231c3261687fe92f615d1e2f5e87a107c7b7a4f904076dc7a3d6bfbb924d",
+          true
+        ],
+        [
+          "high_entropy",
+          1,
+          4096,
+          4107,
+          "997b231c3261687fe92f615d1e2f5e87a107c7b7a4f904076dc7a3d6bfbb924d",
+          true
+        ],
+        [
+          "high_entropy",
+          6,
+          4096,
+          4107,
+          "7d88d72cc74f6f07ea4da91f459d92a625b7e917ecc3dda2d735ec85cfd84272",
+          true
+        ],
+        [
+          "high_entropy",
+          9,
+          4096,
+          4107,
+          "119840cc7545f4cf550f2843d7d33f0f0029fc3d324fe3f689c9a425e70e244b",
+          true
+        ],
+        [
+          "mixed",
+          0,
+          6120,
+          6131,
+          "2eeb3578e4472e3f124f4c284bb9e72cf8aa316dabbf6e3c63badce703c0dc79",
+          true
+        ],
+        [
+          "mixed",
+          1,
+          6120,
+          1998,
+          "bf0458a365d0e18bfd77885776c5464de0ae527d4a2344bbb7d9074cdc70232b",
+          true
+        ],
+        [
+          "mixed",
+          6,
+          6120,
+          1890,
+          "6f91c5f1be9947715673452a422fe3d428e0a83fa7880d2cb9de6126b0e8570e",
+          true
+        ],
+        [
+          "mixed",
+          9,
+          6120,
+          1889,
+          "4a9a470b6cc03fbaac6a0e1bac8b2b48e521dd67a845a9dd4b01bbde68f32300",
+          true
+        ]
+      ],
+      "distinct_instruction_addresses": 6542,
+      "instruction_visits": 4403059
+    },
+    "conversion": {
+      "options": {
+        "min_execution_count": 1000,
+        "min_known_rate_percent": 5,
+        "min_mispredict_count": 10000,
+        "max_region_instructions": 10,
+        "max_region_blocks": 2,
+        "max_stack_instructions": 5,
+        "function_limit": 0,
+        "region_start": 0,
+        "dry_run": 0
+      },
+      "regions": [],
+      "input": {
+        "functions": 36
+      },
+      "compared_functions": 36,
+      "conditional_blocks": 1334,
+      "installed": 0,
+      "screening_outcomes": {},
+      "screening_instructions_checked": 0,
+      "screening_events": {},
+      "screening_trace_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "portable_admissions_compared": 0
+    },
+    "surviving_rewrites": [],
+    "absolute_references": {
+      "address_fields": [
+        [
+          121,
+          79232
+        ],
+        [
+          172,
+          79232
+        ],
+        [
+          223,
+          79232
+        ],
+        [
+          274,
+          79232
+        ],
+        [
+          313,
+          79232
+        ],
+        [
+          1095,
+          16000
+        ],
+        [
+          1483,
+          14496
+        ],
+        [
+          14687,
+          79216
+        ],
+        [
+          14803,
+          79216
+        ],
+        [
+          14851,
+          79216
+        ],
+        [
+          14899,
+          79216
+        ],
+        [
+          14969,
+          79216
+        ],
+        [
+          16204,
+          79232
+        ],
+        [
+          16375,
+          79216
+        ]
+      ],
+      "rebased_to_zero_sha256": "f443366b77f0f08848bd903cdc905fb8e44d93ee7fea4d1ffce5b8c9f68cf82d"
+    }
+  },
+  "linked_images": [
+    {
+      "loaded": 5368709120,
+      "sha256": "663b1aed6c7885f43c93f5eec904ef250a37972eb924d894f2a805800537b06d"
+    },
+    {
+      "loaded": 139637976727552,
+      "sha256": "c8d7bd06bc14e2a41e9f8e329e3d9c47500695d67d014c35e8040eda3d69d3e3"
+    }
+  ],
+  "original_only": false,
+  "findings": [],
+  "scope": [
+    "The source PE executes the same twelve workload cases used to produce the measured profiles.",
+    "The BTF0 repeats observed taken and interval counts 4096 times. This control uses zero misses.",
+    "The linked image executes the measured workload and the additional public export cases at both placements. The observed conversion code is tracked through dispatch and into the writer.",
+    "The original compiler reports the route to the screening decision and traces cached decisions to their originating instruction when available.",
+    "The portable compiler builds from the source PE and BTF0 before the original compiler is initialized. Original pass shapes, layout fields, symbolic instructions, ordered fixups and the entire linked and unlinked buffers are compared.",
+    "For every admitted branch, the PE-derived graph predicts the function, block ordinal and region size observed in the original compiler. The audit compares the original ordered region walk, instruction verdicts, structural denials and cached screening decisions."
+  ],
+  "llvm_version": "19.1.7"
+}

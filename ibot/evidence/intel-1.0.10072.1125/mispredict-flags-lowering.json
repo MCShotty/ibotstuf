@@ -1,0 +1,91 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "lower_flag_record": {
+      "start_rva": 18224016,
+      "end_rva": 18224655,
+      "sha256": "598ca0e716a0b1ff58a8c82f2763079541186b3d2f0b172b6b795904c1989600",
+      "instructions": 154
+    },
+    "load_predicate_term": {
+      "start_rva": 18224656,
+      "end_rva": 18225290,
+      "sha256": "a3b536737121b6025e5e23c9ab644b795707f070e0c24a0319e7e72460638bbf",
+      "instructions": 151
+    },
+    "lower_predicate_formula": {
+      "start_rva": 18225296,
+      "end_rva": 18226665,
+      "sha256": "30907ac1dfc8709afab03d291209f3e8808847337e5ee2a5f67f6b59ab607067",
+      "instructions": 354
+    },
+    "build_x86_memory_add": {
+      "start_rva": 3846608,
+      "end_rva": 3847135,
+      "sha256": "6e8bb989d2f7024a9c8f55668be384313054b15185b23632aa7d4fb547d25a08",
+      "instructions": 144
+    },
+    "build_x86_memory_cmp": {
+      "start_rva": 3847136,
+      "end_rva": 3847717,
+      "sha256": "44e78b407c474824fff4dd3b2d85c7843c35426a1a2acb458655ec111cb56097",
+      "instructions": 168
+    },
+    "build_x86_register_and": {
+      "start_rva": 3847728,
+      "end_rva": 3848051,
+      "sha256": "dbbff81abc134279d2221ddb44d08854b3d3363590ddfd0f1a276e75afc85f47",
+      "instructions": 88
+    },
+    "build_x86_immediate_xor": {
+      "start_rva": 3848064,
+      "end_rva": 3848370,
+      "sha256": "9eaae1b95e418c20305ce16ebc56780f8e5213ddd170d0dd3da5ae9a4af4ad29",
+      "instructions": 80
+    },
+    "build_x86_setcc_memory": {
+      "start_rva": 3848464,
+      "end_rva": 3848946,
+      "sha256": "82319125b6ac06020252dc6c38f7bf0f0dbb55e5ef0c1f68ad40510347493fae",
+      "instructions": 128
+    },
+    "get_x86_subregister": {
+      "start_rva": 3801792,
+      "end_rva": 3801828,
+      "sha256": "84bbdbb4a89eb5fc146d56c6ba53f2b4984caa8cd199fab778c8fd775cfc0bad",
+      "instructions": 10
+    },
+    "find_byte_register_dispatch": {
+      "start_rva": 2990224,
+      "end_rva": 2990300,
+      "sha256": "5da59f04a8830d918f4d0c6c9c220d79f44698c0eece1aa1a853326be32b3c04",
+      "instructions": 16
+    },
+    "x86_byte_register_mapping": {
+      "start_rva": 2991396,
+      "end_rva": 2991887,
+      "sha256": "b24cb27a4c9e7a98f829236899f28f7dfa7fbc3983b966be39b481f83609ad73",
+      "instructions": 129
+    }
+  },
+  "byte_subregister_table_sha256": "be6de50d3f2382831af78c7c53df5b231b9cabfee0cac7422c18d9734eee8ba8",
+  "synthetic_inputs": [
+    "staged flag records and predicate trees",
+    "numbered condition and predicate slots",
+    "runtime allocation"
+  ],
+  "comparison": {
+    "byte_subregisters": 16,
+    "capture_cases": 112,
+    "reload_cases": 112,
+    "ignored_modes": 224,
+    "formulas": 288,
+    "accepted_formulas": 144,
+    "rejected_formulas": 144,
+    "partially_lowered_formulas": 48,
+    "conjunctions": 120,
+    "top_level_not": 24,
+    "emitted_instructions": 1040,
+    "result_sha256": "46b096a937eff8d352dbf16deabc2a998901f90ee342c85fed0b51a2713c021c"
+  }
+}

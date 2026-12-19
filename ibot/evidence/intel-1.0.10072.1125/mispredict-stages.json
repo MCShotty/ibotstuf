@@ -1,0 +1,171 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "build_region_conversion_pipeline": {
+      "start_rva": 3581328,
+      "end_rva": 3581736,
+      "sha256": "6545ddf9db4a35af74601ea29c891b306d30f4d3d1b3b52ac7df169135808170",
+      "instructions": 110
+    },
+    "append_stage": {
+      "start_rva": 3581744,
+      "end_rva": 3581956,
+      "sha256": "9e10b54d826b7ce65f0492835b2d80d99f24fcf4ebf1fe387281eeba61c0021b",
+      "instructions": 58
+    },
+    "move_pipeline_storage": {
+      "start_rva": 3580816,
+      "end_rva": 3580935,
+      "sha256": "d74022e4f90312a92e8f7f4ef6f63bcb81b9ea6ea2b727e8ac1352eb7ebfff02",
+      "instructions": 36
+    },
+    "construct_legality_linearization_and_mov_stages": {
+      "start_rva": 8789616,
+      "end_rva": 8789806,
+      "sha256": "91e646a6754ab197164455068ea22bbacd1c7813a35500d5ddb3dd3948836484",
+      "instructions": 61
+    },
+    "construct_memory_and_stack_stages": {
+      "start_rva": 8772576,
+      "end_rva": 8772830,
+      "sha256": "fb09b4c0e6fdc5320fb4ad9aa8be3e5e0c22891738a9232a2cfa0efe2796697d",
+      "instructions": 82
+    },
+    "construct_flags_stages": {
+      "start_rva": 8740480,
+      "end_rva": 8740606,
+      "sha256": "960613da017c1c79b6ce401c7197bd87c9dacb111bacb539a26302f601f32192",
+      "instructions": 40
+    },
+    "execute_stage_prefix": {
+      "start_rva": 3579728,
+      "end_rva": 3579780,
+      "sha256": "08dc1e6a8e1208a81c119a2dde1c67572da2c540141a898332292da72abf6159",
+      "instructions": 17
+    },
+    "stage_block_instructions_before_first_branch": {
+      "start_rva": 8747632,
+      "end_rva": 8747864,
+      "sha256": "60fd43a3cb9d75c8ae6ff5bbea9861e72d13ab183e9b9886face1a40a408cbb8",
+      "instructions": 62
+    },
+    "grow_pipeline_storage": {
+      "start_rva": 2626208,
+      "end_rva": 2626495,
+      "sha256": "40690049d1fcdd54b05bf84d902084a090077ae67cb2413afd2b0bb9166fad97",
+      "instructions": 83
+    },
+    "LegalityCheck_name": {
+      "start_rva": 8790736,
+      "end_rva": 8790758,
+      "sha256": "f9a7ce2a3f9abc7d7a87b88d37bc21ed5c02c3e3cbefdcfdaa0d301d9f385ca7",
+      "instructions": 5
+    },
+    "LinearizeRegion_name": {
+      "start_rva": 8790912,
+      "end_rva": 8790934,
+      "sha256": "59edde3d9465c6884ac5c9df816f193390db902dc6e4e933a8426444b317b7e7",
+      "instructions": 5
+    },
+    "ConvertSimpleMOV_name": {
+      "start_rva": 8790848,
+      "end_rva": 8790870,
+      "sha256": "fbfff8bf740d74fa255c8d7ce6b246b698321bc38122a15f4b23e65b153cacd6",
+      "instructions": 5
+    },
+    "SanitizeLoadStore_name": {
+      "start_rva": 8773776,
+      "end_rva": 8773798,
+      "sha256": "e9ec121178ade79f605a4b07ad2431d83e5528c84442bfa86b04d689c7250e1c",
+      "instructions": 5
+    },
+    "RestoreRegisters_name": {
+      "start_rva": 8776832,
+      "end_rva": 8776854,
+      "sha256": "5158da0f8a05927c93000a3056679b8bfdf52b6f3511e39935c681b16f9d14aa",
+      "instructions": 5
+    },
+    "AddComputeEFLAGS_name": {
+      "start_rva": 8740976,
+      "end_rva": 8740998,
+      "sha256": "f1066f4c724ecd8d0694f1b0919b1fe0f27b20b1bd9eb036a47aee564a62b3c4",
+      "instructions": 5
+    },
+    "SpillAndRestoreEFLAGS_name": {
+      "start_rva": 8741904,
+      "end_rva": 8741926,
+      "sha256": "b20c9e7dceb10d6014f13863e4ca5422ea35928c98f8d86c699e9baf236add6e",
+      "instructions": 5
+    },
+    "OffsetStackRef_name": {
+      "start_rva": 8783472,
+      "end_rva": 8783494,
+      "sha256": "1b30b098d302aa894e2c424ac886068ac9bce1ad44c018f5b53c95d24a5de778",
+      "instructions": 5
+    },
+    "MoveStackPointer_name": {
+      "start_rva": 8784816,
+      "end_rva": 8784838,
+      "sha256": "081b7cff4fdee5959c792dcfb3dd918e0eca4de2b891c49e832d0e7f2fb30603",
+      "instructions": 5
+    }
+  },
+  "stages": [
+    {
+      "name": "LegalityCheck",
+      "vtable": 31060296,
+      "worker": 8790768
+    },
+    {
+      "name": "LinearizeRegion",
+      "vtable": 31060344,
+      "worker": 8790944
+    },
+    {
+      "name": "ConvertSimpleMOV",
+      "vtable": 31060320,
+      "worker": 8790880
+    },
+    {
+      "name": "SanitizeLoadStore",
+      "vtable": 31060136,
+      "worker": 8773808
+    },
+    {
+      "name": "RestoreRegisters",
+      "vtable": 31060160,
+      "worker": 8776864
+    },
+    {
+      "name": "AddComputeEFLAGS",
+      "vtable": 31059880,
+      "worker": 8741008
+    },
+    {
+      "name": "SpillAndRestoreEFLAGS",
+      "vtable": 31059904,
+      "worker": 8741936
+    },
+    {
+      "name": "OffsetStackRef",
+      "vtable": 31060184,
+      "worker": 8783504
+    },
+    {
+      "name": "MoveStackPointer",
+      "vtable": 31060208,
+      "worker": 8784848
+    }
+  ],
+  "synthetic_inputs": [
+    "stage return values, decoded block instructions and runtime allocation"
+  ],
+  "comparison": {
+    "pipeline_replays": 1024,
+    "stage_calls": 2044,
+    "fully_accepted": 2,
+    "staged_blocks": 45,
+    "regular_records": 272,
+    "result_sha256": "169aa79759ffb575bd1f824ffa2ea442c06a14cdd1d1d988c278e98f9922ed3b"
+  }
+}

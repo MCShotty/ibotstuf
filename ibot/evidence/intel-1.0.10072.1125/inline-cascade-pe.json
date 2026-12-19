@@ -1,0 +1,1988 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "executable_sha256": "23a4d838476efafcb657651726b3a7eecdd34e07a3bb0c41f30bc83ab7304cfb",
+  "exports": {
+    "choose": 4128,
+    "driver": 4096,
+    "even": 4160,
+    "odd": 4144
+  },
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "checked_input_values": [
+    0,
+    1,
+    2,
+    3,
+    2147483644,
+    2147483645,
+    2147483646,
+    2147483647,
+    4294967292,
+    4294967293,
+    4294967294,
+    4294967295
+  ],
+  "profiles_by_even_entries": {
+    "0": {
+      "profile_sha256": "92d869c62ea5b86362970001b87ed63377456a9b754ac9c3e3bc26177446af5e",
+      "source_paths_sha256": "db2a36f3376d572d47cfbad72a1eb75f9a38f77a126d79fdeb674e47234307b9",
+      "source_entry_visits": {
+        "choose": 128,
+        "driver": 128,
+        "even": 0,
+        "odd": 128
+      },
+      "branches": [
+        [
+          4100,
+          4128,
+          128,
+          0
+        ],
+        [
+          4136,
+          4144,
+          128,
+          0
+        ],
+        [
+          4153,
+          4105,
+          128,
+          0
+        ]
+      ],
+      "ranges": [
+        [
+          4096,
+          4100,
+          128
+        ],
+        [
+          4105,
+          4112,
+          128
+        ],
+        [
+          4128,
+          4136,
+          128
+        ],
+        [
+          4144,
+          4153,
+          128
+        ]
+      ],
+      "cases": {
+        "stock": {
+          "settings": {
+            "top_down": false,
+            "cascade": true,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 16,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 37,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "choose",
+            "odd"
+          ],
+          "clones": [
+            [
+              "driver",
+              "choose"
+            ],
+            [
+              "driver",
+              "odd"
+            ]
+          ],
+          "blocks_returned_by_clones": 5,
+          "candidate_input": 3,
+          "decode_outcomes": {
+            "1": 3
+          },
+          "retained": [
+            4096,
+            4128,
+            4144
+          ],
+          "driver_placement": {
+            "initial": 0,
+            "final": 0,
+            "size": 9,
+            "budget": 9
+          },
+          "function_order": [
+            4096,
+            4128,
+            4144
+          ],
+          "linked_bytes": 152,
+          "linked_sha256": "57937b4026cc4cdea8c95efa778b77edcc29f351870d328fb89d2123c8fdce66",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "odd": {
+              "source": 0,
+              "linked": 0
+            },
+            "even": {
+              "source": 6,
+              "linked": null
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 108,
+              "source": 18
+            },
+            "paths_sha256": "a626187d34f35fb8880d4dcfe2b0d546d8c06cfd793d16de14f552370533757f"
+          }
+        },
+        "cascade_disabled": {
+          "settings": {
+            "top_down": false,
+            "cascade": false,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 16,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "choose",
+            "odd"
+          ],
+          "clones": [
+            [
+              "driver",
+              "choose"
+            ]
+          ],
+          "blocks_returned_by_clones": 4,
+          "candidate_input": 3,
+          "decode_outcomes": {
+            "1": 3
+          },
+          "retained": [
+            4096,
+            4128,
+            4144
+          ],
+          "driver_placement": {
+            "initial": 16,
+            "final": 16,
+            "size": 9,
+            "budget": 9
+          },
+          "function_order": [
+            4144,
+            4096,
+            4128
+          ],
+          "linked_bytes": 144,
+          "linked_sha256": "4028371fe52e91d4eb32f51db2f6ba2f0513579d332cf8d238fd5d1ea83412c2",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "odd": {
+              "source": 0,
+              "linked": 6
+            },
+            "even": {
+              "source": 6,
+              "linked": null
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 120,
+              "source": 18
+            },
+            "paths_sha256": "aa1246fff13a56531f999e19c964946f0be6ace8793846966a2fd8465d9fd641"
+          }
+        }
+      }
+    },
+    "20": {
+      "profile_sha256": "e895d77bb2b920026fbc792caf7caebdb97ed883909d6655ac4455babc148373",
+      "source_paths_sha256": "df926709a3654dd9f11174b85d90ab29d29682b3ffe360796adbe27ed07943eb",
+      "source_entry_visits": {
+        "choose": 128,
+        "driver": 128,
+        "even": 20,
+        "odd": 108
+      },
+      "branches": [
+        [
+          4100,
+          4128,
+          128,
+          0
+        ],
+        [
+          4131,
+          4138,
+          20,
+          0
+        ],
+        [
+          4136,
+          4144,
+          108,
+          0
+        ],
+        [
+          4141,
+          4160,
+          20,
+          0
+        ],
+        [
+          4153,
+          4105,
+          108,
+          0
+        ],
+        [
+          4169,
+          4105,
+          20,
+          0
+        ]
+      ],
+      "ranges": [
+        [
+          4096,
+          4100,
+          128
+        ],
+        [
+          4105,
+          4112,
+          128
+        ],
+        [
+          4128,
+          4131,
+          20
+        ],
+        [
+          4128,
+          4136,
+          108
+        ],
+        [
+          4138,
+          4141,
+          20
+        ],
+        [
+          4144,
+          4153,
+          108
+        ],
+        [
+          4160,
+          4169,
+          20
+        ]
+      ],
+      "cases": {
+        "stock": {
+          "settings": {
+            "top_down": false,
+            "cascade": true,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 16,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 37,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "choose",
+            "odd"
+          ],
+          "clones": [
+            [
+              "driver",
+              "choose"
+            ],
+            [
+              "driver",
+              "odd"
+            ]
+          ],
+          "blocks_returned_by_clones": 5,
+          "candidate_input": 4,
+          "decode_outcomes": {
+            "1": 4
+          },
+          "retained": [
+            4096,
+            4128,
+            4144
+          ],
+          "driver_placement": {
+            "initial": 0,
+            "final": 0,
+            "size": 9,
+            "budget": 9
+          },
+          "function_order": [
+            4096,
+            4128,
+            4144
+          ],
+          "linked_bytes": 144,
+          "linked_sha256": "082253d4be44b8bc76a25679e4ca56aec7eb84b338366a1ea708b6352a9cc4e4",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "odd": {
+              "source": 0,
+              "linked": 0
+            },
+            "even": {
+              "source": 6,
+              "linked": null
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 108,
+              "source": 18
+            },
+            "paths_sha256": "026806d651a95aeb4c22c743aa7b013c18b2dbec1a5736425b49333d44bad3d2"
+          }
+        },
+        "cascade_disabled": {
+          "settings": {
+            "top_down": false,
+            "cascade": false,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 16,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "choose",
+            "odd"
+          ],
+          "clones": [
+            [
+              "driver",
+              "choose"
+            ]
+          ],
+          "blocks_returned_by_clones": 4,
+          "candidate_input": 4,
+          "decode_outcomes": {
+            "1": 4
+          },
+          "retained": [
+            4096,
+            4128,
+            4144
+          ],
+          "driver_placement": {
+            "initial": 16,
+            "final": 16,
+            "size": 9,
+            "budget": 9
+          },
+          "function_order": [
+            4144,
+            4096,
+            4128
+          ],
+          "linked_bytes": 136,
+          "linked_sha256": "a9d276931f56ccc0b405a7263896057e125bff1b27ec9cf4cb7c979b08bdefa1",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "odd": {
+              "source": 0,
+              "linked": 6
+            },
+            "even": {
+              "source": 6,
+              "linked": null
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 120,
+              "source": 18
+            },
+            "paths_sha256": "1bef6691cbd8739734ec8d6ea4bc4679aa4f46e0f79e58fab1043ec572dd2f82"
+          }
+        }
+      }
+    },
+    "21": {
+      "profile_sha256": "f19aa93ce08a9a031a7c409ee9ea774a54365d084dd277e64f3826c54bb8b201",
+      "source_paths_sha256": "099c4f2c617408882a02f9ce9cdfe5e47e29f70104e9a996c4c06bbc4804f614",
+      "source_entry_visits": {
+        "choose": 128,
+        "driver": 128,
+        "even": 21,
+        "odd": 107
+      },
+      "branches": [
+        [
+          4100,
+          4128,
+          128,
+          0
+        ],
+        [
+          4131,
+          4138,
+          21,
+          0
+        ],
+        [
+          4136,
+          4144,
+          107,
+          0
+        ],
+        [
+          4141,
+          4160,
+          21,
+          0
+        ],
+        [
+          4153,
+          4105,
+          107,
+          0
+        ],
+        [
+          4169,
+          4105,
+          21,
+          0
+        ]
+      ],
+      "ranges": [
+        [
+          4096,
+          4100,
+          128
+        ],
+        [
+          4105,
+          4112,
+          128
+        ],
+        [
+          4128,
+          4131,
+          21
+        ],
+        [
+          4128,
+          4136,
+          107
+        ],
+        [
+          4138,
+          4141,
+          21
+        ],
+        [
+          4144,
+          4153,
+          107
+        ],
+        [
+          4160,
+          4169,
+          21
+        ]
+      ],
+      "cases": {
+        "stock": {
+          "settings": {
+            "top_down": false,
+            "cascade": true,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 16,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 41,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "choose",
+            "odd",
+            "even"
+          ],
+          "clones": [
+            [
+              "driver",
+              "choose"
+            ],
+            [
+              "driver",
+              "odd"
+            ],
+            [
+              "driver",
+              "even"
+            ]
+          ],
+          "blocks_returned_by_clones": 6,
+          "candidate_input": 4,
+          "decode_outcomes": {
+            "1": 4
+          },
+          "retained": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "driver_placement": {
+            "initial": 0,
+            "final": 0,
+            "size": 9,
+            "budget": 9
+          },
+          "function_order": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "linked_bytes": 160,
+          "linked_sha256": "6836e2e1ed916f09b4ad7beca766d92e7597725b77ada4ceb6f08bb6b468f9f8",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "even": {
+              "source": 0,
+              "linked": 0
+            },
+            "odd": {
+              "source": 0,
+              "linked": 0
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 114
+            },
+            "paths_sha256": "c131faec73e1422a532f7859c681424f7f7293f41426f71c651b10ecbed4729b"
+          }
+        },
+        "cascade_disabled": {
+          "settings": {
+            "top_down": false,
+            "cascade": false,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 16,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "choose",
+            "odd",
+            "even"
+          ],
+          "clones": [
+            [
+              "driver",
+              "choose"
+            ]
+          ],
+          "blocks_returned_by_clones": 4,
+          "candidate_input": 4,
+          "decode_outcomes": {
+            "1": 4
+          },
+          "retained": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "driver_placement": {
+            "initial": 32,
+            "final": 32,
+            "size": 9,
+            "budget": 9
+          },
+          "function_order": [
+            4144,
+            4160,
+            4096,
+            4128
+          ],
+          "linked_bytes": 164,
+          "linked_sha256": "bf7e76ba2fbb228a341e5e958734ff0e5d7c1cb62e896ebb9010f77eababbd82",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "even": {
+              "source": 0,
+              "linked": 6
+            },
+            "odd": {
+              "source": 0,
+              "linked": 6
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 138
+            },
+            "paths_sha256": "06b829dbad001ecc645cda1e911302a3f42be3e32c5553de9a86a77cb086a750"
+          }
+        }
+      }
+    },
+    "64": {
+      "profile_sha256": "7caa98ed04d19dc2659c055570374de951ccad1d9c381656c050bdcfd08dd338",
+      "source_paths_sha256": "89daf626c1f532012275703f74f64a655e4676f26d3010a048f6cec056330b51",
+      "source_entry_visits": {
+        "choose": 128,
+        "driver": 128,
+        "even": 64,
+        "odd": 64
+      },
+      "branches": [
+        [
+          4100,
+          4128,
+          128,
+          0
+        ],
+        [
+          4131,
+          4138,
+          64,
+          0
+        ],
+        [
+          4136,
+          4144,
+          64,
+          0
+        ],
+        [
+          4141,
+          4160,
+          64,
+          0
+        ],
+        [
+          4153,
+          4105,
+          64,
+          0
+        ],
+        [
+          4169,
+          4105,
+          64,
+          0
+        ]
+      ],
+      "ranges": [
+        [
+          4096,
+          4100,
+          128
+        ],
+        [
+          4105,
+          4112,
+          128
+        ],
+        [
+          4128,
+          4131,
+          64
+        ],
+        [
+          4128,
+          4136,
+          64
+        ],
+        [
+          4138,
+          4141,
+          64
+        ],
+        [
+          4144,
+          4153,
+          64
+        ],
+        [
+          4160,
+          4169,
+          64
+        ]
+      ],
+      "cases": {
+        "stock": {
+          "settings": {
+            "top_down": false,
+            "cascade": true,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 16,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 41,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "choose",
+            "odd",
+            "even"
+          ],
+          "clones": [
+            [
+              "driver",
+              "choose"
+            ],
+            [
+              "driver",
+              "even"
+            ],
+            [
+              "driver",
+              "odd"
+            ]
+          ],
+          "blocks_returned_by_clones": 6,
+          "candidate_input": 4,
+          "decode_outcomes": {
+            "1": 4
+          },
+          "retained": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "driver_placement": {
+            "initial": 0,
+            "final": 0,
+            "size": 9,
+            "budget": 9
+          },
+          "function_order": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "linked_bytes": 160,
+          "linked_sha256": "6836e2e1ed916f09b4ad7beca766d92e7597725b77ada4ceb6f08bb6b468f9f8",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "even": {
+              "source": 0,
+              "linked": 0
+            },
+            "odd": {
+              "source": 0,
+              "linked": 0
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 114
+            },
+            "paths_sha256": "c131faec73e1422a532f7859c681424f7f7293f41426f71c651b10ecbed4729b"
+          }
+        },
+        "cascade_disabled": {
+          "settings": {
+            "top_down": false,
+            "cascade": false,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 16,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "choose",
+            "odd",
+            "even"
+          ],
+          "clones": [
+            [
+              "driver",
+              "choose"
+            ]
+          ],
+          "blocks_returned_by_clones": 4,
+          "candidate_input": 4,
+          "decode_outcomes": {
+            "1": 4
+          },
+          "retained": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "driver_placement": {
+            "initial": 32,
+            "final": 32,
+            "size": 9,
+            "budget": 9
+          },
+          "function_order": [
+            4144,
+            4160,
+            4096,
+            4128
+          ],
+          "linked_bytes": 164,
+          "linked_sha256": "bf7e76ba2fbb228a341e5e958734ff0e5d7c1cb62e896ebb9010f77eababbd82",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "even": {
+              "source": 0,
+              "linked": 6
+            },
+            "odd": {
+              "source": 0,
+              "linked": 6
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 138
+            },
+            "paths_sha256": "06b829dbad001ecc645cda1e911302a3f42be3e32c5553de9a86a77cb086a750"
+          }
+        },
+        "reversed": {
+          "settings": {
+            "top_down": true,
+            "cascade": true,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 16,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 41,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 31,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "even",
+            "odd",
+            "choose",
+            "driver"
+          ],
+          "clones": [
+            [
+              "choose",
+              "odd"
+            ],
+            [
+              "choose",
+              "even"
+            ],
+            [
+              "driver",
+              "choose"
+            ]
+          ],
+          "blocks_returned_by_clones": 6,
+          "candidate_input": 4,
+          "decode_outcomes": {
+            "1": 4
+          },
+          "retained": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "driver_placement": {
+            "initial": 0,
+            "final": 0,
+            "size": 9,
+            "budget": 9
+          },
+          "function_order": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "linked_bytes": 176,
+          "linked_sha256": "d85c8dbd46709af7c1769632dbb9a4b699dcbe431694eca868a2ec2f21f267e2",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "even": {
+              "source": 0,
+              "linked": 0
+            },
+            "odd": {
+              "source": 0,
+              "linked": 0
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 114
+            },
+            "paths_sha256": "c131faec73e1422a532f7859c681424f7f7293f41426f71c651b10ecbed4729b"
+          }
+        },
+        "reversed_cascade_disabled": {
+          "settings": {
+            "top_down": true,
+            "cascade": false,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 16,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 41,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 31,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "even",
+            "odd",
+            "choose",
+            "driver"
+          ],
+          "clones": [
+            [
+              "choose",
+              "odd"
+            ],
+            [
+              "choose",
+              "even"
+            ],
+            [
+              "driver",
+              "choose"
+            ]
+          ],
+          "blocks_returned_by_clones": 6,
+          "candidate_input": 4,
+          "decode_outcomes": {
+            "1": 4
+          },
+          "retained": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "driver_placement": {
+            "initial": 0,
+            "final": 0,
+            "size": 9,
+            "budget": 9
+          },
+          "function_order": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "linked_bytes": 176,
+          "linked_sha256": "d85c8dbd46709af7c1769632dbb9a4b699dcbe431694eca868a2ec2f21f267e2",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "even": {
+              "source": 0,
+              "linked": 0
+            },
+            "odd": {
+              "source": 0,
+              "linked": 0
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 114
+            },
+            "paths_sha256": "c131faec73e1422a532f7859c681424f7f7293f41426f71c651b10ecbed4729b"
+          }
+        },
+        "inlining_disabled": {
+          "settings": null,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {},
+          "final_candidates": {},
+          "visit_order": [],
+          "clones": [],
+          "blocks_returned_by_clones": 0,
+          "candidate_input": 4,
+          "decode_outcomes": {
+            "1": 4
+          },
+          "retained": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "driver_placement": {
+            "initial": 64,
+            "final": 48,
+            "size": 17,
+            "budget": 15
+          },
+          "function_order": [
+            4128,
+            4144,
+            4160,
+            4096
+          ],
+          "linked_bytes": 136,
+          "linked_sha256": "af262200b2c1f2558159cffc1ea9d2c2ba2e4e5f07cbae4a1bcf1ccd93c98675",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 12
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "even": {
+              "source": 0,
+              "linked": 6
+            },
+            "odd": {
+              "source": 0,
+              "linked": 6
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 144
+            },
+            "paths_sha256": "fd8154adfefdfe21fff1b0d1426333781bb38a06bbae80a342cb1bad5cb4a82c"
+          }
+        }
+      }
+    },
+    "96": {
+      "profile_sha256": "5c4fa88c3a61dd0bdad0f423f7d99af271badf6bc7a6d8f5edd84724ef9bc2e8",
+      "source_paths_sha256": "a5f059c325f1e19af69a7a4d747e08e1a15bde3d540565f83326d4ccad07f652",
+      "source_entry_visits": {
+        "choose": 128,
+        "driver": 128,
+        "even": 96,
+        "odd": 32
+      },
+      "branches": [
+        [
+          4100,
+          4128,
+          128,
+          0
+        ],
+        [
+          4131,
+          4138,
+          96,
+          0
+        ],
+        [
+          4136,
+          4144,
+          32,
+          0
+        ],
+        [
+          4141,
+          4160,
+          96,
+          0
+        ],
+        [
+          4153,
+          4105,
+          32,
+          0
+        ],
+        [
+          4169,
+          4105,
+          96,
+          0
+        ]
+      ],
+      "ranges": [
+        [
+          4096,
+          4100,
+          128
+        ],
+        [
+          4105,
+          4112,
+          128
+        ],
+        [
+          4128,
+          4131,
+          96
+        ],
+        [
+          4128,
+          4136,
+          32
+        ],
+        [
+          4138,
+          4141,
+          96
+        ],
+        [
+          4144,
+          4153,
+          32
+        ],
+        [
+          4160,
+          4169,
+          96
+        ]
+      ],
+      "cases": {
+        "stock": {
+          "settings": {
+            "top_down": false,
+            "cascade": true,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 16,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 41,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "choose",
+            "odd",
+            "even"
+          ],
+          "clones": [
+            [
+              "driver",
+              "choose"
+            ],
+            [
+              "driver",
+              "even"
+            ],
+            [
+              "driver",
+              "odd"
+            ]
+          ],
+          "blocks_returned_by_clones": 6,
+          "candidate_input": 4,
+          "decode_outcomes": {
+            "1": 4
+          },
+          "retained": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "driver_placement": {
+            "initial": 0,
+            "final": 0,
+            "size": 9,
+            "budget": 9
+          },
+          "function_order": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "linked_bytes": 160,
+          "linked_sha256": "e6a294a34df67996ecfcde0899181604eca88f0b42e49e4c3e573f6a0777e851",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "even": {
+              "source": 0,
+              "linked": 0
+            },
+            "odd": {
+              "source": 0,
+              "linked": 0
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 114
+            },
+            "paths_sha256": "1bdf6469bb1ab763b3903c3c3631b79ea5253df335011a48c862c961116f9cff"
+          }
+        },
+        "cascade_disabled": {
+          "settings": {
+            "top_down": false,
+            "cascade": false,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 16,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "choose": {
+              "bytes": 21,
+              "tail_only": false
+            },
+            "odd": {
+              "bytes": 9,
+              "tail_only": false
+            },
+            "even": {
+              "bytes": 9,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "choose",
+            "odd",
+            "even"
+          ],
+          "clones": [
+            [
+              "driver",
+              "choose"
+            ]
+          ],
+          "blocks_returned_by_clones": 4,
+          "candidate_input": 4,
+          "decode_outcomes": {
+            "1": 4
+          },
+          "retained": [
+            4096,
+            4128,
+            4144,
+            4160
+          ],
+          "driver_placement": {
+            "initial": 32,
+            "final": 32,
+            "size": 9,
+            "budget": 9
+          },
+          "function_order": [
+            4160,
+            4144,
+            4096,
+            4128
+          ],
+          "linked_bytes": 164,
+          "linked_sha256": "00dd3434957a616d172f0a51f53b9db6dfd5665dbfce352924134f877c2191e5",
+          "entry_visits": {
+            "choose": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "even": {
+              "source": 0,
+              "linked": 6
+            },
+            "odd": {
+              "source": 0,
+              "linked": 6
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "a6837417627c659d06e29e9ae9e8078ca445c13075539e72d37e127a65273eab",
+            "instructions": {
+              "linked": 138
+            },
+            "paths_sha256": "84fcb79f2e874d481f4d366b332b5000ae312fe2bb24c5af8966e6a7803e0100"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "resolve_branch_target": {
+      "start_rva": 3812128,
+      "end_rva": 3812244,
+      "sha256": "966f188e6d43161e95eef1780ce317c3e84a07abf0c4df525079261e1ca5af0d",
+      "instructions": 38
+    },
+    "find_cfg_successor": {
+      "start_rva": 2900672,
+      "end_rva": 2900735,
+      "sha256": "b436ab34c341b7daca9377530b5c1ad31c3fc2b344026657fe42742ab481c5a6",
+      "instructions": 23
+    },
+    "append_terminator": {
+      "start_rva": 2900864,
+      "end_rva": 2901116,
+      "sha256": "2a7f4a0310f3763b158883b0fd74442376b95cf2f7d29c469447cda53a7963cd",
+      "instructions": 61
+    },
+    "build_short_jump": {
+      "start_rva": 3857936,
+      "end_rva": 3858049,
+      "sha256": "0e5b71e94f102449094ed90c644c0fef7b8f20e3ed78053a7073f5eee763a50c",
+      "instructions": 31
+    },
+    "make_symbol_reference": {
+      "start_rva": 2854736,
+      "end_rva": 2854968,
+      "sha256": "018300054fccf43497b4892eeaac0d268b781dcb901dc2035f33e01c354bc83f",
+      "instructions": 64
+    },
+    "update_pseudo_count": {
+      "start_rva": 2907424,
+      "end_rva": 2907485,
+      "sha256": "5cb0eb8348517072674cfc1ec7ca6d2dccb5419bc651b75e2d384fbadafd3335",
+      "instructions": 17
+    },
+    "move_remaining_instructions": {
+      "start_rva": 2814496,
+      "end_rva": 2814723,
+      "sha256": "0f498809d7d2d287a27939c7e0bc117180a6d04ee0e2e9bf5bbf26beaa66a986",
+      "instructions": 65
+    },
+    "copy_inline_jump_operands": {
+      "start_rva": 2683568,
+      "end_rva": 2684002,
+      "sha256": "8a97b7c7f17517255a1baa1c57184a0278a437c7d41106fba250ef6acbcd6c8b",
+      "instructions": 133
+    },
+    "elf_stream_relaxable_instruction": {
+      "start_rva": 8184864,
+      "end_rva": 8185131,
+      "sha256": "6f44407a4aea91f83f546a7bc80d62b04f5f8959f2f420d62fd92b9c03b35700",
+      "instructions": 71
+    },
+    "stream_relaxable_instruction": {
+      "start_rva": 12135008,
+      "end_rva": 12135423,
+      "sha256": "46560912ae4cb907f285554bd3b650d67a06748b36e2844627a1f3c064a5e97e",
+      "instructions": 103
+    },
+    "check_elf_symbol_expression": {
+      "start_rva": 8185904,
+      "end_rva": 8186079,
+      "sha256": "f956a7907d1127b3cb3995a14410e4941bfc30dfb6904294c6f980906deee778",
+      "instructions": 48
+    },
+    "bind_label_in_elf_fragment": {
+      "start_rva": 8180368,
+      "end_rva": 8180446,
+      "sha256": "8ddd72c2d4fe2ce5fa0d3a86dda70c9aacba9f9ff2b44c445b5c413ae543c505",
+      "instructions": 19
+    },
+    "bind_label_at_offset": {
+      "start_rva": 12132160,
+      "end_rva": 12132246,
+      "sha256": "0b1c904e243c0a6ad5ddd2ee094844b9a970b829ba5ded23744a1e7130e9b48d",
+      "instructions": 21
+    },
+    "register_referenced_label": {
+      "start_rva": 12131904,
+      "end_rva": 12131916,
+      "sha256": "86c1cc1b3a4ad4eedd63296472949fde6b5c3c0175674fa414cb86170a501c1c",
+      "instructions": 2
+    },
+    "relax_encoded_instruction": {
+      "start_rva": 3190336,
+      "end_rva": 3191194,
+      "sha256": "ffaf0e8b5620ac07e8730dee9991cce77baddcc48aba3a9ff2051b3d4c33ba1f",
+      "instructions": 248
+    },
+    "evaluate_encoded_fixup": {
+      "start_rva": 3192944,
+      "end_rva": 3193796,
+      "sha256": "cc3b503cc685b70a3bc0b80b865074498f58c17a52106c80b76b0d48caac2cc4",
+      "instructions": 237
+    },
+    "classify_unpadded_branch": {
+      "start_rva": 7787440,
+      "end_rva": 7787617,
+      "sha256": "5af8e22ae857ec5bf0de64516bc20449a6d7b22ee75bbd3123cd5e70b452b1d8",
+      "instructions": 58
+    },
+    "backend_relax_fixup": {
+      "start_rva": 3174800,
+      "end_rva": 3174829,
+      "sha256": "bf496fee057c313e715e3bc70c081ce3147002fe368985253e64e74a9e76778e",
+      "instructions": 9
+    },
+    "get_x86_fixup_kind": {
+      "start_rva": 7796832,
+      "end_rva": 7796878,
+      "sha256": "74cc95c2ce4202159e4f66df15c5d8ae9463be8a78ed0d278496a6b18b0054a5",
+      "instructions": 12
+    },
+    "should_force_relocation": {
+      "start_rva": 7796880,
+      "end_rva": 7796892,
+      "sha256": "8fb63980833d817374a38b8c37422b0c38ecca7208386cfd1a4a0ccecbd15b4c",
+      "instructions": 3
+    },
+    "evaluate_assembler_expression": {
+      "start_rva": 2849632,
+      "end_rva": 2851422,
+      "sha256": "b0b7abe934ba3362bc535175a39b35d49145e2aac1c6e0556f10e29dc95534e9",
+      "instructions": 484
+    },
+    "evaluate_expression_for_fixup": {
+      "start_rva": 2854224,
+      "end_rva": 2854252,
+      "sha256": "5072df99e252226a00f4f7e94787806482e0e14fd14a87761020d4744050d720",
+      "instructions": 6
+    },
+    "combine_symbol_arithmetic": {
+      "start_rva": 2869120,
+      "end_rva": 2869484,
+      "sha256": "424f59046dc8434f72938e4e248359752d3de4f2a2aff19b7ed8c43272bbb5e2",
+      "instructions": 101
+    },
+    "try_to_fold_symbol_difference": {
+      "start_rva": 2868128,
+      "end_rva": 2869120,
+      "sha256": "32e2427e44349d08c73707e53c5584b3612531be54e9371def8d64911d67e4ad",
+      "instructions": 281
+    },
+    "check_symbol_definition": {
+      "start_rva": 2867792,
+      "end_rva": 2867881,
+      "sha256": "8c723f0607bdfdcc4b68541d9e4eab7073863eb1cbb29f9d612bd1445b366745",
+      "instructions": 31
+    },
+    "get_symbol_fragment": {
+      "start_rva": 2670432,
+      "end_rva": 2670508,
+      "sha256": "7f1d8e822de057b3b2d6f917888860c0730aa39b52d064ee3b701e7ea37a40e7",
+      "instructions": 26
+    }
+  },
+  "methods": {
+    "28986768": {
+      "2048": 3857936,
+      "1496": 3812128
+    },
+    "30587776": {
+      "56": 12131904,
+      "1312": 8180368,
+      "1320": 8184864
+    },
+    "30586624": {
+      "56": 7796832,
+      "64": 7796880,
+      "96": 2573600
+    }
+  },
+  "native_pipeline": "split-pipeline.json",
+  "synthetic_inputs": [
+    "decoded x86 functions and profile counts",
+    "local object-writer resolution",
+    "relocation sink",
+    "uncontended locks and runtime services"
+  ],
+  "comparison": {
+    "cases": 78,
+    "retained": 59,
+    "reverted": 19,
+    "original_fallthroughs": 18,
+    "cross_section_branches": 30,
+    "short_branches": 57,
+    "widened_branches": 81,
+    "rollback_preserves_decoded_jump": 19,
+    "repaired_fallthroughs": 11,
+    "result_sha256": "d8d82c547ac5022819437b7251793f49bbd304e566480be35d70e23c94fb9232"
+  }
+}

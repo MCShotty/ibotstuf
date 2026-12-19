@@ -1,0 +1,67 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "name_loop_backedge_option": {
+      "start_rva": 2163006,
+      "end_rva": 2163018,
+      "sha256": "1afc4e6e5614a683f268a117c5dcdb97a1844bcfd8ec1364a7c6c9fc83a35d7e",
+      "instructions": 2
+    },
+    "name_profiled_dataflow_option": {
+      "start_rva": 2302854,
+      "end_rva": 2302866,
+      "sha256": "e37a8ced68ff00bdc06719f8fa63968040d78bada78a99cc0ac3ee1209bbd8e2",
+      "instructions": 2
+    },
+    "initialize_loop_backedge_threshold": {
+      "start_rva": 2162942,
+      "end_rva": 2162957,
+      "sha256": "f8303dc776eef411a96ba5443af83cd476c3389ead83a83b73c2c0403566b7f6",
+      "instructions": 3
+    },
+    "initialize_profiled_dataflow_limit": {
+      "start_rva": 2302907,
+      "end_rva": 2302917,
+      "sha256": "dd04ab479fbf91bfb6a198ae5193d6fe56e0d62b6d057cedf3217c3eddc66566",
+      "instructions": 1
+    },
+    "check_loop_backedge_count": {
+      "start_rva": 3470400,
+      "end_rva": 3470440,
+      "sha256": "4ada8594ad7c58395c2df6c14505ad1ee1a93b030311502f2094a9b9f889a305",
+      "instructions": 9
+    },
+    "pop_profiled_dataflow_position": {
+      "start_rva": 3476896,
+      "end_rva": 3476991,
+      "sha256": "60b7d98fc221f0877fcda4fb752ddeea0f0a3e98cead7893b3d23da5a2ff33a3",
+      "instructions": 26
+    },
+    "store_profiled_dataflow_completion": {
+      "start_rva": 3478119,
+      "end_rva": 3478129,
+      "sha256": "612ff948fab4806304486fd73821c771dd87398f9eae6bfc82f0a0841d0170f2",
+      "instructions": 3
+    },
+    "leave_when_iteration_limit_is_exhausted": {
+      "start_rva": 3478187,
+      "end_rva": 3478191,
+      "sha256": "f54ef9ce9577ef5dbd2bdd165d701c10029522781b10acfcd0aa58c0539c7f90",
+      "instructions": 2
+    }
+  },
+  "fixtures": [
+    "natural-loop counts from native screening of one locked site",
+    "initial pending deque, visited count and analysis object",
+    "original gate and worklist boundary with emulated memory"
+  ],
+  "comparison": {
+    "default_backedge_threshold": 0,
+    "default_iteration_limit": 16777216,
+    "threshold_admitted": 32,
+    "threshold_skipped": 40,
+    "worklist_complete": 60,
+    "worklist_limit": 72,
+    "worklist_visit": 48
+  }
+}

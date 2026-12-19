@@ -1,0 +1,555 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "decoded-jump-guards.json",
+    "icp-aggressive-index.json",
+    "icp-index-fetch.json"
+  ],
+  "fixtures": [
+    "native registered fetch sequence and native selected index groups",
+    "separate qualification, builder, and fetch movement contexts",
+    "original aggressive option and live-state input, with spare and exhausted fallback capacity"
+  ],
+  "comparison": {
+    "totals": {
+      "qualified_switches": 1188,
+      "guards": 2376,
+      "retention_controls": 2376,
+      "fallbacks": 2376,
+      "moved_fetches": 7128,
+      "symbol_displacements": 1584,
+      "expanded_fallback_vectors": 1188
+    },
+    "witnesses": {
+      "3_True_1": {
+        "offset": 15,
+        "block_count": 100,
+        "index_register": 54,
+        "selected": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "case_offsets": [
+          64,
+          80,
+          96
+        ],
+        "retained": [
+          "JMP64r"
+        ],
+        "moved": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr"
+        ],
+        "guards": [
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ],
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ],
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ]
+        ],
+        "fallback": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr",
+          "JMP64r"
+        ],
+        "symbol_load_displacement": true,
+        "expanded_fallback": true
+      },
+      "3_True_4": {
+        "offset": 15,
+        "block_count": 100,
+        "index_register": 54,
+        "selected": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "case_offsets": [
+          64,
+          80,
+          96
+        ],
+        "retained": [
+          "JMP64r"
+        ],
+        "moved": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr"
+        ],
+        "guards": [
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ],
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ],
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ]
+        ],
+        "fallback": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr",
+          "JMP64r"
+        ],
+        "symbol_load_displacement": true,
+        "expanded_fallback": false
+      },
+      "2_True_1": {
+        "offset": 15,
+        "block_count": 300,
+        "index_register": 54,
+        "selected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "case_offsets": [
+          64,
+          80,
+          96
+        ],
+        "retained": [
+          "JMP64r"
+        ],
+        "moved": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr"
+        ],
+        "guards": [
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ],
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ]
+        ],
+        "fallback": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr",
+          "JMP64r"
+        ],
+        "symbol_load_displacement": true,
+        "expanded_fallback": true
+      },
+      "2_True_4": {
+        "offset": 15,
+        "block_count": 300,
+        "index_register": 54,
+        "selected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "case_offsets": [
+          64,
+          80,
+          96
+        ],
+        "retained": [
+          "JMP64r"
+        ],
+        "moved": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr"
+        ],
+        "guards": [
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ],
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ]
+        ],
+        "fallback": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr",
+          "JMP64r"
+        ],
+        "symbol_load_displacement": true,
+        "expanded_fallback": false
+      },
+      "1_True_1": {
+        "offset": 15,
+        "block_count": 100,
+        "index_register": 54,
+        "selected": [
+          [
+            1
+          ]
+        ],
+        "case_offsets": [
+          96,
+          64,
+          96
+        ],
+        "retained": [
+          "JMP64r"
+        ],
+        "moved": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr"
+        ],
+        "guards": [
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ]
+        ],
+        "fallback": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr",
+          "JMP64r"
+        ],
+        "symbol_load_displacement": true,
+        "expanded_fallback": true
+      },
+      "1_True_4": {
+        "offset": 15,
+        "block_count": 100,
+        "index_register": 54,
+        "selected": [
+          [
+            1
+          ]
+        ],
+        "case_offsets": [
+          96,
+          64,
+          96
+        ],
+        "retained": [
+          "JMP64r"
+        ],
+        "moved": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr"
+        ],
+        "guards": [
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ]
+        ],
+        "fallback": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr",
+          "JMP64r"
+        ],
+        "symbol_load_displacement": true,
+        "expanded_fallback": false
+      },
+      "3_False_1": {
+        "offset": 14,
+        "block_count": 100,
+        "index_register": 54,
+        "selected": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "case_offsets": [
+          64,
+          80,
+          96
+        ],
+        "retained": [
+          "JMP64r"
+        ],
+        "moved": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr"
+        ],
+        "guards": [
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ],
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ],
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ]
+        ],
+        "fallback": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr",
+          "JMP64r"
+        ],
+        "symbol_load_displacement": false,
+        "expanded_fallback": true
+      },
+      "3_False_4": {
+        "offset": 14,
+        "block_count": 100,
+        "index_register": 54,
+        "selected": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "case_offsets": [
+          64,
+          80,
+          96
+        ],
+        "retained": [
+          "JMP64r"
+        ],
+        "moved": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr"
+        ],
+        "guards": [
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ],
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ],
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ]
+        ],
+        "fallback": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr",
+          "JMP64r"
+        ],
+        "symbol_load_displacement": false,
+        "expanded_fallback": false
+      },
+      "2_False_1": {
+        "offset": 14,
+        "block_count": 300,
+        "index_register": 54,
+        "selected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "case_offsets": [
+          64,
+          80,
+          96
+        ],
+        "retained": [
+          "JMP64r"
+        ],
+        "moved": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr"
+        ],
+        "guards": [
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ],
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ]
+        ],
+        "fallback": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr",
+          "JMP64r"
+        ],
+        "symbol_load_displacement": false,
+        "expanded_fallback": true
+      },
+      "2_False_4": {
+        "offset": 14,
+        "block_count": 300,
+        "index_register": 54,
+        "selected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "case_offsets": [
+          64,
+          80,
+          96
+        ],
+        "retained": [
+          "JMP64r"
+        ],
+        "moved": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr"
+        ],
+        "guards": [
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ],
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ]
+        ],
+        "fallback": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr",
+          "JMP64r"
+        ],
+        "symbol_load_displacement": false,
+        "expanded_fallback": false
+      },
+      "1_False_1": {
+        "offset": 14,
+        "block_count": 100,
+        "index_register": 54,
+        "selected": [
+          [
+            1
+          ]
+        ],
+        "case_offsets": [
+          96,
+          64,
+          96
+        ],
+        "retained": [
+          "JMP64r"
+        ],
+        "moved": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr"
+        ],
+        "guards": [
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ]
+        ],
+        "fallback": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr",
+          "JMP64r"
+        ],
+        "symbol_load_displacement": false,
+        "expanded_fallback": true
+      },
+      "1_False_4": {
+        "offset": 14,
+        "block_count": 100,
+        "index_register": 54,
+        "selected": [
+          [
+            1
+          ]
+        ],
+        "case_offsets": [
+          96,
+          64,
+          96
+        ],
+        "retained": [
+          "JMP64r"
+        ],
+        "moved": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr"
+        ],
+        "guards": [
+          [
+            "CMP64ri8",
+            "JCC_1"
+          ]
+        ],
+        "fallback": [
+          "LEA64r",
+          "MOVSX64rm32",
+          "ADD64rr",
+          "JMP64r"
+        ],
+        "symbol_load_displacement": false,
+        "expanded_fallback": false
+      }
+    },
+    "result_sha256": "2cb5d8e775c4d68704bfb5cd639d8d4f5f4c969c8bb193605da537f8ee8a31d3"
+  }
+}

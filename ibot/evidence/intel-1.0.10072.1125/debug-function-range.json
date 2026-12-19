@@ -1,0 +1,574 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "filter_retained_functions_by_ordinal": {
+      "start_rva": 1589163,
+      "end_rva": 1589820,
+      "sha256": "67105a20cea868a378cf97d8a619fbabce454d81959237fcc8243428c3d51faf",
+      "instructions": 169
+    },
+    "collect_ordered_function_addresses": {
+      "start_rva": 2019920,
+      "end_rva": 2020361,
+      "sha256": "5242a25fb01cb7687aab8520d64d6de6c4b11d0b3e7c0d350fd35baf8d32d4a1",
+      "instructions": 129
+    },
+    "get_function_entry_before_removal": {
+      "start_rva": 1315088,
+      "end_rva": 1315905,
+      "sha256": "3c89ef613e70352ea93db5c5faea9a8b54d4da2704710f729cb3d2043773be25",
+      "instructions": 257
+    },
+    "initialize_before_and_after": {
+      "start_rva": 416361,
+      "end_rva": 416553,
+      "sha256": "743378a4da4dd661909e54583eb0a3bc6802b674150ce4dab879385c4da10894",
+      "instructions": 30
+    }
+  },
+  "defaults": {
+    "before": 4294967295,
+    "after": 4294967295
+  },
+  "cases": [
+    {
+      "before": 4294967295,
+      "after": 4294967295,
+      "input": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "removed": [],
+      "retained": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "released": 0
+    },
+    {
+      "before": 0,
+      "after": 4294967295,
+      "input": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "removed": [],
+      "retained": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "released": 0
+    },
+    {
+      "before": 4294967295,
+      "after": 0,
+      "input": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "removed": [
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "retained": [
+        256
+      ],
+      "released": 210
+    },
+    {
+      "before": 2,
+      "after": 4294967295,
+      "input": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "removed": [
+        256,
+        352
+      ],
+      "retained": [
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "released": 60
+    },
+    {
+      "before": 4294967295,
+      "after": 2,
+      "input": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "removed": [
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "retained": [
+        256,
+        352,
+        432
+      ],
+      "released": 150
+    },
+    {
+      "before": 2,
+      "after": 2,
+      "input": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "removed": [
+        256,
+        352,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "retained": [
+        432
+      ],
+      "released": 210
+    },
+    {
+      "before": 3,
+      "after": 2,
+      "input": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "removed": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "retained": [],
+      "released": 240
+    },
+    {
+      "before": 7,
+      "after": 7,
+      "input": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "removed": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960
+      ],
+      "retained": [
+        1104
+      ],
+      "released": 210
+    },
+    {
+      "before": 0,
+      "after": 2147483648,
+      "input": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "removed": [],
+      "retained": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "released": 0
+    },
+    {
+      "before": 2147483648,
+      "after": 4294967295,
+      "input": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "removed": [
+        256,
+        352,
+        432,
+        496,
+        624,
+        768,
+        960,
+        1104
+      ],
+      "retained": [],
+      "released": 240
+    },
+    {
+      "before": 4294967295,
+      "after": 4294967295,
+      "input": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "removed": [],
+      "retained": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "released": 0
+    },
+    {
+      "before": 0,
+      "after": 4294967295,
+      "input": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "removed": [],
+      "retained": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "released": 0
+    },
+    {
+      "before": 4294967295,
+      "after": 0,
+      "input": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "removed": [
+        496,
+        768,
+        1104
+      ],
+      "retained": [
+        352
+      ],
+      "released": 90
+    },
+    {
+      "before": 2,
+      "after": 4294967295,
+      "input": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "removed": [
+        352,
+        496
+      ],
+      "retained": [
+        768,
+        1104
+      ],
+      "released": 60
+    },
+    {
+      "before": 4294967295,
+      "after": 2,
+      "input": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "removed": [
+        1104
+      ],
+      "retained": [
+        352,
+        496,
+        768
+      ],
+      "released": 30
+    },
+    {
+      "before": 2,
+      "after": 2,
+      "input": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "removed": [
+        352,
+        496,
+        1104
+      ],
+      "retained": [
+        768
+      ],
+      "released": 90
+    },
+    {
+      "before": 3,
+      "after": 2,
+      "input": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "removed": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "retained": [],
+      "released": 120
+    },
+    {
+      "before": 7,
+      "after": 7,
+      "input": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "removed": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "retained": [],
+      "released": 120
+    },
+    {
+      "before": 0,
+      "after": 2147483648,
+      "input": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "removed": [],
+      "retained": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "released": 0
+    },
+    {
+      "before": 2147483648,
+      "after": 4294967295,
+      "input": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "removed": [
+        352,
+        496,
+        768,
+        1104
+      ],
+      "retained": [],
+      "released": 120
+    },
+    {
+      "before": 4294967295,
+      "after": 4294967295,
+      "input": [],
+      "removed": [],
+      "retained": [],
+      "released": 0
+    },
+    {
+      "before": 0,
+      "after": 4294967295,
+      "input": [],
+      "removed": [],
+      "retained": [],
+      "released": 0
+    },
+    {
+      "before": 4294967295,
+      "after": 0,
+      "input": [],
+      "removed": [],
+      "retained": [],
+      "released": 0
+    },
+    {
+      "before": 2,
+      "after": 4294967295,
+      "input": [],
+      "removed": [],
+      "retained": [],
+      "released": 0
+    },
+    {
+      "before": 4294967295,
+      "after": 2,
+      "input": [],
+      "removed": [],
+      "retained": [],
+      "released": 0
+    },
+    {
+      "before": 2,
+      "after": 2,
+      "input": [],
+      "removed": [],
+      "retained": [],
+      "released": 0
+    },
+    {
+      "before": 3,
+      "after": 2,
+      "input": [],
+      "removed": [],
+      "retained": [],
+      "released": 0
+    },
+    {
+      "before": 7,
+      "after": 7,
+      "input": [],
+      "removed": [],
+      "retained": [],
+      "released": 0
+    },
+    {
+      "before": 0,
+      "after": 2147483648,
+      "input": [],
+      "removed": [],
+      "retained": [],
+      "released": 0
+    },
+    {
+      "before": 2147483648,
+      "after": 4294967295,
+      "input": [],
+      "removed": [],
+      "retained": [],
+      "released": 0
+    }
+  ],
+  "comparison": {
+    "runs": 30,
+    "considered": 120,
+    "removed": 65,
+    "released": 1950
+  },
+  "fixtures": [
+    "native frequency filter and decoded function CFGs",
+    "configured ordinal bounds"
+  ]
+}

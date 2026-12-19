@@ -1,0 +1,509 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "comparison": {
+    "modules": 121,
+    "compared_boundaries": 779,
+    "final_local_jumps": 73,
+    "changed_physical_orders": 24,
+    "precise": 92,
+    "native_graphs_remeasured_after_repair": 102,
+    "call_offsets_changed_after_HFSort": 18,
+    "ExtTSP": 10
+  },
+  "state_sha256": "cf5a36590fdbb7b4d09610622010671d0f236b01dc862f44ba9e4deddcba63ed",
+  "witnesses": {
+    "HFSort measured before jump insertion": {
+      "case": {
+        "layout": [
+          0,
+          1,
+          4,
+          2,
+          3
+        ],
+        "counts": [
+          0,
+          0,
+          99,
+          0,
+          0
+        ],
+        "padding": "nops",
+        "nested": false,
+        "leaf_add": false,
+        "top_down": false,
+        "cascade": true
+      },
+      "entries": [
+        100,
+        40,
+        11
+      ],
+      "settings": {
+        "DoInline": 0
+      },
+      "physical": {
+        "remove NOPs": [
+          0,
+          1,
+          4,
+          2,
+          3
+        ],
+        "early CFG": [
+          0,
+          4,
+          2,
+          3
+        ],
+        "block order": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "function order": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "branch repair": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "late CFG": [
+          0,
+          2,
+          3,
+          4
+        ]
+      },
+      "executed_blocks": [
+        0,
+        4,
+        2,
+        3
+      ],
+      "source_order": [
+        0,
+        1,
+        4,
+        2,
+        3
+      ],
+      "repaired_jumps": [
+        [
+          0,
+          4194368
+        ],
+        [
+          4,
+          4194336
+        ]
+      ],
+      "solver": [
+        "precise"
+      ],
+      "offsets": {
+        "at_HFSort": [
+          [
+            0,
+            1,
+            3.0
+          ],
+          [
+            0,
+            2,
+            0.0
+          ]
+        ],
+        "after_repair": [
+          [
+            0,
+            1,
+            5.0
+          ],
+          [
+            0,
+            2,
+            0.0
+          ]
+        ],
+        "node_addresses": [
+          4194304,
+          4198400,
+          4202496
+        ]
+      }
+    },
+    "eleven input blocks, precise": {
+      "case": {
+        "layout": [
+          0,
+          3,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          2,
+          4
+        ],
+        "counts": [
+          0,
+          17,
+          70,
+          0,
+          17,
+          0,
+          0,
+          17,
+          0,
+          0,
+          17
+        ],
+        "padding": "nops",
+        "nested": true,
+        "leaf_add": true,
+        "top_down": false,
+        "cascade": true
+      },
+      "entries": [
+        14,
+        250,
+        720
+      ],
+      "settings": {
+        "DoRemoveNops": 1
+      },
+      "physical": {
+        "remove NOPs": [
+          0,
+          3,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          2,
+          4
+        ],
+        "early CFG": [
+          0,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          2,
+          4
+        ],
+        "inliner": [
+          0,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          2,
+          4
+        ],
+        "block order": [
+          0,
+          7,
+          8,
+          10,
+          2,
+          4,
+          3,
+          5,
+          6,
+          9
+        ],
+        "function order": [
+          0,
+          7,
+          8,
+          10,
+          2,
+          4,
+          3,
+          5,
+          6,
+          9
+        ],
+        "branch repair": [
+          0,
+          7,
+          8,
+          10,
+          2,
+          4,
+          3,
+          5,
+          6,
+          9
+        ],
+        "late CFG": [
+          0,
+          7,
+          8,
+          10,
+          2,
+          4,
+          3,
+          5,
+          6,
+          9
+        ]
+      },
+      "executed_blocks": [
+        0,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        2,
+        4
+      ],
+      "source_order": [
+        0,
+        3,
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        2,
+        4
+      ],
+      "repaired_jumps": [
+        [
+          0,
+          4194352
+        ],
+        [
+          6,
+          4194416
+        ],
+        [
+          8,
+          4194448
+        ],
+        [
+          9,
+          4194464
+        ]
+      ],
+      "solver": [
+        "precise"
+      ],
+      "offsets": {
+        "at_HFSort": [
+          [
+            0,
+            1,
+            12.977011494252874
+          ],
+          [
+            0,
+            2,
+            0.0
+          ]
+        ],
+        "after_repair": [
+          [
+            0,
+            1,
+            16.977011494252874
+          ],
+          [
+            0,
+            2,
+            0.0
+          ]
+        ],
+        "node_addresses": [
+          4194304,
+          4198400,
+          4202496
+        ]
+      }
+    },
+    "eleven input blocks, ExtTSP": {
+      "case": {
+        "layout": [
+          0,
+          3,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          2,
+          4
+        ],
+        "counts": [
+          0,
+          17,
+          70,
+          0,
+          17,
+          0,
+          0,
+          17,
+          0,
+          0,
+          17
+        ],
+        "padding": "nops",
+        "nested": true,
+        "leaf_add": true,
+        "top_down": false,
+        "cascade": true
+      },
+      "entries": [
+        14,
+        250,
+        720
+      ],
+      "settings": {
+        "DoRemoveNops": 0
+      },
+      "physical": {
+        "early CFG": [
+          0,
+          3,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          2,
+          4
+        ],
+        "inliner": [
+          0,
+          3,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          2,
+          4
+        ],
+        "block order": [
+          0,
+          3,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          2,
+          4
+        ],
+        "function order": [
+          0,
+          3,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          2,
+          4
+        ],
+        "branch repair": [
+          0,
+          3,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          2,
+          4
+        ],
+        "late CFG": [
+          0,
+          3,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          2,
+          4
+        ]
+      },
+      "executed_blocks": [
+        0,
+        3,
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        2,
+        4
+      ],
+      "source_order": [
+        0,
+        3,
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        2,
+        4
+      ],
+      "repaired_jumps": [],
+      "solver": [
+        "ExtTSP"
+      ],
+      "offsets": null
+    }
+  },
+  "fixtures": [
+    "same decoded module at seven dispatcher call sites, other pass bodies supplied success",
+    "3 to 12 surviving caller blocks, single-fragment physical fallthrough, quality-one profiles",
+    "original precise TSP or ExtTSP, HFSort and full native branch repair in dispatcher order"
+  ]
+}

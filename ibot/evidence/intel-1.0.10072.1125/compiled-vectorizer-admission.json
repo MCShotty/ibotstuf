@@ -1,0 +1,701 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "fixture_sha256": "a14856f24f79e9eb563215745574f135b2cea82b4f388c502feb4c5785170bea",
+  "divide_control": {
+    "rva": 4535,
+    "old": 94,
+    "new": 89,
+    "original": "VDIVSSrr_Int",
+    "replacement": "VMULSSrr_Int",
+    "other_differences_in_checksum": 1
+  },
+  "gcc": "14.2.0",
+  "llvm": "19.1.7",
+  "totals": {
+    "images": 6,
+    "caller_graphs": 18,
+    "source_hardware_calls": 144,
+    "callee_checks": 30,
+    "selected_blocks": 2
+  },
+  "images": [
+    {
+      "helper_loads": 0,
+      "omit_divide": false,
+      "compiler_vectorization": false,
+      "pe_sha256": "748d05d66f1fd18165ecaeb34179e2167a24a7b45d0ce25a0ef26cde2c04899f",
+      "source_rvas": {
+        "saxpy": 4112,
+        "signature_control": 4256,
+        "three_calls": 4160,
+        "twice": 4096
+      },
+      "source_sizes": {
+        "saxpy": 42,
+        "signature_control": 121,
+        "three_calls": 81,
+        "twice": 5
+      },
+      "read_constant_rvas": [],
+      "callers": {
+        "saxpy": {
+          "decoded_instructions": 13,
+          "reachable_blocks": 4,
+          "loops": [
+            {
+              "rva": 4128,
+              "instructions": 6,
+              "static_calls": 0,
+              "missing_groups": [
+                "VMULSSrm_Int",
+                "VMOVAPSrr_REV",
+                "VFMADD231SSm_Int",
+                "VSUBSSrr_Int",
+                "VFMADD213SSr_Int",
+                "VMULSSrr_Int",
+                "VMOVAPSrr",
+                "CALL64pcrel32",
+                "VADDSSrr_Int",
+                "VDIVSSrr_Int",
+                "VCVTTSS2SIrr_Int",
+                "MOV8mr"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 0,
+          "rechecks": 0,
+          "opcode_histograms": 0,
+          "selected": []
+        },
+        "three_calls": {
+          "decoded_instructions": 29,
+          "reachable_blocks": 5,
+          "loops": [
+            {
+              "rva": 4192,
+              "instructions": 9,
+              "static_calls": 3,
+              "missing_groups": [
+                "VMULSSrm_Int",
+                "VMOVAPSrr_REV",
+                "VFMADD231SSm_Int",
+                "VSUBSSrr_Int",
+                "VFMADD213SSr_Int",
+                "VMULSSrr_Int",
+                "VMOVAPSrr",
+                "VADDSSrr_Int",
+                "VDIVSSrr_Int"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 1,
+          "rechecks": 0,
+          "opcode_histograms": 0,
+          "selected": []
+        },
+        "signature_control": {
+          "decoded_instructions": 36,
+          "reachable_blocks": 5,
+          "loops": [
+            {
+              "rva": 4288,
+              "instructions": 18,
+              "static_calls": 3,
+              "missing_groups": [],
+              "selected": false
+            }
+          ],
+          "callee_checks": 1,
+          "rechecks": 0,
+          "opcode_histograms": 0,
+          "selected": []
+        }
+      },
+      "source_hardware_calls": 24
+    },
+    {
+      "helper_loads": 15,
+      "omit_divide": false,
+      "compiler_vectorization": false,
+      "pe_sha256": "6d1f75f623fdfb594b85757788b91dee69b6fb8de8a64c0e2719de161bf54d4d",
+      "source_rvas": {
+        "offsets": 12288,
+        "saxpy": 4288,
+        "signature_control": 4448,
+        "three_calls": 4352,
+        "twice": 4096
+      },
+      "source_sizes": {
+        "offsets": 68,
+        "saxpy": 58,
+        "signature_control": 121,
+        "three_calls": 81,
+        "twice": 185
+      },
+      "read_constant_rvas": [
+        12288,
+        12292,
+        12296,
+        12300,
+        12304,
+        12308,
+        12312,
+        12316,
+        12320,
+        12324,
+        12328,
+        12332,
+        12336,
+        12340,
+        12344
+      ],
+      "callers": {
+        "saxpy": {
+          "decoded_instructions": 14,
+          "reachable_blocks": 4,
+          "loops": [
+            {
+              "rva": 4320,
+              "instructions": 6,
+              "static_calls": 0,
+              "missing_groups": [
+                "VMULSSrm_Int",
+                "VMOVAPSrr_REV",
+                "VFMADD231SSm_Int",
+                "VSUBSSrr_Int",
+                "VFMADD213SSr_Int",
+                "VMULSSrr_Int",
+                "VMOVAPSrr",
+                "CALL64pcrel32",
+                "VADDSSrr_Int",
+                "VDIVSSrr_Int",
+                "VCVTTSS2SIrr_Int",
+                "MOV8mr"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 0,
+          "rechecks": 0,
+          "opcode_histograms": 0,
+          "selected": []
+        },
+        "three_calls": {
+          "decoded_instructions": 29,
+          "reachable_blocks": 5,
+          "loops": [
+            {
+              "rva": 4384,
+              "instructions": 9,
+              "static_calls": 3,
+              "missing_groups": [
+                "VMULSSrm_Int",
+                "VMOVAPSrr_REV",
+                "VFMADD231SSm_Int",
+                "VSUBSSrr_Int",
+                "VFMADD213SSr_Int",
+                "VMULSSrr_Int",
+                "VMOVAPSrr",
+                "VADDSSrr_Int",
+                "VDIVSSrr_Int"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 1,
+          "rechecks": 0,
+          "opcode_histograms": 0,
+          "selected": []
+        },
+        "signature_control": {
+          "decoded_instructions": 36,
+          "reachable_blocks": 5,
+          "loops": [
+            {
+              "rva": 4480,
+              "instructions": 18,
+              "static_calls": 3,
+              "missing_groups": [],
+              "selected": false
+            }
+          ],
+          "callee_checks": 1,
+          "rechecks": 0,
+          "opcode_histograms": 0,
+          "selected": []
+        }
+      },
+      "source_hardware_calls": 24
+    },
+    {
+      "helper_loads": 16,
+      "omit_divide": false,
+      "compiler_vectorization": false,
+      "pe_sha256": "68d6862f0a9991bcd6420ffc18f16fbfa907193c30b9e494aa7e38fa344d2086",
+      "source_rvas": {
+        "offsets": 12288,
+        "saxpy": 4304,
+        "signature_control": 4448,
+        "three_calls": 4352,
+        "twice": 4096
+      },
+      "source_sizes": {
+        "offsets": 68,
+        "saxpy": 42,
+        "signature_control": 121,
+        "three_calls": 81,
+        "twice": 197
+      },
+      "read_constant_rvas": [
+        12288,
+        12292,
+        12296,
+        12300,
+        12304,
+        12308,
+        12312,
+        12316,
+        12320,
+        12324,
+        12328,
+        12332,
+        12336,
+        12340,
+        12344,
+        12348
+      ],
+      "callers": {
+        "saxpy": {
+          "decoded_instructions": 13,
+          "reachable_blocks": 4,
+          "loops": [
+            {
+              "rva": 4320,
+              "instructions": 6,
+              "static_calls": 0,
+              "missing_groups": [
+                "VMULSSrm_Int",
+                "VMOVAPSrr_REV",
+                "VFMADD231SSm_Int",
+                "VSUBSSrr_Int",
+                "VFMADD213SSr_Int",
+                "VMULSSrr_Int",
+                "VMOVAPSrr",
+                "CALL64pcrel32",
+                "VADDSSrr_Int",
+                "VDIVSSrr_Int",
+                "VCVTTSS2SIrr_Int",
+                "MOV8mr"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 0,
+          "rechecks": 0,
+          "opcode_histograms": 0,
+          "selected": []
+        },
+        "three_calls": {
+          "decoded_instructions": 29,
+          "reachable_blocks": 5,
+          "loops": [
+            {
+              "rva": 4384,
+              "instructions": 9,
+              "static_calls": 3,
+              "missing_groups": [
+                "VMULSSrm_Int",
+                "VMOVAPSrr_REV",
+                "VFMADD231SSm_Int",
+                "VSUBSSrr_Int",
+                "VFMADD213SSr_Int",
+                "VMULSSrr_Int",
+                "VMOVAPSrr",
+                "VADDSSrr_Int",
+                "VDIVSSrr_Int"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 3,
+          "rechecks": 0,
+          "opcode_histograms": 1,
+          "selected": []
+        },
+        "signature_control": {
+          "decoded_instructions": 36,
+          "reachable_blocks": 5,
+          "loops": [
+            {
+              "rva": 4480,
+              "instructions": 18,
+              "static_calls": 3,
+              "missing_groups": [],
+              "selected": true
+            }
+          ],
+          "callee_checks": 6,
+          "rechecks": 3,
+          "opcode_histograms": 1,
+          "selected": [
+            4480
+          ]
+        }
+      },
+      "source_hardware_calls": 24
+    },
+    {
+      "helper_loads": 17,
+      "omit_divide": false,
+      "compiler_vectorization": false,
+      "pe_sha256": "18df453dfd6200fc0905e0d718d6d2b27cf9c809a6f63ae68502607237b584ef",
+      "source_rvas": {
+        "offsets": 12288,
+        "saxpy": 4320,
+        "signature_control": 4480,
+        "three_calls": 4384,
+        "twice": 4096
+      },
+      "source_sizes": {
+        "offsets": 68,
+        "saxpy": 58,
+        "signature_control": 121,
+        "three_calls": 81,
+        "twice": 209
+      },
+      "read_constant_rvas": [
+        12288,
+        12292,
+        12296,
+        12300,
+        12304,
+        12308,
+        12312,
+        12316,
+        12320,
+        12324,
+        12328,
+        12332,
+        12336,
+        12340,
+        12344,
+        12348,
+        12352
+      ],
+      "callers": {
+        "saxpy": {
+          "decoded_instructions": 14,
+          "reachable_blocks": 4,
+          "loops": [
+            {
+              "rva": 4352,
+              "instructions": 6,
+              "static_calls": 0,
+              "missing_groups": [
+                "VMULSSrm_Int",
+                "VMOVAPSrr_REV",
+                "VFMADD231SSm_Int",
+                "VSUBSSrr_Int",
+                "VFMADD213SSr_Int",
+                "VMULSSrr_Int",
+                "VMOVAPSrr",
+                "CALL64pcrel32",
+                "VADDSSrr_Int",
+                "VDIVSSrr_Int",
+                "VCVTTSS2SIrr_Int",
+                "MOV8mr"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 0,
+          "rechecks": 0,
+          "opcode_histograms": 0,
+          "selected": []
+        },
+        "three_calls": {
+          "decoded_instructions": 29,
+          "reachable_blocks": 5,
+          "loops": [
+            {
+              "rva": 4416,
+              "instructions": 9,
+              "static_calls": 3,
+              "missing_groups": [
+                "VMULSSrm_Int",
+                "VMOVAPSrr_REV",
+                "VFMADD231SSm_Int",
+                "VSUBSSrr_Int",
+                "VFMADD213SSr_Int",
+                "VMULSSrr_Int",
+                "VMOVAPSrr",
+                "VADDSSrr_Int",
+                "VDIVSSrr_Int"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 1,
+          "rechecks": 0,
+          "opcode_histograms": 0,
+          "selected": []
+        },
+        "signature_control": {
+          "decoded_instructions": 36,
+          "reachable_blocks": 5,
+          "loops": [
+            {
+              "rva": 4512,
+              "instructions": 18,
+              "static_calls": 3,
+              "missing_groups": [],
+              "selected": false
+            }
+          ],
+          "callee_checks": 1,
+          "rechecks": 0,
+          "opcode_histograms": 0,
+          "selected": []
+        }
+      },
+      "source_hardware_calls": 24
+    },
+    {
+      "helper_loads": 16,
+      "omit_divide": true,
+      "compiler_vectorization": false,
+      "pe_sha256": "ae1fba2f998efd7e2af2c08941da050965a03c5aa89808b7f1d17178169b10b5",
+      "source_rvas": {
+        "offsets": 12288,
+        "saxpy": 4304,
+        "signature_control": 4448,
+        "three_calls": 4352,
+        "twice": 4096
+      },
+      "source_sizes": {
+        "offsets": 68,
+        "saxpy": 42,
+        "signature_control": 121,
+        "three_calls": 81,
+        "twice": 197
+      },
+      "read_constant_rvas": [
+        12288,
+        12292,
+        12296,
+        12300,
+        12304,
+        12308,
+        12312,
+        12316,
+        12320,
+        12324,
+        12328,
+        12332,
+        12336,
+        12340,
+        12344,
+        12348
+      ],
+      "callers": {
+        "saxpy": {
+          "decoded_instructions": 13,
+          "reachable_blocks": 4,
+          "loops": [
+            {
+              "rva": 4320,
+              "instructions": 6,
+              "static_calls": 0,
+              "missing_groups": [
+                "VMULSSrm_Int",
+                "VMOVAPSrr_REV",
+                "VFMADD231SSm_Int",
+                "VSUBSSrr_Int",
+                "VFMADD213SSr_Int",
+                "VMULSSrr_Int",
+                "VMOVAPSrr",
+                "CALL64pcrel32",
+                "VADDSSrr_Int",
+                "VDIVSSrr_Int",
+                "VCVTTSS2SIrr_Int",
+                "MOV8mr"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 0,
+          "rechecks": 0,
+          "opcode_histograms": 0,
+          "selected": []
+        },
+        "three_calls": {
+          "decoded_instructions": 29,
+          "reachable_blocks": 5,
+          "loops": [
+            {
+              "rva": 4384,
+              "instructions": 9,
+              "static_calls": 3,
+              "missing_groups": [
+                "VMULSSrm_Int",
+                "VMOVAPSrr_REV",
+                "VFMADD231SSm_Int",
+                "VSUBSSrr_Int",
+                "VFMADD213SSr_Int",
+                "VMULSSrr_Int",
+                "VMOVAPSrr",
+                "VADDSSrr_Int",
+                "VDIVSSrr_Int"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 3,
+          "rechecks": 0,
+          "opcode_histograms": 1,
+          "selected": []
+        },
+        "signature_control": {
+          "decoded_instructions": 36,
+          "reachable_blocks": 5,
+          "loops": [
+            {
+              "rva": 4480,
+              "instructions": 18,
+              "static_calls": 3,
+              "missing_groups": [
+                "VDIVSSrr_Int"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 3,
+          "rechecks": 0,
+          "opcode_histograms": 1,
+          "selected": []
+        }
+      },
+      "source_hardware_calls": 24
+    },
+    {
+      "helper_loads": 16,
+      "omit_divide": false,
+      "compiler_vectorization": true,
+      "pe_sha256": "2b6918bf500b22667ca8150a88fa2037c018cb8fd32460b06d9ad6cbd84edac4",
+      "source_rvas": {
+        "offsets": 12288,
+        "saxpy": 4304,
+        "signature_control": 4656,
+        "three_calls": 4560,
+        "twice": 4096
+      },
+      "source_sizes": {
+        "offsets": 68,
+        "saxpy": 251,
+        "signature_control": 121,
+        "three_calls": 81,
+        "twice": 197
+      },
+      "read_constant_rvas": [
+        12288,
+        12292,
+        12296,
+        12300,
+        12304,
+        12308,
+        12312,
+        12316,
+        12320,
+        12324,
+        12328,
+        12332,
+        12336,
+        12340,
+        12344,
+        12348
+      ],
+      "callers": {
+        "saxpy": {
+          "decoded_instructions": 63,
+          "reachable_blocks": 14,
+          "loops": [
+            {
+              "rva": 4352,
+              "instructions": 6,
+              "static_calls": 0,
+              "missing_groups": [
+                "VMULSSrm_Int",
+                "VMOVSSrm",
+                "VMOVAPSrr_REV",
+                "VFMADD231SSm_Int",
+                "VSUBSSrr_Int",
+                "VFMADD213SSr_Int",
+                "VMULSSrr_Int",
+                "VMOVAPSrr",
+                "CALL64pcrel32",
+                "VADDSSrr_Int",
+                "VDIVSSrr_Int",
+                "VCVTTSS2SIrr_Int",
+                "MOV8mr"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 0,
+          "rechecks": 0,
+          "opcode_histograms": 0,
+          "selected": []
+        },
+        "three_calls": {
+          "decoded_instructions": 29,
+          "reachable_blocks": 5,
+          "loops": [
+            {
+              "rva": 4592,
+              "instructions": 9,
+              "static_calls": 3,
+              "missing_groups": [
+                "VMULSSrm_Int",
+                "VMOVAPSrr_REV",
+                "VFMADD231SSm_Int",
+                "VSUBSSrr_Int",
+                "VFMADD213SSr_Int",
+                "VMULSSrr_Int",
+                "VMOVAPSrr",
+                "VADDSSrr_Int",
+                "VDIVSSrr_Int"
+              ],
+              "selected": false
+            }
+          ],
+          "callee_checks": 3,
+          "rechecks": 0,
+          "opcode_histograms": 1,
+          "selected": []
+        },
+        "signature_control": {
+          "decoded_instructions": 36,
+          "reachable_blocks": 5,
+          "loops": [
+            {
+              "rva": 4688,
+              "instructions": 18,
+              "static_calls": 3,
+              "missing_groups": [],
+              "selected": true
+            }
+          ],
+          "callee_checks": 6,
+          "rechecks": 3,
+          "opcode_histograms": 1,
+          "selected": [
+            4688
+          ]
+        }
+      },
+      "source_hardware_calls": 24
+    }
+  ]
+}

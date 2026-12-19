@@ -1,0 +1,2063 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "reconcile_decoded_function_extents": {
+      "start_rva": 1586520,
+      "end_rva": 1587793,
+      "sha256": "f7b72e2b22d5ca52d8af7a46b7879451bd0a5b19d7cbf4b4eb91e94bbc82f313",
+      "instructions": 322
+    },
+    "default_unsafe_function_filter": {
+      "start_rva": 417424,
+      "end_rva": 417513,
+      "sha256": "3793127c7118c2af8c0453a393bcc4244d2be7d8fd43eb77c2d0ba8fcd8494be",
+      "instructions": 14
+    },
+    "default_speculative_filter": {
+      "start_rva": 417513,
+      "end_rva": 417609,
+      "sha256": "fa1a474d1be61e695ee8af4a756587b8221f4144e2c2e1cf93df6fc96c0f1974",
+      "instructions": 15
+    },
+    "default_use_exception_data_for_discovery": {
+      "start_rva": 418281,
+      "end_rva": 418381,
+      "sha256": "855425bff8d295080fea76f60840c080405baacb5b685d831f2cd2c5761571ee",
+      "instructions": 16
+    },
+    "gate_exception_table_iteration": {
+      "start_rva": 1578193,
+      "end_rva": 1578270,
+      "sha256": "fa83d4d697962765ecb51ea271e4a65e96996e3e0d926c2d3a94f17aa7c82b45",
+      "instructions": 13
+    },
+    "register_exception_range": {
+      "start_rva": 1578410,
+      "end_rva": 1578553,
+      "sha256": "5ad2d49277dc7eab445eb3b66706103dada9b1f762e2b8f5fdca5219a9f98eda",
+      "instructions": 26
+    },
+    "queue_and_remove_functions_with_the_unsafe_flag": {
+      "start_rva": 1587793,
+      "end_rva": 1588393,
+      "sha256": "d53e0792cf38330e9e00e51d3aa7cf89d888dbabf504de904d91d0195fd6ca8b",
+      "instructions": 147
+    },
+    "gate_speculative_filter": {
+      "start_rva": 1588393,
+      "end_rva": 1588422,
+      "sha256": "8f7dcec20a19d9828c44376d911df2242d0f1ea37d11c9cbec2f82cca2b4dba8",
+      "instructions": 6
+    },
+    "build_module_catalog_match_signatures_and_remove_functions": {
+      "start_rva": 1769504,
+      "end_rva": 1904138,
+      "sha256": "382477b14ea6cfb91ec8d4975972181de8fe04b1c65fbebd744035ae4da9f639",
+      "instructions": 21393
+    },
+    "copy_signature_segment_vectors": {
+      "start_rva": 1372464,
+      "end_rva": 1372923,
+      "sha256": "075879a94e8658231d0033a32b836adb5622294e8458abd09f164b5b7204ecc1",
+      "instructions": 119
+    },
+    "copy_signature_group_segments": {
+      "start_rva": 2025600,
+      "end_rva": 2025887,
+      "sha256": "3807ac00c639051b54826de2ace9b5382004341014f3c2b0ba1c14b4990236bf",
+      "instructions": 79
+    },
+    "copy_or_assign_signature_groups": {
+      "start_rva": 2026032,
+      "end_rva": 2026824,
+      "sha256": "effb36ac3d02ad7c11813788ca28e9f6ac3c79c689203332de474734a53762db",
+      "instructions": 217
+    },
+    "destroy_signature_groups": {
+      "start_rva": 2027376,
+      "end_rva": 2027554,
+      "sha256": "3b259ff45cd4d24a01ac998ac4403b89de3a10ece254ff9ae916d3462492ed5b",
+      "instructions": 58
+    },
+    "assign_one_signature_group": {
+      "start_rva": 2027744,
+      "end_rva": 2028710,
+      "sha256": "4a6d7a4e1b0e59ef7e7d538989c3fa2db23f7cde81f089a1858ca92bb00d7aaf",
+      "instructions": 266
+    },
+    "copy_signature_segment_bytes": {
+      "start_rva": 2029040,
+      "end_rva": 2029212,
+      "sha256": "3feaf9f9b9257c9d0ea55334632a3e995452af36765afe819618160a5321e323",
+      "instructions": 53
+    },
+    "destroy_signature_segment_vectors": {
+      "start_rva": 1209872,
+      "end_rva": 1210098,
+      "sha256": "82f6c479363a0881fb5b7dee75fcbb052d7b4a5d9b14a5690f362fb6a3fd060f",
+      "instructions": 66
+    },
+    "probe_stack_allocation": {
+      "start_rva": 5573104,
+      "end_rva": 5573182,
+      "sha256": "24ba2f8e6f97e3f8dec9771f775f11294b7da43ba09efabbb1bd3c079ac25b6e",
+      "instructions": 19
+    }
+  },
+  "shipped_presets": 57,
+  "totals": {
+    "application_inventories": 116,
+    "module_runs": 168,
+    "source_functions": 1512,
+    "boundary_removals": 8,
+    "signature_removals": 2,
+    "signature_worker_calls": 8,
+    "surviving_functions": 1502
+  },
+  "fixtures": [
+    "native published flags and candidate names transferred into the filter replay",
+    "one shared decoded-function index per module from extent reconciliation through signature removal",
+    "one short descriptor, one exact-length control and seven exact compiled signature inputs",
+    "synthetic exception extents and private source bytes, with debug reporting disabled"
+  ],
+  "functions": [
+    {
+      "start": 320,
+      "decoded_size": 14,
+      "exception_size": 16,
+      "catalog": null,
+      "payload_sha256": "2f2bc2159a8d8994a7c15c44d2e60bb6db71fed09be7b8f169f02be96baae01a"
+    },
+    {
+      "start": 384,
+      "decoded_size": 8,
+      "exception_size": 8,
+      "catalog": null,
+      "payload_sha256": "58842006fe347e08d009979b0e22b1bc61157fe5e09493773ec90cc4bfd87ca8"
+    },
+    {
+      "start": 1024,
+      "decoded_size": 74,
+      "exception_size": 74,
+      "catalog": "GameAssembly.dll",
+      "payload_sha256": "21fad3563671fa263f74dc5088ba4d268c80f63e492587518416e332f09b76e9"
+    },
+    {
+      "start": 1152,
+      "decoded_size": 100,
+      "exception_size": 100,
+      "catalog": "GameAssembly.dll",
+      "payload_sha256": "370560346761cb98f87ff52a3c90b3c29ea962bae0bb52c33c708786cf57872c"
+    },
+    {
+      "start": 1280,
+      "decoded_size": 767,
+      "exception_size": 767,
+      "catalog": "GameAssembly.dll",
+      "payload_sha256": "046c432078fd305d9f5efb7f941348c0c8d7f40b5f10bc6614c29fe3d258ee80"
+    },
+    {
+      "start": 2048,
+      "decoded_size": 1825,
+      "exception_size": 1825,
+      "catalog": "GameAssembly.dll",
+      "payload_sha256": "d710dbb8ee0dd3b2187a567af712cf148f6ca5bb55a5ad2a0cbae4b95f7bfc85"
+    },
+    {
+      "start": 3904,
+      "decoded_size": 455,
+      "exception_size": 455,
+      "catalog": "GameAssembly.dll",
+      "payload_sha256": "f31278a7606c2bf5afdec241d96ab8b4d1fb347eae316fdcae12f7ec03bdf06f"
+    },
+    {
+      "start": 4416,
+      "decoded_size": 347,
+      "exception_size": 347,
+      "catalog": "GameAssembly.dll",
+      "payload_sha256": "22bf6f7c071c78cceabbfcba2c2b3964aa3846d0a5583e8e3fb06e1e5a5d60e5"
+    },
+    {
+      "start": 4800,
+      "decoded_size": 702,
+      "exception_size": 702,
+      "catalog": "FC_m64d3d12.dll",
+      "payload_sha256": "aa0a90b91ac8b9bc46b548786963d3e751f7a5b9eeaf3e1dceb8a03ec525e551"
+    }
+  ],
+  "positive_catalog_controls": [
+    {
+      "module": "GameAssembly.dll",
+      "speculative_worker_calls": 1,
+      "boundary_removed": [
+        320
+      ],
+      "signature_removed": [
+        1024,
+        1152,
+        1280,
+        2048,
+        3904,
+        4416
+      ],
+      "surviving_functions": 2
+    },
+    {
+      "module": "GameAssembly_Super.dll",
+      "speculative_worker_calls": 1,
+      "boundary_removed": [
+        320
+      ],
+      "signature_removed": [
+        1024,
+        1152,
+        1280,
+        2048,
+        3904,
+        4416
+      ],
+      "surviving_functions": 2
+    },
+    {
+      "module": "FC_m64d3d12.dll",
+      "speculative_worker_calls": 1,
+      "boundary_removed": [
+        320
+      ],
+      "signature_removed": [
+        4800
+      ],
+      "surviving_functions": 7
+    }
+  ],
+  "cases": [
+    {
+      "application": "ibtpgo_test",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "ibtpgo_test.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "ibtpgo_test.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "CitySample",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "CitySample.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "CitySample.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "blender",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "blender.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "blender.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "b1-Win64-Shipping",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "b1-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "b1-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Cyberpunk2077",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Cyberpunk2077.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Cyberpunk2077.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "cpLauncher",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "cpLauncher.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "cpLauncher.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "SOTTR",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "SOTTR.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "SOTTR.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "NarakaBladepoint",
+      "unsafe": 1,
+      "speculative": 1,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "UnityPlayer.dll",
+            "speculative_worker_calls": 1,
+            "boundary_removed": [
+              320
+            ],
+            "signature_removed": [],
+            "surviving_functions": 8
+          },
+          {
+            "module": "UnityPlayer_LVB.dll",
+            "speculative_worker_calls": 1,
+            "boundary_removed": [
+              320
+            ],
+            "signature_removed": [],
+            "surviving_functions": 8
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "UnityPlayer.dll",
+            "speculative_worker_calls": 1,
+            "boundary_removed": [
+              320
+            ],
+            "signature_removed": [],
+            "surviving_functions": 8
+          },
+          {
+            "module": "UnityPlayer_LVB.dll",
+            "speculative_worker_calls": 1,
+            "boundary_removed": [
+              320
+            ],
+            "signature_removed": [],
+            "surviving_functions": 8
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 1,
+            "boundary_removed": [
+              320
+            ],
+            "signature_removed": [],
+            "surviving_functions": 8
+          }
+        ]
+      }
+    },
+    {
+      "application": "Borderlands3",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Borderlands3.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Borderlands3.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Wonderlands",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Wonderlands.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Wonderlands.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "bg3_dx11",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "bg3_dx11.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "bg3_dx11.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "bg3",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "bg3.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "bg3.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "ffxiv_dx11",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "ffxiv_dx11.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "ffxiv_dx11.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "DOOMEternalx64vk",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "DOOMEternalx64vk.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "DOOMEternalx64vk.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "RDR2",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "RDR2.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "RDR2.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Avowed-Win64-Shipping",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Avowed-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Avowed-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Avowed-Win64-Test",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Avowed-Win64-Test.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Avowed-Win64-Test.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Civ7_Win64_DX12_FinalRelease",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Civ7_Win64_DX12_FinalRelease.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Civ7_Win64_DX12_FinalRelease.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "FortniteClient-Win64-Shipping",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "FortniteClient-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "FortniteClient-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "FortniteClient-Win64-Test",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "FortniteClient-Win64-Test.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "FortniteClient-Win64-Test.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "RelicCoH3",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "RelicCoH3.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "RelicCoH3.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "FlightSimulator",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "FlightSimulator.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "FlightSimulator.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "mcf_r_base",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "mcf_r_base.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "mcf_r_base.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "omnetpp_r_base",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "omnetpp_r_base.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "omnetpp_r_base.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "blender_r_base",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "blender_r_base.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "blender_r_base.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "imagick_r_base",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "imagick_r_base.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "imagick_r_base.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "blender_r.asm-align4",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "blender_r.asm-align4.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "blender_r.asm-align4.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "cs2",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "cs2.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "cs2.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "CitySample-Win64-Test",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "CitySample-Win64-Test.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "CitySample-Win64-Test.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "eFootball",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "eFootball.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "eFootball.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "FarCry6",
+      "unsafe": 1,
+      "speculative": 1,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "FC_m64d3d12.dll",
+            "speculative_worker_calls": 1,
+            "boundary_removed": [
+              320
+            ],
+            "signature_removed": [
+              4800
+            ],
+            "surviving_functions": 7
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "FC_m64d3d12.dll",
+            "speculative_worker_calls": 1,
+            "boundary_removed": [
+              320
+            ],
+            "signature_removed": [
+              4800
+            ],
+            "surviving_functions": 7
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 1,
+            "boundary_removed": [
+              320
+            ],
+            "signature_removed": [],
+            "surviving_functions": 8
+          }
+        ]
+      }
+    },
+    {
+      "application": "WatchDogsLegion",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "WatchDogsLegion.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "WatchDogsLegion.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "CivilizationVI_DX12",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "CivilizationVI_DX12.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "CivilizationVI_DX12.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Warhammer 40000 Space Marine 2 - Retail",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Warhammer 40000 Space Marine 2 - Retail.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Warhammer 40000 Space Marine 2 - Retail.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "spider-man",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "spider-man.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "spider-man.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "HogwartsLegacy",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "HogwartsLegacy.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "HogwartsLegacy.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Homeworld3",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Homeworld3.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Homeworld3.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "HITMAN3",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "HITMAN3.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "HITMAN3.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Remnant2-Win64-Shipping",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Remnant2-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Remnant2-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Starfield",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Starfield.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Starfield.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "tlou-i",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "tlou-i.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "tlou-i.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "tlou-ii",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "tlou-ii.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "tlou-ii.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "metroexodus",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "metroexodus.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "metroexodus.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Stalker2-Win64-Shipping",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Stalker2-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Stalker2-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "HorizonZeroDawnRemastered",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "HorizonZeroDawnRemastered.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "HorizonZeroDawnRemastered.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "ACMirage",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "ACMirage.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "ACMirage.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "LittleNightmaresIII",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "LittleNightmaresIII.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "LittleNightmaresIII.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "DeltaForceClient-Win64-Shipping",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [],
+        "NVIDIA present": []
+      }
+    },
+    {
+      "application": "oriwotw",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "UnityPlayer.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "GameAssembly.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "UnityPlayer.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "GameAssembly.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Hollow Knight Silksong",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "UnityPlayer.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "UnityPlayer.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Warframe.x64",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Warframe.x64.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Warframe.x64.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "TheCallistoProtocol-Win64-Shipping",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "TheCallistoProtocol-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "TheCallistoProtocol-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "VALORANT-Win64-Shipping",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [],
+        "NVIDIA present": []
+      }
+    },
+    {
+      "application": "League of Legends",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [],
+        "NVIDIA present": []
+      }
+    },
+    {
+      "application": "OblivionRemastered-Win64-Shipping",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "OblivionRemastered-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "OblivionRemastered-Win64-Shipping.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "Returnal-Win64-Shipping",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "Returnal-Engine-Win64-Shipping.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "Returnal-Engine-Win64-Shipping.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "KingdomCome",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "WHGame.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "WHGame.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    },
+    {
+      "application": "RenderLab",
+      "unsafe": 1,
+      "speculative": 0,
+      "inventories": {
+        "empty key": [
+          {
+            "module": "RenderLab.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ],
+        "NVIDIA present": [
+          {
+            "module": "RenderLab.exe",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          },
+          {
+            "module": "nvwgf2umx.dll",
+            "speculative_worker_calls": 0,
+            "boundary_removed": [],
+            "signature_removed": [],
+            "surviving_functions": 9
+          }
+        ]
+      }
+    }
+  ]
+}

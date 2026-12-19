@@ -1,0 +1,107 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "refresh_loop_and_register_analyses_then_scan_owned_blocks": {
+      "start_rva": 3741995,
+      "end_rva": 3742424,
+      "sha256": "94923a2603f4a03c70b0ed75b2f0d6bfd4a02a23b2f4fc8a1bf35c9d4d6186c6",
+      "instructions": 107
+    },
+    "append_reselected_loop": {
+      "start_rva": 3742877,
+      "end_rva": 3742915,
+      "sha256": "cdc4fc5787dc0bf5fdedc26fcd8570e48577d20ed897eac0f26e52f1935097df",
+      "instructions": 9
+    }
+  },
+  "function_entry": 3740320,
+  "counted_change_offset": 16,
+  "fixtures": [
+    "source CFG and original profile words",
+    "initial loop membership and dominator maps",
+    "refreshed loop membership after CFG cleanup",
+    "cached instruction liveness and refresh callbacks",
+    "deferred abstract analyses and runtime memory services"
+  ],
+  "totals": {
+    "functions": 192,
+    "selected_initial": 128,
+    "changed_functions": 64,
+    "new_loop_lists": 64,
+    "reselected_loops": 32,
+    "retired_blocks": 160,
+    "spills_removed": 16,
+    "hoisted_pairs": 24,
+    "checked_code_bytes": 11816
+  },
+  "witnesses": [
+    {
+      "live_style": "both_free",
+      "hoist": false,
+      "retired": [
+        3,
+        4
+      ],
+      "spill_index": 1,
+      "hoisted_pairs": 0,
+      "code": [
+        "4889ca",
+        "4883f901",
+        "4c8b542420904c29d1c5f258c24883f90175edeb00",
+        "488b44242048894424404883f90175cb",
+        "c3"
+      ]
+    },
+    {
+      "live_style": "all_live",
+      "hoist": false,
+      "retired": [
+        3,
+        4
+      ],
+      "spill_index": null,
+      "hoisted_pairs": 0,
+      "code": [
+        "4889ca",
+        "4883f901",
+        "488b442420488944244090482b4c2440c5f258c24883f90175e6eb00",
+        "488b44242048894424404883f90175c4",
+        "c3"
+      ]
+    },
+    {
+      "live_style": "both_free",
+      "hoist": true,
+      "retired": [
+        3,
+        4
+      ],
+      "spill_index": 1,
+      "hoisted_pairs": 1,
+      "code": [
+        "488b44242048894424404889ca",
+        "4883f901",
+        "4c8b542420904c29d1c5f258c24883f90175edeb00",
+        "4883f90175d5",
+        "c3"
+      ]
+    },
+    {
+      "live_style": "all_live",
+      "hoist": true,
+      "retired": [
+        3,
+        4
+      ],
+      "spill_index": null,
+      "hoisted_pairs": 2,
+      "code": [
+        "488b4424204889442440488b44242048894424404889ca",
+        "4883f901",
+        "90482b4c2440c5f258c24883f90175f0eb00",
+        "4883f90175d8",
+        "c3"
+      ]
+    }
+  ]
+}

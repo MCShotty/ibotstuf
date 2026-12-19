@@ -1,0 +1,75 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "assign_owned_ordinals_and_refresh_exception_metadata": {
+      "start_rva": 2723680,
+      "end_rva": 2723762,
+      "sha256": "b23bc6d68e3b3756aead4bdc7cbba6e69cbc2b6a080599f685e15627f5c8f9ce",
+      "instructions": 23
+    },
+    "propagate_block_states": {
+      "start_rva": 2728992,
+      "end_rva": 2729480,
+      "sha256": "694808635e3672ea211510a6b3ada4decd641b166af83b426d32f6df45e235cd",
+      "instructions": 113
+    },
+    "propagate_thrower_links": {
+      "start_rva": 2729488,
+      "end_rva": 2730388,
+      "sha256": "6411bbe17d21e087c0af03f3bd210188182b1878902851cb2310b542386beed7",
+      "instructions": 214
+    },
+    "find_initialized_predecessor_state": {
+      "start_rva": 2797280,
+      "end_rva": 2797540,
+      "sha256": "2546bd2f8486cada5b75a61faa012248f23d8f6a4f0d1540f659ec3fe1bda55b",
+      "instructions": 74
+    },
+    "find_initialized_predecessor_throwers": {
+      "start_rva": 2797824,
+      "end_rva": 2798335,
+      "sha256": "8d1b695ae485f237211d2e376dd279308749b6b33b88d95fc7528a7065c17358",
+      "instructions": 136
+    },
+    "insert_visited_block": {
+      "start_rva": 2797552,
+      "end_rva": 2797808,
+      "sha256": "005fa02ad81f366a861af8ca906a2ad680e1e113798d848a4d9eb60daf589f58",
+      "instructions": 69
+    },
+    "insert_visited_tree_node": {
+      "start_rva": 2636496,
+      "end_rva": 2637099,
+      "sha256": "a365bd4dc860e27f43753a855cc735af0aff5e12d69c2f37786d1e2720af0209",
+      "instructions": 173
+    },
+    "release_visited_tree_nodes": {
+      "start_rva": 2814288,
+      "end_rva": 2814373,
+      "sha256": "85a4862e5bfe36c46af33f5e554f74fa7c277eb214335100cde21643887a9a02",
+      "instructions": 25
+    },
+    "find_pointer_in_exception_vector": {
+      "start_rva": 3900224,
+      "end_rva": 3900473,
+      "sha256": "46497961fd8ca2cee43e2318120576805189f4424db916bd9e39f0e860b7130b",
+      "instructions": 83
+    }
+  },
+  "synthetic_inputs": [
+    "owned blocks, normal predecessors and exception links",
+    "block state fields and function selector",
+    "runtime allocation and copy"
+  ],
+  "comparison": {
+    "cases": 288,
+    "updated_states": 320,
+    "refreshed_blocks": 144,
+    "removed_landing_pad_links": 24,
+    "inserted_thrower_links": 348,
+    "skipped_initialization": 56,
+    "multihop_state_updates": 64,
+    "last_predecessor_choices": 64,
+    "result_sha256": "6c1f42d387dbebf1d59f307ce648fc1d3335e196fe07d162a51961a69af6d93c"
+  }
+}

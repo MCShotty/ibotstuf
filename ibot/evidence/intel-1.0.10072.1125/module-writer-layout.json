@@ -1,0 +1,225 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "derive_fragment_count": {
+      "start_rva": 1373972,
+      "end_rva": 1374000,
+      "sha256": "7542547fda7f852ea63d7a09d55c34de96fc167ea1468f63893f783ab01d574a",
+      "instructions": 6
+    },
+    "flatten_function_order_by_fragment": {
+      "start_rva": 1377580,
+      "end_rva": 1378572,
+      "sha256": "f26e902bcad3edba83f3bb918e36db33cad7ee5abd09ad4d3cc61856dc2ca7c5",
+      "instructions": 215
+    },
+    "initialize_split_option": {
+      "start_rva": 414737,
+      "end_rva": 414792,
+      "sha256": "71fc83d3db0922d6fdda9d60543e217b3f124f0fcdd013efc2db2918fdd41b5e",
+      "instructions": 8
+    }
+  },
+  "components": [
+    "module-static-execution.json",
+    "function-emission-order.json",
+    "aligned-branch-layout.json"
+  ],
+  "fixtures": [
+    "synthetic function records, fragment assignments and decoded blocks",
+    "writer block order copied between emulator instances",
+    "native global branch placement and in-memory PE execution"
+  ],
+  "fragment_order": {
+    "totals": {
+      "runs": 72,
+      "blocks": 216,
+      "secondary_blocks": 48,
+      "diagnostics": 16
+    },
+    "result_sha256": "6fbf0fbbaf3caac6679b7e1bbc8822ac7eafaac99def24a0bd18249608e3ec9a"
+  },
+  "images": {
+    "totals": {
+      "paired_executions": 1152,
+      "images": 96,
+      "blocks": 576,
+      "internal_fixups": 192,
+      "call_fixups": 96,
+      "padding_bytes": 472,
+      "entries_off_16_byte_boundaries": 136,
+      "secondary_fragments": 48
+    },
+    "result_sha256": "a65cf9804a95d6d9070df840c0688bc13075388a4ef07dabd011c9e7eba267f8",
+    "witnesses": [
+      {
+        "weight": 0,
+        "count": 100,
+        "entries": [
+          16,
+          0,
+          34
+        ],
+        "call_site": 7,
+        "call_target": 16,
+        "block_positions": [
+          0,
+          16,
+          28,
+          31,
+          32,
+          34
+        ],
+        "padding_bytes": 3,
+        "file_sha256": "8265b1054d475579dc91a3d358f5e327e41bd3c543f62c03715a1eb6f8e83b32"
+      },
+      {
+        "weight": 300,
+        "count": 100,
+        "entries": [
+          16,
+          0,
+          34
+        ],
+        "call_site": 7,
+        "call_target": 16,
+        "block_positions": [
+          0,
+          16,
+          28,
+          31,
+          32,
+          34
+        ],
+        "padding_bytes": 3,
+        "file_sha256": "8265b1054d475579dc91a3d358f5e327e41bd3c543f62c03715a1eb6f8e83b32"
+      },
+      {
+        "weight": 0,
+        "count": 1500,
+        "entries": [
+          0,
+          18,
+          31
+        ],
+        "call_site": 25,
+        "call_target": 0,
+        "block_positions": [
+          0,
+          12,
+          15,
+          16,
+          18,
+          31
+        ],
+        "padding_bytes": 0,
+        "file_sha256": "775657f5409ca1485db7ead7ae5f95d1c0bd7953e6627176771e06d0daaf8fc3"
+      },
+      {
+        "weight": 300,
+        "count": 1500,
+        "entries": [
+          13,
+          0,
+          31
+        ],
+        "call_site": 7,
+        "call_target": 13,
+        "block_positions": [
+          0,
+          13,
+          25,
+          28,
+          29,
+          31
+        ],
+        "padding_bytes": 0,
+        "file_sha256": "8e3984ed7b2caf6544e1fc5c0aa6ce5cd66ef75b8c7ad64298813f3b69df0baf"
+      },
+      {
+        "weight": 0,
+        "count": 100,
+        "entries": [
+          16,
+          0,
+          36
+        ],
+        "call_site": 7,
+        "call_target": 16,
+        "block_positions": [
+          0,
+          16,
+          28,
+          32,
+          35,
+          36
+        ],
+        "padding_bytes": 5,
+        "file_sha256": "e1d9794c687481156ab1271ab175ed275db05793319d289a5cfcc4ddb7d592ef"
+      },
+      {
+        "weight": 300,
+        "count": 100,
+        "entries": [
+          16,
+          0,
+          36
+        ],
+        "call_site": 7,
+        "call_target": 16,
+        "block_positions": [
+          0,
+          16,
+          28,
+          32,
+          35,
+          36
+        ],
+        "padding_bytes": 5,
+        "file_sha256": "e1d9794c687481156ab1271ab175ed275db05793319d289a5cfcc4ddb7d592ef"
+      },
+      {
+        "weight": 0,
+        "count": 1500,
+        "entries": [
+          0,
+          18,
+          31
+        ],
+        "call_site": 25,
+        "call_target": 0,
+        "block_positions": [
+          0,
+          12,
+          14,
+          17,
+          18,
+          31
+        ],
+        "padding_bytes": 0,
+        "file_sha256": "4328bfb94ef9eeed1a725b8da5a3bf548be1d85480e42253600a5cec8927f8ed"
+      },
+      {
+        "weight": 300,
+        "count": 1500,
+        "entries": [
+          13,
+          0,
+          31
+        ],
+        "call_site": 7,
+        "call_target": 13,
+        "block_positions": [
+          0,
+          13,
+          25,
+          27,
+          30,
+          31
+        ],
+        "padding_bytes": 0,
+        "file_sha256": "762608e4f8879a474ccf3ef74e85928576ff01ad71089c654efb29f87cd613bf"
+      }
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "modules": 40,
+    "emitted_functions": 96,
+    "pass_boundaries": 260,
+    "original_address_aliases": 80,
+    "public_direct_calls": 64,
+    "static_sections": 40,
+    "runtime_bindings": 80,
+    "local_fixups": 672,
+    "original_fixups": 242,
+    "static_invocations_traced": 2560,
+    "hardware_entry_executions": 35840
+  },
+  "runtime_transfers": {
+    "executions": 5120,
+    "caller_direct_to_original": 1280,
+    "caller_indirect_to_original": 8960,
+    "original_0_direct_to_original": 228,
+    "caller_direct_to_translated": 1920,
+    "translated_0_direct_to_original": 114,
+    "translated_0_direct_to_translated": 228
+  },
+  "results_sha256": "e28bae1cdf6bbe7749fd2f6021d889e1518a3a74714e9e91b85da760b1f3e954",
+  "examples": {
+    "absolute": {
+      "mask": 3,
+      "inline": false,
+      "source_order": [
+        0,
+        1,
+        2
+      ],
+      "entries": {
+        "0": [
+          122,
+          147
+        ],
+        "1": [
+          147,
+          153
+        ]
+      },
+      "source_sha256": "f6bb63970c2bcea93954501b8ed27f81c5c262e72aca64bd5c54d1bf7b35ffc2",
+      "pe_sha256": "78c0410823c780e2ceead91b1d2dae00de7e120bb1d77d9027f987fb29a22bff",
+      "section": "49ba00000000000000004c3b11752ce86600000049ba00000000000000004c3b5108743149ba00000000000000004c3b5108753ce841000000eb1f49ba00000000000000004c3b117507e844000000ebc3ff11ebbfe83900000049ba00000000000000004c3b5110750be80b000000c3ff5108ebe5ff5110ebf5480fbae0007206488d448001c3488d448005e802000000ebe7488d448002c3",
+      "trace": {
+        "choices": [
+          0,
+          0,
+          1
+        ],
+        "seed": 0,
+        "events": [
+          [
+            "caller",
+            "direct",
+            "translated",
+            0
+          ],
+          [
+            "caller",
+            "direct",
+            "translated",
+            0
+          ],
+          [
+            "translated_0",
+            "direct",
+            "translated",
+            1
+          ],
+          [
+            "caller",
+            "indirect",
+            "original",
+            1
+          ]
+        ],
+        "result": 1307
+      }
+    },
+    "relative": {
+      "mask": 3,
+      "inline": false,
+      "source_order": [
+        0,
+        1,
+        2
+      ],
+      "entries": {
+        "0": [
+          107,
+          132
+        ],
+        "1": [
+          132,
+          138
+        ]
+      },
+      "source_sha256": "f6bb63970c2bcea93954501b8ed27f81c5c262e72aca64bd5c54d1bf7b35ffc2",
+      "pe_sha256": "ec7c09a83b3128639b2a41030cd84f6e3900bb64a2cb44c4bf1e78fb1bcd3e5a",
+      "section": "4c8d15f9f2ffff4c3b117526e85a0000004c8d15e8f3ffff4c3b5108742b4c8d15dbf2ffff4c3b51087536e83b000000eb1c4c8d15c7f3ffff4c3b117507e841000000ebccff11ebc8e8360000004c8d15abf2ffff4c3b5110750be80b000000c3ff5108ebe8ff5110ebf5480fbae0007206488d448001c3488d448005e802000000ebe7488d448002c3",
+      "trace": {
+        "choices": [
+          0,
+          0,
+          1
+        ],
+        "seed": 0,
+        "events": [
+          [
+            "caller",
+            "direct",
+            "translated",
+            0
+          ],
+          [
+            "caller",
+            "direct",
+            "translated",
+            0
+          ],
+          [
+            "translated_0",
+            "direct",
+            "translated",
+            1
+          ],
+          [
+            "caller",
+            "indirect",
+            "original",
+            1
+          ]
+        ],
+        "result": 1307
+      }
+    }
+  },
+  "scope": [
+    "one guarded caller and zero through three additional original functions selected for translation",
+    "native symbol registration, guard retargeting, branch relaxation, public entry binding and fixup queues",
+    "source, native and reconstructed code executed with original function pointers on Linux x86-64",
+    "ordinary primary entries in single-fragment functions with unit alignment"
+  ]
+}

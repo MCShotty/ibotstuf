@@ -1,0 +1,483 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "accumulate_memory_counts_through_all_functions": {
+      "start_rva": 3709584,
+      "end_rva": 3711333,
+      "sha256": "eb497165ec13c0418449c975094875466b3ff098b71b6c4eccf330cde3b5c721",
+      "instructions": 418
+    },
+    "find_end_of_owned_blocks": {
+      "start_rva": 3375984,
+      "end_rva": 3376009,
+      "sha256": "900b97d608eb4204a723571c4d9dfcf344a78e1dcf6dcd7c6db70fff8edf37b8",
+      "instructions": 6
+    },
+    "read_memory_access_profile": {
+      "start_rva": 3535648,
+      "end_rva": 3536049,
+      "sha256": "03a701be3fe7e7681e7a5ede424b4972056d578a9968a00e51ab5677d8732375",
+      "instructions": 110
+    },
+    "initialize_ordered_counts": {
+      "start_rva": 3537392,
+      "end_rva": 3537420,
+      "sha256": "191c180c23a55d027f18f74f727ff85e67d5f3db117437c6cc97365906946d9d",
+      "instructions": 9
+    },
+    "insert_data_root": {
+      "start_rva": 3726512,
+      "end_rva": 3727197,
+      "sha256": "9894e4ba7227aee0f959b155acd4ac87df2f496d11f2dd5d92ee8c2b281bed5f",
+      "instructions": 182
+    },
+    "grow_ordered_counts": {
+      "start_rva": 3724112,
+      "end_rva": 3724469,
+      "sha256": "e4cc7bc025a625d2ca64192507038165ec771ec5dce7b42fe14db2638e5bfa55",
+      "instructions": 107
+    },
+    "find_ordered_counts_key": {
+      "start_rva": 3729296,
+      "end_rva": 3729575,
+      "sha256": "f5a12016cbbc648764739c48c463bca51019f7a7159ff33f980402bff1dd37c0",
+      "instructions": 91
+    },
+    "add_jump_table_section_key": {
+      "start_rva": 3724496,
+      "end_rva": 3724919,
+      "sha256": "940a8da1527b4013c88238dfded79ec65826eac10e48bf9fd84b2601d9412859",
+      "instructions": 117
+    },
+    "read_data_section_name": {
+      "start_rva": 8198480,
+      "end_rva": 8198514,
+      "sha256": "5acf506386d89d53924723622c08b6aa7fd19331c9fda3a7bec8540eff694e70",
+      "instructions": 10
+    },
+    "hash_section_name": {
+      "start_rva": 2879776,
+      "end_rva": 2879809,
+      "sha256": "556847e688a1895b4fd600e14d6a6d21e06e988d56f70f2a9a876f29ad2a6032",
+      "instructions": 9
+    }
+  },
+  "fixtures": [
+    "two functions with independent profile flags",
+    "native MAPAdder records and supplied data and heap or stack records",
+    "BinaryData parent pointers and object and jump table virtual methods",
+    "runtime locks, allocation and byte movement"
+  ],
+  "comparison": {
+    "cases": 144,
+    "maximum_total": 4294967388,
+    "witnesses": [
+      {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "function_flags": [
+          0,
+          0
+        ],
+        "roots": {},
+        "sections": [],
+        "jump_tables": [],
+        "total": 0
+      },
+      {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "function_flags": [
+          0,
+          1
+        ],
+        "roots": {
+          "jump": 4294967295,
+          "other": 7
+        },
+        "sections": [
+          [
+            "Heap/stack",
+            11
+          ],
+          [
+            ".rdata",
+            4294967295
+          ],
+          [
+            ".pdata",
+            7
+          ]
+        ],
+        "jump_tables": [
+          [
+            ".rdata",
+            4294967295
+          ]
+        ],
+        "total": 4294967313
+      },
+      {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "function_flags": [
+          1,
+          0
+        ],
+        "roots": {
+          "root": 54,
+          "jump": 9,
+          "other": 0
+        },
+        "sections": [
+          [
+            ".rdata",
+            63
+          ],
+          [
+            ".pdata",
+            0
+          ]
+        ],
+        "jump_tables": [
+          [
+            ".rdata",
+            9
+          ]
+        ],
+        "total": 63
+      },
+      {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "function_flags": [
+          1,
+          1
+        ],
+        "roots": {
+          "root": 54,
+          "jump": 4294967304,
+          "other": 7
+        },
+        "sections": [
+          [
+            ".rdata",
+            4294967358
+          ],
+          [
+            ".pdata",
+            7
+          ],
+          [
+            "Heap/stack",
+            11
+          ]
+        ],
+        "jump_tables": [
+          [
+            ".rdata",
+            4294967304
+          ]
+        ],
+        "total": 4294967376
+      },
+      {
+        "order": [
+          3,
+          4,
+          5,
+          6,
+          0,
+          1,
+          2
+        ],
+        "function_flags": [
+          0,
+          0
+        ],
+        "roots": {},
+        "sections": [],
+        "jump_tables": [],
+        "total": 0
+      },
+      {
+        "order": [
+          3,
+          4,
+          5,
+          6,
+          0,
+          1,
+          2
+        ],
+        "function_flags": [
+          0,
+          1
+        ],
+        "roots": {
+          "root": 54,
+          "jump": 9,
+          "other": 0
+        },
+        "sections": [
+          [
+            ".rdata",
+            63
+          ],
+          [
+            ".pdata",
+            0
+          ]
+        ],
+        "jump_tables": [
+          [
+            ".rdata",
+            9
+          ]
+        ],
+        "total": 63
+      },
+      {
+        "order": [
+          3,
+          4,
+          5,
+          6,
+          0,
+          1,
+          2
+        ],
+        "function_flags": [
+          1,
+          0
+        ],
+        "roots": {
+          "jump": 4294967295,
+          "other": 7
+        },
+        "sections": [
+          [
+            "Heap/stack",
+            11
+          ],
+          [
+            ".rdata",
+            4294967295
+          ],
+          [
+            ".pdata",
+            7
+          ]
+        ],
+        "jump_tables": [
+          [
+            ".rdata",
+            4294967295
+          ]
+        ],
+        "total": 4294967313
+      },
+      {
+        "order": [
+          3,
+          4,
+          5,
+          6,
+          0,
+          1,
+          2
+        ],
+        "function_flags": [
+          1,
+          1
+        ],
+        "roots": {
+          "jump": 4294967304,
+          "other": 7,
+          "root": 54
+        },
+        "sections": [
+          [
+            "Heap/stack",
+            11
+          ],
+          [
+            ".rdata",
+            4294967358
+          ],
+          [
+            ".pdata",
+            7
+          ]
+        ],
+        "jump_tables": [
+          [
+            ".rdata",
+            4294967304
+          ]
+        ],
+        "total": 4294967376
+      },
+      {
+        "order": [
+          0,
+          2,
+          4,
+          6,
+          1,
+          3,
+          5
+        ],
+        "function_flags": [
+          0,
+          0
+        ],
+        "roots": {},
+        "sections": [],
+        "jump_tables": [],
+        "total": 0
+      },
+      {
+        "order": [
+          0,
+          2,
+          4,
+          6,
+          1,
+          3,
+          5
+        ],
+        "function_flags": [
+          0,
+          1
+        ],
+        "roots": {
+          "jump": 9
+        },
+        "sections": [
+          [
+            ".rdata",
+            9
+          ],
+          [
+            "Heap/stack",
+            11
+          ]
+        ],
+        "jump_tables": [
+          [
+            ".rdata",
+            9
+          ]
+        ],
+        "total": 20
+      },
+      {
+        "order": [
+          0,
+          2,
+          4,
+          6,
+          1,
+          3,
+          5
+        ],
+        "function_flags": [
+          1,
+          0
+        ],
+        "roots": {
+          "root": 54,
+          "other": 7,
+          "jump": 4294967295
+        },
+        "sections": [
+          [
+            ".rdata",
+            4294967349
+          ],
+          [
+            ".pdata",
+            7
+          ]
+        ],
+        "jump_tables": [
+          [
+            ".rdata",
+            4294967295
+          ]
+        ],
+        "total": 4294967356
+      },
+      {
+        "order": [
+          0,
+          2,
+          4,
+          6,
+          1,
+          3,
+          5
+        ],
+        "function_flags": [
+          1,
+          1
+        ],
+        "roots": {
+          "root": 54,
+          "other": 7,
+          "jump": 4294967304
+        },
+        "sections": [
+          [
+            ".rdata",
+            4294967358
+          ],
+          [
+            ".pdata",
+            7
+          ],
+          [
+            "Heap/stack",
+            11
+          ]
+        ],
+        "jump_tables": [
+          [
+            ".rdata",
+            4294967304
+          ]
+        ],
+        "total": 4294967376
+      }
+    ]
+  }
+}

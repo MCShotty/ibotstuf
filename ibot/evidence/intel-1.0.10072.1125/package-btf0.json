@@ -1,0 +1,2190 @@
+{
+  "trace_agent": {
+    "member": "flsQByFNOw9hwo5KKd7t0avfbigjIU",
+    "size_bytes": 4155480,
+    "version": "1.9.78.5",
+    "sha256": "c810ff30323b00896b6693918006889c7b40be9dc08ca98cfdef8ca976e29441"
+  },
+  "msi_table_sha256": {
+    "!File": "ee720034e49faa64a141065ba2768fc0379435d241f3ae6cc8709dee6ceec1fe",
+    "!_StringPool": "60a27846c78e4cc8ce7047fbbc4916fa74dfa58b732aeccdf64fd714619eff61",
+    "!_StringData": "10d80c5b63ff8d3019f288f794efac29a854cfe72dbcd6f86f3b46bbef334207"
+  },
+  "ranges": {
+    "verify_profile_header": {
+      "start_rva": 379440,
+      "end_rva": 379534,
+      "sha256": "d36ee07fe2f7f06d63bf1198c10c2462fa6643404ef6921336b4028b41e99cdb",
+      "instructions": 35
+    },
+    "verify_profile_table": {
+      "start_rva": 384352,
+      "end_rva": 385233,
+      "sha256": "439f48f178d7d81435cd899cadb269c8562c4ba4b536ef6d9ec2e8626e9acad0",
+      "instructions": 261
+    },
+    "verify_relative_field": {
+      "start_rva": 385248,
+      "end_rva": 385351,
+      "sha256": "1a70bab39ebba2899ada6eb42254c17f8ec4240b306486f218047103f8e7d1f1",
+      "instructions": 36
+    },
+    "verify_vector_stride_40": {
+      "start_rva": 385360,
+      "end_rva": 385466,
+      "sha256": "6ec7fcb359958573d68c3b892758ca49c86150fdd9c2332f9dbf411978906ea3",
+      "instructions": 35
+    },
+    "verify_vector_stride_32": {
+      "start_rva": 385472,
+      "end_rva": 385560,
+      "sha256": "69a9b37af8562746b0094f5d858dc5a19d0c51d99245ae5e25de9a8e4025041d",
+      "instructions": 32
+    },
+    "verify_module_entry": {
+      "start_rva": 385568,
+      "end_rva": 385984,
+      "sha256": "c1ee91c0e202b67b6305ddd6cd394cd3e18a459da6ba962c44843d243690d97f",
+      "instructions": 130
+    },
+    "verify_module_descriptor": {
+      "start_rva": 385984,
+      "end_rva": 386948,
+      "sha256": "f8000decaa0c7bafd4fd197f90e536294fe91f9be325d2c7158d55112c71437c",
+      "instructions": 275
+    },
+    "verify_module_string": {
+      "start_rva": 386960,
+      "end_rva": 387065,
+      "sha256": "a37e2b616e35d3ec0771f51bfa3ca3674ffebf5fff07bfb8c54b26d3fa116038",
+      "instructions": 38
+    },
+    "verify_module_guid_identity": {
+      "start_rva": 387072,
+      "end_rva": 387405,
+      "sha256": "be8d3a00557788ed37448015fdfef3d14ee06c2b7df26c6a260c9f7c032c60d6",
+      "instructions": 105
+    },
+    "verify_module_byte_identity": {
+      "start_rva": 387408,
+      "end_rva": 387879,
+      "sha256": "083b1987f95e49881e971b511056b796401377daaab7ff8d79b951de61566f19",
+      "instructions": 144
+    },
+    "compare_file_identifier": {
+      "start_rva": 3113728,
+      "end_rva": 3113853,
+      "sha256": "ae61400b86201d066e8687bf6098c52c19c6f98c364006aa2185fa5277b65608",
+      "instructions": 37
+    },
+    "prepare_gettrace_response": {
+      "start_rva": 671344,
+      "end_rva": 671939,
+      "sha256": "beb6aba3e2b851b04dbb43578bbae6fda76cdc56e18dba0b84637e90fb88be8f",
+      "instructions": 144
+    }
+  },
+  "profiles": {
+    "005128fe-06a5-400f-8cda-c481add2a651.bin": {
+      "member": "flsS7BiVOgDCJ9orfiWnOToNNTwFLI",
+      "size_bytes": 4357472,
+      "version": 1,
+      "sha256": "1079653a414d01bc0644e3a140b617623dd598f9a4d8a7e686e64d5926746b0f",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "MetroExodus.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 4357444,
+            "guid": "13eef054-b963-4906-921e-378692e07969",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 1861044,
+          "stride": 40,
+          "rows": 62408,
+          "address_max": 51733902,
+          "count_total": 50938888,
+          "last_field_total": 2135410,
+          "last_field_nonzero_rows": 22053,
+          "first_row": [
+            0,
+            14244116,
+            14244104,
+            1648461,
+            7771
+          ],
+          "last_row": [
+            0,
+            16697181,
+            466160,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 58156,
+          "address_max": 51733902,
+          "count_total": 50186891,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            14244104,
+            14244116,
+            1527711
+          ],
+          "last_row": [
+            0,
+            51730213,
+            51730234,
+            1
+          ]
+        }
+      ]
+    },
+    "10aabafd-97d8-4e05-aada-696f24a2371c.bin": {
+      "member": "flsZ6dQQwTf1SJX1cprAz_fAZUSyB0",
+      "size_bytes": 16563640,
+      "version": 1,
+      "sha256": "1d339c4c5a4afe86f00d437ad809749573620198c5a388f086fc1bd48f946f77",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "FC_m64d3d12.dll",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 16563612,
+            "guid": "15aaaa95-55b4-4213-9abd-9eee2120adda",
+            "tail": 3
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 6552052,
+          "stride": 40,
+          "rows": 250287,
+          "address_max": 520205609,
+          "count_total": 74339101,
+          "last_field_total": 2102459,
+          "last_field_nonzero_rows": 68347,
+          "first_row": [
+            0,
+            2307897,
+            2515072,
+            3641996,
+            0
+          ],
+          "last_row": [
+            0,
+            520205609,
+            520142413,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 204750,
+          "address_max": 520205609,
+          "count_total": 72932235,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            2515281,
+            2515293,
+            3575056
+          ],
+          "last_row": [
+            0,
+            520205584,
+            520205609,
+            1
+          ]
+        }
+      ]
+    },
+    "1710e6a6-e018-4905-8411-79a9e23fc420.bin": {
+      "member": "flsGyorOfXtgfElcTHqqUdGx.EPvwg",
+      "size_bytes": 20169968,
+      "version": 1,
+      "sha256": "f3cc38c9294aca885276b90a236cb9bfde296ed872bf95d609fabe3e15e8c62a",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "ACMirage.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 20169940,
+            "guid": "5f61a3a1-f554-4d26-a2f3-78ff8a6f6923",
+            "tail": 3
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 8060980,
+          "stride": 40,
+          "rows": 302722,
+          "address_max": 537243516,
+          "count_total": 102678646,
+          "last_field_total": 5969872,
+          "last_field_nonzero_rows": 97945,
+          "first_row": [
+            0,
+            60807019,
+            60807008,
+            401893,
+            48
+          ],
+          "last_row": [
+            0,
+            537243516,
+            536784189,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 251904,
+          "address_max": 537243516,
+          "count_total": 101126541,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            71039008,
+            71039028,
+            1694405
+          ],
+          "last_row": [
+            0,
+            537243511,
+            537243516,
+            1
+          ]
+        }
+      ]
+    },
+    "1dc82a0c-6133-412b-8e72-bd63ef090186.bin": {
+      "member": "flsu3bctbyy4PKPBoJ0_cJ1fiziCS8",
+      "size_bytes": 19684384,
+      "version": 1,
+      "sha256": "372b0725a0ea65419caac1fd81806a4227fb3599f5d121d9e6db6d1e2cde1f62",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "ACMirage.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 19684356,
+            "guid": "f40641ba-724b-47ca-b935-ebc62a45ff40",
+            "tail": 3
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 7857556,
+          "stride": 40,
+          "rows": 295668,
+          "address_max": 543183858,
+          "count_total": 108522063,
+          "last_field_total": 6012909,
+          "last_field_nonzero_rows": 97535,
+          "first_row": [
+            0,
+            60807019,
+            60807008,
+            463514,
+            69
+          ],
+          "last_row": [
+            0,
+            543183858,
+            542632322,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 245547,
+          "address_max": 543183858,
+          "count_total": 108004914,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            71039008,
+            71039028,
+            1884726
+          ],
+          "last_row": [
+            0,
+            543183853,
+            543183858,
+            1
+          ]
+        }
+      ]
+    },
+    "2978004a-3499-4a36-91b2-c4011d9c1a10.bin": {
+      "member": "flshKVof1nlOIWf4ubbb.YfwFBuTsU",
+      "size_bytes": 10243304,
+      "version": 1,
+      "sha256": "a1c40f307d128f3d7ad8f37c200988305eeaeb81d5eb923f1c3fd70d911a2d75",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "Homeworld3.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 10243276,
+            "guid": "e6709b9e-14fd-49ff-adac-3d19b3ebd946",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 4208916,
+          "stride": 40,
+          "rows": 150857,
+          "address_max": 74522288,
+          "count_total": 72771250,
+          "last_field_total": 2750209,
+          "last_field_nonzero_rows": 46543,
+          "first_row": [
+            0,
+            32032248,
+            32032224,
+            4154947,
+            42
+          ],
+          "last_row": [
+            0,
+            73424876,
+            63199351,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 131527,
+          "address_max": 74522288,
+          "count_total": 72745814,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            32032224,
+            32032248,
+            4024478
+          ],
+          "last_row": [
+            0,
+            73441383,
+            73441383,
+            1
+          ]
+        }
+      ]
+    },
+    "2d47c61f-974b-4a3e-8537-328e3940a945.bin": {
+      "member": "flsi3oHBKM9Dn.Yi0pii1ARWmkylPI",
+      "size_bytes": 12734672,
+      "version": 1,
+      "sha256": "9a60d7b8aafd09e1094ba5441c8f1407d9064c7a91cccc7be164e1b23faf0c04",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "tlou-ii.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 12734644,
+            "guid": "1ac8b2fe-0be0-43e6-af5a-5d51027cfad5",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 5127764,
+          "stride": 40,
+          "rows": 190170,
+          "address_max": 44086723,
+          "count_total": 476396835,
+          "last_field_total": 13975498,
+          "last_field_nonzero_rows": 59788,
+          "first_row": [
+            0,
+            19328600,
+            19328530,
+            90902626,
+            41831
+          ],
+          "last_row": [
+            0,
+            44086723,
+            42416592,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 160241,
+          "address_max": 44086723,
+          "count_total": 468557867,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            19328530,
+            19328600,
+            77593601
+          ],
+          "last_row": [
+            0,
+            44086704,
+            44086723,
+            1
+          ]
+        }
+      ]
+    },
+    "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a.bin": {
+      "member": "fls3.a6.qAcY8G6alUvHNwlniQHx4c",
+      "size_bytes": 1194688,
+      "version": 1,
+      "sha256": "9b9ef6268c46bdf51565d52904abae3e1464d35723ac4173d4225851859589a8",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "mono-2.0-bdwgc.dll",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 1194660,
+            "guid": "6ca524df-d340-4fd6-a916-6e0af0b1550e",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 509172,
+          "stride": 40,
+          "rows": 17135,
+          "address_max": 5712992,
+          "count_total": 2555194,
+          "last_field_total": 41744,
+          "last_field_nonzero_rows": 4884,
+          "first_row": [
+            0,
+            1839434,
+            1839444,
+            199487,
+            48
+          ],
+          "last_row": [
+            0,
+            5671965,
+            5672057,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 15910,
+          "address_max": 5712992,
+          "count_total": 2946615,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            1839444,
+            1839444,
+            195292
+          ],
+          "last_row": [
+            0,
+            5672057,
+            5672087,
+            1
+          ]
+        }
+      ]
+    },
+    "30fa9ba0-d776-4473-8bc6-a149a9619af2.bin": {
+      "member": "flsMDcZ2sVN2VDN3AuIG5wqNswa.qY",
+      "size_bytes": 2196848,
+      "version": 1,
+      "sha256": "5ea9db09d993d915780fde1abd79f722803231917b1ee1439b2907bb9d7e5a17",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "Returnal-Engine-Win64-Shipping.dll",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 2196820,
+            "guid": "3c339fcf-bd02-4900-9aca-357c3ba40971",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 1082196,
+          "stride": 40,
+          "rows": 27863,
+          "address_max": 14218344,
+          "count_total": 19112266,
+          "last_field_total": 1037570,
+          "last_field_nonzero_rows": 11212,
+          "first_row": [
+            0,
+            7222393,
+            7222355,
+            399313,
+            1019
+          ],
+          "last_row": [
+            0,
+            14218344,
+            14183451,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 33817,
+          "address_max": 14218344,
+          "count_total": 22738423,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            11395493,
+            11395525,
+            342384
+          ],
+          "last_row": [
+            0,
+            14218344,
+            14218344,
+            1
+          ]
+        }
+      ]
+    },
+    "3f3df77f-8a58-4e54-aa28-858774e93039.bin": {
+      "member": "flsbAnV5A4D_1rcQRJpK2TZVifACi8",
+      "size_bytes": 5372832,
+      "version": 1,
+      "sha256": "091cfe782ab70ef1c9cb803d71c78af9e4de2cd019c3b12eb868ac8731326b1c",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "ffxiv_dx11.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 5372804,
+            "guid": "2c38ac59-1900-4dba-9e8c-52a43cc1de98",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 2288404,
+          "stride": 40,
+          "rows": 77108,
+          "address_max": 34585440,
+          "count_total": 110086144,
+          "last_field_total": 5241472,
+          "last_field_nonzero_rows": 29201,
+          "first_row": [
+            0,
+            2405500,
+            2405488,
+            5146613,
+            233
+          ],
+          "last_row": [
+            0,
+            34585408,
+            318432,
+            1,
+            1
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 71511,
+          "address_max": 34585440,
+          "count_total": 107858538,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            2405488,
+            2405500,
+            4985639
+          ],
+          "last_row": [
+            0,
+            34574510,
+            34574521,
+            1
+          ]
+        }
+      ]
+    },
+    "42f84e7a-a8d3-45dc-982a-6378fc35db2d.bin": {
+      "member": "flsN.2Ht6WceNHTjgDkCsBUy7Gmfog",
+      "size_bytes": 4813256,
+      "version": 1,
+      "sha256": "03abbef85bfe17f80b341568bb626c593abdd69e1c38da2c4e4c32c0bc1c635c",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "nvwgf2umx.dll",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 4813228,
+            "guid": "14427261-f681-4c66-a9f7-5b91f27f0052",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 2097588,
+          "stride": 40,
+          "rows": 67889,
+          "address_max": 22308927,
+          "count_total": 92058006,
+          "last_field_total": 6191425,
+          "last_field_nonzero_rows": 28159,
+          "first_row": [
+            0,
+            19036071,
+            19036064,
+            1708814,
+            19345
+          ],
+          "last_row": [
+            0,
+            22308872,
+            22308896,
+            1,
+            1
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 65548,
+          "address_max": 22308927,
+          "count_total": 91509349,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            15374064,
+            15374084,
+            2396328
+          ],
+          "last_row": [
+            0,
+            22308833,
+            22308872,
+            1
+          ]
+        }
+      ]
+    },
+    "586092c7-eaaf-4f0d-bd48-77da423a9586.bin": {
+      "member": "fls2XRD1z7xnYk73VmDukprsuJRe28",
+      "size_bytes": 3837872,
+      "version": 1,
+      "sha256": "2a6be506f99b6eb5d353751a33bee2226362be4c9ddf7b8ae1e04b8cc60a8087",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "GameAssembly.dll",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 3837844,
+            "guid": "17e2e5b4-c554-43ad-a498-9f81123c6914",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 1538196,
+          "stride": 40,
+          "rows": 57489,
+          "address_max": 52184890,
+          "count_total": 11132739,
+          "last_field_total": 1635071,
+          "last_field_nonzero_rows": 20201,
+          "first_row": [
+            0,
+            39064081,
+            39064164,
+            122712,
+            620
+          ],
+          "last_row": [
+            0,
+            52093422,
+            52086563,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 48067,
+          "address_max": 52184890,
+          "count_total": 11163861,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            1080048,
+            1080061,
+            200285
+          ],
+          "last_row": [
+            0,
+            52086563,
+            52086596,
+            1
+          ]
+        }
+      ]
+    },
+    "5a32250a-a46c-48d4-b885-19402d92d119.bin": {
+      "member": "flsAcAEsJ79nNNmis078IpayaArKS4",
+      "size_bytes": 6712344,
+      "version": 1,
+      "sha256": "60261b1d95df6d984093f351495ce487554541024462f81cab229df643edad80",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "SOTTR.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 6712316,
+            "guid": "efa210c4-5b63-4543-920a-de1d24548b52",
+            "tail": 10
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 2889396,
+          "stride": 40,
+          "rows": 95571,
+          "address_max": 17057373,
+          "count_total": 174508608,
+          "last_field_total": 5389793,
+          "last_field_nonzero_rows": 37003,
+          "first_row": [
+            0,
+            3658323,
+            3658400,
+            2195359,
+            535
+          ],
+          "last_row": [
+            0,
+            17057373,
+            17053933,
+            1,
+            1
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 90292,
+          "address_max": 17082404,
+          "count_total": 173044270,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            3658320,
+            3658323,
+            2111139
+          ],
+          "last_row": [
+            0,
+            17082368,
+            17082404,
+            1
+          ]
+        }
+      ]
+    },
+    "7ea09e57-28fb-4d43-8797-9eda83721777.bin": {
+      "member": "flsbOMJLuBgUB_QvIt_8Pht_B.SiFw",
+      "size_bytes": 5858264,
+      "version": 1,
+      "sha256": "233f132525f5aaebdb1c2600586110227e0dbb77c00ea1a792f9c00f15314e36",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "Warframe.x64.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 5858236,
+            "guid": "dfdefe2e-bdab-4481-b903-93626c80a2e7",
+            "tail": 5
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 2313108,
+          "stride": 40,
+          "rows": 88626,
+          "address_max": 33514844,
+          "count_total": 46632316,
+          "last_field_total": 3144223,
+          "last_field_nonzero_rows": 30771,
+          "first_row": [
+            0,
+            7594186,
+            7594160,
+            2846577,
+            4149
+          ],
+          "last_row": [
+            0,
+            33514844,
+            10392205,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 72283,
+          "address_max": 33514844,
+          "count_total": 45825149,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            7594160,
+            7594186,
+            2715032
+          ],
+          "last_row": [
+            0,
+            33514739,
+            33514742,
+            1
+          ]
+        }
+      ]
+    },
+    "80eb0d34-17d7-4ff6-ae9a-ec8e625c7c59.bin": {
+      "member": "flsa8pU0qTQyxeNNsShq.iiu06UtoY",
+      "size_bytes": 4512752,
+      "version": 1,
+      "sha256": "c88663b078c1520109d5c9d25c66056713e89b7d4aa192486dc64968afa1aff3",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "UnityPlayer_LVB.dll",
+          "index": 0,
+          "identity": {
+            "kind": "bytes",
+            "offset": 4512672,
+            "flags": [
+              2,
+              3
+            ],
+            "value": "c0d02f9878dab37ca4cd2e29dcf813b7b81b39275ec2076f114bd8b813912aae8385de86c5d2c56490f1be6fabfb97ad6691313dc409217e7c64ec7c2aacdf0a"
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 2038260,
+          "stride": 40,
+          "rows": 61858,
+          "address_max": 76334216,
+          "count_total": 126684285,
+          "last_field_total": 6601725,
+          "last_field_nonzero_rows": 23979,
+          "first_row": [
+            0,
+            15329529,
+            15329424,
+            4466916,
+            271
+          ],
+          "last_row": [
+            0,
+            76332493,
+            75195638,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 63694,
+          "address_max": 76334216,
+          "count_total": 127326629,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            15329526,
+            15329529,
+            4333565
+          ],
+          "last_row": [
+            0,
+            76332443,
+            76332493,
+            1
+          ]
+        }
+      ]
+    },
+    "9385fb2b-c245-43bb-a2ed-1e7572249655.bin": {
+      "member": "flsiLBcxoKFUlVwIYEE6NbbsowBwsY",
+      "size_bytes": 5372432,
+      "version": 1,
+      "sha256": "76f645a73b121dd45cb545c4ab71a01b1bccaa8541eed4053693d3628b4e7fd6",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "ffxiv_dx11.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 5372404,
+            "guid": "ecbf7617-1a06-43e9-8f88-29d0e56a9cfe",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 2272724,
+          "stride": 40,
+          "rows": 77490,
+          "address_max": 34565999,
+          "count_total": 57145974,
+          "last_field_total": 1773000,
+          "last_field_nonzero_rows": 28624,
+          "first_row": [
+            0,
+            2403116,
+            2403104,
+            1001022,
+            37
+          ],
+          "last_row": [
+            0,
+            34565792,
+            2087536,
+            1,
+            1
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 71021,
+          "address_max": 34565999,
+          "count_total": 55808142,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            2403104,
+            2403116,
+            969697
+          ],
+          "last_row": [
+            0,
+            34556112,
+            34556177,
+            1
+          ]
+        }
+      ]
+    },
+    "93a8f7fa-0637-4e24-adaf-21353b756037.bin": {
+      "member": "flsO2571drTXHRTO1fYU9O3kkW0enA",
+      "size_bytes": 4386816,
+      "version": 1,
+      "sha256": "3124bf7e64a1a7bf0642f73d78f0925fa2578517829b941cb42289319636d19e",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "ffxiv_dx11.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 4386788,
+            "guid": "38e88e5b-b72d-4a9e-8791-8ef8b5fc226c",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 1894228,
+          "stride": 40,
+          "rows": 62312,
+          "address_max": 31846784,
+          "count_total": 148803771,
+          "last_field_total": 3727493,
+          "last_field_nonzero_rows": 22536,
+          "first_row": [
+            0,
+            31273951,
+            31273936,
+            2325882,
+            424
+          ],
+          "last_row": [
+            0,
+            31846752,
+            2164880,
+            1,
+            1
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 59193,
+          "address_max": 31846784,
+          "count_total": 145124042,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            31273936,
+            31273951,
+            2245757
+          ],
+          "last_row": [
+            0,
+            31840368,
+            31840374,
+            1
+          ]
+        }
+      ]
+    },
+    "a7b2a922-c2a7-4762-9db3-f05d26aa1c8a.bin": {
+      "member": "flsL27tVgc5zx37u2Iia5mfAj4zcQI",
+      "size_bytes": 2798240,
+      "version": 1,
+      "sha256": "6aa3cc5295e022fcf9d9a7bda818ef6a37765b9f5d545658ec2679806fb76b2d",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "UnityPlayer.dll",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 2798212,
+            "guid": "59e4cb50-218b-41fa-bab5-fd6be08a52b3",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 1199572,
+          "stride": 40,
+          "rows": 39964,
+          "address_max": 27121990,
+          "count_total": 90535456,
+          "last_field_total": 1707066,
+          "last_field_nonzero_rows": 12965,
+          "first_row": [
+            0,
+            5354085,
+            5353664,
+            5895437,
+            1957
+          ],
+          "last_row": [
+            0,
+            27120893,
+            8131903,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 37485,
+          "address_max": 27121990,
+          "count_total": 88907450,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            5354067,
+            5354085,
+            5719014
+          ],
+          "last_row": [
+            0,
+            27121639,
+            27121764,
+            1
+          ]
+        }
+      ]
+    },
+    "b86e9f2b-53bc-4b7c-8e05-21865acbe7fb.bin": {
+      "member": "flsfe5lfyasB0cY.NkLeifjlLK6ruM",
+      "size_bytes": 8501184,
+      "version": 1,
+      "sha256": "7181990945bf891741630720e49e11e3f292fe597073c2831286f244e801f502",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "TheCallistoProtocol-Win64-Shipping.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 8501156,
+            "guid": "84db6758-d055-4532-873e-7a689d64b46f",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 3552052,
+          "stride": 40,
+          "rows": 123725,
+          "address_max": 123160387,
+          "count_total": 43304637,
+          "last_field_total": 2587753,
+          "last_field_nonzero_rows": 43070,
+          "first_row": [
+            0,
+            5962688,
+            5962528,
+            1093942,
+            46
+          ],
+          "last_row": [
+            0,
+            76846909,
+            72280125,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 111000,
+          "address_max": 123160387,
+          "count_total": 43136735,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            5962672,
+            5962688,
+            960895
+          ],
+          "last_row": [
+            0,
+            123156472,
+            123156510,
+            1
+          ]
+        }
+      ]
+    },
+    "b8bbeea6-7cc1-42f3-af75-0e660d798240.bin": {
+      "member": "flsz.k0Z80nz2YSx5ksyWc99jVx..I",
+      "size_bytes": 15539240,
+      "version": 1,
+      "sha256": "2c322662175a61c99c9c56a22c1196bad6bbecb970ccaecbda509dd5256aa136",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "HogwartsLegacy.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 15539212,
+            "guid": "5e907f04-bcbd-48dd-8b7d-04dcc889d10f",
+            "tail": 2
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 6424244,
+          "stride": 40,
+          "rows": 227872,
+          "address_max": 460279883,
+          "count_total": 87981161,
+          "last_field_total": 4262907,
+          "last_field_nonzero_rows": 79894,
+          "first_row": [
+            0,
+            66453137,
+            66453128,
+            1358862,
+            676
+          ],
+          "last_row": [
+            0,
+            460040218,
+            411975520,
+            1,
+            1
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 200756,
+          "address_max": 460279883,
+          "count_total": 87940771,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            66453128,
+            66453137,
+            1276387
+          ],
+          "last_row": [
+            0,
+            460270432,
+            460270432,
+            1
+          ]
+        }
+      ]
+    },
+    "c8d6f4cc-f373-413a-bde8-12f237121cde.bin": {
+      "member": "flsXq__C2xc8tLA12.SnSzrk0aQ5L4",
+      "size_bytes": 10510736,
+      "version": 1,
+      "sha256": "e1c72f641b819fdcf02a3540e7b5fe2e722ae18b7092d30fc5a3eb0491d24f53",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "Borderlands3.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 10510708,
+            "guid": "b0385946-e0c4-4bac-bebc-afab8fa12f51",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 4372660,
+          "stride": 40,
+          "rows": 153449,
+          "address_max": 65817840,
+          "count_total": 72169428,
+          "last_field_total": 2639686,
+          "last_field_nonzero_rows": 48665,
+          "first_row": [
+            0,
+            6083176,
+            6083136,
+            8072928,
+            46
+          ],
+          "last_row": [
+            0,
+            65817840,
+            54595920,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 136644,
+          "address_max": 65817840,
+          "count_total": 74030205,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            6083136,
+            6083176,
+            7801504
+          ],
+          "last_row": [
+            0,
+            65817824,
+            65817840,
+            1
+          ]
+        }
+      ]
+    },
+    "ca71066f-3753-4252-ad28-c866f9f9e96b.bin": {
+      "member": "fls.utsWUkEWaEJuz_ZGHA3ELbov24",
+      "size_bytes": 6395320,
+      "version": 1,
+      "sha256": "dc1fdf2f7f00e6b111187ee981bed3191171280c2bf7aa72089f097aa4f02ebd",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "HITMAN3.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 6395292,
+            "guid": "e5511a07-7a41-4c6a-a0de-ae297103edd7",
+            "tail": 2
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 2790772,
+          "stride": 40,
+          "rows": 90111,
+          "address_max": 28332690,
+          "count_total": 88432186,
+          "last_field_total": 3136367,
+          "last_field_nonzero_rows": 31673,
+          "first_row": [
+            0,
+            20194088,
+            20194032,
+            1272807,
+            11309
+          ],
+          "last_row": [
+            0,
+            28332690,
+            18040204,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 87210,
+          "address_max": 28332690,
+          "count_total": 87282506,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            20194032,
+            20194088,
+            1091552
+          ],
+          "last_row": [
+            0,
+            28332168,
+            28332183,
+            1
+          ]
+        }
+      ]
+    },
+    "cbd7dcc2-270f-4b4c-911e-31cffe2227aa.bin": {
+      "member": "flsWhPjDV.lHI42mdc0UZJ0uLVX52A",
+      "size_bytes": 3229128,
+      "version": 1,
+      "sha256": "4f1b49a559b8eb7a3956c84f0014b93a4cc7868277ca57fff8b2e9cae8ea00c5",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "UnityPlayer.dll",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 3229100,
+            "guid": "0eed5c10-66d7-4c90-918c-15d360e9b0a5",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 1380980,
+          "stride": 40,
+          "rows": 46201,
+          "address_max": 18916320,
+          "count_total": 107258160,
+          "last_field_total": 2294070,
+          "last_field_nonzero_rows": 14548,
+          "first_row": [
+            0,
+            9191699,
+            9191681,
+            4198857,
+            2301
+          ],
+          "last_row": [
+            0,
+            18916320,
+            515744,
+            1,
+            1
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 43154,
+          "address_max": 18916320,
+          "count_total": 105714021,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            9191681,
+            9191699,
+            4043189
+          ],
+          "last_row": [
+            0,
+            18879793,
+            18879798,
+            1
+          ]
+        }
+      ]
+    },
+    "cc8a3289-b037-4a4d-a613-ff4c7b31e274.bin": {
+      "member": "flsTWit.hb5S0Y_KYuVWmRb1sLl5PI",
+      "size_bytes": 10581120,
+      "version": 1,
+      "sha256": "0873678ca723a7e2c8238a3efb82040efe0713c25a39f99645dc106e5d49f270",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "Remnant2-Win64-Shipping.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 10581092,
+            "guid": "35d34730-b7b0-45f2-a275-1777cd71ff76",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 4441716,
+          "stride": 40,
+          "rows": 153482,
+          "address_max": 137693089,
+          "count_total": 123277627,
+          "last_field_total": 5338436,
+          "last_field_nonzero_rows": 52652,
+          "first_row": [
+            0,
+            38828593,
+            38828678,
+            11506231,
+            686
+          ],
+          "last_row": [
+            0,
+            91650736,
+            12284416,
+            1,
+            1
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 138802,
+          "address_max": 137693089,
+          "count_total": 121562498,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            38828678,
+            38828698,
+            8684014
+          ],
+          "last_row": [
+            0,
+            91181142,
+            91181142,
+            1
+          ]
+        }
+      ]
+    },
+    "ce1fc526-0925-417b-b47c-112d65940655.bin": {
+      "member": "flsGqpWBVcruwkDYaKEYirA0Uu1WMU",
+      "size_bytes": 8516856,
+      "version": 1,
+      "sha256": "69b58973702e417aceb3c40d071e32d75c6169d47cf05f04f5c6000aaa9ff11c",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "LittleNightmaresIII.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 8516828,
+            "guid": "e1a7d0d5-c6da-4948-b788-ecfdaa4a7aef",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 3632980,
+          "stride": 40,
+          "rows": 122094,
+          "address_max": 111499169,
+          "count_total": 113712099,
+          "last_field_total": 7485120,
+          "last_field_nonzero_rows": 47729,
+          "first_row": [
+            0,
+            65318941,
+            65318816,
+            3421863,
+            1607
+          ],
+          "last_row": [
+            0,
+            74871312,
+            71587392,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 113529,
+          "address_max": 111499169,
+          "count_total": 113721716,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            65318933,
+            65318941,
+            3288812
+          ],
+          "last_row": [
+            0,
+            74872432,
+            74872451,
+            1
+          ]
+        }
+      ]
+    },
+    "d9c5bdd4-2291-47f3-965a-b693dec29488.bin": {
+      "member": "fls9MZ4qVThXqNPtmvjte_OFsPaJOA",
+      "size_bytes": 8260960,
+      "version": 1,
+      "sha256": "56c83d9bf2c265aa4430656c3362b48c0d2a0bd2e2f1139acb097bddfb509a61",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "Spider-Man.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 8260932,
+            "guid": "050edc7e-3453-4797-8fdc-f6a12ecec175",
+            "tail": 62
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 3468052,
+          "stride": 40,
+          "rows": 119820,
+          "address_max": 58190464,
+          "count_total": 199595087,
+          "last_field_total": 6518259,
+          "last_field_nonzero_rows": 38689,
+          "first_row": [
+            0,
+            29629794,
+            29629777,
+            3192702,
+            2710
+          ],
+          "last_row": [
+            0,
+            58190464,
+            57262584,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 108375,
+          "address_max": 58190464,
+          "count_total": 194824209,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            29078864,
+            29078871,
+            3975172
+          ],
+          "last_row": [
+            0,
+            58179821,
+            58179862,
+            1
+          ]
+        }
+      ]
+    },
+    "e3aee33d-ba43-44c0-967e-c65b11578881.bin": {
+      "member": "flsdvcFV28be2vFcvO_7dlb8_n8OZg",
+      "size_bytes": 5230672,
+      "version": 1,
+      "sha256": "da3ffd4e37752579d9614009aa0a309d0a98592edddb002e1c16b3c035c2cec9",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "UnityPlayer.dll",
+          "index": 0,
+          "identity": {
+            "kind": "bytes",
+            "offset": 5230592,
+            "flags": [
+              2,
+              3
+            ],
+            "value": "0d14ebcdb70527c310b7b827a441733fbf17b5c13499b1548085d2f8a80cc8ce5753f344ffa1e93d52b90e0f77b46bf74d96ed1334f0b08babb8ede25c562044"
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 2252660,
+          "stride": 40,
+          "rows": 74446,
+          "address_max": 64407916,
+          "count_total": 174643594,
+          "last_field_total": 5358724,
+          "last_field_nonzero_rows": 22024,
+          "first_row": [
+            0,
+            10963245,
+            10963258,
+            4622216,
+            106
+          ],
+          "last_row": [
+            0,
+            64404629,
+            63495678,
+            1,
+            1
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 70394,
+          "address_max": 64407916,
+          "count_total": 172317838,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            10963258,
+            10963265,
+            4485962
+          ],
+          "last_row": [
+            0,
+            64404552,
+            64404576,
+            1
+          ]
+        }
+      ]
+    },
+    "ea6394aa-fa77-402c-bdf1-59dbc7bca52d.bin": {
+      "member": "fls4hg6AbU_OKwYTOfCVaHZ5JfMWDM",
+      "size_bytes": 4631424,
+      "version": 1,
+      "sha256": "b3e37b3b5573084cb202b120d3deac29234846a5b01b8a5ec55601cf7fda6d31",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "ffxiv_dx11.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 4631396,
+            "guid": "a995de62-74bf-49d8-a0b6-6d1d63ff41b0",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 1969876,
+          "stride": 40,
+          "rows": 66536,
+          "address_max": 33347743,
+          "count_total": 60066058,
+          "last_field_total": 2029397,
+          "last_field_nonzero_rows": 24429,
+          "first_row": [
+            0,
+            2291052,
+            2291040,
+            2728823,
+            86
+          ],
+          "last_row": [
+            0,
+            33347536,
+            1980208,
+            1,
+            1
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 61557,
+          "address_max": 33347743,
+          "count_total": 58640465,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            2291040,
+            2291052,
+            2643487
+          ],
+          "last_row": [
+            0,
+            33337004,
+            33337046,
+            1
+          ]
+        }
+      ]
+    },
+    "f1d65d50-9413-4aae-b83e-5e71cc56241b.bin": {
+      "member": "flsoajGPLMDGgGTSAjqanPggGrPsaA",
+      "size_bytes": 1358552,
+      "version": 1,
+      "sha256": "1909fd15c2e5c4965e2016437445da334d973cb757c692cdbd54aa455bed99b8",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "Returnal-Renderer-Win64-Shipping.dll",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 1358524,
+            "guid": "cabd3fa6-4e04-4222-b764-108d6753e234",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 655540,
+          "stride": 40,
+          "rows": 17572,
+          "address_max": 6011072,
+          "count_total": 28283960,
+          "last_field_total": 1590512,
+          "last_field_nonzero_rows": 8023,
+          "first_row": [
+            0,
+            728792,
+            728898,
+            223350,
+            4711
+          ],
+          "last_row": [
+            0,
+            6000039,
+            5999436,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 20484,
+          "address_max": 6011072,
+          "count_total": 32222889,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            6010886,
+            6010886,
+            334365
+          ],
+          "last_row": [
+            0,
+            6011072,
+            6011072,
+            1
+          ]
+        }
+      ]
+    },
+    "f48edb60-d041-4610-9661-d9264cd0c1b9.bin": {
+      "member": "flsmMwMMq6NlBZDSfaCGUxMzRrQcBU",
+      "size_bytes": 10035896,
+      "version": 1,
+      "sha256": "cba6a49e720b38d52fd213c131b08c644a3ef988c31e45b28a18bd5abdd3e1a9",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "Wonderlands.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 10035868,
+            "guid": "a2c6e341-2954-4557-baaa-5969d736b5f2",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 4206548,
+          "stride": 40,
+          "rows": 145731,
+          "address_max": 62825562,
+          "count_total": 95564628,
+          "last_field_total": 3477338,
+          "last_field_nonzero_rows": 46071,
+          "first_row": [
+            0,
+            6351208,
+            6351168,
+            5856823,
+            61
+          ],
+          "last_row": [
+            0,
+            62825562,
+            23297408,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 131453,
+          "address_max": 62825562,
+          "count_total": 97532430,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            6351168,
+            6351208,
+            5669254
+          ],
+          "last_row": [
+            0,
+            62825548,
+            62825562,
+            1
+          ]
+        }
+      ]
+    },
+    "f4b06e35-cea6-4550-9944-257e515c2e12.bin": {
+      "member": "flsTsjp9eZUflfXfdgK8WsXAl_.yt0",
+      "size_bytes": 8021360,
+      "version": 1,
+      "sha256": "b73a473c16b93e1feea263f4dbda005883120febf917bd161c9fb196be7a31c5",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "OblivionRemastered-Win64-Shipping.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 8021332,
+            "guid": "85288180-9fd2-d35f-4349-c83eaad3cbb0",
+            "tail": 2
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 3292948,
+          "stride": 40,
+          "rows": 118207,
+          "address_max": 165574561,
+          "count_total": 188451900,
+          "last_field_total": 13856195,
+          "last_field_nonzero_rows": 39320,
+          "first_row": [
+            0,
+            14498815,
+            14498896,
+            11435133,
+            2556
+          ],
+          "last_row": [
+            0,
+            114106646,
+            113180387,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 102903,
+          "address_max": 165574561,
+          "count_total": 186785420,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            14498896,
+            14498916,
+            8058517
+          ],
+          "last_row": [
+            0,
+            114106641,
+            114106646,
+            1
+          ]
+        }
+      ]
+    },
+    "f98d558b-2c7b-4aca-beaf-3abfb08ec582.bin": {
+      "member": "flsGwibgMJw_6eCOjB9dW66QT0634U",
+      "size_bytes": 4330568,
+      "version": 1,
+      "sha256": "6e7adb757ba5809bd03d1763af689d343c0adda7b5256bf45c352884b82307de",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "MetroExodus.exe",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 4330540,
+            "guid": "897c60ac-6ccc-4d1e-93f7-fd952c3d31ed",
+            "tail": 1
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 1849780,
+          "stride": 40,
+          "rows": 62017,
+          "address_max": 37197198,
+          "count_total": 46140533,
+          "last_field_total": 2106883,
+          "last_field_nonzero_rows": 21360,
+          "first_row": [
+            0,
+            14472420,
+            14472408,
+            1929903,
+            7384
+          ],
+          "last_row": [
+            0,
+            16818108,
+            11199184,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 57804,
+          "address_max": 37197198,
+          "count_total": 45578983,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            14472408,
+            14472420,
+            1796456
+          ],
+          "last_row": [
+            0,
+            16818113,
+            16818125,
+            1
+          ]
+        }
+      ]
+    },
+    "fba415b5-d181-43e0-b373-df7afc14dc6c.bin": {
+      "member": "flsU1WSIGAHJQoMfX.UOgvWq6hYfg0",
+      "size_bytes": 16302856,
+      "version": 1,
+      "sha256": "4fb00a660100f6c5e8d21051c7a09e232d646cdc1ee49c53ab020295fde12330",
+      "root": 24,
+      "modules": [
+        {
+          "file_name": "WHGame.dll",
+          "index": 0,
+          "identity": {
+            "kind": "guid",
+            "offset": 16302828,
+            "guid": "300825fe-3fd0-461e-950b-62804f883fcc",
+            "tail": 18
+          }
+        }
+      ],
+      "vectors": [
+        {
+          "offset": 6593268,
+          "stride": 40,
+          "rows": 242737,
+          "address_max": 60700519,
+          "count_total": 406912736,
+          "last_field_total": 10494234,
+          "last_field_nonzero_rows": 63867,
+          "first_row": [
+            0,
+            31308073,
+            31308172,
+            26457169,
+            1591
+          ],
+          "last_row": [
+            0,
+            60678828,
+            9552184,
+            1,
+            0
+          ]
+        },
+        {
+          "offset": 44,
+          "stride": 32,
+          "rows": 206038,
+          "address_max": 60700519,
+          "count_total": 401569048,
+          "last_field_total": 0,
+          "last_field_nonzero_rows": 0,
+          "first_row": [
+            0,
+            31308172,
+            31308179,
+            26303939
+          ],
+          "last_row": [
+            0,
+            60678828,
+            60678828,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "native_accepts": 32,
+    "native_rejects": 2,
+    "rows_by_stride": {
+      "32": 3271049,
+      "40": 3689417
+    },
+    "identities_by_kind": {
+      "guid": 30,
+      "bytes": 2
+    }
+  },
+  "fixtures": [
+    "in-memory profile and verifier options from gettrace response construction"
+  ]
+}

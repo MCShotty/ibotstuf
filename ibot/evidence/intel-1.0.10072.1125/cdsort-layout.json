@@ -1,0 +1,366 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "build_config_and_call_cdsort": {
+      "start_rva": 8827120,
+      "end_rva": 8827374,
+      "sha256": "17994b8734f4037634916b15783e6480721d590f118b8bbd286b31a617703741",
+      "instructions": 46
+    },
+    "initialize_run_finalize_and_destroy_cdsort": {
+      "start_rva": 8827376,
+      "end_rva": 8828495,
+      "sha256": "acd4781d7632c07d527f95a11569651b41f9574e0ea005f316e44990b2725001",
+      "instructions": 286
+    },
+    "initialize_cdsort_graph": {
+      "start_rva": 8841328,
+      "end_rva": 8844194,
+      "sha256": "8a9fd230dc49ca7ee7a70fd80eee0484be20e95f5bc1f6c7e6eed78deccb6869",
+      "instructions": 747
+    },
+    "merge_chains_by_cdsort_gain": {
+      "start_rva": 8844208,
+      "end_rva": 8846299,
+      "sha256": "2799f3bfbcfd71d849e4acd08fbe1aa8b5cb274588126ec28e50f7888f545866",
+      "instructions": 518
+    },
+    "concatenate_cdsort_chains": {
+      "start_rva": 8847472,
+      "end_rva": 8849099,
+      "sha256": "829a1f77c49d586afcdad76241b34ba9bada83019f181e61f3dc237537cea073",
+      "instructions": 421
+    }
+  },
+  "default_config": {
+    "cache_entries": 16,
+    "cache_size": 2048,
+    "max_chain_size": 128,
+    "distance_power": 0.25,
+    "frequency_scale": 0.25
+  },
+  "options": {
+    "cache_entries": [
+      35826536,
+      35826656,
+      "I"
+    ],
+    "cache_size": [
+      35825616,
+      35825736,
+      "I"
+    ],
+    "max_chain_size": [
+      35824912,
+      35825032,
+      "I"
+    ],
+    "distance_power": [
+      35828352,
+      35828472,
+      "d"
+    ],
+    "frequency_scale": [
+      35825840,
+      35825960,
+      "d"
+    ]
+  },
+  "support_sha256": {
+    "0x86b650": "eb4518f77afc84c9603168fc757c3fd9756fbcac7e3edb2ac73ea3a4e8194b33",
+    "0x8741e0": "966a8fb334e3ebf33bd72139be3d314bd8f1473c6a31bbce7e6d8fefd1779750",
+    "0x86e190": "d6aef8fab4996a80cca23c5fb6c0e073d2186f8b113b704f44edeabaf802beb5",
+    "0x873850": "c6cca9ec17b6342489d599eab02835f3ec8a36ecdebea8d40ad73161d489c264",
+    "0x871250": "e3fe4ddab7e4227519218bf14df6c7edcc310c825393ceec85d6c5af72f081c1",
+    "0x871780": "e5d197caee8f85bc07118da89a6dcbac374f1fbf698bf7c2d8b0b0dad5791d13",
+    "0x1f5e20": "1cc39fd5a3c1129a38cbc4bc3d7967f696c624055f4bf437059ad6dcf2b18d08",
+    "0x127700": "b6ae3ff0ca7efa821bddd13330348999caeaa4ceebc23fdb0d354abe417e72d6",
+    "0x34cd10": "b958fd2af43acf6487cab67b7a4fbfc67473822afaf0bdd9e9067d26226ea0a3",
+    "0x292330": "fda7e9b40a2a3e20dee46a42ea61430e36288d4c4ffe33abc67616fd7b1657e8",
+    "0x28fb60": "916a3cbb37d3d728f36562ec907b6ccd905430fe0f9fb40402fbbc14f370ea38",
+    "0x72d0d0": "50499bbcdfacd6ca7f1d86e3fd8a308563a13bb35b865f22437cb31832212288",
+    "0x172c660": "bb25b7df06bab2dbc8b2d54fb1df15e7b5cb1e9edcb553b06a82dde63998f27d",
+    "0x275a50": "447042f7b43706373b063810c65f08437a8e85c36524897db632a609080dd4c7",
+    "0x86aaf0": "9929ddef3469e2c0b9722d2f462936ef09da8192402885c31f6d9f5191b367c7",
+    "0x8713d0": "1ccf29dfbedf1037351aa3587abefc867344bbd0569b1f68f7afc1cfbe7e161d",
+    "0x1f6490": "95f9f3a4fbd8c1ec444e8b5190869c42136b66718a3e4ae658839e47953a8ba1",
+    "0x2b2d60": "e381e480fb4146625a0d296bf6765c33a2467349bdce37b8b7a76e6b7171db3c",
+    "0x2f30a0": "bb362b57e9ac511d4deb1dd3b722ab4c3e0d9cfc606dcea0a25bb1b345aa74ef",
+    "0x3b8340": "46497961fd8ca2cee43e2318120576805189f4424db916bd9e39f0e860b7130b",
+    "0x3b9480": "e668c3f129685b09d353a7d1690c5356de50ca921049e8a8da1393a7a26097a8",
+    "0x2af150": "85a4862e5bfe36c46af33f5e554f74fa7c277eb214335100cde21643887a9a02",
+    "0x2f7460": "b45d64f6129a1d5527d2a646de47f820f4c71c807b3302d17e0416b0567bee8b",
+    "0x2800a0": "85dcbf790f51563b7defbec8b3db34d1e99c20a69ab1e374d61d90f0bbe68961",
+    "0x283ad0": "a365bd4dc860e27f43753a855cc735af0aff5e12d69c2f37786d1e2720af0209",
+    "0x1753e00": "e53624add68239204fffaf86c1dc288a311f3ebf68ddce76b6bdfaabb17092c9",
+    "0x1d9f1a0": "be640a01910a061826eeb4f2cdd22eca3449b34e6d2524208b6d1e285a379039",
+    "0x1d16318": "27e217806db60d1c158f4e1ef59f5023fae85f59c2987af21a353ae7defa83ed"
+  },
+  "components": [
+    "cdsort-handoff.json",
+    "function-emission-order.json"
+  ],
+  "synthetic_inputs": [
+    "call graphs, decoded functions and option occurrences",
+    "runtime allocation and power function"
+  ],
+  "comparison": {
+    "totals": {
+      "graphs": 70,
+      "functions": 609,
+      "call_edges": 1953,
+      "merges": 391,
+      "power_calls": 43746,
+      "writer_records": 889,
+      "option_overrides": 60
+    },
+    "result_sha256": "3c31f90c6424816cb77e6dbb8020f9b9ae981992d484d1e5c1791d8168d1f761",
+    "witnesses": [
+      {
+        "config": "default",
+        "settings": [
+          16,
+          2048,
+          128,
+          0.25,
+          0.25
+        ],
+        "selected_order": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "merges": 1
+      },
+      {
+        "config": "explicit_defaults",
+        "settings": [
+          16,
+          2048,
+          128,
+          0.25,
+          0.25
+        ],
+        "selected_order": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "merges": 1
+      },
+      {
+        "config": "lower_cache_capacity",
+        "settings": [
+          2,
+          192,
+          128,
+          0.25,
+          1.0
+        ],
+        "selected_order": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "merges": 1
+      },
+      {
+        "config": "short_chains",
+        "settings": [
+          16,
+          2048,
+          2,
+          0.25,
+          0.25
+        ],
+        "selected_order": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "merges": 1
+      },
+      {
+        "config": "distance_only",
+        "settings": [
+          16,
+          2048,
+          128,
+          0.5,
+          0.0
+        ],
+        "selected_order": [
+          1,
+          3,
+          4,
+          2,
+          0,
+          5
+        ],
+        "merges": 4
+      },
+      {
+        "config": "frequency_only",
+        "settings": [
+          16,
+          192,
+          128,
+          0.0,
+          2.0
+        ],
+        "selected_order": [
+          4,
+          3,
+          0,
+          2,
+          1,
+          5
+        ],
+        "merges": 0
+      },
+      {
+        "config": "zero_gain",
+        "settings": [
+          16,
+          2048,
+          128,
+          0.0,
+          0.0
+        ],
+        "selected_order": [
+          4,
+          3,
+          0,
+          2,
+          1,
+          5
+        ],
+        "merges": 0
+      },
+      {
+        "config": "default",
+        "settings": [
+          16,
+          2048,
+          128,
+          0.25,
+          0.25
+        ],
+        "selected_order": [
+          0,
+          1,
+          2
+        ],
+        "merges": 2
+      },
+      {
+        "config": "explicit_defaults",
+        "settings": [
+          16,
+          2048,
+          128,
+          0.25,
+          0.25
+        ],
+        "selected_order": [
+          0,
+          1,
+          2
+        ],
+        "merges": 2
+      },
+      {
+        "config": "lower_cache_capacity",
+        "settings": [
+          2,
+          192,
+          128,
+          0.25,
+          1.0
+        ],
+        "selected_order": [
+          0,
+          1,
+          2
+        ],
+        "merges": 2
+      },
+      {
+        "config": "short_chains",
+        "settings": [
+          16,
+          2048,
+          2,
+          0.25,
+          0.25
+        ],
+        "selected_order": [
+          0,
+          1,
+          2
+        ],
+        "merges": 1
+      },
+      {
+        "config": "distance_only",
+        "settings": [
+          16,
+          2048,
+          128,
+          0.5,
+          0.0
+        ],
+        "selected_order": [
+          0,
+          1,
+          2
+        ],
+        "merges": 2
+      },
+      {
+        "config": "frequency_only",
+        "settings": [
+          16,
+          192,
+          128,
+          0.0,
+          2.0
+        ],
+        "selected_order": [
+          0,
+          1,
+          2
+        ],
+        "merges": 0
+      },
+      {
+        "config": "zero_gain",
+        "settings": [
+          16,
+          2048,
+          128,
+          0.0,
+          0.0
+        ],
+        "selected_order": [
+          0,
+          1,
+          2
+        ],
+        "merges": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "build_normalize_and_dispatch_function_order": {
+      "start_rva": 3679408,
+      "end_rva": 3679739,
+      "sha256": "72d5a3d479a27742331a3af460efea17efa25ec04e517a3270e534e73d25dedd",
+      "instructions": 66
+    },
+    "build_graph_function_predicate": {
+      "start_rva": 3691264,
+      "end_rva": 3691320,
+      "sha256": "f0c6dc515f8f61bda54d0907eb710997632edca975e9f5154799f8e9e76d13fe",
+      "instructions": 26
+    },
+    "cg-from-perf-data_default": {
+      "start_rva": 2180696,
+      "end_rva": 2180767,
+      "sha256": "63d0b109903aea11a41f29c7571c311f96c5be900b33f61f585a2df64dbd8c17",
+      "instructions": 11
+    },
+    "reorder-functions-use-hot-size_default": {
+      "start_rva": 2179368,
+      "end_rva": 2179431,
+      "sha256": "7ecd6bedb9284b7b9964afb616af25460fc658e4b80a52bf5158e695c425c60e",
+      "instructions": 9
+    },
+    "cg-use-split-hot-size_default": {
+      "start_rva": 2181224,
+      "end_rva": 2181295,
+      "sha256": "0f5283f99377bf4e0e89511a13f4b6abca8e6fd0a513c5c105e9c5ab79b3c60f",
+      "instructions": 11
+    },
+    "use-edge-counts_default": {
+      "start_rva": 2180440,
+      "end_rva": 2180503,
+      "sha256": "fe285a70044632ba243559353cd8f5fba6ed8fca65f089022058fbe9d62da113",
+      "instructions": 9
+    },
+    "cg-ignore-recursive-calls_default": {
+      "start_rva": 2180968,
+      "end_rva": 2181031,
+      "sha256": "ff07ba33620b8ebb6c69ad5d6f8a56cdf0e3520e1a8a7dcbc4348a9d92822889",
+      "instructions": 9
+    }
+  },
+  "defaults": {
+    "cg-from-perf-data": true,
+    "reorder-functions-use-hot-size": true,
+    "cg-use-split-hot-size": false,
+    "use-edge-counts": true,
+    "cg-ignore-recursive-calls": true
+  },
+  "support_sha256": {
+    "0x382721": "a2f9891ec50e1a67d0a94e6ec5c952c2f1e59df330040bcd801b98e92aa003c3",
+    "0x865550": "d375971d90c9f9bc3055be7689a6fa8c2a6d39eb0058115106369cdbb92cc929",
+    "0x865540": "25b5436cc0e04dff7ab9dc03c77fe40b5d6b9b0da2601e28535e0810525c3f37",
+    "0x8667a0": "d9f10fcf9912f3f5f20d13c47e9b15e7a1031c49438888e42d0c7041a13993f5",
+    "0x866b50": "ea59f0bc3a9ba234e5e80777ba4e1ec6e8fb53554d336caa937e422cd59ae443",
+    "0x865450": "00be1b11fe2195e4ac86313df1fae069a27a7e4d814b1d13a1a005cc0f9d6120",
+    "0x35fbc0": "62e7b8a41b5d68b4319060208ee28eb5b57c90b3397f1c97267dffbdccf92a05",
+    "0x3855e0": "75c48134821ac4fb32992529b81ff0fd4e6550c3a4dd9591ed0310c1862532fb",
+    "0x385ea0": "0562fc27110680c2669d709421126d402ee73780726f842446abcda49b43d74a",
+    "0x305610": "3d73c8171ec6a3a7bef1c2f17546248a2de393de5fd068f52d07a08041fd1f05",
+    "0x2f7b70": "5cecef99f4682eeef86f060bd27a07d5ec0dfc783a5bc2062e14c27c49963fd6",
+    "0x2f1070": "e012c40013bf5a51ff52c2b508f511e52bda75ef9c7dd08bb729751224000897",
+    "0x282760": "cc18f6f7a36c1d0fca904e56502c973b74706513959ffc84f940909318be7faf",
+    "0x383d1d": "24d188287d5ca9c0f17cc612bd06439a3aaca5b5e3447887f75fb8bb56c376d6",
+    "0x3813d0": "e74fb0161b8f341b95eb829133f887c0c9a0f3e2464ccad1455b5688cdba3021",
+    "0x381620": "c7b4a163ab47e0e7f0d0d7d93734ca10ecba7fddbc5a4fbca6f140a41ad919a7",
+    "0x382429": "64e3571beabea3f8fb0f7de4748663052868d9fceac15f5c9d5c4e0c5a2ca3db",
+    "0x8647f0": "3417480b0bd56db9342015e2fa10bf714e10a0e8df1af998ca76ce7375f87104",
+    "0x384ad0": "0a8222e040e3b735efd93f6e3c7a20296b0571d6748a22808ecafc101acb7502",
+    "0x5509f0": "24ba2f8e6f97e3f8dec9771f775f11294b7da43ba09efabbb1bd3c079ac25b6e",
+    "0x273fc0": "b44e7af27940526ccf59642e8eb2d976bd0e660c804d985624364c006a88ddd6",
+    "0x384a70": "3aa0624de21d354900dc66518ffd05b273e4c50f578326b1988aac3fa9087eca",
+    "0x365d30": "22b166982368bb767fd6feb72209aa48780b9e723f8956b72f5804f70f0a9a81",
+    "0x3658b0": "13546685267c0d25b2e9ab16eeac7fb48f95a6e04b043bba093a20eeccbf277f",
+    "0x179500": "6d38156955ba9130389d0acf6c64c138e48747e2205b4cbbbe211a9b8a6f2cbd",
+    "0x76cf0": "e5584b17dff90a4b4edc0a0dde4e489d0cace6ce8266749470709b4b7274dd3d",
+    "0x179040": "38da534c4e9b49f94b8ea4dc319932d1635c3e5e8955bb82b70e630991ddb84e",
+    "0x179220": "40e504b5a8a4b68ba0926411dd08d63343a1688c1ca41e8506d4a81e8a568ab4"
+  },
+  "components": [
+    "inline-call-graph.json",
+    "hfsort-layout.json",
+    "hfsort-placement.json",
+    "function-emission-order.json"
+  ],
+  "synthetic_inputs": [
+    "decoded x86 instructions, basic-block layout and profile counts",
+    "symbol and annotation tables",
+    "runtime allocation and copying",
+    "writer context rebuilt from the output index handoff"
+  ],
+  "comparison": {
+    "totals": {
+      "runs": 288,
+      "graph_nodes": 384,
+      "call_arcs": 192,
+      "accepted_clusters": 144,
+      "omitted_functions": 480,
+      "default_options": 72,
+      "writer_records": 864
+    },
+    "result_sha256": "557a5d126df5e5e3b97eba81b25a9caac7c41f667c79bb4c78c72f192f69d304",
+    "examples": [
+      {
+        "block_order": [
+          0,
+          1,
+          2
+        ],
+        "graph_nodes": [
+          [
+            27,
+            30
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            6,
+            15
+          ]
+        ],
+        "graph_arcs": [
+          [
+            0,
+            1,
+            45.0,
+            6.428571428571429,
+            8.222222222222221
+          ],
+          [
+            0,
+            2,
+            7.0,
+            0.4666666666666667,
+            18.0
+          ]
+        ],
+        "cluster_members": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "offsets": [
+          0,
+          27,
+          28
+        ]
+      },
+      {
+        "block_order": [
+          2,
+          0,
+          1
+        ],
+        "graph_nodes": [
+          [
+            27,
+            30
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "graph_arcs": [
+          [
+            0,
+            1,
+            7.0,
+            0.4666666666666667,
+            0.0
+          ],
+          [
+            0,
+            2,
+            45.0,
+            6.428571428571429,
+            10.755555555555556
+          ]
+        ],
+        "cluster_members": [
+          [
+            0,
+            2,
+            1
+          ]
+        ],
+        "offsets": [
+          0,
+          28,
+          27
+        ]
+      }
+    ]
+  }
+}

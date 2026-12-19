@@ -1,0 +1,3244 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "request_the_edge_and_merge_predecessors": {
+      "start_rva": 3391437,
+      "end_rva": 3391551,
+      "sha256": "7cd5a6edfd92dbe11906f587b7c5c2e47113303d5864d69458cf7f82caee1df1",
+      "instructions": 26
+    },
+    "choose_the_value_by_successor_order": {
+      "start_rva": 3441922,
+      "end_rva": 3442044,
+      "sha256": "a15aa02e3ba1e0726befd903044e2a6a492c44355abc8b331f81b913f22021c6",
+      "instructions": 30
+    },
+    "record_the_edge_value": {
+      "start_rva": 3442044,
+      "end_rva": 3442112,
+      "sha256": "0a9f9623770b9e601f364c56a3ff7b9d726095971708809117116027d0f6af7c",
+      "instructions": 17
+    },
+    "record_the_original_definition_in_the_plan_input": {
+      "start_rva": 2603569,
+      "end_rva": 2603634,
+      "sha256": "1a937ba1f397e3a7733a6a82fe811e3a31db1eab666a162811fb8dab5302e5ff",
+      "instructions": 15
+    },
+    "copy_the_load_recipe_operand_vector": {
+      "start_rva": 3384896,
+      "end_rva": 3384946,
+      "sha256": "d5b20ca5d24b2d64b79353cc5e1285c45d07ec73d7b800f91a83ae15bc230222",
+      "instructions": 10
+    }
+  },
+  "imported_helpers": 12,
+  "instruction_backed_loads": 192,
+  "source_blocks": 48,
+  "cases": [
+    {
+      "header_loads": 1,
+      "caller_taken_exit": false,
+      "helper_branch_condition": 4,
+      "compare_instruction": 1,
+      "unary_opcode": 70,
+      "import_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_values": [
+        {
+          "source": 1,
+          "target": 2,
+          "value": "comparison"
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "value": "unary_70"
+        },
+        {
+          "source": 2,
+          "target": 4,
+          "value": "comparison"
+        },
+        {
+          "source": 3,
+          "target": 4,
+          "value": "unary_70"
+        }
+      ],
+      "join_inputs": [
+        "comparison",
+        "unary_70"
+      ],
+      "block_masks": {
+        "2": "comparison",
+        "3": "unary_70",
+        "4": "join"
+      },
+      "imported_blocks": [
+        {
+          "source_block": 1,
+          "recipes": [
+            {
+              "kind": 30,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": []
+            },
+            {
+              "kind": 31,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [],
+              "induction_register": 400
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 2,
+          "recipes": [
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 6,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 3,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                }
+              ],
+              "instruction_opcode": 70
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 6,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 7,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 4,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                },
+                {
+                  "index": 1,
+                  "value": "unary_70"
+                }
+              ],
+              "instruction_opcode": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header_loads": 1,
+      "caller_taken_exit": true,
+      "helper_branch_condition": 4,
+      "compare_instruction": 1,
+      "unary_opcode": 70,
+      "import_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_values": [
+        {
+          "source": 1,
+          "target": 2,
+          "value": "comparison"
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "value": "unary_70"
+        },
+        {
+          "source": 2,
+          "target": 4,
+          "value": "comparison"
+        },
+        {
+          "source": 3,
+          "target": 4,
+          "value": "unary_70"
+        }
+      ],
+      "join_inputs": [
+        "comparison",
+        "unary_70"
+      ],
+      "block_masks": {
+        "2": "comparison",
+        "3": "unary_70",
+        "4": "join"
+      },
+      "imported_blocks": [
+        {
+          "source_block": 1,
+          "recipes": [
+            {
+              "kind": 30,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": []
+            },
+            {
+              "kind": 31,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [],
+              "induction_register": 400
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 2,
+          "recipes": [
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 6,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 3,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                }
+              ],
+              "instruction_opcode": 70
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 6,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 7,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 4,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                },
+                {
+                  "index": 1,
+                  "value": "unary_70"
+                }
+              ],
+              "instruction_opcode": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header_loads": 1,
+      "caller_taken_exit": false,
+      "helper_branch_condition": 5,
+      "compare_instruction": 1,
+      "unary_opcode": 70,
+      "import_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_values": [
+        {
+          "source": 1,
+          "target": 2,
+          "value": "comparison"
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "value": "unary_70"
+        },
+        {
+          "source": 2,
+          "target": 4,
+          "value": "comparison"
+        },
+        {
+          "source": 3,
+          "target": 4,
+          "value": "unary_70"
+        }
+      ],
+      "join_inputs": [
+        "comparison",
+        "unary_70"
+      ],
+      "block_masks": {
+        "2": "comparison",
+        "3": "unary_70",
+        "4": "join"
+      },
+      "imported_blocks": [
+        {
+          "source_block": 1,
+          "recipes": [
+            {
+              "kind": 30,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": []
+            },
+            {
+              "kind": 31,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [],
+              "induction_register": 400
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 2,
+          "recipes": [
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 6,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 3,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                }
+              ],
+              "instruction_opcode": 70
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 6,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 7,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 4,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                },
+                {
+                  "index": 1,
+                  "value": "unary_70"
+                }
+              ],
+              "instruction_opcode": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header_loads": 1,
+      "caller_taken_exit": true,
+      "helper_branch_condition": 5,
+      "compare_instruction": 1,
+      "unary_opcode": 70,
+      "import_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_values": [
+        {
+          "source": 1,
+          "target": 2,
+          "value": "comparison"
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "value": "unary_70"
+        },
+        {
+          "source": 2,
+          "target": 4,
+          "value": "comparison"
+        },
+        {
+          "source": 3,
+          "target": 4,
+          "value": "unary_70"
+        }
+      ],
+      "join_inputs": [
+        "comparison",
+        "unary_70"
+      ],
+      "block_masks": {
+        "2": "comparison",
+        "3": "unary_70",
+        "4": "join"
+      },
+      "imported_blocks": [
+        {
+          "source_block": 1,
+          "recipes": [
+            {
+              "kind": 30,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": []
+            },
+            {
+              "kind": 31,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [],
+              "induction_register": 400
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 2,
+          "recipes": [
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 6,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 3,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                }
+              ],
+              "instruction_opcode": 70
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 6,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 7,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 4,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                },
+                {
+                  "index": 1,
+                  "value": "unary_70"
+                }
+              ],
+              "instruction_opcode": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header_loads": 6,
+      "caller_taken_exit": false,
+      "helper_branch_condition": 4,
+      "compare_instruction": 6,
+      "unary_opcode": 70,
+      "import_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_values": [
+        {
+          "source": 1,
+          "target": 2,
+          "value": "comparison"
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "value": "unary_70"
+        },
+        {
+          "source": 2,
+          "target": 4,
+          "value": "comparison"
+        },
+        {
+          "source": 3,
+          "target": 4,
+          "value": "unary_70"
+        }
+      ],
+      "join_inputs": [
+        "comparison",
+        "unary_70"
+      ],
+      "block_masks": {
+        "2": "comparison",
+        "3": "unary_70",
+        "4": "join"
+      },
+      "imported_blocks": [
+        {
+          "source_block": 1,
+          "recipes": [
+            {
+              "kind": 30,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": []
+            },
+            {
+              "kind": 31,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [],
+              "induction_register": 400
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 2,
+          "recipes": [
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 3,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                }
+              ],
+              "instruction_opcode": 70
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 4,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                },
+                {
+                  "index": 1,
+                  "value": "unary_70"
+                }
+              ],
+              "instruction_opcode": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header_loads": 6,
+      "caller_taken_exit": true,
+      "helper_branch_condition": 4,
+      "compare_instruction": 6,
+      "unary_opcode": 70,
+      "import_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_values": [
+        {
+          "source": 1,
+          "target": 2,
+          "value": "comparison"
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "value": "unary_70"
+        },
+        {
+          "source": 2,
+          "target": 4,
+          "value": "comparison"
+        },
+        {
+          "source": 3,
+          "target": 4,
+          "value": "unary_70"
+        }
+      ],
+      "join_inputs": [
+        "comparison",
+        "unary_70"
+      ],
+      "block_masks": {
+        "2": "comparison",
+        "3": "unary_70",
+        "4": "join"
+      },
+      "imported_blocks": [
+        {
+          "source_block": 1,
+          "recipes": [
+            {
+              "kind": 30,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": []
+            },
+            {
+              "kind": 31,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [],
+              "induction_register": 400
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 2,
+          "recipes": [
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 3,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                }
+              ],
+              "instruction_opcode": 70
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 4,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                },
+                {
+                  "index": 1,
+                  "value": "unary_70"
+                }
+              ],
+              "instruction_opcode": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header_loads": 6,
+      "caller_taken_exit": false,
+      "helper_branch_condition": 5,
+      "compare_instruction": 6,
+      "unary_opcode": 70,
+      "import_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_values": [
+        {
+          "source": 1,
+          "target": 2,
+          "value": "comparison"
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "value": "unary_70"
+        },
+        {
+          "source": 2,
+          "target": 4,
+          "value": "comparison"
+        },
+        {
+          "source": 3,
+          "target": 4,
+          "value": "unary_70"
+        }
+      ],
+      "join_inputs": [
+        "comparison",
+        "unary_70"
+      ],
+      "block_masks": {
+        "2": "comparison",
+        "3": "unary_70",
+        "4": "join"
+      },
+      "imported_blocks": [
+        {
+          "source_block": 1,
+          "recipes": [
+            {
+              "kind": 30,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": []
+            },
+            {
+              "kind": 31,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [],
+              "induction_register": 400
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 2,
+          "recipes": [
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 3,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                }
+              ],
+              "instruction_opcode": 70
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 4,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                },
+                {
+                  "index": 1,
+                  "value": "unary_70"
+                }
+              ],
+              "instruction_opcode": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header_loads": 6,
+      "caller_taken_exit": true,
+      "helper_branch_condition": 5,
+      "compare_instruction": 6,
+      "unary_opcode": 70,
+      "import_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_values": [
+        {
+          "source": 1,
+          "target": 2,
+          "value": "comparison"
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "value": "unary_70"
+        },
+        {
+          "source": 2,
+          "target": 4,
+          "value": "comparison"
+        },
+        {
+          "source": 3,
+          "target": 4,
+          "value": "unary_70"
+        }
+      ],
+      "join_inputs": [
+        "comparison",
+        "unary_70"
+      ],
+      "block_masks": {
+        "2": "comparison",
+        "3": "unary_70",
+        "4": "join"
+      },
+      "imported_blocks": [
+        {
+          "source_block": 1,
+          "recipes": [
+            {
+              "kind": 30,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": []
+            },
+            {
+              "kind": 31,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [],
+              "induction_register": 400
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 2,
+          "recipes": [
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 3,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                }
+              ],
+              "instruction_opcode": 70
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 4,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                },
+                {
+                  "index": 1,
+                  "value": "unary_70"
+                }
+              ],
+              "instruction_opcode": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header_loads": 10,
+      "caller_taken_exit": false,
+      "helper_branch_condition": 4,
+      "compare_instruction": 10,
+      "unary_opcode": 70,
+      "import_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_values": [
+        {
+          "source": 1,
+          "target": 2,
+          "value": "comparison"
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "value": "unary_70"
+        },
+        {
+          "source": 2,
+          "target": 4,
+          "value": "comparison"
+        },
+        {
+          "source": 3,
+          "target": 4,
+          "value": "unary_70"
+        }
+      ],
+      "join_inputs": [
+        "comparison",
+        "unary_70"
+      ],
+      "block_masks": {
+        "2": "comparison",
+        "3": "unary_70",
+        "4": "join"
+      },
+      "imported_blocks": [
+        {
+          "source_block": 1,
+          "recipes": [
+            {
+              "kind": 30,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": []
+            },
+            {
+              "kind": 31,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [],
+              "induction_register": 400
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 6,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 7,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 8,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 9,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 2,
+          "recipes": [
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 3,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                }
+              ],
+              "instruction_opcode": 70
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 4,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                },
+                {
+                  "index": 1,
+                  "value": "unary_70"
+                }
+              ],
+              "instruction_opcode": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header_loads": 10,
+      "caller_taken_exit": true,
+      "helper_branch_condition": 4,
+      "compare_instruction": 10,
+      "unary_opcode": 70,
+      "import_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_values": [
+        {
+          "source": 1,
+          "target": 2,
+          "value": "comparison"
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "value": "unary_70"
+        },
+        {
+          "source": 2,
+          "target": 4,
+          "value": "comparison"
+        },
+        {
+          "source": 3,
+          "target": 4,
+          "value": "unary_70"
+        }
+      ],
+      "join_inputs": [
+        "comparison",
+        "unary_70"
+      ],
+      "block_masks": {
+        "2": "comparison",
+        "3": "unary_70",
+        "4": "join"
+      },
+      "imported_blocks": [
+        {
+          "source_block": 1,
+          "recipes": [
+            {
+              "kind": 30,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": []
+            },
+            {
+              "kind": 31,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [],
+              "induction_register": 400
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 6,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 7,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 8,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 9,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 2,
+          "recipes": [
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 3,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                }
+              ],
+              "instruction_opcode": 70
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 4,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                },
+                {
+                  "index": 1,
+                  "value": "unary_70"
+                }
+              ],
+              "instruction_opcode": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header_loads": 10,
+      "caller_taken_exit": false,
+      "helper_branch_condition": 5,
+      "compare_instruction": 10,
+      "unary_opcode": 70,
+      "import_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_values": [
+        {
+          "source": 1,
+          "target": 2,
+          "value": "comparison"
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "value": "unary_70"
+        },
+        {
+          "source": 2,
+          "target": 4,
+          "value": "comparison"
+        },
+        {
+          "source": 3,
+          "target": 4,
+          "value": "unary_70"
+        }
+      ],
+      "join_inputs": [
+        "comparison",
+        "unary_70"
+      ],
+      "block_masks": {
+        "2": "comparison",
+        "3": "unary_70",
+        "4": "join"
+      },
+      "imported_blocks": [
+        {
+          "source_block": 1,
+          "recipes": [
+            {
+              "kind": 30,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": []
+            },
+            {
+              "kind": 31,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [],
+              "induction_register": 400
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 6,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 7,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 8,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 9,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 2,
+          "recipes": [
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 3,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                }
+              ],
+              "instruction_opcode": 70
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 4,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                },
+                {
+                  "index": 1,
+                  "value": "unary_70"
+                }
+              ],
+              "instruction_opcode": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header_loads": 10,
+      "caller_taken_exit": true,
+      "helper_branch_condition": 5,
+      "compare_instruction": 10,
+      "unary_opcode": 70,
+      "import_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_values": [
+        {
+          "source": 1,
+          "target": 2,
+          "value": "comparison"
+        },
+        {
+          "source": 1,
+          "target": 3,
+          "value": "unary_70"
+        },
+        {
+          "source": 2,
+          "target": 4,
+          "value": "comparison"
+        },
+        {
+          "source": 3,
+          "target": 4,
+          "value": "unary_70"
+        }
+      ],
+      "join_inputs": [
+        "comparison",
+        "unary_70"
+      ],
+      "block_masks": {
+        "2": "comparison",
+        "3": "unary_70",
+        "4": "join"
+      },
+      "imported_blocks": [
+        {
+          "source_block": 1,
+          "recipes": [
+            {
+              "kind": 30,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": []
+            },
+            {
+              "kind": 31,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [],
+              "induction_register": 400
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 3,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 4,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 5,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 6,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 7,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 8,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 1,
+                "instruction": 9,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 2,
+          "recipes": [
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 2,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 3,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 1,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                }
+              ],
+              "instruction_opcode": 70
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 0,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 1,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            },
+            {
+              "kind": 36,
+              "source": {
+                "block": 3,
+                "instruction": 2,
+                "opcode": "VMOVSSrm"
+              },
+              "operand_count": 3,
+              "mask_operands": []
+            }
+          ]
+        },
+        {
+          "source_block": 4,
+          "recipes": [
+            {
+              "kind": 3,
+              "source": null,
+              "operand_count": 2,
+              "mask_operands": [
+                {
+                  "index": 0,
+                  "value": "comparison"
+                },
+                {
+                  "index": 1,
+                  "value": "unary_70"
+                }
+              ],
+              "instruction_opcode": 29
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

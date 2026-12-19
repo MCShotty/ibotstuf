@@ -1,0 +1,7699 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "translated_calls": 10782,
+    "cases": 60,
+    "accepted": 51,
+    "records": 36,
+    "rejected": 9,
+    "hardware_return_pairs": 3825
+  },
+  "variants": [
+    {
+      "index_bits": 32,
+      "scheduled": true,
+      "source_sha256": "39fce7347d6698d6d46b1e080224d654d64d754c0741785998647b4c8d73d3ca",
+      "source_base": 5368709120,
+      "output_section_rva": 528384,
+      "cases": [
+        {
+          "profile": "one_target",
+          "allow_by_target": false,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "58cf6abff1b0bbb14fcf96c2f1e014dd834102ce012095cad56459b33ee3ee37",
+          "private_data": "cfffffffd9ffffffe3ffffffe8ffffffeefffffff2ffffffd3ffffffcfffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              23,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              27,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "ca328e21bf26fedba21c4308d4b0b396a38d7e22790656560e741e48cf2c1091",
+            "normal_data_after_fixups": "cfffffffd9ffffffe3ffffffe8ffffffeefffffff2ffffffd3ffffffcfffffff"
+          },
+          "per_placement": {
+            "calls": 104,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "one_target",
+          "allow_by_target": false,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "58cf6abff1b0bbb14fcf96c2f1e014dd834102ce012095cad56459b33ee3ee37",
+          "private_data": "cfffffffd9ffffffe3ffffffe8ffffffeefffffff2ffffffd3ffffffcfffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              23,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              27,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "ca328e21bf26fedba21c4308d4b0b396a38d7e22790656560e741e48cf2c1091",
+            "normal_data_after_fixups": "cfffffffd9ffffffe3ffffffe8ffffffeefffffff2ffffffd3ffffffcfffffff"
+          },
+          "per_placement": {
+            "calls": 104,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "one_target",
+          "allow_by_target": true,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "memory_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "58cf6abff1b0bbb14fcf96c2f1e014dd834102ce012095cad56459b33ee3ee37",
+          "private_data": "cfffffffd9ffffffe3ffffffe8ffffffeefffffff2ffffffd3ffffffcfffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              23,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              27,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "ca328e21bf26fedba21c4308d4b0b396a38d7e22790656560e741e48cf2c1091",
+            "normal_data_after_fixups": "cfffffffd9ffffffe3ffffffe8ffffffeefffffff2ffffffd3ffffffcfffffff"
+          },
+          "per_placement": {
+            "calls": 104,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "one_target",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 80,
+          "instruction_sha256": "05fad7f47bca934ba8be4137a78d03f2cf3fc25824973caca70ec26b0de04e0e",
+          "private_data": "ceffffffe6ffffffd4ffffffdcffffffe2fffffff0fffffff8ffffffceffffff1e10084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              30,
+              80,
+              80,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              84,
+              84,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              36,
+              88,
+              88,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              44,
+              92,
+              92,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              50,
+              96,
+              96,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              100,
+              100,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              104,
+              104,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              108,
+              108,
+              80
+            ],
+            [
+              0,
+              1,
+              1,
+              30,
+              112,
+              112,
+              0
+            ]
+          ],
+          "diagnostics": [
+            1409595
+          ],
+          "drivers": {
+            "normal_reached_thunk": false,
+            "static_status": "fixups_rejected",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_sha256": "acf4a40ddec1e76b46782c48aad0cd04b2dc7d649e6795fb72b6a4460eed0f5d",
+            "normal_data_after_fixups": "ceffffffe6ffffffd4ffffffdcffffffe2fffffff0fffffff8ffffffceffffff0000000000000000"
+          },
+          "per_placement": null
+        },
+        {
+          "profile": "one_target",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": true,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 80,
+          "instruction_sha256": "05fad7f47bca934ba8be4137a78d03f2cf3fc25824973caca70ec26b0de04e0e",
+          "private_data": "ceffffffe6ffffffd4ffffffdcffffffe2fffffff0fffffff8ffffffceffffff1e10084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              30,
+              80,
+              80,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              84,
+              84,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              36,
+              88,
+              88,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              44,
+              92,
+              92,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              50,
+              96,
+              96,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              100,
+              100,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              104,
+              104,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              108,
+              108,
+              80
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "4fc46d3717b8b3ed8e7316f1b95edf0c68e610fbe604b2aefc405f10d4270d32",
+            "normal_data_after_fixups": "ceffffffe6ffffffd4ffffffdcffffffe2fffffff0fffffff8ffffffceffffff0000000000000000"
+          },
+          "per_placement": {
+            "calls": 104,
+            "table_reads": 100,
+            "indirect_jumps": 100,
+            "target_slot_reads": 100
+          }
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": false,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "0a00fa4a16c990bcf648b058a9b6df12fbb85caf08afaac5692d66d4133f880c",
+          "private_data": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              33,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              37,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "ba5d0b02ed47d87f538c04b5a777553652e06b9caf4cead59a2081e1862f17b5",
+            "normal_data_after_fixups": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff"
+          },
+          "per_placement": {
+            "calls": 100,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": false,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "0a00fa4a16c990bcf648b058a9b6df12fbb85caf08afaac5692d66d4133f880c",
+          "private_data": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              33,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              37,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "ba5d0b02ed47d87f538c04b5a777553652e06b9caf4cead59a2081e1862f17b5",
+            "normal_data_after_fixups": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff"
+          },
+          "per_placement": {
+            "calls": 100,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": true,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "memory_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "0a00fa4a16c990bcf648b058a9b6df12fbb85caf08afaac5692d66d4133f880c",
+          "private_data": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              33,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              37,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "ba5d0b02ed47d87f538c04b5a777553652e06b9caf4cead59a2081e1862f17b5",
+            "normal_data_after_fixups": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff"
+          },
+          "per_placement": {
+            "calls": 100,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              1
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 88,
+          "instruction_sha256": "3961112373dac914fbbbf15f72e6ee5df4a8f87f4a3c7d53e043cd21e2f311e4",
+          "private_data": "e0ffffffc6ffffffdbffffffe8ffffffe4fffffff4ffffffeeffffffe0ffffff1e100840010000003810084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              56,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              51,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              60,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              76,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              70,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              56,
+              116,
+              116,
+              88
+            ],
+            [
+              0,
+              1,
+              1,
+              30,
+              120,
+              120,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              56,
+              128,
+              128,
+              0
+            ]
+          ],
+          "diagnostics": [
+            1409595,
+            1409595
+          ],
+          "drivers": {
+            "normal_reached_thunk": false,
+            "static_status": "fixups_rejected",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_sha256": "50b8403dda6f7115079ae5fc1af5fd06319cecb15e4d63783fa0053cefe29395",
+            "normal_data_after_fixups": "e0ffffffc6ffffffdbffffffe8ffffffe4fffffff4ffffffeeffffffe0ffffff00000000000000000000000000000000"
+          },
+          "per_placement": null
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": true,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              1
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 88,
+          "instruction_sha256": "3961112373dac914fbbbf15f72e6ee5df4a8f87f4a3c7d53e043cd21e2f311e4",
+          "private_data": "e0ffffffc6ffffffdbffffffe8ffffffe4fffffff4ffffffeeffffffe0ffffff1e100840010000003810084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              56,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              51,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              60,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              76,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              70,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              56,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "44a77a728f698e381798a29fc8db349191bd2bc793e38b3fa23af23be2e64d66",
+            "normal_data_after_fixups": "e0ffffffc6ffffffdbffffffe8ffffffe4fffffff4ffffffeeffffffe0ffffff00000000000000000000000000000000"
+          },
+          "per_placement": {
+            "calls": 100,
+            "table_reads": 100,
+            "indirect_jumps": 100,
+            "target_slot_reads": 200
+          }
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": false,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "0a00fa4a16c990bcf648b058a9b6df12fbb85caf08afaac5692d66d4133f880c",
+          "private_data": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              33,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              37,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "ba5d0b02ed47d87f538c04b5a777553652e06b9caf4cead59a2081e1862f17b5",
+            "normal_data_after_fixups": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": false,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "0a00fa4a16c990bcf648b058a9b6df12fbb85caf08afaac5692d66d4133f880c",
+          "private_data": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              33,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              37,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "ba5d0b02ed47d87f538c04b5a777553652e06b9caf4cead59a2081e1862f17b5",
+            "normal_data_after_fixups": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": true,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "memory_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "0a00fa4a16c990bcf648b058a9b6df12fbb85caf08afaac5692d66d4133f880c",
+          "private_data": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              33,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              37,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "ba5d0b02ed47d87f538c04b5a777553652e06b9caf4cead59a2081e1862f17b5",
+            "normal_data_after_fixups": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 96,
+          "instruction_sha256": "0167dc6db53ae887c156fbf329c83552f4f9def01dc08bbb640d5dec1bb3b075",
+          "private_data": "e2ffffffbeffffffd4fffffff2ffffffe8fffffff8ffffffecffffffe2ffffff1e1008400100000034100840010000004210084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              66,
+              96,
+              96,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              100,
+              100,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              52,
+              104,
+              104,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              82,
+              108,
+              108,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              112,
+              112,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              88,
+              116,
+              116,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              76,
+              120,
+              120,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              66,
+              124,
+              124,
+              96
+            ],
+            [
+              0,
+              1,
+              1,
+              30,
+              128,
+              128,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              52,
+              136,
+              136,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              66,
+              144,
+              144,
+              0
+            ]
+          ],
+          "diagnostics": [
+            1409595,
+            1409595,
+            1409595
+          ],
+          "drivers": {
+            "normal_reached_thunk": false,
+            "static_status": "fixups_rejected",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_sha256": "8014a8f21fa35fb24c5b2ae361371fd526713eca5c6782adda4f218e6110cd03",
+            "normal_data_after_fixups": "e2ffffffbeffffffd4fffffff2ffffffe8fffffff8ffffffecffffffe2ffffff000000000000000000000000000000000000000000000000"
+          },
+          "per_placement": null
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": true,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 96,
+          "instruction_sha256": "0167dc6db53ae887c156fbf329c83552f4f9def01dc08bbb640d5dec1bb3b075",
+          "private_data": "e2ffffffbeffffffd4fffffff2ffffffe8fffffff8ffffffecffffffe2ffffff1e1008400100000034100840010000004210084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              66,
+              96,
+              96,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              100,
+              100,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              52,
+              104,
+              104,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              82,
+              108,
+              108,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              112,
+              112,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              88,
+              116,
+              116,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              76,
+              120,
+              120,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              66,
+              124,
+              124,
+              96
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "2365a34df9979d5b76781d9785674ef3b78513295a8e5d4d703b8aa4ced4f204",
+            "normal_data_after_fixups": "e2ffffffbeffffffd4fffffff2ffffffe8fffffff8ffffffecffffffe2ffffff000000000000000000000000000000000000000000000000"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 100,
+            "indirect_jumps": 100,
+            "target_slot_reads": 300
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": false,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ae3961185b9be96eebd679f1bf0c57c54287618424482693f868dcd6db92c1a4",
+          "private_data": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              69,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              13,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              65,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              79,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              73,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              69,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "91ca52e09030ce7798e8e61c07a9dbbffac745e4ae9c3835ddbb3468e7900403",
+            "normal_data_after_fixups": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": false,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ae3961185b9be96eebd679f1bf0c57c54287618424482693f868dcd6db92c1a4",
+          "private_data": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              69,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              13,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              65,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              79,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              73,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              69,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "91ca52e09030ce7798e8e61c07a9dbbffac745e4ae9c3835ddbb3468e7900403",
+            "normal_data_after_fixups": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": true,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ae3961185b9be96eebd679f1bf0c57c54287618424482693f868dcd6db92c1a4",
+          "private_data": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              69,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              13,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              65,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              79,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              73,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              69,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "91ca52e09030ce7798e8e61c07a9dbbffac745e4ae9c3835ddbb3468e7900403",
+            "normal_data_after_fixups": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ae3961185b9be96eebd679f1bf0c57c54287618424482693f868dcd6db92c1a4",
+          "private_data": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              69,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              13,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              65,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              79,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              73,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              69,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "91ca52e09030ce7798e8e61c07a9dbbffac745e4ae9c3835ddbb3468e7900403",
+            "normal_data_after_fixups": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": true,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ae3961185b9be96eebd679f1bf0c57c54287618424482693f868dcd6db92c1a4",
+          "private_data": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              69,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              13,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              65,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              79,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              73,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              69,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "91ca52e09030ce7798e8e61c07a9dbbffac745e4ae9c3835ddbb3468e7900403",
+            "normal_data_after_fixups": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        }
+      ]
+    },
+    {
+      "index_bits": 32,
+      "scheduled": false,
+      "source_sha256": "3b1dfb9b874420a0eb487caa25c0068f04b93a8c2a5e945b005f84afad9c5232",
+      "source_base": 5368709120,
+      "output_section_rva": 528384,
+      "cases": [
+        {
+          "profile": "one_target",
+          "allow_by_target": false,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "d3dd389f24431be64ef1a41e21d2c6ded0cd0e041048e3c3c42dd9291687d3f2",
+          "private_data": "cfffffffd9ffffffe3ffffffe8ffffffeefffffff2ffffffd3ffffffcfffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              23,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              27,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "1f59210b71992f6e59a34be1639c4c31026c02cc7af1a0331cfa0dc76172b06c",
+            "normal_data_after_fixups": "cfffffffd9ffffffe3ffffffe8ffffffeefffffff2ffffffd3ffffffcfffffff"
+          },
+          "per_placement": {
+            "calls": 104,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "one_target",
+          "allow_by_target": false,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "d3dd389f24431be64ef1a41e21d2c6ded0cd0e041048e3c3c42dd9291687d3f2",
+          "private_data": "cfffffffd9ffffffe3ffffffe8ffffffeefffffff2ffffffd3ffffffcfffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              23,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              27,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "1f59210b71992f6e59a34be1639c4c31026c02cc7af1a0331cfa0dc76172b06c",
+            "normal_data_after_fixups": "cfffffffd9ffffffe3ffffffe8ffffffeefffffff2ffffffd3ffffffcfffffff"
+          },
+          "per_placement": {
+            "calls": 104,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "one_target",
+          "allow_by_target": true,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "memory_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "d3dd389f24431be64ef1a41e21d2c6ded0cd0e041048e3c3c42dd9291687d3f2",
+          "private_data": "cfffffffd9ffffffe3ffffffe8ffffffeefffffff2ffffffd3ffffffcfffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              23,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              27,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "1f59210b71992f6e59a34be1639c4c31026c02cc7af1a0331cfa0dc76172b06c",
+            "normal_data_after_fixups": "cfffffffd9ffffffe3ffffffe8ffffffeefffffff2ffffffd3ffffffcfffffff"
+          },
+          "per_placement": {
+            "calls": 104,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "one_target",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 80,
+          "instruction_sha256": "483cb02ee3828d2383ccc09857e6d4c0a18852d33d9943e3bf07bc5d4ce0ad56",
+          "private_data": "ceffffffe6ffffffd4ffffffdcffffffe2fffffff0fffffff8ffffffceffffff1e10084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              30,
+              80,
+              80,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              84,
+              84,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              36,
+              88,
+              88,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              44,
+              92,
+              92,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              50,
+              96,
+              96,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              100,
+              100,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              104,
+              104,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              108,
+              108,
+              80
+            ],
+            [
+              0,
+              1,
+              1,
+              30,
+              112,
+              112,
+              0
+            ]
+          ],
+          "diagnostics": [
+            1409595
+          ],
+          "drivers": {
+            "normal_reached_thunk": false,
+            "static_status": "fixups_rejected",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_sha256": "36123883592677bc80feb56e088cca8e3c05505eaa14d574f921fdb3fec6c517",
+            "normal_data_after_fixups": "ceffffffe6ffffffd4ffffffdcffffffe2fffffff0fffffff8ffffffceffffff0000000000000000"
+          },
+          "per_placement": null
+        },
+        {
+          "profile": "one_target",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": true,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 80,
+          "instruction_sha256": "483cb02ee3828d2383ccc09857e6d4c0a18852d33d9943e3bf07bc5d4ce0ad56",
+          "private_data": "ceffffffe6ffffffd4ffffffdcffffffe2fffffff0fffffff8ffffffceffffff1e10084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              30,
+              80,
+              80,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              84,
+              84,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              36,
+              88,
+              88,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              44,
+              92,
+              92,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              50,
+              96,
+              96,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              100,
+              100,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              104,
+              104,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              108,
+              108,
+              80
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "cfc1a23b4522428c7fc76543b131672c3951d0e25f2b81518625646d8784660b",
+            "normal_data_after_fixups": "ceffffffe6ffffffd4ffffffdcffffffe2fffffff0fffffff8ffffffceffffff0000000000000000"
+          },
+          "per_placement": {
+            "calls": 104,
+            "table_reads": 100,
+            "indirect_jumps": 100,
+            "target_slot_reads": 100
+          }
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": false,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "0109f16fda74f341876aa233875dfafe1eed68d1beb9e1950800e4798f42e61a",
+          "private_data": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              33,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              37,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "8c7fb512d14fe9f4365b03bcf5c286d19247d91d2709219d044182ff33a9e0f8",
+            "normal_data_after_fixups": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff"
+          },
+          "per_placement": {
+            "calls": 100,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": false,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "0109f16fda74f341876aa233875dfafe1eed68d1beb9e1950800e4798f42e61a",
+          "private_data": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              33,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              37,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "8c7fb512d14fe9f4365b03bcf5c286d19247d91d2709219d044182ff33a9e0f8",
+            "normal_data_after_fixups": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff"
+          },
+          "per_placement": {
+            "calls": 100,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": true,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "memory_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "0109f16fda74f341876aa233875dfafe1eed68d1beb9e1950800e4798f42e61a",
+          "private_data": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              33,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              37,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "8c7fb512d14fe9f4365b03bcf5c286d19247d91d2709219d044182ff33a9e0f8",
+            "normal_data_after_fixups": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff"
+          },
+          "per_placement": {
+            "calls": 100,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              1
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 88,
+          "instruction_sha256": "d36c0c6e1815424b351574fa4a9f01f242b65fd78ff4468df9fdb2c08aafd991",
+          "private_data": "e0ffffffc6ffffffdbffffffe8ffffffe4fffffff4ffffffeeffffffe0ffffff1e100840010000003810084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              56,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              51,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              60,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              76,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              70,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              56,
+              116,
+              116,
+              88
+            ],
+            [
+              0,
+              1,
+              1,
+              30,
+              120,
+              120,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              56,
+              128,
+              128,
+              0
+            ]
+          ],
+          "diagnostics": [
+            1409595,
+            1409595
+          ],
+          "drivers": {
+            "normal_reached_thunk": false,
+            "static_status": "fixups_rejected",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_sha256": "ab1d14efb4c78a6ca79cfb93dcd8aaa8f48d755bd3436ba2c42c65ebd51dae84",
+            "normal_data_after_fixups": "e0ffffffc6ffffffdbffffffe8ffffffe4fffffff4ffffffeeffffffe0ffffff00000000000000000000000000000000"
+          },
+          "per_placement": null
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": true,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              1
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 88,
+          "instruction_sha256": "d36c0c6e1815424b351574fa4a9f01f242b65fd78ff4468df9fdb2c08aafd991",
+          "private_data": "e0ffffffc6ffffffdbffffffe8ffffffe4fffffff4ffffffeeffffffe0ffffff1e100840010000003810084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              56,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              51,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              60,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              76,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              70,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              56,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "77eb147bb9911f37dd1a40c4509ca486a1205fba27a894289a61e3825dc5a73a",
+            "normal_data_after_fixups": "e0ffffffc6ffffffdbffffffe8ffffffe4fffffff4ffffffeeffffffe0ffffff00000000000000000000000000000000"
+          },
+          "per_placement": {
+            "calls": 100,
+            "table_reads": 100,
+            "indirect_jumps": 100,
+            "target_slot_reads": 200
+          }
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": false,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "0109f16fda74f341876aa233875dfafe1eed68d1beb9e1950800e4798f42e61a",
+          "private_data": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              33,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              37,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "8c7fb512d14fe9f4365b03bcf5c286d19247d91d2709219d044182ff33a9e0f8",
+            "normal_data_after_fixups": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": false,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "0109f16fda74f341876aa233875dfafe1eed68d1beb9e1950800e4798f42e61a",
+          "private_data": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              33,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              37,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "8c7fb512d14fe9f4365b03bcf5c286d19247d91d2709219d044182ff33a9e0f8",
+            "normal_data_after_fixups": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": true,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "memory_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "0109f16fda74f341876aa233875dfafe1eed68d1beb9e1950800e4798f42e61a",
+          "private_data": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              33,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              23,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              48,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              58,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              37,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              33,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "8c7fb512d14fe9f4365b03bcf5c286d19247d91d2709219d044182ff33a9e0f8",
+            "normal_data_after_fixups": "d9ffffffcfffffffe3ffffffe8ffffffeefffffff2ffffffddffffffd9ffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 96,
+          "instruction_sha256": "837d1195ae0fff0123a3110619e5af4c88a897ce1fae360ef1347bf65cfa7238",
+          "private_data": "e2ffffffbeffffffd4fffffff2ffffffe8fffffff8ffffffecffffffe2ffffff1e1008400100000034100840010000004210084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              66,
+              96,
+              96,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              100,
+              100,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              52,
+              104,
+              104,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              82,
+              108,
+              108,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              112,
+              112,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              88,
+              116,
+              116,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              76,
+              120,
+              120,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              66,
+              124,
+              124,
+              96
+            ],
+            [
+              0,
+              1,
+              1,
+              30,
+              128,
+              128,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              52,
+              136,
+              136,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              66,
+              144,
+              144,
+              0
+            ]
+          ],
+          "diagnostics": [
+            1409595,
+            1409595,
+            1409595
+          ],
+          "drivers": {
+            "normal_reached_thunk": false,
+            "static_status": "fixups_rejected",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_sha256": "1c6e25e0b20a6c47bb0ac6b1287a8c7298b0ca053147a1a17812caf2e024f716",
+            "normal_data_after_fixups": "e2ffffffbeffffffd4fffffff2ffffffe8fffffff8ffffffecffffffe2ffffff000000000000000000000000000000000000000000000000"
+          },
+          "per_placement": null
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": true,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 96,
+          "instruction_sha256": "837d1195ae0fff0123a3110619e5af4c88a897ce1fae360ef1347bf65cfa7238",
+          "private_data": "e2ffffffbeffffffd4fffffff2ffffffe8fffffff8ffffffecffffffe2ffffff1e1008400100000034100840010000004210084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              66,
+              96,
+              96,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              100,
+              100,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              52,
+              104,
+              104,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              82,
+              108,
+              108,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              112,
+              112,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              88,
+              116,
+              116,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              76,
+              120,
+              120,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              66,
+              124,
+              124,
+              96
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "5c1345e177eafda667172f965e6370102d34427486e89c64784b3dd8b42a58c2",
+            "normal_data_after_fixups": "e2ffffffbeffffffd4fffffff2ffffffe8fffffff8ffffffecffffffe2ffffff000000000000000000000000000000000000000000000000"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 100,
+            "indirect_jumps": 100,
+            "target_slot_reads": 300
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": false,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ae3961185b9be96eebd679f1bf0c57c54287618424482693f868dcd6db92c1a4",
+          "private_data": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              69,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              13,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              65,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              79,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              73,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              69,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "5298a28a07672885155d2bbc2329be949230117c28b7618a8280079dc6c07a81",
+            "normal_data_after_fixups": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": false,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ae3961185b9be96eebd679f1bf0c57c54287618424482693f868dcd6db92c1a4",
+          "private_data": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              69,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              13,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              65,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              79,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              73,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              69,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "5298a28a07672885155d2bbc2329be949230117c28b7618a8280079dc6c07a81",
+            "normal_data_after_fixups": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": true,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ae3961185b9be96eebd679f1bf0c57c54287618424482693f868dcd6db92c1a4",
+          "private_data": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              69,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              13,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              65,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              79,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              73,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              69,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "5298a28a07672885155d2bbc2329be949230117c28b7618a8280079dc6c07a81",
+            "normal_data_after_fixups": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ae3961185b9be96eebd679f1bf0c57c54287618424482693f868dcd6db92c1a4",
+          "private_data": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              69,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              13,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              65,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              79,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              73,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              69,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "5298a28a07672885155d2bbc2329be949230117c28b7618a8280079dc6c07a81",
+            "normal_data_after_fixups": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": true,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ae3961185b9be96eebd679f1bf0c57c54287618424482693f868dcd6db92c1a4",
+          "private_data": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              69,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              13,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              65,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              79,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              73,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              69,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "5298a28a07672885155d2bbc2329be949230117c28b7618a8280079dc6c07a81",
+            "normal_data_after_fixups": "edffffffb5ffffffc8ffffffd3ffffffe9fffffff7fffffff1ffffffedffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        }
+      ]
+    },
+    {
+      "index_bits": 64,
+      "scheduled": true,
+      "source_sha256": "052760544823b5b19cbe9c9e9a504a53baf8cd25d0ccaecd13a940dbef48d497",
+      "source_base": 5368709120,
+      "output_section_rva": 528384,
+      "cases": [
+        {
+          "profile": "one_target",
+          "allow_by_target": false,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "c856e04928ca5ae59ef6c3f1e4ec68ca423d40fc2652c1a1ff14bf13e72c10c6",
+          "private_data": "ceffffffd8ffffffe2ffffffe7ffffffedfffffff1ffffffd2ffffffceffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              22,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              47,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              53,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              57,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              26,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              22,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "479665fbfcdbd3c30124ecc649a77f3262ed4e8ba9a65a9c44412e037f79dd10",
+            "normal_data_after_fixups": "ceffffffd8ffffffe2ffffffe7ffffffedfffffff1ffffffd2ffffffceffffff"
+          },
+          "per_placement": {
+            "calls": 104,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "one_target",
+          "allow_by_target": false,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "c856e04928ca5ae59ef6c3f1e4ec68ca423d40fc2652c1a1ff14bf13e72c10c6",
+          "private_data": "ceffffffd8ffffffe2ffffffe7ffffffedfffffff1ffffffd2ffffffceffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              22,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              47,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              53,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              57,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              26,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              22,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "479665fbfcdbd3c30124ecc649a77f3262ed4e8ba9a65a9c44412e037f79dd10",
+            "normal_data_after_fixups": "ceffffffd8ffffffe2ffffffe7ffffffedfffffff1ffffffd2ffffffceffffff"
+          },
+          "per_placement": {
+            "calls": 104,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "one_target",
+          "allow_by_target": true,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "memory_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "c856e04928ca5ae59ef6c3f1e4ec68ca423d40fc2652c1a1ff14bf13e72c10c6",
+          "private_data": "ceffffffd8ffffffe2ffffffe7ffffffedfffffff1ffffffd2ffffffceffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              22,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              47,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              53,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              57,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              26,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              22,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "479665fbfcdbd3c30124ecc649a77f3262ed4e8ba9a65a9c44412e037f79dd10",
+            "normal_data_after_fixups": "ceffffffd8ffffffe2ffffffe7ffffffedfffffff1ffffffd2ffffffceffffff"
+          },
+          "per_placement": {
+            "calls": 104,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "one_target",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 80,
+          "instruction_sha256": "3aa44f1747ed231904fd54cde0bf9d4e1d0ab9aa55a07b702cd0856f757b38c0",
+          "private_data": "cdffffffe5ffffffd3ffffffdbffffffe1ffffffeffffffff7ffffffcdffffff1d10084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              29,
+              80,
+              80,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              53,
+              84,
+              84,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              35,
+              88,
+              88,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              92,
+              92,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              49,
+              96,
+              96,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              63,
+              100,
+              100,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              71,
+              104,
+              104,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              29,
+              108,
+              108,
+              80
+            ],
+            [
+              0,
+              1,
+              1,
+              29,
+              112,
+              112,
+              0
+            ]
+          ],
+          "diagnostics": [
+            1409595
+          ],
+          "drivers": {
+            "normal_reached_thunk": false,
+            "static_status": "fixups_rejected",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_sha256": "37968d8f9c52b1a525e14624ce537f2fee4785e7f148980723debb4246b4cb1b",
+            "normal_data_after_fixups": "cdffffffe5ffffffd3ffffffdbffffffe1ffffffeffffffff7ffffffcdffffff0000000000000000"
+          },
+          "per_placement": null
+        },
+        {
+          "profile": "one_target",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": true,
+          "prefix_lengths": [
+            0,
+            1
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 80,
+          "instruction_sha256": "3aa44f1747ed231904fd54cde0bf9d4e1d0ab9aa55a07b702cd0856f757b38c0",
+          "private_data": "cdffffffe5ffffffd3ffffffdbffffffe1ffffffeffffffff7ffffffcdffffff1d10084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              29,
+              80,
+              80,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              53,
+              84,
+              84,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              35,
+              88,
+              88,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              43,
+              92,
+              92,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              49,
+              96,
+              96,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              63,
+              100,
+              100,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              71,
+              104,
+              104,
+              80
+            ],
+            [
+              6,
+              1,
+              1,
+              29,
+              108,
+              108,
+              80
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "909cac7e92b2e5b288609cfbc7ff84f599a945466b7b816c8be55c6647c4303e",
+            "normal_data_after_fixups": "cdffffffe5ffffffd3ffffffdbffffffe1ffffffeffffffff7ffffffcdffffff0000000000000000"
+          },
+          "per_placement": {
+            "calls": 104,
+            "table_reads": 100,
+            "indirect_jumps": 100,
+            "target_slot_reads": 100
+          }
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": false,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "235b97bdb437d30bd08c344cf3212d06555828bea99bcfbbd310c7fe4a270297",
+          "private_data": "d8ffffffceffffffe2ffffffe7ffffffedfffffff1ffffffdcffffffd8ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              32,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              22,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              47,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              53,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              57,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              36,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "68b87bcc784f2a9c852f1157e338a1a22c7e4bece513de0c7546643652adcf23",
+            "normal_data_after_fixups": "d8ffffffceffffffe2ffffffe7ffffffedfffffff1ffffffdcffffffd8ffffff"
+          },
+          "per_placement": {
+            "calls": 100,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": false,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "235b97bdb437d30bd08c344cf3212d06555828bea99bcfbbd310c7fe4a270297",
+          "private_data": "d8ffffffceffffffe2ffffffe7ffffffedfffffff1ffffffdcffffffd8ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              32,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              22,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              47,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              53,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              57,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              36,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "68b87bcc784f2a9c852f1157e338a1a22c7e4bece513de0c7546643652adcf23",
+            "normal_data_after_fixups": "d8ffffffceffffffe2ffffffe7ffffffedfffffff1ffffffdcffffffd8ffffff"
+          },
+          "per_placement": {
+            "calls": 100,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": true,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "memory_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "235b97bdb437d30bd08c344cf3212d06555828bea99bcfbbd310c7fe4a270297",
+          "private_data": "d8ffffffceffffffe2ffffffe7ffffffedfffffff1ffffffdcffffffd8ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              32,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              22,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              47,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              53,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              57,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              36,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "68b87bcc784f2a9c852f1157e338a1a22c7e4bece513de0c7546643652adcf23",
+            "normal_data_after_fixups": "d8ffffffceffffffe2ffffffe7ffffffedfffffff1ffffffdcffffffd8ffffff"
+          },
+          "per_placement": {
+            "calls": 100,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              1
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 88,
+          "instruction_sha256": "efdfd3a943c51cd5fdd49e258f7f87e81a9e4bceec6279bb45618220b6110711",
+          "private_data": "dfffffffc5ffffffdaffffffe7ffffffe3fffffff3ffffffedffffffdfffffff1d100840010000003710084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              55,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              29,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              50,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              63,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              59,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              75,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              69,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              55,
+              116,
+              116,
+              88
+            ],
+            [
+              0,
+              1,
+              1,
+              29,
+              120,
+              120,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              55,
+              128,
+              128,
+              0
+            ]
+          ],
+          "diagnostics": [
+            1409595,
+            1409595
+          ],
+          "drivers": {
+            "normal_reached_thunk": false,
+            "static_status": "fixups_rejected",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_sha256": "7c1ae5677a68e85bc65607b38d4f1175733dc9adeb4f769570dc9e1de48ffd37",
+            "normal_data_after_fixups": "dfffffffc5ffffffdaffffffe7ffffffe3fffffff3ffffffedffffffdfffffff00000000000000000000000000000000"
+          },
+          "per_placement": null
+        },
+        {
+          "profile": "two_targets",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": true,
+          "prefix_lengths": [
+            1,
+            2
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              1
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 88,
+          "instruction_sha256": "efdfd3a943c51cd5fdd49e258f7f87e81a9e4bceec6279bb45618220b6110711",
+          "private_data": "dfffffffc5ffffffdaffffffe7ffffffe3fffffff3ffffffedffffffdfffffff1d100840010000003710084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              55,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              29,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              50,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              63,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              59,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              75,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              69,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              55,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "18ffce2a9c7f5d6c9f680592bd326dea28e11518988c39eccc1d44afcccba88f",
+            "normal_data_after_fixups": "dfffffffc5ffffffdaffffffe7ffffffe3fffffff3ffffffedffffffdfffffff00000000000000000000000000000000"
+          },
+          "per_placement": {
+            "calls": 100,
+            "table_reads": 100,
+            "indirect_jumps": 100,
+            "target_slot_reads": 200
+          }
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": false,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "235b97bdb437d30bd08c344cf3212d06555828bea99bcfbbd310c7fe4a270297",
+          "private_data": "d8ffffffceffffffe2ffffffe7ffffffedfffffff1ffffffdcffffffd8ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              32,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              22,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              47,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              53,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              57,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              36,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "68b87bcc784f2a9c852f1157e338a1a22c7e4bece513de0c7546643652adcf23",
+            "normal_data_after_fixups": "d8ffffffceffffffe2ffffffe7ffffffedfffffff1ffffffdcffffffd8ffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": false,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "target_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "235b97bdb437d30bd08c344cf3212d06555828bea99bcfbbd310c7fe4a270297",
+          "private_data": "d8ffffffceffffffe2ffffffe7ffffffedfffffff1ffffffdcffffffd8ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              32,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              22,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              47,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              53,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              57,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              36,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "68b87bcc784f2a9c852f1157e338a1a22c7e4bece513de0c7546643652adcf23",
+            "normal_data_after_fixups": "d8ffffffceffffffe2ffffffe7ffffffedfffffff1ffffffdcffffffd8ffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": true,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "memory_option_off"
+          ],
+          "slot_target_indices": [],
+          "data_offset": 72,
+          "instruction_sha256": "235b97bdb437d30bd08c344cf3212d06555828bea99bcfbbd310c7fe4a270297",
+          "private_data": "d8ffffffceffffffe2ffffffe7ffffffedfffffff1ffffffdcffffffd8ffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              32,
+              72,
+              72,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              22,
+              76,
+              76,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              80,
+              80,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              47,
+              84,
+              84,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              53,
+              88,
+              88,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              57,
+              92,
+              92,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              36,
+              96,
+              96,
+              72
+            ],
+            [
+              6,
+              1,
+              1,
+              32,
+              100,
+              100,
+              72
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "68b87bcc784f2a9c852f1157e338a1a22c7e4bece513de0c7546643652adcf23",
+            "normal_data_after_fixups": "d8ffffffceffffffe2ffffffe7ffffffedfffffff1ffffffdcffffffd8ffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 100,
+            "indirect_jumps": 100
+          }
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 96,
+          "instruction_sha256": "eb331e6e4a08256c7ceba6f909ea4895c53a9ce0f42e1ad8ea71e4c5745ae06e",
+          "private_data": "e1ffffffbdffffffd3fffffff1ffffffe7fffffff7ffffffebffffffe1ffffff1d1008400100000033100840010000004110084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              65,
+              96,
+              96,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              29,
+              100,
+              100,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              51,
+              104,
+              104,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              81,
+              108,
+              108,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              71,
+              112,
+              112,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              87,
+              116,
+              116,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              75,
+              120,
+              120,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              65,
+              124,
+              124,
+              96
+            ],
+            [
+              0,
+              1,
+              1,
+              29,
+              128,
+              128,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              51,
+              136,
+              136,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              65,
+              144,
+              144,
+              0
+            ]
+          ],
+          "diagnostics": [
+            1409595,
+            1409595,
+            1409595
+          ],
+          "drivers": {
+            "normal_reached_thunk": false,
+            "static_status": "fixups_rejected",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "static_sha256": "09fb6c1269c071a92f043fea3d8afadd4e62c9961d67d50e5db3c8a011a0c171",
+            "normal_data_after_fixups": "e1ffffffbdffffffd3fffffff1ffffffe7fffffff7ffffffebffffffe1ffffff000000000000000000000000000000000000000000000000"
+          },
+          "per_placement": null
+        },
+        {
+          "profile": "three_targets",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": true,
+          "prefix_lengths": [
+            2,
+            3
+          ],
+          "option_checks": [
+            "create_memory_slots"
+          ],
+          "slot_target_indices": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "data_offset": 96,
+          "instruction_sha256": "eb331e6e4a08256c7ceba6f909ea4895c53a9ce0f42e1ad8ea71e4c5745ae06e",
+          "private_data": "e1ffffffbdffffffd3fffffff1ffffffe7fffffff7ffffffebffffffe1ffffff1d1008400100000033100840010000004110084001000000",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              65,
+              96,
+              96,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              29,
+              100,
+              100,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              51,
+              104,
+              104,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              81,
+              108,
+              108,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              71,
+              112,
+              112,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              87,
+              116,
+              116,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              75,
+              120,
+              120,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              65,
+              124,
+              124,
+              96
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "a57484153f822ad4e6c1f051a33e0590764b4c51ccae55f487592dc6d2cfd985",
+            "normal_data_after_fixups": "e1ffffffbdffffffd3fffffff1ffffffe7fffffff7ffffffebffffffe1ffffff000000000000000000000000000000000000000000000000"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 100,
+            "indirect_jumps": 100,
+            "target_slot_reads": 300
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": false,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ffe376a1ba56b499e176b1fdb3e8cb8307862ad24a2ccf5fefb8272b8d7d5174",
+          "private_data": "ecffffffb4ffffffc7ffffffd2ffffffe8fffffff6fffffff0ffffffecffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              68,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              12,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              31,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              78,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              68,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "5b54793c29a7ccc2df6bf37e6ba3a2fa0f1ca9e7e1db8fd7f3fed784ac214dd6",
+            "normal_data_after_fixups": "ecffffffb4ffffffc7ffffffd2ffffffe8fffffff6fffffff0ffffffecffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": false,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ffe376a1ba56b499e176b1fdb3e8cb8307862ad24a2ccf5fefb8272b8d7d5174",
+          "private_data": "ecffffffb4ffffffc7ffffffd2ffffffe8fffffff6fffffff0ffffffecffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              68,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              12,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              31,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              78,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              68,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "5b54793c29a7ccc2df6bf37e6ba3a2fa0f1ca9e7e1db8fd7f3fed784ac214dd6",
+            "normal_data_after_fixups": "ecffffffb4ffffffc7ffffffd2ffffffe8fffffff6fffffff0ffffffecffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": true,
+          "allow_by_memory": false,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ffe376a1ba56b499e176b1fdb3e8cb8307862ad24a2ccf5fefb8272b8d7d5174",
+          "private_data": "ecffffffb4ffffffc7ffffffd2ffffffe8fffffff6fffffff0ffffffecffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              68,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              12,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              31,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              78,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              68,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "5b54793c29a7ccc2df6bf37e6ba3a2fa0f1ca9e7e1db8fd7f3fed784ac214dd6",
+            "normal_data_after_fixups": "ecffffffb4ffffffc7ffffffd2ffffffe8fffffff6fffffff0ffffffecffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": false,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ffe376a1ba56b499e176b1fdb3e8cb8307862ad24a2ccf5fefb8272b8d7d5174",
+          "private_data": "ecffffffb4ffffffc7ffffffd2ffffffe8fffffff6fffffff0ffffffecffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              68,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              12,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              31,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              78,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              68,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "5b54793c29a7ccc2df6bf37e6ba3a2fa0f1ca9e7e1db8fd7f3fed784ac214dd6",
+            "normal_data_after_fixups": "ecffffffb4ffffffc7ffffffd2ffffffe8fffffff6fffffff0ffffffecffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        },
+        {
+          "profile": "three_indices",
+          "allow_by_target": true,
+          "allow_by_memory": true,
+          "forced_relocation_flag": true,
+          "prefix_lengths": [
+            3
+          ],
+          "option_checks": [],
+          "slot_target_indices": [],
+          "data_offset": 88,
+          "instruction_sha256": "ffe376a1ba56b499e176b1fdb3e8cb8307862ad24a2ccf5fefb8272b8d7d5174",
+          "private_data": "ecffffffb4ffffffc7ffffffd2ffffffe8fffffff6fffffff0ffffffecffffff",
+          "rows": [
+            [
+              6,
+              1,
+              1,
+              68,
+              88,
+              88,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              12,
+              92,
+              92,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              31,
+              96,
+              96,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              100,
+              100,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              64,
+              104,
+              104,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              78,
+              108,
+              108,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              72,
+              112,
+              112,
+              88
+            ],
+            [
+              6,
+              1,
+              1,
+              68,
+              116,
+              116,
+              88
+            ]
+          ],
+          "diagnostics": [],
+          "drivers": {
+            "normal_reached_thunk": true,
+            "static_status": "appended",
+            "normal_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_rows_visited": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "static_sha256": "5b54793c29a7ccc2df6bf37e6ba3a2fa0f1ca9e7e1db8fd7f3fed784ac214dd6",
+            "normal_data_after_fixups": "ecffffffb4ffffffc7ffffffd2ffffffe8fffffff6fffffff0ffffffecffffff"
+          },
+          "per_placement": {
+            "calls": 109,
+            "table_reads": 8,
+            "indirect_jumps": 8
+          }
+        }
+      ]
+    }
+  ]
+}

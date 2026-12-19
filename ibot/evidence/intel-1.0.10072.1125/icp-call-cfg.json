@@ -1,0 +1,90 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "direct_and_index_builders": {
+      "start_rva": 3523229,
+      "end_rva": 3523419,
+      "sha256": "ebbcc5975ed953d8fa3c157a31036ab929f2a51e0d700308aab2b8e730b8d308",
+      "instructions": 41
+    },
+    "rewrite_and_repair_calls": {
+      "start_rva": 3524311,
+      "end_rva": 3524421,
+      "sha256": "59f8d509fdd5a2d45f0284f09cd983ef9c0c92c5401b6b212fa3e93cca93761f",
+      "instructions": 22
+    },
+    "initialize_generated_count": {
+      "start_rva": 3510276,
+      "end_rva": 3510287,
+      "sha256": "ffa1f4e0af20d8e09c4ec9360af6d7be29f07d67582c78b95b77124e6dbbdc00",
+      "instructions": 1
+    },
+    "fix_cfg": {
+      "start_rva": 3511184,
+      "end_rva": 3513151,
+      "sha256": "6dee3b21ed3c0da35bff8a1db109767ac16560b09e59a968642238d602b0c94c",
+      "instructions": 535
+    },
+    "append_successor": {
+      "start_rva": 2901776,
+      "end_rva": 2902003,
+      "sha256": "2e7593bd221a15bd717731556cf5ceac14c6716be8d2a7b294cde85bfcca483a",
+      "instructions": 60
+    },
+    "move_successors": {
+      "start_rva": 2902256,
+      "end_rva": 2902400,
+      "sha256": "a8b5cb86b3cc4caf9ed2dbcaad08c41d0561fe459f2cb1c34933d87e5ffe4dd6",
+      "instructions": 36
+    },
+    "clear_successors": {
+      "start_rva": 2902592,
+      "end_rva": 2903088,
+      "sha256": "322b4019e6bd67d29ca5b0636f31075db54f1a003e06a3dca46161c40569eb53",
+      "instructions": 153
+    },
+    "update_layout": {
+      "start_rva": 2743385,
+      "end_rva": 2743481,
+      "sha256": "2f4076b1d20cbf49b0a117d47cb051336ec9c329060c56ef4410cc068a3b3375",
+      "instructions": 25
+    }
+  },
+  "comparisons": {
+    "profile_vectors": 36,
+    "ordinary_calls": 42,
+    "tail_calls": 42,
+    "heap_handoffs": 84
+  },
+  "ordinary_example": {
+    "inserted": [
+      1,
+      5,
+      2,
+      3,
+      4
+    ],
+    "block_counts": [
+      60,
+      101,
+      41,
+      30,
+      11
+    ],
+    "continuation": 5,
+    "heap_pop_order": [
+      5,
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "stubbed_calls": {
+    "grow_vector": 2626496,
+    "insert_blocks": 2743104,
+    "free_vector": 24152992,
+    "memmove": 24299360
+  }
+}

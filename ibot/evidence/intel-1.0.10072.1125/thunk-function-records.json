@@ -1,0 +1,459 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "pass_original_offset_and_eligibility_to_record_writer": {
+      "start_rva": 1377330,
+      "end_rva": 1377370,
+      "sha256": "b0eccc45410efed4aa09c207c443ab146928b0e28115243a4c8e702682aa0359",
+      "instructions": 9
+    },
+    "compute_rebased_function_offset": {
+      "start_rva": 1175584,
+      "end_rva": 1175766,
+      "sha256": "9941e723e79c2e3e1920661bab2c1e2c496aaff888e4e0d1239b58f35c129953",
+      "instructions": 46
+    },
+    "find_or_create_function_metadata_record": {
+      "start_rva": 893856,
+      "end_rva": 894806,
+      "sha256": "03b51ff76ac6a667292ba41c570404d2d0b4f7da09826e8e15416d67b0170307",
+      "instructions": 249
+    },
+    "insert_function_offset_to_index": {
+      "start_rva": 895200,
+      "end_rva": 896007,
+      "sha256": "5c5de5b033832b3d691f6a455cd9687a75982358a38079ed085def6f8fa9ab6e",
+      "instructions": 259
+    },
+    "move_function_metadata_records": {
+      "start_rva": 869344,
+      "end_rva": 869566,
+      "sha256": "25a7c41ddcc2c23e2eb22837d810c596f11906dc0b297011a99bff40cacc1cf0",
+      "instructions": 57
+    },
+    "destroy_moved_function_metadata_record": {
+      "start_rva": 860400,
+      "end_rva": 860487,
+      "sha256": "ec5e6b268d81fb57075678a590d98b29e68f592d852f17c612c9d79099eac89c",
+      "instructions": 25
+    },
+    "release_short_string_storage": {
+      "start_rva": 215232,
+      "end_rva": 215366,
+      "sha256": "0de5a7af20c89f6f0dc61dd8f4e955d88535676d3e2265d41f2053a7c3cbf356",
+      "instructions": 39
+    }
+  },
+  "type": "TranslationFunctionInformation",
+  "cases": [
+    {
+      "initial_capacity": 0,
+      "inputs": [
+        {
+          "rva": 1408,
+          "current_eligibility": true,
+          "stored": true
+        },
+        {
+          "rva": 1536,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1024,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1152,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1280,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1408,
+          "current_eligibility": false,
+          "stored": true
+        },
+        {
+          "rva": 1152,
+          "current_eligibility": true,
+          "stored": false
+        },
+        {
+          "rva": 1280,
+          "current_eligibility": true,
+          "stored": false
+        },
+        {
+          "rva": 1792,
+          "current_eligibility": true,
+          "stored": true
+        },
+        {
+          "rva": 0,
+          "current_eligibility": true,
+          "stored": true
+        },
+        {
+          "rva": 2048,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1536,
+          "current_eligibility": false,
+          "stored": false
+        }
+      ],
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "growths": 6
+    },
+    {
+      "initial_capacity": 1,
+      "inputs": [
+        {
+          "rva": 1408,
+          "current_eligibility": true,
+          "stored": true
+        },
+        {
+          "rva": 1536,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1024,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1152,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1280,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1408,
+          "current_eligibility": false,
+          "stored": true
+        },
+        {
+          "rva": 1152,
+          "current_eligibility": true,
+          "stored": false
+        },
+        {
+          "rva": 1280,
+          "current_eligibility": true,
+          "stored": false
+        },
+        {
+          "rva": 1792,
+          "current_eligibility": true,
+          "stored": true
+        },
+        {
+          "rva": 0,
+          "current_eligibility": true,
+          "stored": true
+        },
+        {
+          "rva": 2048,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1536,
+          "current_eligibility": false,
+          "stored": false
+        }
+      ],
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "growths": 5
+    },
+    {
+      "initial_capacity": 4,
+      "inputs": [
+        {
+          "rva": 1408,
+          "current_eligibility": true,
+          "stored": true
+        },
+        {
+          "rva": 1536,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1024,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1152,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1280,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1408,
+          "current_eligibility": false,
+          "stored": true
+        },
+        {
+          "rva": 1152,
+          "current_eligibility": true,
+          "stored": false
+        },
+        {
+          "rva": 1280,
+          "current_eligibility": true,
+          "stored": false
+        },
+        {
+          "rva": 1792,
+          "current_eligibility": true,
+          "stored": true
+        },
+        {
+          "rva": 0,
+          "current_eligibility": true,
+          "stored": true
+        },
+        {
+          "rva": 2048,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1536,
+          "current_eligibility": false,
+          "stored": false
+        }
+      ],
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "growths": 2
+    },
+    {
+      "initial_capacity": 12,
+      "inputs": [
+        {
+          "rva": 1408,
+          "current_eligibility": true,
+          "stored": true
+        },
+        {
+          "rva": 1536,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1024,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1152,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1280,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1408,
+          "current_eligibility": false,
+          "stored": true
+        },
+        {
+          "rva": 1152,
+          "current_eligibility": true,
+          "stored": false
+        },
+        {
+          "rva": 1280,
+          "current_eligibility": true,
+          "stored": false
+        },
+        {
+          "rva": 1792,
+          "current_eligibility": true,
+          "stored": true
+        },
+        {
+          "rva": 0,
+          "current_eligibility": true,
+          "stored": true
+        },
+        {
+          "rva": 2048,
+          "current_eligibility": false,
+          "stored": false
+        },
+        {
+          "rva": 1536,
+          "current_eligibility": false,
+          "stored": false
+        }
+      ],
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "growths": 0
+    }
+  ],
+  "comparison": {
+    "writer_calls": 48,
+    "records": 32,
+    "reallocations": 13
+  },
+  "fixtures": [
+    "decoded input bounds and writer descriptors",
+    "emulated record storage and allocator"
+  ]
+}

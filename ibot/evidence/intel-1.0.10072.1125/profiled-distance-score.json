@@ -1,0 +1,197 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "source": {
+    "begin_rva": 8828496,
+    "end_rva": 8828642,
+    "sha256": "a0a32d8b7fc8043157d51ae7c9965edf367017d4f4aa6efb0d2d9f3c03ed93bd",
+    "instructions": 42,
+    "source_bytes": 146,
+    "canonical_changes": []
+  },
+  "workloads": [
+    {
+      "taken_eighths": 0,
+      "observed_calls": 18
+    },
+    {
+      "taken_eighths": 1,
+      "observed_calls": 184
+    },
+    {
+      "taken_eighths": 4,
+      "observed_calls": 230
+    },
+    {
+      "taken_eighths": 7,
+      "observed_calls": 319
+    },
+    {
+      "taken_eighths": 8,
+      "observed_calls": 5
+    }
+  ],
+  "measured_calls": 756,
+  "unique_measured_calls": 235,
+  "block_offsets": [
+    0,
+    12,
+    17,
+    24,
+    45,
+    53,
+    60,
+    81,
+    109,
+    119,
+    145
+  ],
+  "order": [
+    0,
+    12,
+    17,
+    45,
+    53,
+    81,
+    109,
+    24,
+    60,
+    119,
+    145
+  ],
+  "measured_block_visits": [
+    756,
+    756,
+    756,
+    0,
+    756,
+    756,
+    0,
+    756,
+    756,
+    0,
+    0
+  ],
+  "measured_edges": [
+    [
+      0,
+      12,
+      756
+    ],
+    [
+      12,
+      17,
+      756
+    ],
+    [
+      17,
+      45,
+      756
+    ],
+    [
+      45,
+      53,
+      756
+    ],
+    [
+      53,
+      81,
+      756
+    ],
+    [
+      81,
+      109,
+      756
+    ]
+  ],
+  "executed_unconditional_jumps": {
+    "source": 1512,
+    "selected": 0
+  },
+  "emitted_bytes": 146,
+  "literal_relocation": [
+    1,
+    0,
+    1,
+    24461632,
+    39,
+    43,
+    4
+  ],
+  "local_branches": 6,
+  "placements": [
+    {
+      "rva": 7340032,
+      "linked_sha256": "0f7667c78ed5002a364ee318a12150b409ae4702b5e366d466d7362baf3bbccb"
+    },
+    {
+      "rva": 33554432,
+      "linked_sha256": "5f95bf03913bd9e5339b43c56dfbd6419204525c5e95a705efbb39a9bfc88c4a"
+    }
+  ],
+  "scalar_load_controls": {
+    "MOV8rm": [
+      1,
+      0,
+      1,
+      8192,
+      0,
+      2,
+      4
+    ],
+    "MOV16rm": [
+      1,
+      0,
+      1,
+      8192,
+      0,
+      3,
+      4
+    ],
+    "MOV32rm": [
+      1,
+      0,
+      1,
+      8192,
+      0,
+      2,
+      4
+    ],
+    "MOV64rm": [
+      1,
+      0,
+      1,
+      8192,
+      0,
+      3,
+      4
+    ],
+    "MOVSSrm": [
+      1,
+      0,
+      1,
+      8192,
+      0,
+      4,
+      4
+    ],
+    "MOVSDrm": [
+      1,
+      0,
+      1,
+      8192,
+      0,
+      4,
+      4
+    ]
+  },
+  "host": {
+    "measured_call_pairs": 756,
+    "extra_numeric_pairs": 280,
+    "input_output_sha256": "ce9ebb0240ccbe0b37c6792c71cc2ce8490f2716afe4314ab61f4aa8d9244b22"
+  },
+  "scope": [
+    "Counts observed during five executions of the packaged ExtTSP solver with checkpoint 585 inputs",
+    "Original and reordered arithmetic executed on x86-64 with the Windows calling convention",
+    "Unconditional jumps counted during instruction replay and independently checked from block visits"
+  ]
+}

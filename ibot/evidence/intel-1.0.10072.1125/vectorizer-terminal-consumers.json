@@ -1,0 +1,939 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "follow_forwarding_values": {
+      "start_rva": 8584656,
+      "end_rva": 8585056,
+      "sha256": "4b9c6219f0e39ceefc5ae30c41953d4c5c9b3353b697b6eec6eb7baf5395b953",
+      "instructions": 106
+    },
+    "collect_terminal_users": {
+      "start_rva": 8585056,
+      "end_rva": 8585240,
+      "sha256": "66f9ee881f5c17bdba18b38b0f99472cf7332e46bb3cc438f44ea067e6b8e970",
+      "instructions": 45
+    },
+    "call_result": {
+      "start_rva": 3411508,
+      "end_rva": 3411513,
+      "sha256": "ef7e52886098372a051a473353723a2c141e3f8c01c22c39fee114926a8655ee",
+      "instructions": 1
+    },
+    "loop_value": {
+      "start_rva": 3412353,
+      "end_rva": 3412358,
+      "sha256": "9aab1f3c459a833f82f27ee9acffd0cd3ce92f96e37f5239b77c23cb3a572b35",
+      "instructions": 1
+    }
+  },
+  "native_collector": 8585056,
+  "components": {
+    "two_nodes": {
+      "comparisons": 2048,
+      "by_terminal_count": {
+        "0": 1784,
+        "1": 256,
+        "2": 8
+      },
+      "ordered_results_sha256": "29cd58e873436dbaf402724db1b6b6073b592c585d8717fc8905beda5cb133c9"
+    },
+    "larger_graphs": {
+      "comparisons": 3834,
+      "by_terminal_count": {
+        "0": 1980,
+        "1": 1383,
+        "2": 394,
+        "3": 70,
+        "4": 5,
+        "5": 2
+      },
+      "ordered_results_sha256": "d0634e7b30e9a8d7d673259adde9f991c6f78f6b23306ded58f91b3589c8857e"
+    }
+  },
+  "native_helper_cases": [
+    {
+      "shape": "linear_two",
+      "flag_definitions": "incoming",
+      "condition": null,
+      "taken_exit": false,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "loop_latch"
+          ],
+          "definitions_visited": 3,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 3
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "linear_two",
+      "flag_definitions": "incoming",
+      "condition": null,
+      "taken_exit": true,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "loop_latch"
+          ],
+          "definitions_visited": 3,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 3
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "linear_three",
+      "flag_definitions": "incoming",
+      "condition": null,
+      "taken_exit": false,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "loop_latch"
+          ],
+          "definitions_visited": 3,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 3
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "linear_three",
+      "flag_definitions": "incoming",
+      "condition": null,
+      "taken_exit": true,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "loop_latch"
+          ],
+          "definitions_visited": 3,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 3
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "incoming",
+      "condition": 4,
+      "taken_exit": false,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 5,
+          "forwarding_values": 2
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 3
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "incoming",
+      "condition": 4,
+      "taken_exit": true,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 5,
+          "forwarding_values": 2
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 3
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "incoming",
+      "condition": 5,
+      "taken_exit": false,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 5,
+          "forwarding_values": 2
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 3
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "incoming",
+      "condition": 5,
+      "taken_exit": true,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 5,
+          "forwarding_values": 2
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 3
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch",
+      "condition": 4,
+      "taken_exit": false,
+      "outcome": "caller_declined",
+      "comparison": [],
+      "output_gate_comparisons": {
+        "call_result": {
+          "1": 1
+        },
+        "loop_value": {}
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch",
+      "condition": 4,
+      "taken_exit": true,
+      "outcome": "caller_declined",
+      "comparison": [],
+      "output_gate_comparisons": {
+        "call_result": {
+          "1": 1
+        },
+        "loop_value": {}
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch",
+      "condition": 5,
+      "taken_exit": false,
+      "outcome": "caller_declined",
+      "comparison": [],
+      "output_gate_comparisons": {
+        "call_result": {
+          "1": 1
+        },
+        "loop_value": {}
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch",
+      "condition": 5,
+      "taken_exit": true,
+      "outcome": "caller_declined",
+      "comparison": [],
+      "output_gate_comparisons": {
+        "call_result": {
+          "1": 1
+        },
+        "loop_value": {}
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "returns",
+      "condition": 4,
+      "taken_exit": false,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 5,
+          "forwarding_values": 2
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "returns",
+      "condition": 4,
+      "taken_exit": true,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 5,
+          "forwarding_values": 2
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "returns",
+      "condition": 5,
+      "taken_exit": false,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 5,
+          "forwarding_values": 2
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "returns",
+      "condition": 5,
+      "taken_exit": true,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 5,
+          "forwarding_values": 2
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch_and_returns",
+      "condition": 4,
+      "taken_exit": false,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "loop_latch"
+          ],
+          "definitions_visited": 3,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch_and_returns",
+      "condition": 4,
+      "taken_exit": true,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "loop_latch"
+          ],
+          "definitions_visited": 3,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch_and_returns",
+      "condition": 5,
+      "taken_exit": false,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "loop_latch"
+          ],
+          "definitions_visited": 3,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch_and_returns",
+      "condition": 5,
+      "taken_exit": true,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "loop_latch"
+          ],
+          "definitions_visited": 3,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "incoming",
+      "condition": 4,
+      "taken_exit": false,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 5,
+          "forwarding_values": 2
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 3
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "incoming",
+      "condition": 4,
+      "taken_exit": true,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 5,
+          "forwarding_values": 2
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 3
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "incoming",
+      "condition": 5,
+      "taken_exit": false,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 5,
+          "forwarding_values": 2
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 3
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "incoming",
+      "condition": 5,
+      "taken_exit": true,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 5,
+          "forwarding_values": 2
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 3
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch",
+      "condition": 4,
+      "taken_exit": false,
+      "outcome": "caller_declined",
+      "comparison": [],
+      "output_gate_comparisons": {
+        "call_result": {
+          "1": 1
+        },
+        "loop_value": {}
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch",
+      "condition": 4,
+      "taken_exit": true,
+      "outcome": "caller_declined",
+      "comparison": [],
+      "output_gate_comparisons": {
+        "call_result": {
+          "1": 1
+        },
+        "loop_value": {}
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch",
+      "condition": 5,
+      "taken_exit": false,
+      "outcome": "caller_declined",
+      "comparison": [],
+      "output_gate_comparisons": {
+        "call_result": {
+          "1": 1
+        },
+        "loop_value": {}
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch",
+      "condition": 5,
+      "taken_exit": true,
+      "outcome": "caller_declined",
+      "comparison": [],
+      "output_gate_comparisons": {
+        "call_result": {
+          "1": 1
+        },
+        "loop_value": {}
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "returns",
+      "condition": 4,
+      "taken_exit": false,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 4,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "returns",
+      "condition": 4,
+      "taken_exit": true,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 4,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "returns",
+      "condition": 5,
+      "taken_exit": false,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 4,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "returns",
+      "condition": 5,
+      "taken_exit": true,
+      "outcome": "worker_declined",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "helper_branch",
+            "loop_latch"
+          ],
+          "definitions_visited": 4,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch_and_returns",
+      "condition": 4,
+      "taken_exit": false,
+      "outcome": "count_accepted",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "loop_latch"
+          ],
+          "definitions_visited": 3,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch_and_returns",
+      "condition": 4,
+      "taken_exit": true,
+      "outcome": "count_accepted",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "loop_latch"
+          ],
+          "definitions_visited": 3,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch_and_returns",
+      "condition": 5,
+      "taken_exit": false,
+      "outcome": "count_accepted",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "loop_latch"
+          ],
+          "definitions_visited": 3,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch_and_returns",
+      "condition": 5,
+      "taken_exit": true,
+      "outcome": "count_accepted",
+      "comparison": [
+        {
+          "terminal_branches": [
+            "loop_latch"
+          ],
+          "definitions_visited": 3,
+          "forwarding_values": 1
+        }
+      ],
+      "output_gate_comparisons": {
+        "call_result": {
+          "0": 6
+        },
+        "loop_value": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        }
+      }
+    }
+  ]
+}

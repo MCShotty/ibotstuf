@@ -1,0 +1,2830 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "source_sha256": "9fa3acd4d3a7e99f3c9123b98f47cae1449e82018171ed3557a1ef7c65fb96ed",
+  "profile": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a",
+  "baseline_receipt_sha256": "251eba3f91eace1b3282c25b8b93c2222457dee5c12645c2e469f54d940ee750",
+  "source_extents": 10519,
+  "sites": {
+    "instruction_ranges": {
+      "source_section_constructor_arguments": {
+        "start_rva": 1623274,
+        "end_rva": 1623352,
+        "sha256": "e03f2bd8dbf799f0b56dd4c0e4222586f504df7927586195ca37af63d918171b",
+        "instructions": 14
+      },
+      "install_source_section": {
+        "start_rva": 1623360,
+        "end_rva": 1623423,
+        "sha256": "9966ddaaace119f2ac4a23c6902b613ba0ca4314b7f24a34dc413d1453059da0",
+        "instructions": 10
+      },
+      "target_for_profile_compiler": {
+        "start_rva": 1622408,
+        "end_rva": 1622489,
+        "sha256": "d18ee83a7df25576ef0c07597d862f66c54560392c8b5087eb40f00247431bfa",
+        "instructions": 12
+      },
+      "other_compiler_target": {
+        "start_rva": 1282158,
+        "end_rva": 1282225,
+        "sha256": "e14e385f15e1cbf292163f63ae05dc832ef0c58e563768657e1d7936268c0c50",
+        "instructions": 11
+      },
+      "windows_target": {
+        "start_rva": 1272964,
+        "end_rva": 1273009,
+        "sha256": "48e6846182f8b5276ebb4f5d600be3205f8c0dc67f86dc1770ad63e3f4c424dc",
+        "instructions": 9
+      },
+      "function_and_table_record_split": {
+        "start_rva": 1619541,
+        "end_rva": 1619642,
+        "sha256": "05194f3c16273dc4ad1d39ffa6866e43c88c7cca492c3972a7d9f6acd121e0ec",
+        "instructions": 19
+      },
+      "first_remaining_record": {
+        "start_rva": 1620175,
+        "end_rva": 1620185,
+        "sha256": "771bda665f9ba2d1909ab1d9e4a4fa5d53b5217a9fae4a687479837c7b6a06d5",
+        "instructions": 2
+      },
+      "table_record_address": {
+        "start_rva": 1625184,
+        "end_rva": 1625251,
+        "sha256": "39a022f7b9d3f7e9daf8a8c89ad719ab3387f9abba1cfcd17600f98bdc08a48c",
+        "instructions": 14
+      },
+      "table_constructor_arguments": {
+        "start_rva": 1625349,
+        "end_rva": 1625449,
+        "sha256": "31e21e1de05fdeca026c73ba62f2553fe7fa5f061fc79804b0bc46082751da97",
+        "instructions": 18
+      },
+      "decoded_table_slot_count": {
+        "start_rva": 1286915,
+        "end_rva": 1286999,
+        "sha256": "171f205e4ff62ae374a67eed9be71e89251b95a470ce55c03fbc3b4a5185a14f",
+        "instructions": 20
+      },
+      "decoded_table_padding": {
+        "start_rva": 1287050,
+        "end_rva": 1287057,
+        "sha256": "383e169655ced2d62a49f672c2912b9b3140299604e95f02da89ad190cc023f0",
+        "instructions": 2
+      },
+      "decoded_table_constructor": {
+        "start_rva": 1287116,
+        "end_rva": 1287227,
+        "sha256": "7e90f0d4c0e7aef7ba301e30e6bc101bc7a43431a44c36d3af04bcb09e6f5a74",
+        "instructions": 19
+      },
+      "store_type_and_flags": {
+        "start_rva": 1300640,
+        "end_rva": 1300684,
+        "sha256": "8c9a8d5118931c06f1b27fcb7a2e558de9336e3f3baee29897ae31d77cce1d03",
+        "instructions": 8
+      },
+      "latest_start_and_exclusive_end": {
+        "start_rva": 3144157,
+        "end_rva": 3144204,
+        "sha256": "e9c6a084c72b2576d308c66a283a5782d251e8e0a54d561714c8a18b5497ef1d",
+        "instructions": 14
+      },
+      "check_format_tag": {
+        "start_rva": 3881696,
+        "end_rva": 3881714,
+        "sha256": "57271c131900bb6a84ad96e997ea059d2c4d3a62602a617ea6c10b9358924069",
+        "instructions": 5
+      },
+      "code_flag_in_internal_section": {
+        "start_rva": 3078464,
+        "end_rva": 3078496,
+        "sha256": "140901dc620ee7895a10e4b14394d9e3bce55247a7f643c20b907e034976d6b4",
+        "instructions": 12
+      },
+      "cfg_table_classification": {
+        "start_rva": 2705893,
+        "end_rva": 2705922,
+        "sha256": "6d882955aa5e1564701a1dba3e4a4ac669d52e8bae922440cfde2ba830d3ada7",
+        "instructions": 8
+      },
+      "cfg_table_registration": {
+        "start_rva": 2706206,
+        "end_rva": 2706229,
+        "sha256": "4820c9fc1a736ffda9e35add97b9fc56c33794ed5d2ea8ca5e424f9094b638f9",
+        "instructions": 6
+      },
+      "disassembly_table_registration": {
+        "start_rva": 2720112,
+        "end_rva": 2720204,
+        "sha256": "9cfa926baa89b964f15ac1e0d3a67a84cdac2bc110a7f17502e2842e6fcad499",
+        "instructions": 25
+      },
+      "reference_table_registration": {
+        "start_rva": 3138149,
+        "end_rva": 3138204,
+        "sha256": "fcc700ffa76a772dc4e000810db53650cf0a8f0d350bdc1e18e110ba070bbc5b",
+        "instructions": 16
+      }
+    },
+    "direct_calls": {
+      "0x2fa8e0": [
+        2706224,
+        2720199,
+        3138199
+      ],
+      "0x2fe350": [
+        2705905,
+        2720124,
+        3138171
+      ]
+    }
+  },
+  "runs": [
+    {
+      "mode": "code_only",
+      "loaded": 5368709120,
+      "target_triples": {
+        "compiler": [
+          38,
+          0,
+          2,
+          7,
+          1,
+          3
+        ],
+        "windows_control": [
+          38,
+          0,
+          2,
+          14,
+          19,
+          1
+        ]
+      },
+      "input_record_hex": "2e74657874000000000000000000000005000000000000000f000000000000000010004001000000302d5700000000002000006000000000",
+      "sections": [
+        {
+          "name": ".text",
+          "start": 5368713216,
+          "size": 5713200,
+          "alignment": 16,
+          "flags": 6
+        }
+      ],
+      "section_lookup_by_rva": [
+        [
+          4095,
+          null
+        ],
+        [
+          4096,
+          ".text"
+        ],
+        [
+          4097,
+          ".text"
+        ],
+        [
+          762067,
+          ".text"
+        ],
+        [
+          762707,
+          ".text"
+        ],
+        [
+          762708,
+          ".text"
+        ],
+        [
+          762709,
+          ".text"
+        ],
+        [
+          762828,
+          ".text"
+        ],
+        [
+          847526,
+          ".text"
+        ],
+        [
+          847687,
+          ".text"
+        ],
+        [
+          847688,
+          ".text"
+        ],
+        [
+          847689,
+          ".text"
+        ],
+        [
+          847716,
+          ".text"
+        ],
+        [
+          848646,
+          ".text"
+        ],
+        [
+          848767,
+          ".text"
+        ],
+        [
+          848768,
+          ".text"
+        ],
+        [
+          848769,
+          ".text"
+        ],
+        [
+          848792,
+          ".text"
+        ],
+        [
+          849414,
+          ".text"
+        ],
+        [
+          849523,
+          ".text"
+        ],
+        [
+          849524,
+          ".text"
+        ],
+        [
+          849525,
+          ".text"
+        ],
+        [
+          849544,
+          ".text"
+        ],
+        [
+          5717295,
+          ".text"
+        ],
+        [
+          5717296,
+          null
+        ]
+      ],
+      "selector_bytes": {
+        "0xcf306": {
+          "code": 172
+        },
+        "0xcf606": {
+          "code": 172
+        },
+        "0xceea6": {
+          "code": 172
+        }
+      },
+      "transfers": {
+        "0xcf306": {
+          "reference_stop": 2739920,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 0,
+          "disassembly": [
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            },
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            }
+          ]
+        },
+        "0xcf606": {
+          "reference_stop": 2739920,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 0,
+          "disassembly": [
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            },
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            }
+          ]
+        },
+        "0xceea6": {
+          "reference_stop": 2739920,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 0,
+          "disassembly": [
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            },
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            }
+          ]
+        },
+        "0xba0d3": {
+          "reference_stop": 2739920,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 0,
+          "disassembly": [
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            },
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            }
+          ]
+        }
+      },
+      "resulting_registry_entries": 0
+    },
+    {
+      "mode": "recorded_extents",
+      "loaded": 5368709120,
+      "target_triples": {
+        "compiler": [
+          38,
+          0,
+          2,
+          7,
+          1,
+          3
+        ],
+        "windows_control": [
+          38,
+          0,
+          2,
+          14,
+          19,
+          1
+        ]
+      },
+      "input_record_hex": "2e74657874000000000000000000000005000000000000000f000000000000000010004001000000302d5700000000002000006000000000",
+      "sections": [
+        {
+          "name": ".text",
+          "start": 5368713216,
+          "size": 5713200,
+          "alignment": 16,
+          "flags": 6
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/5369471828",
+          "start": 5369471828,
+          "size": 120,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/5369556808",
+          "start": 5369556808,
+          "size": 28,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/5369557888",
+          "start": 5369557888,
+          "size": 24,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/5369558644",
+          "start": 5369558644,
+          "size": 20,
+          "alignment": 1,
+          "flags": 3
+        }
+      ],
+      "section_lookup_by_rva": [
+        [
+          4095,
+          null
+        ],
+        [
+          4096,
+          ".text"
+        ],
+        [
+          4097,
+          ".text"
+        ],
+        [
+          762067,
+          ".text"
+        ],
+        [
+          762707,
+          ".text"
+        ],
+        [
+          762708,
+          "HWPGO_JUMP_TABLE/5369471828"
+        ],
+        [
+          762709,
+          "HWPGO_JUMP_TABLE/5369471828"
+        ],
+        [
+          762827,
+          "HWPGO_JUMP_TABLE/5369471828"
+        ],
+        [
+          762828,
+          null
+        ],
+        [
+          762829,
+          null
+        ],
+        [
+          847526,
+          null
+        ],
+        [
+          847687,
+          null
+        ],
+        [
+          847688,
+          "HWPGO_JUMP_TABLE/5369556808"
+        ],
+        [
+          847689,
+          "HWPGO_JUMP_TABLE/5369556808"
+        ],
+        [
+          847715,
+          "HWPGO_JUMP_TABLE/5369556808"
+        ],
+        [
+          847716,
+          null
+        ],
+        [
+          847717,
+          null
+        ],
+        [
+          848646,
+          null
+        ],
+        [
+          848767,
+          null
+        ],
+        [
+          848768,
+          "HWPGO_JUMP_TABLE/5369557888"
+        ],
+        [
+          848769,
+          "HWPGO_JUMP_TABLE/5369557888"
+        ],
+        [
+          848791,
+          "HWPGO_JUMP_TABLE/5369557888"
+        ],
+        [
+          848792,
+          null
+        ],
+        [
+          848793,
+          null
+        ],
+        [
+          849414,
+          null
+        ],
+        [
+          849523,
+          null
+        ],
+        [
+          849524,
+          "HWPGO_JUMP_TABLE/5369558644"
+        ],
+        [
+          849525,
+          "HWPGO_JUMP_TABLE/5369558644"
+        ],
+        [
+          849543,
+          "HWPGO_JUMP_TABLE/5369558644"
+        ],
+        [
+          849544,
+          null
+        ],
+        [
+          849545,
+          null
+        ],
+        [
+          5717295,
+          null
+        ],
+        [
+          5717296,
+          null
+        ]
+      ],
+      "selector_bytes": {
+        "0xcf306": {
+          "uncovered": 172
+        },
+        "0xcf606": {
+          "uncovered": 172
+        },
+        "0xceea6": {
+          "uncovered": 172
+        }
+      },
+      "transfers": {
+        "0xcf306": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 6,
+              "registry_size": 1,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 1,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            848689,
+            848648,
+            848760,
+            848700,
+            848711,
+            848671
+          ],
+          "scanner_signed_reads": 6
+        },
+        "0xcf606": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 5,
+              "registry_size": 2,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 2,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            849457,
+            849416,
+            849517,
+            849468,
+            849439
+          ],
+          "scanner_signed_reads": 5
+        },
+        "0xceea6": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 7,
+              "registry_size": 3,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 3,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            847553,
+            847528,
+            847564,
+            847574,
+            847584,
+            847619,
+            847668
+          ],
+          "scanner_signed_reads": 7
+        },
+        "0xba0d3": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 30,
+              "registry_size": 4,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 4,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            762095,
+            762121,
+            762147,
+            762173,
+            762199,
+            762225,
+            762251,
+            762277,
+            762303,
+            762381,
+            762407,
+            762433,
+            762459,
+            762485,
+            762567,
+            762671,
+            762625,
+            762625,
+            762654,
+            762537,
+            762637,
+            762511,
+            762671,
+            762329,
+            762355,
+            762671,
+            762584,
+            762069,
+            762601,
+            762654
+          ],
+          "scanner_signed_reads": 30
+        }
+      },
+      "resulting_registry_entries": 4
+    },
+    {
+      "mode": "decoded_kind_0",
+      "loaded": 5368709120,
+      "target_triples": {
+        "compiler": [
+          38,
+          0,
+          2,
+          7,
+          1,
+          3
+        ],
+        "windows_control": [
+          38,
+          0,
+          2,
+          14,
+          19,
+          1
+        ]
+      },
+      "input_record_hex": "2e74657874000000000000000000000005000000000000000f000000000000000010004001000000302d5700000000002000006000000000",
+      "sections": [
+        {
+          "name": ".text",
+          "start": 5368713216,
+          "size": 5713200,
+          "alignment": 16,
+          "flags": 6
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/5369471828",
+          "start": 5369471828,
+          "size": 248,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/5369556808",
+          "start": 5369556808,
+          "size": 156,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/5369557888",
+          "start": 5369557888,
+          "size": 152,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/5369558644",
+          "start": 5369558644,
+          "size": 148,
+          "alignment": 1,
+          "flags": 3
+        }
+      ],
+      "section_lookup_by_rva": [
+        [
+          4095,
+          null
+        ],
+        [
+          4096,
+          ".text"
+        ],
+        [
+          4097,
+          ".text"
+        ],
+        [
+          762067,
+          ".text"
+        ],
+        [
+          762707,
+          ".text"
+        ],
+        [
+          762708,
+          "HWPGO_JUMP_TABLE/5369471828"
+        ],
+        [
+          762709,
+          "HWPGO_JUMP_TABLE/5369471828"
+        ],
+        [
+          762828,
+          "HWPGO_JUMP_TABLE/5369471828"
+        ],
+        [
+          762955,
+          "HWPGO_JUMP_TABLE/5369471828"
+        ],
+        [
+          762956,
+          null
+        ],
+        [
+          762957,
+          null
+        ],
+        [
+          847526,
+          null
+        ],
+        [
+          847687,
+          null
+        ],
+        [
+          847688,
+          "HWPGO_JUMP_TABLE/5369556808"
+        ],
+        [
+          847689,
+          "HWPGO_JUMP_TABLE/5369556808"
+        ],
+        [
+          847716,
+          "HWPGO_JUMP_TABLE/5369556808"
+        ],
+        [
+          847843,
+          "HWPGO_JUMP_TABLE/5369556808"
+        ],
+        [
+          847844,
+          null
+        ],
+        [
+          847845,
+          null
+        ],
+        [
+          848646,
+          null
+        ],
+        [
+          848767,
+          null
+        ],
+        [
+          848768,
+          "HWPGO_JUMP_TABLE/5369557888"
+        ],
+        [
+          848769,
+          "HWPGO_JUMP_TABLE/5369557888"
+        ],
+        [
+          848792,
+          "HWPGO_JUMP_TABLE/5369557888"
+        ],
+        [
+          848919,
+          "HWPGO_JUMP_TABLE/5369557888"
+        ],
+        [
+          848920,
+          null
+        ],
+        [
+          848921,
+          null
+        ],
+        [
+          849414,
+          null
+        ],
+        [
+          849523,
+          null
+        ],
+        [
+          849524,
+          "HWPGO_JUMP_TABLE/5369558644"
+        ],
+        [
+          849525,
+          "HWPGO_JUMP_TABLE/5369558644"
+        ],
+        [
+          849544,
+          "HWPGO_JUMP_TABLE/5369558644"
+        ],
+        [
+          849671,
+          "HWPGO_JUMP_TABLE/5369558644"
+        ],
+        [
+          849672,
+          null
+        ],
+        [
+          849673,
+          null
+        ],
+        [
+          5717295,
+          null
+        ],
+        [
+          5717296,
+          null
+        ]
+      ],
+      "selector_bytes": {
+        "0xcf306": {
+          "table": 128,
+          "uncovered": 44
+        },
+        "0xcf606": {
+          "table": 128,
+          "uncovered": 44
+        },
+        "0xceea6": {
+          "table": 128,
+          "uncovered": 44
+        }
+      },
+      "transfers": {
+        "0xcf306": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 7,
+              "registry_size": 1,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 1,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            848689,
+            848648,
+            848760,
+            848700,
+            848711,
+            848671
+          ],
+          "scanner_signed_reads": 7
+        },
+        "0xcf606": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 6,
+              "registry_size": 2,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 2,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            849457,
+            849416,
+            849517,
+            849468,
+            849439
+          ],
+          "scanner_signed_reads": 6
+        },
+        "0xceea6": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 8,
+              "registry_size": 3,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 3,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            847553,
+            847528,
+            847564,
+            847574,
+            847584,
+            847619,
+            847668
+          ],
+          "scanner_signed_reads": 8
+        },
+        "0xba0d3": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 31,
+              "registry_size": 4,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 4,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            762095,
+            762121,
+            762147,
+            762173,
+            762199,
+            762225,
+            762251,
+            762277,
+            762303,
+            762381,
+            762407,
+            762433,
+            762459,
+            762485,
+            762567,
+            762671,
+            762625,
+            762625,
+            762654,
+            762537,
+            762637,
+            762511,
+            762671,
+            762329,
+            762355,
+            762671,
+            762584,
+            762069,
+            762601,
+            762654
+          ],
+          "scanner_signed_reads": 31
+        }
+      },
+      "resulting_registry_entries": 4
+    },
+    {
+      "mode": "decoded_kind_1",
+      "loaded": 5368709120,
+      "target_triples": {
+        "compiler": [
+          38,
+          0,
+          2,
+          7,
+          1,
+          3
+        ],
+        "windows_control": [
+          38,
+          0,
+          2,
+          14,
+          19,
+          1
+        ]
+      },
+      "input_record_hex": "2e74657874000000000000000000000005000000000000000f000000000000000010004001000000302d5700000000002000006000000000",
+      "sections": [
+        {
+          "name": ".text",
+          "start": 5368713216,
+          "size": 5713200,
+          "alignment": 16,
+          "flags": 6
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/5369471828",
+          "start": 5369471828,
+          "size": 496,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/5369556808",
+          "start": 5369556808,
+          "size": 312,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/5369557888",
+          "start": 5369557888,
+          "size": 304,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/5369558644",
+          "start": 5369558644,
+          "size": 296,
+          "alignment": 1,
+          "flags": 3
+        }
+      ],
+      "section_lookup_by_rva": [
+        [
+          4095,
+          null
+        ],
+        [
+          4096,
+          ".text"
+        ],
+        [
+          4097,
+          ".text"
+        ],
+        [
+          762067,
+          ".text"
+        ],
+        [
+          762707,
+          ".text"
+        ],
+        [
+          762708,
+          "HWPGO_JUMP_TABLE/5369471828"
+        ],
+        [
+          762709,
+          "HWPGO_JUMP_TABLE/5369471828"
+        ],
+        [
+          762828,
+          "HWPGO_JUMP_TABLE/5369471828"
+        ],
+        [
+          763203,
+          "HWPGO_JUMP_TABLE/5369471828"
+        ],
+        [
+          763204,
+          null
+        ],
+        [
+          763205,
+          null
+        ],
+        [
+          847526,
+          null
+        ],
+        [
+          847687,
+          null
+        ],
+        [
+          847688,
+          "HWPGO_JUMP_TABLE/5369556808"
+        ],
+        [
+          847689,
+          "HWPGO_JUMP_TABLE/5369556808"
+        ],
+        [
+          847716,
+          "HWPGO_JUMP_TABLE/5369556808"
+        ],
+        [
+          847999,
+          "HWPGO_JUMP_TABLE/5369556808"
+        ],
+        [
+          848000,
+          null
+        ],
+        [
+          848001,
+          null
+        ],
+        [
+          848646,
+          null
+        ],
+        [
+          848767,
+          null
+        ],
+        [
+          848768,
+          "HWPGO_JUMP_TABLE/5369557888"
+        ],
+        [
+          848769,
+          "HWPGO_JUMP_TABLE/5369557888"
+        ],
+        [
+          848792,
+          "HWPGO_JUMP_TABLE/5369557888"
+        ],
+        [
+          849071,
+          "HWPGO_JUMP_TABLE/5369557888"
+        ],
+        [
+          849072,
+          null
+        ],
+        [
+          849073,
+          null
+        ],
+        [
+          849414,
+          null
+        ],
+        [
+          849523,
+          null
+        ],
+        [
+          849524,
+          "HWPGO_JUMP_TABLE/5369558644"
+        ],
+        [
+          849525,
+          "HWPGO_JUMP_TABLE/5369558644"
+        ],
+        [
+          849544,
+          "HWPGO_JUMP_TABLE/5369558644"
+        ],
+        [
+          849819,
+          "HWPGO_JUMP_TABLE/5369558644"
+        ],
+        [
+          849820,
+          null
+        ],
+        [
+          849821,
+          null
+        ],
+        [
+          5717295,
+          null
+        ],
+        [
+          5717296,
+          null
+        ]
+      ],
+      "selector_bytes": {
+        "0xcf306": {
+          "table": 172
+        },
+        "0xcf606": {
+          "table": 172
+        },
+        "0xceea6": {
+          "table": 172
+        }
+      },
+      "transfers": {
+        "0xcf306": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 7,
+              "registry_size": 1,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 1,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            848689,
+            848648,
+            848760,
+            848700,
+            848711,
+            848671
+          ],
+          "scanner_signed_reads": 7
+        },
+        "0xcf606": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 6,
+              "registry_size": 2,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 2,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            849457,
+            849416,
+            849517,
+            849468,
+            849439
+          ],
+          "scanner_signed_reads": 6
+        },
+        "0xceea6": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 8,
+              "registry_size": 3,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 3,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            847553,
+            847528,
+            847564,
+            847574,
+            847584,
+            847619,
+            847668
+          ],
+          "scanner_signed_reads": 8
+        },
+        "0xba0d3": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 31,
+              "registry_size": 4,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 4,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            762095,
+            762121,
+            762147,
+            762173,
+            762199,
+            762225,
+            762251,
+            762277,
+            762303,
+            762381,
+            762407,
+            762433,
+            762459,
+            762485,
+            762567,
+            762671,
+            762625,
+            762625,
+            762654,
+            762537,
+            762637,
+            762511,
+            762671,
+            762329,
+            762355,
+            762671,
+            762584,
+            762069,
+            762601,
+            762654
+          ],
+          "scanner_signed_reads": 31
+        }
+      },
+      "resulting_registry_entries": 4
+    },
+    {
+      "mode": "code_only",
+      "loaded": 139637976727552,
+      "target_triples": {
+        "compiler": [
+          38,
+          0,
+          2,
+          7,
+          1,
+          3
+        ],
+        "windows_control": [
+          38,
+          0,
+          2,
+          14,
+          19,
+          1
+        ]
+      },
+      "input_record_hex": "2e74657874000000000000000000000005000000000000000f0000000000000000100000007f0000302d5700000000002000006000000000",
+      "sections": [
+        {
+          "name": ".text",
+          "start": 139637976731648,
+          "size": 5713200,
+          "alignment": 16,
+          "flags": 6
+        }
+      ],
+      "section_lookup_by_rva": [
+        [
+          4095,
+          null
+        ],
+        [
+          4096,
+          ".text"
+        ],
+        [
+          4097,
+          ".text"
+        ],
+        [
+          762067,
+          ".text"
+        ],
+        [
+          762707,
+          ".text"
+        ],
+        [
+          762708,
+          ".text"
+        ],
+        [
+          762709,
+          ".text"
+        ],
+        [
+          762828,
+          ".text"
+        ],
+        [
+          847526,
+          ".text"
+        ],
+        [
+          847687,
+          ".text"
+        ],
+        [
+          847688,
+          ".text"
+        ],
+        [
+          847689,
+          ".text"
+        ],
+        [
+          847716,
+          ".text"
+        ],
+        [
+          848646,
+          ".text"
+        ],
+        [
+          848767,
+          ".text"
+        ],
+        [
+          848768,
+          ".text"
+        ],
+        [
+          848769,
+          ".text"
+        ],
+        [
+          848792,
+          ".text"
+        ],
+        [
+          849414,
+          ".text"
+        ],
+        [
+          849523,
+          ".text"
+        ],
+        [
+          849524,
+          ".text"
+        ],
+        [
+          849525,
+          ".text"
+        ],
+        [
+          849544,
+          ".text"
+        ],
+        [
+          5717295,
+          ".text"
+        ],
+        [
+          5717296,
+          null
+        ]
+      ],
+      "selector_bytes": {
+        "0xcf306": {
+          "code": 172
+        },
+        "0xcf606": {
+          "code": 172
+        },
+        "0xceea6": {
+          "code": 172
+        }
+      },
+      "transfers": {
+        "0xcf306": {
+          "reference_stop": 2739920,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 0,
+          "disassembly": [
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            },
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            }
+          ]
+        },
+        "0xcf606": {
+          "reference_stop": 2739920,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 0,
+          "disassembly": [
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            },
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            }
+          ]
+        },
+        "0xceea6": {
+          "reference_stop": 2739920,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 0,
+          "disassembly": [
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            },
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            }
+          ]
+        },
+        "0xba0d3": {
+          "reference_stop": 2739920,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 0,
+          "disassembly": [
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            },
+            {
+              "stop_rva": 2717597,
+              "classifier_calls": 1,
+              "slot_reads": 0,
+              "registry_size": 0,
+              "registered": false
+            }
+          ]
+        }
+      },
+      "resulting_registry_entries": 0
+    },
+    {
+      "mode": "recorded_extents",
+      "loaded": 139637976727552,
+      "target_triples": {
+        "compiler": [
+          38,
+          0,
+          2,
+          7,
+          1,
+          3
+        ],
+        "windows_control": [
+          38,
+          0,
+          2,
+          14,
+          19,
+          1
+        ]
+      },
+      "input_record_hex": "2e74657874000000000000000000000005000000000000000f0000000000000000100000007f0000302d5700000000002000006000000000",
+      "sections": [
+        {
+          "name": ".text",
+          "start": 139637976731648,
+          "size": 5713200,
+          "alignment": 16,
+          "flags": 6
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/139637977490260",
+          "start": 139637977490260,
+          "size": 120,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/139637977575240",
+          "start": 139637977575240,
+          "size": 28,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/139637977576320",
+          "start": 139637977576320,
+          "size": 24,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/139637977577076",
+          "start": 139637977577076,
+          "size": 20,
+          "alignment": 1,
+          "flags": 3
+        }
+      ],
+      "section_lookup_by_rva": [
+        [
+          4095,
+          null
+        ],
+        [
+          4096,
+          ".text"
+        ],
+        [
+          4097,
+          ".text"
+        ],
+        [
+          762067,
+          ".text"
+        ],
+        [
+          762707,
+          ".text"
+        ],
+        [
+          762708,
+          "HWPGO_JUMP_TABLE/139637977490260"
+        ],
+        [
+          762709,
+          "HWPGO_JUMP_TABLE/139637977490260"
+        ],
+        [
+          762827,
+          "HWPGO_JUMP_TABLE/139637977490260"
+        ],
+        [
+          762828,
+          null
+        ],
+        [
+          762829,
+          null
+        ],
+        [
+          847526,
+          null
+        ],
+        [
+          847687,
+          null
+        ],
+        [
+          847688,
+          "HWPGO_JUMP_TABLE/139637977575240"
+        ],
+        [
+          847689,
+          "HWPGO_JUMP_TABLE/139637977575240"
+        ],
+        [
+          847715,
+          "HWPGO_JUMP_TABLE/139637977575240"
+        ],
+        [
+          847716,
+          null
+        ],
+        [
+          847717,
+          null
+        ],
+        [
+          848646,
+          null
+        ],
+        [
+          848767,
+          null
+        ],
+        [
+          848768,
+          "HWPGO_JUMP_TABLE/139637977576320"
+        ],
+        [
+          848769,
+          "HWPGO_JUMP_TABLE/139637977576320"
+        ],
+        [
+          848791,
+          "HWPGO_JUMP_TABLE/139637977576320"
+        ],
+        [
+          848792,
+          null
+        ],
+        [
+          848793,
+          null
+        ],
+        [
+          849414,
+          null
+        ],
+        [
+          849523,
+          null
+        ],
+        [
+          849524,
+          "HWPGO_JUMP_TABLE/139637977577076"
+        ],
+        [
+          849525,
+          "HWPGO_JUMP_TABLE/139637977577076"
+        ],
+        [
+          849543,
+          "HWPGO_JUMP_TABLE/139637977577076"
+        ],
+        [
+          849544,
+          null
+        ],
+        [
+          849545,
+          null
+        ],
+        [
+          5717295,
+          null
+        ],
+        [
+          5717296,
+          null
+        ]
+      ],
+      "selector_bytes": {
+        "0xcf306": {
+          "uncovered": 172
+        },
+        "0xcf606": {
+          "uncovered": 172
+        },
+        "0xceea6": {
+          "uncovered": 172
+        }
+      },
+      "transfers": {
+        "0xcf306": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 6,
+              "registry_size": 1,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 1,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            848689,
+            848648,
+            848760,
+            848700,
+            848711,
+            848671
+          ],
+          "scanner_signed_reads": 6
+        },
+        "0xcf606": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 5,
+              "registry_size": 2,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 2,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            849457,
+            849416,
+            849517,
+            849468,
+            849439
+          ],
+          "scanner_signed_reads": 5
+        },
+        "0xceea6": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 7,
+              "registry_size": 3,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 3,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            847553,
+            847528,
+            847564,
+            847574,
+            847584,
+            847619,
+            847668
+          ],
+          "scanner_signed_reads": 7
+        },
+        "0xba0d3": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 30,
+              "registry_size": 4,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 4,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            762095,
+            762121,
+            762147,
+            762173,
+            762199,
+            762225,
+            762251,
+            762277,
+            762303,
+            762381,
+            762407,
+            762433,
+            762459,
+            762485,
+            762567,
+            762671,
+            762625,
+            762625,
+            762654,
+            762537,
+            762637,
+            762511,
+            762671,
+            762329,
+            762355,
+            762671,
+            762584,
+            762069,
+            762601,
+            762654
+          ],
+          "scanner_signed_reads": 30
+        }
+      },
+      "resulting_registry_entries": 4
+    },
+    {
+      "mode": "decoded_kind_0",
+      "loaded": 139637976727552,
+      "target_triples": {
+        "compiler": [
+          38,
+          0,
+          2,
+          7,
+          1,
+          3
+        ],
+        "windows_control": [
+          38,
+          0,
+          2,
+          14,
+          19,
+          1
+        ]
+      },
+      "input_record_hex": "2e74657874000000000000000000000005000000000000000f0000000000000000100000007f0000302d5700000000002000006000000000",
+      "sections": [
+        {
+          "name": ".text",
+          "start": 139637976731648,
+          "size": 5713200,
+          "alignment": 16,
+          "flags": 6
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/139637977490260",
+          "start": 139637977490260,
+          "size": 248,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/139637977575240",
+          "start": 139637977575240,
+          "size": 156,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/139637977576320",
+          "start": 139637977576320,
+          "size": 152,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/139637977577076",
+          "start": 139637977577076,
+          "size": 148,
+          "alignment": 1,
+          "flags": 3
+        }
+      ],
+      "section_lookup_by_rva": [
+        [
+          4095,
+          null
+        ],
+        [
+          4096,
+          ".text"
+        ],
+        [
+          4097,
+          ".text"
+        ],
+        [
+          762067,
+          ".text"
+        ],
+        [
+          762707,
+          ".text"
+        ],
+        [
+          762708,
+          "HWPGO_JUMP_TABLE/139637977490260"
+        ],
+        [
+          762709,
+          "HWPGO_JUMP_TABLE/139637977490260"
+        ],
+        [
+          762828,
+          "HWPGO_JUMP_TABLE/139637977490260"
+        ],
+        [
+          762955,
+          "HWPGO_JUMP_TABLE/139637977490260"
+        ],
+        [
+          762956,
+          null
+        ],
+        [
+          762957,
+          null
+        ],
+        [
+          847526,
+          null
+        ],
+        [
+          847687,
+          null
+        ],
+        [
+          847688,
+          "HWPGO_JUMP_TABLE/139637977575240"
+        ],
+        [
+          847689,
+          "HWPGO_JUMP_TABLE/139637977575240"
+        ],
+        [
+          847716,
+          "HWPGO_JUMP_TABLE/139637977575240"
+        ],
+        [
+          847843,
+          "HWPGO_JUMP_TABLE/139637977575240"
+        ],
+        [
+          847844,
+          null
+        ],
+        [
+          847845,
+          null
+        ],
+        [
+          848646,
+          null
+        ],
+        [
+          848767,
+          null
+        ],
+        [
+          848768,
+          "HWPGO_JUMP_TABLE/139637977576320"
+        ],
+        [
+          848769,
+          "HWPGO_JUMP_TABLE/139637977576320"
+        ],
+        [
+          848792,
+          "HWPGO_JUMP_TABLE/139637977576320"
+        ],
+        [
+          848919,
+          "HWPGO_JUMP_TABLE/139637977576320"
+        ],
+        [
+          848920,
+          null
+        ],
+        [
+          848921,
+          null
+        ],
+        [
+          849414,
+          null
+        ],
+        [
+          849523,
+          null
+        ],
+        [
+          849524,
+          "HWPGO_JUMP_TABLE/139637977577076"
+        ],
+        [
+          849525,
+          "HWPGO_JUMP_TABLE/139637977577076"
+        ],
+        [
+          849544,
+          "HWPGO_JUMP_TABLE/139637977577076"
+        ],
+        [
+          849671,
+          "HWPGO_JUMP_TABLE/139637977577076"
+        ],
+        [
+          849672,
+          null
+        ],
+        [
+          849673,
+          null
+        ],
+        [
+          5717295,
+          null
+        ],
+        [
+          5717296,
+          null
+        ]
+      ],
+      "selector_bytes": {
+        "0xcf306": {
+          "table": 128,
+          "uncovered": 44
+        },
+        "0xcf606": {
+          "table": 128,
+          "uncovered": 44
+        },
+        "0xceea6": {
+          "table": 128,
+          "uncovered": 44
+        }
+      },
+      "transfers": {
+        "0xcf306": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 7,
+              "registry_size": 1,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 1,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            848689,
+            848648,
+            848760,
+            848700,
+            848711,
+            848671
+          ],
+          "scanner_signed_reads": 7
+        },
+        "0xcf606": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 6,
+              "registry_size": 2,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 2,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            849457,
+            849416,
+            849517,
+            849468,
+            849439
+          ],
+          "scanner_signed_reads": 6
+        },
+        "0xceea6": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 8,
+              "registry_size": 3,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 3,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            847553,
+            847528,
+            847564,
+            847574,
+            847584,
+            847619,
+            847668
+          ],
+          "scanner_signed_reads": 8
+        },
+        "0xba0d3": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 31,
+              "registry_size": 4,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 4,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            762095,
+            762121,
+            762147,
+            762173,
+            762199,
+            762225,
+            762251,
+            762277,
+            762303,
+            762381,
+            762407,
+            762433,
+            762459,
+            762485,
+            762567,
+            762671,
+            762625,
+            762625,
+            762654,
+            762537,
+            762637,
+            762511,
+            762671,
+            762329,
+            762355,
+            762671,
+            762584,
+            762069,
+            762601,
+            762654
+          ],
+          "scanner_signed_reads": 31
+        }
+      },
+      "resulting_registry_entries": 4
+    },
+    {
+      "mode": "decoded_kind_1",
+      "loaded": 139637976727552,
+      "target_triples": {
+        "compiler": [
+          38,
+          0,
+          2,
+          7,
+          1,
+          3
+        ],
+        "windows_control": [
+          38,
+          0,
+          2,
+          14,
+          19,
+          1
+        ]
+      },
+      "input_record_hex": "2e74657874000000000000000000000005000000000000000f0000000000000000100000007f0000302d5700000000002000006000000000",
+      "sections": [
+        {
+          "name": ".text",
+          "start": 139637976731648,
+          "size": 5713200,
+          "alignment": 16,
+          "flags": 6
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/139637977490260",
+          "start": 139637977490260,
+          "size": 496,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/139637977575240",
+          "start": 139637977575240,
+          "size": 312,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/139637977576320",
+          "start": 139637977576320,
+          "size": 304,
+          "alignment": 1,
+          "flags": 3
+        },
+        {
+          "name": "HWPGO_JUMP_TABLE/139637977577076",
+          "start": 139637977577076,
+          "size": 296,
+          "alignment": 1,
+          "flags": 3
+        }
+      ],
+      "section_lookup_by_rva": [
+        [
+          4095,
+          null
+        ],
+        [
+          4096,
+          ".text"
+        ],
+        [
+          4097,
+          ".text"
+        ],
+        [
+          762067,
+          ".text"
+        ],
+        [
+          762707,
+          ".text"
+        ],
+        [
+          762708,
+          "HWPGO_JUMP_TABLE/139637977490260"
+        ],
+        [
+          762709,
+          "HWPGO_JUMP_TABLE/139637977490260"
+        ],
+        [
+          762828,
+          "HWPGO_JUMP_TABLE/139637977490260"
+        ],
+        [
+          763203,
+          "HWPGO_JUMP_TABLE/139637977490260"
+        ],
+        [
+          763204,
+          null
+        ],
+        [
+          763205,
+          null
+        ],
+        [
+          847526,
+          null
+        ],
+        [
+          847687,
+          null
+        ],
+        [
+          847688,
+          "HWPGO_JUMP_TABLE/139637977575240"
+        ],
+        [
+          847689,
+          "HWPGO_JUMP_TABLE/139637977575240"
+        ],
+        [
+          847716,
+          "HWPGO_JUMP_TABLE/139637977575240"
+        ],
+        [
+          847999,
+          "HWPGO_JUMP_TABLE/139637977575240"
+        ],
+        [
+          848000,
+          null
+        ],
+        [
+          848001,
+          null
+        ],
+        [
+          848646,
+          null
+        ],
+        [
+          848767,
+          null
+        ],
+        [
+          848768,
+          "HWPGO_JUMP_TABLE/139637977576320"
+        ],
+        [
+          848769,
+          "HWPGO_JUMP_TABLE/139637977576320"
+        ],
+        [
+          848792,
+          "HWPGO_JUMP_TABLE/139637977576320"
+        ],
+        [
+          849071,
+          "HWPGO_JUMP_TABLE/139637977576320"
+        ],
+        [
+          849072,
+          null
+        ],
+        [
+          849073,
+          null
+        ],
+        [
+          849414,
+          null
+        ],
+        [
+          849523,
+          null
+        ],
+        [
+          849524,
+          "HWPGO_JUMP_TABLE/139637977577076"
+        ],
+        [
+          849525,
+          "HWPGO_JUMP_TABLE/139637977577076"
+        ],
+        [
+          849544,
+          "HWPGO_JUMP_TABLE/139637977577076"
+        ],
+        [
+          849819,
+          "HWPGO_JUMP_TABLE/139637977577076"
+        ],
+        [
+          849820,
+          null
+        ],
+        [
+          849821,
+          null
+        ],
+        [
+          5717295,
+          null
+        ],
+        [
+          5717296,
+          null
+        ]
+      ],
+      "selector_bytes": {
+        "0xcf306": {
+          "table": 172
+        },
+        "0xcf606": {
+          "table": 172
+        },
+        "0xceea6": {
+          "table": 172
+        }
+      },
+      "transfers": {
+        "0xcf306": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 7,
+              "registry_size": 1,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 1,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            848689,
+            848648,
+            848760,
+            848700,
+            848711,
+            848671
+          ],
+          "scanner_signed_reads": 7
+        },
+        "0xcf606": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 6,
+              "registry_size": 2,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 2,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            849457,
+            849416,
+            849517,
+            849468,
+            849439
+          ],
+          "scanner_signed_reads": 6
+        },
+        "0xceea6": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 8,
+              "registry_size": 3,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 3,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            847553,
+            847528,
+            847564,
+            847574,
+            847584,
+            847619,
+            847668
+          ],
+          "scanner_signed_reads": 8
+        },
+        "0xba0d3": {
+          "reference_stop": 3121568,
+          "reference_called_classifier": false,
+          "cfg_stop": 2705625,
+          "cfg_slot_reads": 1,
+          "disassembly": [
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 1,
+              "slot_reads": 31,
+              "registry_size": 4,
+              "registered": true
+            },
+            {
+              "stop_rva": 2720204,
+              "classifier_calls": 0,
+              "slot_reads": 0,
+              "registry_size": 4,
+              "registered": true
+            }
+          ],
+          "scanner_slots": [
+            762095,
+            762121,
+            762147,
+            762173,
+            762199,
+            762225,
+            762251,
+            762277,
+            762303,
+            762381,
+            762407,
+            762433,
+            762459,
+            762485,
+            762567,
+            762671,
+            762625,
+            762625,
+            762654,
+            762537,
+            762637,
+            762511,
+            762671,
+            762329,
+            762355,
+            762671,
+            762584,
+            762069,
+            762601,
+            762654
+          ],
+          "scanner_signed_reads": 31
+        }
+      },
+      "resulting_registry_entries": 4
+    }
+  ],
+  "scope": [
+    "Original x86-64 Windows and compiler triples, empty registry initialization, PE section selection, section construction, registration, lookup, and relative-table scanning execute in emulation.",
+    "The original code-only route, explicit discovery extents, and two prepared target-vector kinds are compared using the same four original input tables and delivered branch profile.",
+    "Existing function extents are supplied from the verified exception index. The discovery-record and target-vector inputs are controls. Their production for this application remains open.",
+    "The address resolver stops at the local entry or ordinary data lookup. The CFG check receives the table address and runs to its decision. Disassembly continues from its marked numeric operand.",
+    "The emulator models allocations, loaded-module information, an unset Intel ISA override, and symbol naming and interning. The original registrar creates and stores each binding."
+  ]
+}

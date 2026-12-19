@@ -1,0 +1,161 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "construct_function_order_mode_labels": {
+      "start_rva": 2177984,
+      "end_rva": 2178706,
+      "sha256": "3972bb5ccda813efebe82e804891056ef9a60725b9fb913842686e940e59d86b",
+      "instructions": 114
+    },
+    "replace_deprecated_hfsort_plus": {
+      "start_rva": 3674624,
+      "end_rva": 3674859,
+      "sha256": "e0a2653c3245034ab0234ee7031a0686f14c75cef10955a657f87d291f611e47",
+      "instructions": 52
+    },
+    "select_mode_and_assign_execution_count_order": {
+      "start_rva": 3679408,
+      "end_rva": 3680033,
+      "sha256": "149644ef1535d4091e2b3f30e72506110df8304a530d185e3c80c2f2bbb61551",
+      "instructions": 138
+    },
+    "small_execution_count_sort": {
+      "start_rva": 3691328,
+      "end_rva": 3691725,
+      "sha256": "287a4cd045417f8e1d5f52c969c2597a70f4e089fc9e0f6794e737b87aa0befa",
+      "instructions": 111
+    },
+    "buffered_execution_count_sort": {
+      "start_rva": 3691728,
+      "end_rva": 3691986,
+      "sha256": "d395c3ab8adba940e8c70751a263fe1d0e59eeebb70bd35258662ebfc65182dc",
+      "instructions": 70
+    },
+    "pad_function_option": {
+      "start_rva": 2275437,
+      "end_rva": 2275493,
+      "sha256": "4f48c20dd1ea85f0bae1bcdeaa3dd80de3908432ed3d7b9e8acf3609a2f93e8b",
+      "instructions": 8
+    }
+  },
+  "support_sha256": {
+    "0x290d80": "45a2e0db1e7e55c8b6879fb8163304cbae201cce9c9bc8d314f15a888577054f",
+    "0x37fea0": "bf3dee3120355447e2f8d7afd64706839842d4b7dd2bb9d881d34fa774238c1f",
+    "0x381350": "687b15067d93047cc40cc24e355b0c04ba84699dbca79422937bc8daa262ccbc",
+    "0x3859f0": "fbc2adcae955a8557aa4276242de078a05276ca26514d14a7f1708f67d868d62",
+    "0x3862c0": "039e9ff9294fc7dacd2ce967a8de69248ceb8d054a710617c24c7cdc6945794d",
+    "0x386cd0": "a25518b00e08b5d27b28ea355e27aee4b8cf335ad0aa49d114738a65b5828b79",
+    "0x5509f0": "24ba2f8e6f97e3f8dec9771f775f11294b7da43ba09efabbb1bd3c079ac25b6e",
+    "0x7e23e0": "5372ca26aa5112c6e40a7671b98a37440ade90892bfdbbb209c61328b3996a69"
+  },
+  "default_mode": 2,
+  "mode_entries": [
+    3685661,
+    3679739,
+    3680033,
+    0,
+    3680079,
+    3681592,
+    3681614,
+    3681647
+  ],
+  "components": [
+    "layout-modes.json",
+    "hfsort-placement.json",
+    "function-emission-order.json"
+  ],
+  "synthetic_inputs": [
+    "decoded function records and profile counts",
+    "empty pad-funcs option and initialized TLS",
+    "warning stream buffer and option setter",
+    "runtime allocation and byte copying"
+  ],
+  "comparison": {
+    "modes": [
+      {
+        "mode": 0,
+        "name": "none",
+        "description": "do not reorder functions"
+      },
+      {
+        "mode": 1,
+        "name": "exec-count",
+        "description": "order by execution count"
+      },
+      {
+        "mode": 2,
+        "name": "hfsort",
+        "description": "use hfsort algorithm"
+      },
+      {
+        "mode": 3,
+        "name": "hfsort+",
+        "description": "use cache-directed sort"
+      },
+      {
+        "mode": 4,
+        "name": "cdsort",
+        "description": "use cache-directed sort"
+      },
+      {
+        "mode": 5,
+        "name": "pettis-hansen",
+        "description": "use Pettis-Hansen algorithm"
+      },
+      {
+        "mode": 6,
+        "name": "random",
+        "description": "reorder functions randomly"
+      },
+      {
+        "mode": 7,
+        "name": "user",
+        "description": "use function order specified by -function-order"
+      }
+    ],
+    "compatibility": [
+      [
+        0,
+        ""
+      ],
+      [
+        1,
+        ""
+      ],
+      [
+        2,
+        ""
+      ],
+      [
+        4,
+        "BOLT-WARNING: '-reorder-functions=hfsort+' is deprecated, please use '-reorder-functions=cdsort' instead\n"
+      ],
+      [
+        4,
+        ""
+      ],
+      [
+        5,
+        ""
+      ],
+      [
+        6,
+        ""
+      ],
+      [
+        7,
+        ""
+      ]
+    ],
+    "totals": {
+      "function_maps": 56,
+      "functions": 1352,
+      "writer_records": 891,
+      "count_order": 28,
+      "buffered_sorts": 8,
+      "unknown_counts": 344,
+      "deferred_functions": 357
+    },
+    "result_sha256": "7964f6fba53df1ef89c2790e8ea87c841f7ebe5d6455b5f4e52bc20abc75a29f"
+  }
+}

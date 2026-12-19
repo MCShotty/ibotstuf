@@ -1,0 +1,245 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "dispatch_to_pettis_hansen_or_seeded_random": {
+      "start_rva": 3681592,
+      "end_rva": 3681647,
+      "sha256": "3b7fd26ae32c11a4362751d7294b07bac85abadd813903a8be238ee00daf7cd6",
+      "instructions": 10
+    }
+  },
+  "components": [
+    "function-order-pipeline.json",
+    "pettis-hansen.json",
+    "random-function-order.json"
+  ],
+  "synthetic_inputs": [
+    "decoded instructions, profile counts and graph flags",
+    "runtime allocation, copying and CRT thread state",
+    "writer context rebuilt from the output index handoff"
+  ],
+  "comparison_scope": "Equal-weight Pettis\u2013Hansen choices use the observed native hash traversal.",
+  "comparison": {
+    "totals": {
+      "pettis_hansen_merges": 24,
+      "runs": 256,
+      "pettis_hansen_runs": 64,
+      "random_runs": 192,
+      "graph_nodes": 320,
+      "call_arcs": 160,
+      "writer_records": 768,
+      "random_draws": 96
+    },
+    "result_sha256": "0671c33ae2ef12cad9e3ccf42966912727e8d899571b3a3939a6626235cba309",
+    "examples": [
+      {
+        "mode": 5,
+        "seed": 42,
+        "layout": [
+          0,
+          1,
+          2
+        ],
+        "node_order": [
+          0,
+          2,
+          1
+        ],
+        "clusters": [
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "offsets": [
+          1,
+          0,
+          28
+        ]
+      },
+      {
+        "mode": 6,
+        "seed": 0,
+        "layout": [
+          0,
+          1,
+          2
+        ],
+        "node_order": [
+          0,
+          2,
+          1
+        ],
+        "clusters": [
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "offsets": [
+          7,
+          0,
+          1
+        ]
+      },
+      {
+        "mode": 6,
+        "seed": 42,
+        "layout": [
+          0,
+          1,
+          2
+        ],
+        "node_order": [
+          0,
+          2,
+          1
+        ],
+        "clusters": [
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "offsets": [
+          1,
+          0,
+          28
+        ]
+      },
+      {
+        "mode": 6,
+        "seed": 4294967295,
+        "layout": [
+          0,
+          1,
+          2
+        ],
+        "node_order": [
+          0,
+          2,
+          1
+        ],
+        "clusters": [
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "offsets": [
+          1,
+          0,
+          28
+        ]
+      },
+      {
+        "mode": 5,
+        "seed": 42,
+        "layout": [
+          2,
+          0,
+          1
+        ],
+        "node_order": [
+          0,
+          1,
+          2
+        ],
+        "clusters": [
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "offsets": [
+          1,
+          28,
+          0
+        ]
+      },
+      {
+        "mode": 6,
+        "seed": 0,
+        "layout": [
+          2,
+          0,
+          1
+        ],
+        "node_order": [
+          0,
+          1,
+          2
+        ],
+        "clusters": [
+          [
+            2,
+            1,
+            0
+          ]
+        ],
+        "offsets": [
+          7,
+          1,
+          0
+        ]
+      },
+      {
+        "mode": 6,
+        "seed": 42,
+        "layout": [
+          2,
+          0,
+          1
+        ],
+        "node_order": [
+          0,
+          1,
+          2
+        ],
+        "clusters": [
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "offsets": [
+          1,
+          28,
+          0
+        ]
+      },
+      {
+        "mode": 6,
+        "seed": 4294967295,
+        "layout": [
+          2,
+          0,
+          1
+        ],
+        "node_order": [
+          0,
+          1,
+          2
+        ],
+        "clusters": [
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "offsets": [
+          1,
+          28,
+          0
+        ]
+      }
+    ]
+  }
+}

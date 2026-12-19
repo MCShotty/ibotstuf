@@ -1,0 +1,231 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "prepare_translation_header": {
+      "start_rva": 811745,
+      "end_rva": 812355,
+      "sha256": "e429368866db55259b148f4b9d66d44f44acb77634780e529f774e64b8cf270b",
+      "instructions": 114
+    },
+    "append_header_and_compressed_payload": {
+      "start_rva": 812558,
+      "end_rva": 813085,
+      "sha256": "c24542e61807f69c45c74b0b5c27812d097f8c95dda8b4ba0171c46df707dcdb",
+      "instructions": 116
+    },
+    "serialize_fixed_header": {
+      "start_rva": 619856,
+      "end_rva": 620418,
+      "sha256": "1c4b834b1f3ad3430e04898031da3c79bd34b54d3d490c8e2a38c253fb2adce1",
+      "instructions": 155
+    },
+    "serialize_image_header": {
+      "start_rva": 628432,
+      "end_rva": 630839,
+      "sha256": "ea1494fd5c5aed3d6a12b8a42282a4c2da1d8c9ec25c53a1bddf80a0ea2bd620",
+      "instructions": 603
+    },
+    "serialize_image_header_sections": {
+      "start_rva": 634448,
+      "end_rva": 637104,
+      "sha256": "e4bed4ccda65e39df4f6de1b2fb3ad660b54b7b4697f75a37a35f68a968dfede",
+      "instructions": 750
+    },
+    "append_stream_bytes": {
+      "start_rva": 633056,
+      "end_rva": 634128,
+      "sha256": "b26a07ccb12c50d21dd58899824573543436420e0fb82a1adbc8d254f1bade27",
+      "instructions": 338
+    },
+    "release_section_vectors": {
+      "start_rva": 634128,
+      "end_rva": 634434,
+      "sha256": "ca5613426f43a20d0738b1d9a8186a0fc9cc8f8f5b01a1ccff520a1f64474952",
+      "instructions": 86
+    },
+    "release_section_storage": {
+      "start_rva": 632576,
+      "end_rva": 632896,
+      "sha256": "130afa00c09b07dfb768018ac1944c6d530bf510371ebddb03b8213619097cd3",
+      "instructions": 100
+    },
+    "stream_data_and_size": {
+      "start_rva": 622688,
+      "end_rva": 622720,
+      "sha256": "ea0cfdb6071ad7470a2af0fb9b31333b201dce5c9ebed8eb6033d6a4dbcc29a7",
+      "instructions": 23
+    },
+    "release_stream_object": {
+      "start_rva": 622416,
+      "end_rva": 622688,
+      "sha256": "d85886c101c6554d8db385f7569d5559921202b4e14935d5f39fb06ad2623145",
+      "instructions": 91
+    },
+    "release_string_stream": {
+      "start_rva": 637392,
+      "end_rva": 637568,
+      "sha256": "89a98190efe9f7797e859ab35f8ba522e7062d4ff17893effc685c26930926b1",
+      "instructions": 50
+    },
+    "serialize_identity": {
+      "start_rva": 362720,
+      "end_rva": 365067,
+      "sha256": "2363dadd762a07db5f17cf49cbf2946c78608f4887d70f284212960c7fea9ff7",
+      "instructions": 641
+    },
+    "finish_identity_buffer": {
+      "start_rva": 365067,
+      "end_rva": 365568,
+      "sha256": "c320807747e217edf2f056f1aed58f50e83c856017664e3123382508a0aafa87",
+      "instructions": 188
+    },
+    "identity_root_and_wrapper": {
+      "start_rva": 368736,
+      "end_rva": 369296,
+      "sha256": "d1bf3a24fdb85ded1e1831bac3cf48f662b91971f615047d6abd1c700d5e6e9c",
+      "instructions": 154
+    },
+    "release_flatbuffer_root": {
+      "start_rva": 366448,
+      "end_rva": 366976,
+      "sha256": "ae268da4fedf52a2747fb74b7fd8ffe936cc799559a6fd00487cbceab55d6eca",
+      "instructions": 191
+    },
+    "flatbuffer_data_and_size": {
+      "start_rva": 367712,
+      "end_rva": 368000,
+      "sha256": "625aa2318a7b39fac46528355514f2c99be4d3ce246e68665e20b312e1d07538",
+      "instructions": 103
+    },
+    "release_identity_table": {
+      "start_rva": 370928,
+      "end_rva": 370987,
+      "sha256": "967d119ee408f74b226e86cf2c5278e2e49808d1b7024b7b20810e09e6b77c58",
+      "instructions": 18
+    },
+    "copy_identity_storage": {
+      "start_rva": 371376,
+      "end_rva": 371744,
+      "sha256": "870295a1945b19d3ab4c697acc79ac8b1e46494ae7d9119ed349118fd36629dc",
+      "instructions": 105
+    },
+    "move_identity_storage": {
+      "start_rva": 371168,
+      "end_rva": 371376,
+      "sha256": "5f31a8bc1fe3a467d56675060b6a59b3f0d4f497d20f1f7aee1918031a0cb59d",
+      "instructions": 68
+    },
+    "copy_native_string": {
+      "start_rva": 221424,
+      "end_rva": 221694,
+      "sha256": "105c76ae64852f359d4db3520fe1a1cb6e4eda31939da32cd01d7a37dd59ffea",
+      "instructions": 93
+    },
+    "release_byte_vector": {
+      "start_rva": 213696,
+      "end_rva": 213808,
+      "sha256": "426ee0a1cf65cdadb9456a4c5bf655cee51cf402c9e54948699e9cfe437b65d3",
+      "instructions": 37
+    },
+    "resize_byte_vector": {
+      "start_rva": 213808,
+      "end_rva": 214269,
+      "sha256": "cd63f20b1c09ba83eb46b2cd22f170d05bc7423261e265ae3cc26f27f4ecf825",
+      "instructions": 153
+    },
+    "compress_size_and_payload": {
+      "start_rva": 342128,
+      "end_rva": 343168,
+      "sha256": "1047e8af80f3201e59d6890c498bb649326add09dae3546e6f1408b3cfc2237f",
+      "instructions": 351
+    },
+    "deserialize_image_header": {
+      "start_rva": 624032,
+      "end_rva": 624433,
+      "sha256": "7b681bcd5e345f713036ddb5f938dd798f395d8b47e720e59cedf1c2349c2b5e",
+      "instructions": 101
+    },
+    "deserialize_header_sections": {
+      "start_rva": 625040,
+      "end_rva": 628304,
+      "sha256": "837417d1c325769b37ae5b1a5d09c194d1f2006e03dff9bda0d4c2c195412591",
+      "instructions": 969
+    },
+    "deserialize_identity": {
+      "start_rva": 365568,
+      "end_rva": 366448,
+      "sha256": "fb439fcc4928156a230e63f5210fac454389531f7f6d7d89d3178735f03f8fa2",
+      "instructions": 278
+    },
+    "empty_header_section": {
+      "start_rva": 237872,
+      "end_rva": 237875,
+      "sha256": "251447ee91a9067dcd6ab96703133f617565974cd6c4819021760c4688c91abf",
+      "instructions": 2
+    },
+    "release_serialized_wrapper": {
+      "start_rva": 225504,
+      "end_rva": 225568,
+      "sha256": "e49e20ea7c8450239335599d017d89a3223cd523878b6fffaaac79bc2ef7594d",
+      "instructions": 19
+    },
+    "cabinet_import_thunks": {
+      "start_rva": 24454176,
+      "end_rva": 24454288,
+      "sha256": "9d2db465fee160204e5df4e8ffb9e3001841d4f98a96c52ca49db79a6c0bd500",
+      "instructions": 77
+    }
+  },
+  "cabinet_imports": {
+    "24454176": [
+      33334840,
+      35,
+      "close_compressor"
+    ],
+    "24454192": [
+      33334848,
+      45,
+      "close_decompressor"
+    ],
+    "24454208": [
+      33334856,
+      33,
+      "compress_data"
+    ],
+    "24454224": [
+      33334864,
+      30,
+      "create_compressor"
+    ],
+    "24454240": [
+      33334872,
+      40,
+      "create_decompressor"
+    ],
+    "24454256": [
+      33334880,
+      43,
+      "decompress_data"
+    ],
+    "24454272": [
+      33334888,
+      31,
+      "set_compression_level"
+    ]
+  },
+  "synthetic_services": [
+    "runtime allocations and byte copying",
+    "checked stream RTTI cast",
+    "Windows Cabinet compression and decompression",
+    "in-memory WriteFile"
+  ],
+  "comparison": {
+    "files": 120,
+    "native_header_reads": 120,
+    "native_decompressions": 120,
+    "bytes_written": 499482,
+    "full_buffer_writes": 114,
+    "length_checks": 160,
+    "framed_files_sha256": "ea674857c956181208865859cc27fd422b53f0385f74d28577354a3859665f09"
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "clone_and_insert_callee": {
+      "start_rva": 3564240,
+      "end_rva": 3567802,
+      "sha256": "58d5ee737ddce39cd1cd556634a89a5a15b898cfd2239b723164098bb202cd8c",
+      "instructions": 890
+    },
+    "record_cloned_callee": {
+      "start_rva": 3167760,
+      "end_rva": 3168436,
+      "sha256": "3d73c8171ec6a3a7bef1c2f17546248a2de393de5fd068f52d07a08041fd1f05",
+      "instructions": 180
+    },
+    "locate_entry_block": {
+      "start_rva": 2904592,
+      "end_rva": 2904731,
+      "sha256": "39f4e5f7d60a33d58a58ccb87d56ad9e0b1016ca26545c73b6d29a7e51ef9dcb",
+      "instructions": 44
+    },
+    "register_clone_block": {
+      "start_rva": 3537424,
+      "end_rva": 3537691,
+      "sha256": "0931b4722813849eeb6c6d2679a3c796bc08abc43a6caebb975efd7e37202d81",
+      "instructions": 75
+    },
+    "erase_original_call_instruction": {
+      "start_rva": 2814496,
+      "end_rva": 2814723,
+      "sha256": "0f498809d7d2d287a27939c7e0bc117180a6d04ee0e2e9bf5bbf26beaa66a986",
+      "instructions": 65
+    },
+    "account_for_pseudo_instruction": {
+      "start_rva": 2907424,
+      "end_rva": 2907485,
+      "sha256": "5cb0eb8348517072674cfc1ec7ca6d2dccb5419bc651b75e2d384fbadafd3335",
+      "instructions": 17
+    },
+    "allocate_clone_map_buckets": {
+      "start_rva": 3084400,
+      "end_rva": 3084605,
+      "sha256": "6613fcbcf7fb41860c89beae185344e82328a0b726b8866080572aa9e562031c",
+      "instructions": 55
+    },
+    "insert_clone_mapping": {
+      "start_rva": 3452736,
+      "end_rva": 3453313,
+      "sha256": "cf157efe72cc40b9e8ef1c65a62fa29e702150796b748c16b0a776d476508677",
+      "instructions": 155
+    },
+    "shift_instruction_slot": {
+      "start_rva": 2806464,
+      "end_rva": 2806701,
+      "sha256": "5db1e6526db558e1d84ff69235758a6143085f332124f1333336c46d8887933f",
+      "instructions": 68
+    },
+    "replace_instruction_slot": {
+      "start_rva": 2683856,
+      "end_rva": 2684002,
+      "sha256": "a0d3587c7365e6397b9c62ca255877db0f036f37890a2524bd4833090f8ea5f3",
+      "instructions": 46
+    },
+    "handle_inlined_instruction_annotations": {
+      "start_rva": 3573120,
+      "end_rva": 3574217,
+      "sha256": "bbff0050974f52fe5a2ef29181dd8c46e86f9746ed5382dd31d39564d7ff13d0",
+      "instructions": 283
+    },
+    "strip_nonpersistent_annotations": {
+      "start_rva": 3574256,
+      "end_rva": 3574871,
+      "sha256": "32be5ab39f5ab1f4ac255bc1fee098172f326fd24e697a84bdad7c7e4dd92e86",
+      "instructions": 153
+    },
+    "destroy_vector": {
+      "start_rva": 2579024,
+      "end_rva": 2579132,
+      "sha256": "447042f7b43706373b063810c65f08437a8e85c36524897db632a609080dd4c7",
+      "instructions": 34
+    },
+    "inline_instruction_profile_option": {
+      "start_rva": 2171528,
+      "end_rva": 2171599,
+      "sha256": "f1b31758a5f9f36a8c838abea43928a612fe2faf396749083f63c189269eff29",
+      "instructions": 11
+    },
+    "find_non_returning_block": {
+      "start_rva": 2624176,
+      "end_rva": 2624350,
+      "sha256": "2597c60e14ea3741ad7e4ffbdb2d1fffab6f82041056302eb8d67e1cf4c4bafb",
+      "instructions": 54
+    },
+    "grow_non_returning_set": {
+      "start_rva": 2616144,
+      "end_rva": 2616589,
+      "sha256": "a69576e8b134aff7507c966967537883832cfbd6bd421c6fbf5d6937adee3f70",
+      "instructions": 125
+    },
+    "is_return": {
+      "start_rva": 3776896,
+      "end_rva": 3776907,
+      "sha256": "9f1ddbd2c83b74a3d56850a025b0d94922d8286769b5d3cecdb11f49266302c9",
+      "instructions": 3
+    },
+    "descriptor_is_return": {
+      "start_rva": 2995920,
+      "end_rva": 2995947,
+      "sha256": "52d7abc3130067d692b4fd63e973fab1e27f306dd77c2807681b96b2923117d3",
+      "instructions": 9
+    },
+    "is_call_or_tail_call": {
+      "start_rva": 3776816,
+      "end_rva": 3776885,
+      "sha256": "332f228cb5d3c818e6f2a4389c466a9a1cf86832f907afbd28601f70e36d8158",
+      "instructions": 24
+    },
+    "is_native_call": {
+      "start_rva": 2995888,
+      "end_rva": 2995915,
+      "sha256": "70fa78203774273aa25e4d93c8a5f5ff32c3a8432ec4f26e540429951c094409",
+      "instructions": 9
+    },
+    "has_tail_call_annotation": {
+      "start_rva": 3204208,
+      "end_rva": 3204407,
+      "sha256": "346feb70e06c9ac2397bdc83ac85b40b395f31ae3959fd98366f06b8943dcc7a",
+      "instructions": 68
+    },
+    "x86_is_pseudo": {
+      "start_rva": 3776784,
+      "end_rva": 3776811,
+      "sha256": "23294d858363141215b458ed7968f6b560d3a2a46ffe06b9323f9b2ee0ea0523",
+      "instructions": 9
+    },
+    "refresh_owned_blocks": {
+      "start_rva": 2723680,
+      "end_rva": 2723762,
+      "sha256": "b23bc6d68e3b3756aead4bdc7cbba6e69cbc2b6a080599f685e15627f5c8f9ce",
+      "instructions": 23
+    }
+  },
+  "builder_methods": [
+    [
+      28986768,
+      224,
+      3776816
+    ],
+    [
+      26223880,
+      56,
+      2995888
+    ],
+    [
+      28986768,
+      104,
+      3776784
+    ],
+    [
+      28986768,
+      232,
+      3776896
+    ],
+    [
+      26223880,
+      64,
+      2995920
+    ]
+  ],
+  "instruction_profile_option": {
+    "name": "debug-angel-fire-inline",
+    "default": false
+  },
+  "fixtures": [
+    "decoded caller and single-block callee",
+    "original counts and vector capacity",
+    "temporary object storage and runtime allocation and copy"
+  ],
+  "comparisons": {
+    "cases": 320,
+    "copied_instructions": 512,
+    "removed_returns": 192,
+    "skipped_pseudos": 128,
+    "grew_instruction_vector": 80,
+    "retained_caller_suffix": 400
+  },
+  "clone_witnesses": [
+    {
+      "tail": false,
+      "spare_slots": 0,
+      "instruction_vector_grew": true,
+      "returned_slot": 4,
+      "locations": [
+        256,
+        291,
+        293,
+        292
+      ],
+      "opcodes": [
+        "NOOP",
+        "NOOP",
+        "ADD64rr",
+        "MOV64rr"
+      ]
+    },
+    {
+      "tail": false,
+      "spare_slots": 8,
+      "instruction_vector_grew": false,
+      "returned_slot": 4,
+      "locations": [
+        256,
+        291,
+        293,
+        292
+      ],
+      "opcodes": [
+        "NOOP",
+        "NOOP",
+        "ADD64rr",
+        "MOV64rr"
+      ]
+    },
+    {
+      "tail": true,
+      "spare_slots": 0,
+      "instruction_vector_grew": true,
+      "returned_slot": 5,
+      "locations": [
+        256,
+        291,
+        293,
+        292,
+        295
+      ],
+      "opcodes": [
+        "NOOP",
+        "NOOP",
+        "ADD64rr",
+        "MOV64rr",
+        "RET64"
+      ]
+    },
+    {
+      "tail": true,
+      "spare_slots": 8,
+      "instruction_vector_grew": false,
+      "returned_slot": 5,
+      "locations": [
+        256,
+        291,
+        293,
+        292,
+        295
+      ],
+      "opcodes": [
+        "NOOP",
+        "NOOP",
+        "ADD64rr",
+        "MOV64rr",
+        "RET64"
+      ]
+    },
+    {
+      "tail": false,
+      "spare_slots": 0,
+      "instruction_vector_grew": true,
+      "returned_slot": 4,
+      "locations": [
+        256,
+        291,
+        293,
+        292,
+        1280,
+        1281
+      ],
+      "opcodes": [
+        "NOOP",
+        "NOOP",
+        "ADD64rr",
+        "MOV64rr",
+        "MOV64rr",
+        "RET64"
+      ]
+    },
+    {
+      "tail": false,
+      "spare_slots": 8,
+      "instruction_vector_grew": false,
+      "returned_slot": 4,
+      "locations": [
+        256,
+        291,
+        293,
+        292,
+        1280,
+        1281
+      ],
+      "opcodes": [
+        "NOOP",
+        "NOOP",
+        "ADD64rr",
+        "MOV64rr",
+        "MOV64rr",
+        "RET64"
+      ]
+    },
+    {
+      "tail": false,
+      "spare_slots": 0,
+      "instruction_vector_grew": true,
+      "returned_slot": 4,
+      "locations": [
+        256,
+        291,
+        293,
+        292,
+        1282,
+        1280,
+        1281
+      ],
+      "opcodes": [
+        "NOOP",
+        "NOOP",
+        "ADD64rr",
+        "MOV64rr",
+        "CFI_INSTRUCTION",
+        "MOV64rr",
+        "RET64"
+      ]
+    },
+    {
+      "tail": false,
+      "spare_slots": 8,
+      "instruction_vector_grew": false,
+      "returned_slot": 4,
+      "locations": [
+        256,
+        291,
+        293,
+        292,
+        1282,
+        1280,
+        1281
+      ],
+      "opcodes": [
+        "NOOP",
+        "NOOP",
+        "ADD64rr",
+        "MOV64rr",
+        "CFI_INSTRUCTION",
+        "MOV64rr",
+        "RET64"
+      ]
+    }
+  ]
+}

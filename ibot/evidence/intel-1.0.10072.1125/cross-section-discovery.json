@@ -1,0 +1,659 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "frequency_receipt_sha256": "ad5525acdd12870b1f7caaf693b2c92a77e2a77be72ce5dc7b81dc69f695a430",
+  "image_reference_search": [
+    {
+      "rva": 4096,
+      "length": 24450326,
+      "sha256": "eb78d48c3c03c9cfde4edc97bbf38904c2744a776931c2fbcd5ea755fd0e5fab",
+      "matches": 3
+    },
+    {
+      "rva": 37138432,
+      "length": 240,
+      "sha256": "65630a4dce6f27ef2e98441791b75119c126883a300c28868b8268f5741166ef",
+      "matches": 0
+    },
+    {
+      "rva": 37142528,
+      "length": 233,
+      "sha256": "7eb70e4bff601455fc28c2e4853ff5d2abea576abcf3b2e65341fb652d8b8794",
+      "matches": 5
+    }
+  ],
+  "xed_references": [
+    {
+      "site": 30157,
+      "opcode": "eb11",
+      "kind": 2,
+      "target": 30176,
+      "section": 4096
+    },
+    {
+      "site": 30186,
+      "opcode": "e8c19dffff",
+      "kind": 6,
+      "target": 5040,
+      "section": 4096
+    },
+    {
+      "site": 349670,
+      "opcode": "e8c5bdfaff",
+      "kind": 6,
+      "target": 5040,
+      "section": 4096
+    },
+    {
+      "site": 37142532,
+      "opcode": "e8d7b5c9fd",
+      "kind": 6,
+      "target": 30176,
+      "section": 37142528
+    },
+    {
+      "site": 37142580,
+      "opcode": "e8a7b5c9fd",
+      "kind": 6,
+      "target": 30176,
+      "section": 37142528
+    },
+    {
+      "site": 37142628,
+      "opcode": "e877b5c9fd",
+      "kind": 6,
+      "target": 30176,
+      "section": 37142528
+    },
+    {
+      "site": 37142676,
+      "opcode": "e847b5c9fd",
+      "kind": 6,
+      "target": 30176,
+      "section": 37142528
+    },
+    {
+      "site": 37142724,
+      "opcode": "e817b5c9fd",
+      "kind": 6,
+      "target": 30176,
+      "section": 37142528
+    }
+  ],
+  "exception_index_sha256": "6f8597f271c2c9a3e3206867e43262d3c3a0c8bd1fe86f808fda46eb89f20466",
+  "small_section_scan": {
+    "call_seeds": [],
+    "jump_promotions": [],
+    "final": [],
+    "instructions": 98,
+    "distinct_direct_targets": 1
+  },
+  "prefix_rvas": [
+    4096,
+    30208
+  ],
+  "prefix_sha256": "384cd4428d7ea659cf0fe62518ba122ebe6addbd1b947e79afb2b981ad55c7bc",
+  "prefix_scan": {
+    "call_seeds": [
+      4096,
+      5040,
+      6396,
+      7456,
+      7968,
+      9504,
+      12592,
+      13232,
+      13552,
+      13696,
+      13872,
+      13968,
+      16512,
+      17360,
+      19152,
+      19360,
+      20096,
+      20272,
+      20480,
+      20896,
+      22000,
+      22208,
+      22448,
+      22784,
+      23184,
+      24192,
+      24304,
+      25200,
+      25312,
+      25408,
+      25824,
+      26800,
+      27136,
+      28544,
+      29136,
+      29504,
+      29952,
+      30016,
+      30080
+    ],
+    "jump_promotions": [],
+    "final": [
+      4096,
+      5040,
+      6396,
+      7456,
+      7968,
+      9504,
+      12592,
+      13232,
+      13552,
+      13696,
+      13872,
+      13968,
+      16512,
+      17360,
+      19152,
+      19360,
+      20096,
+      20272,
+      20480,
+      20896,
+      22000,
+      22208,
+      22448,
+      22784,
+      23184,
+      24192,
+      24304,
+      25200,
+      25312,
+      25408,
+      25824,
+      26800,
+      27136,
+      28544,
+      29136,
+      29504,
+      29952,
+      30016,
+      30080
+    ],
+    "instructions": 7513,
+    "distinct_direct_targets": 586
+  },
+  "results": [
+    {
+      "calls": 10,
+      "btf0_sha256": "74def637f7319863b1e9c18de497dd0c08f376808530c913413d10fa63bae811",
+      "candidates": [
+        4096,
+        5040,
+        6396,
+        7456,
+        7968,
+        9504,
+        12592,
+        13232,
+        13552,
+        13696,
+        13872,
+        13968,
+        16512,
+        17360,
+        19152,
+        19360,
+        20096,
+        20272,
+        20480,
+        20896,
+        22000,
+        22208,
+        22448,
+        22784,
+        23184,
+        24192,
+        24304,
+        25200,
+        25312,
+        25408,
+        25824,
+        26800,
+        27136,
+        28544,
+        29136,
+        29504,
+        29952,
+        30016,
+        30080
+      ],
+      "windows_admitted": [
+        5040,
+        30080
+      ],
+      "decoded": [
+        5040,
+        30080,
+        30144,
+        30157
+      ],
+      "sizes": {
+        "5040": 102,
+        "30080": 58,
+        "30144": 13,
+        "30157": 41
+      },
+      "window_outputs": [
+        [
+          5040,
+          5142,
+          [
+            5040
+          ]
+        ],
+        [
+          30080,
+          30208,
+          [
+            30080,
+            30144,
+            30157
+          ]
+        ]
+      ],
+      "frequency_inputs": [
+        {
+          "rva": 5040,
+          "maximum": 10,
+          "target_blocks": [
+            [
+              5040,
+              5040,
+              10
+            ]
+          ]
+        },
+        {
+          "rva": 30080,
+          "maximum": 0,
+          "target_blocks": []
+        },
+        {
+          "rva": 30144,
+          "maximum": 0,
+          "target_blocks": []
+        },
+        {
+          "rva": 30157,
+          "maximum": 20,
+          "target_blocks": [
+            [
+              30176,
+              30176,
+              20
+            ]
+          ]
+        }
+      ],
+      "frequency_survivors": [],
+      "later_survivors": []
+    },
+    {
+      "calls": 11,
+      "btf0_sha256": "7cb8dfd6319f81541f72e75348e81350f08445c2bff361c4ffcd030099b7d4ca",
+      "candidates": [
+        4096,
+        5040,
+        6396,
+        7456,
+        7968,
+        9504,
+        12592,
+        13232,
+        13552,
+        13696,
+        13872,
+        13968,
+        16512,
+        17360,
+        19152,
+        19360,
+        20096,
+        20272,
+        20480,
+        20896,
+        22000,
+        22208,
+        22448,
+        22784,
+        23184,
+        24192,
+        24304,
+        25200,
+        25312,
+        25408,
+        25824,
+        26800,
+        27136,
+        28544,
+        29136,
+        29504,
+        29952,
+        30016,
+        30080
+      ],
+      "windows_admitted": [
+        5040,
+        30080
+      ],
+      "decoded": [
+        5040,
+        30080,
+        30144,
+        30157
+      ],
+      "sizes": {
+        "5040": 102,
+        "30080": 58,
+        "30144": 13,
+        "30157": 41
+      },
+      "window_outputs": [
+        [
+          5040,
+          5142,
+          [
+            5040
+          ]
+        ],
+        [
+          30080,
+          30208,
+          [
+            30080,
+            30144,
+            30157
+          ]
+        ]
+      ],
+      "frequency_inputs": [
+        {
+          "rva": 5040,
+          "maximum": 11,
+          "target_blocks": [
+            [
+              5040,
+              5040,
+              11
+            ]
+          ]
+        },
+        {
+          "rva": 30080,
+          "maximum": 0,
+          "target_blocks": []
+        },
+        {
+          "rva": 30144,
+          "maximum": 0,
+          "target_blocks": []
+        },
+        {
+          "rva": 30157,
+          "maximum": 22,
+          "target_blocks": [
+            [
+              30176,
+              30176,
+              22
+            ]
+          ]
+        }
+      ],
+      "frequency_survivors": [
+        30157
+      ],
+      "later_survivors": []
+    },
+    {
+      "calls": 20,
+      "btf0_sha256": "fec1e05e37fe5acd71b4f243ce9e44652d6980f996037752b0ca49320932b429",
+      "candidates": [
+        4096,
+        5040,
+        6396,
+        7456,
+        7968,
+        9504,
+        12592,
+        13232,
+        13552,
+        13696,
+        13872,
+        13968,
+        16512,
+        17360,
+        19152,
+        19360,
+        20096,
+        20272,
+        20480,
+        20896,
+        22000,
+        22208,
+        22448,
+        22784,
+        23184,
+        24192,
+        24304,
+        25200,
+        25312,
+        25408,
+        25824,
+        26800,
+        27136,
+        28544,
+        29136,
+        29504,
+        29952,
+        30016,
+        30080
+      ],
+      "windows_admitted": [
+        5040,
+        30080
+      ],
+      "decoded": [
+        5040,
+        30080,
+        30144,
+        30157
+      ],
+      "sizes": {
+        "5040": 102,
+        "30080": 58,
+        "30144": 13,
+        "30157": 41
+      },
+      "window_outputs": [
+        [
+          5040,
+          5142,
+          [
+            5040
+          ]
+        ],
+        [
+          30080,
+          30208,
+          [
+            30080,
+            30144,
+            30157
+          ]
+        ]
+      ],
+      "frequency_inputs": [
+        {
+          "rva": 5040,
+          "maximum": 20,
+          "target_blocks": [
+            [
+              5040,
+              5040,
+              20
+            ]
+          ]
+        },
+        {
+          "rva": 30080,
+          "maximum": 0,
+          "target_blocks": []
+        },
+        {
+          "rva": 30144,
+          "maximum": 0,
+          "target_blocks": []
+        },
+        {
+          "rva": 30157,
+          "maximum": 40,
+          "target_blocks": [
+            [
+              30176,
+              30176,
+              40
+            ]
+          ]
+        }
+      ],
+      "frequency_survivors": [
+        30157
+      ],
+      "later_survivors": []
+    },
+    {
+      "calls": 21,
+      "btf0_sha256": "2987aba1a8f42c7929d2ead2d74f67b1b6e822e16bf81ab8d0e5d4c4218b15b3",
+      "candidates": [
+        4096,
+        5040,
+        6396,
+        7456,
+        7968,
+        9504,
+        12592,
+        13232,
+        13552,
+        13696,
+        13872,
+        13968,
+        16512,
+        17360,
+        19152,
+        19360,
+        20096,
+        20272,
+        20480,
+        20896,
+        22000,
+        22208,
+        22448,
+        22784,
+        23184,
+        24192,
+        24304,
+        25200,
+        25312,
+        25408,
+        25824,
+        26800,
+        27136,
+        28544,
+        29136,
+        29504,
+        29952,
+        30016,
+        30080
+      ],
+      "windows_admitted": [
+        5040,
+        30080
+      ],
+      "decoded": [
+        5040,
+        30080,
+        30144,
+        30157
+      ],
+      "sizes": {
+        "5040": 102,
+        "30080": 58,
+        "30144": 13,
+        "30157": 41
+      },
+      "window_outputs": [
+        [
+          5040,
+          5142,
+          [
+            5040
+          ]
+        ],
+        [
+          30080,
+          30208,
+          [
+            30080,
+            30144,
+            30157
+          ]
+        ]
+      ],
+      "frequency_inputs": [
+        {
+          "rva": 5040,
+          "maximum": 21,
+          "target_blocks": [
+            [
+              5040,
+              5040,
+              21
+            ]
+          ]
+        },
+        {
+          "rva": 30080,
+          "maximum": 0,
+          "target_blocks": []
+        },
+        {
+          "rva": 30144,
+          "maximum": 0,
+          "target_blocks": []
+        },
+        {
+          "rva": 30157,
+          "maximum": 42,
+          "target_blocks": [
+            [
+              30176,
+              30176,
+              42
+            ]
+          ]
+        }
+      ],
+      "frequency_survivors": [
+        5040,
+        30157
+      ],
+      "later_survivors": [
+        5040
+      ]
+    }
+  ],
+  "scope": [
+    "All three eligible PE sections searched bytewise for direct transfer encodings to the two exact entries",
+    "Original section scanner on the complete outer callers section and on the main text prefix containing the inner call and both targets",
+    "Measured profiles from checkpoint 624, native full-section attachment, discovery, decode, frequency and later filters in the measured prefix",
+    "The raw target search covers the entire pinned image\u2019s eligible code. Native candidate-window and frequency results cover the stated prefix"
+  ]
+}

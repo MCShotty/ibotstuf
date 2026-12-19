@@ -1,0 +1,917 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "tables": {
+    "physical_registers": 387,
+    "opcodes": 19817,
+    "explicit_definition_counts": {
+      "0": 2234,
+      "1": 17508,
+      "2": 75
+    },
+    "descriptors_sha256": "d54102cf837ff13046306b5d46cd627d52adb56d381891f07dfb55881979aa80",
+    "register_roots_sha256": "4d9227565bc729b020eef4cde19acf3babadae65d9dac6c6380937b7e9390a8a"
+  },
+  "annotation_controls": {
+    "instructions": 20,
+    "suffix_lengths": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "opcodes": [
+      "MOV64rr",
+      "ADD8rr",
+      "XCHG64rr",
+      "ADC64rr",
+      "MOV64rm"
+    ]
+  },
+  "totals": {
+    "instructions": 484,
+    "indices": 1021,
+    "register_reads": 756,
+    "virtual_reads": 66,
+    "immediates": 211,
+    "expressions": 54,
+    "implicit_definitions": 249,
+    "intervals": 1249,
+    "matched_bytes": 3750,
+    "placements": 12,
+    "hardware_calls": 4752
+  },
+  "variants": {
+    "baseline": {
+      "source_pe_sha256": "c28d967d65f1404de5c0da2474eeeced640bacef181cbc8dc33a95478168159d",
+      "base": "rsi",
+      "registers_read_after_loop": [],
+      "roles": {
+        "divisor": [
+          400,
+          "RCX"
+        ],
+        "remainder": [
+          404,
+          "RDI"
+        ],
+        "rounded": [
+          408,
+          "RCX"
+        ],
+        "resume_index": [
+          412,
+          "RDI"
+        ],
+        "packed_count": [
+          416,
+          "RDX"
+        ],
+        "packed_index": [
+          420,
+          "RAX"
+        ]
+      },
+      "saved": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "R15"
+      ],
+      "outputs": [
+        {
+          "entry": 4096,
+          "bytes": 275,
+          "sha256": "c8de83bcd0ca5040b4ed6fb87038cef4ab03dd6dd5e9e3ecbcde49652bf05ea2"
+        },
+        {
+          "entry": 36864,
+          "bytes": 275,
+          "sha256": "c3ead534d034289942e73c687408ce3ac03d148df84fa1c2727b755dc22b223a"
+        }
+      ],
+      "profile_blocks": 13,
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28
+      },
+      "lift": {
+        "counts": {
+          "instructions": 75,
+          "indices": 158,
+          "register_reads": 115,
+          "virtual_reads": 11,
+          "immediates": 34,
+          "expressions": 9,
+          "implicit_definitions": 37
+        },
+        "opcodes": {
+          "ADD32ri": 1,
+          "ADD64ri32": 1,
+          "ADD64ri8": 4,
+          "CALL64pcrel32": 3,
+          "CMP32rr": 1,
+          "CMP64ri32": 1,
+          "CMP64rr": 3,
+          "DIV64r": 1,
+          "IMUL64rri32": 1,
+          "JCC_1": 5,
+          "JCC_4": 1,
+          "MOV32ri": 2,
+          "MOV64mr": 2,
+          "MOV64ri": 1,
+          "MOV64rr": 11,
+          "MOV8mr": 1,
+          "POP64r": 8,
+          "PUSH64r": 8,
+          "RET64": 2,
+          "SUB64ri8": 1,
+          "SUB64rr": 1,
+          "TEST64rr": 1,
+          "VADDSSrr_Int": 1,
+          "VCVTTSS2SIrr_Int": 1,
+          "VDIVSSrr_Int": 1,
+          "VFMADD213SSr_Int": 1,
+          "VFMADD231SSm_Int": 1,
+          "VMOVAPSrr": 1,
+          "VMOVDQUYrm": 1,
+          "VMOVSSrm": 2,
+          "VMULSSrm_Int": 1,
+          "VMULSSrr_Int": 1,
+          "VSUBSSrr_Int": 1,
+          "XOR32rr": 1,
+          "XOR64rr": 2
+        },
+        "examples": {
+          "DIV64r": {
+            "raw_definition": 0,
+            "primary": 0,
+            "additional": [
+              28,
+              51,
+              56
+            ],
+            "indices": [
+              400,
+              51,
+              56
+            ]
+          }
+        },
+        "intervals": 179
+      }
+    },
+    "exchange_and_lea": {
+      "source_pe_sha256": "670a08c0bd17731de74c8e1fd98b0f1a6cfe66df2a39d286e3dfea61b47b4f3b",
+      "base": "rsi",
+      "registers_read_after_loop": [],
+      "roles": {
+        "divisor": [
+          400,
+          "RCX"
+        ],
+        "remainder": [
+          404,
+          "RDI"
+        ],
+        "rounded": [
+          408,
+          "RCX"
+        ],
+        "resume_index": [
+          412,
+          "RDI"
+        ],
+        "packed_count": [
+          416,
+          "RDX"
+        ],
+        "packed_index": [
+          420,
+          "RAX"
+        ]
+      },
+      "saved": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "R11",
+        "R15"
+      ],
+      "outputs": [
+        {
+          "entry": 4096,
+          "bytes": 299,
+          "sha256": "5d8d5422925fadb7e24da717438404b486affc10c8926b9cbcd7c85f952de27c"
+        },
+        {
+          "entry": 36864,
+          "bytes": 299,
+          "sha256": "a814957c52ee41de169d809583911103cc6fba85e78d69325eeafa2bf6e072de"
+        }
+      ],
+      "profile_blocks": 13,
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28
+      },
+      "lift": {
+        "counts": {
+          "instructions": 79,
+          "indices": 169,
+          "register_reads": 123,
+          "virtual_reads": 11,
+          "immediates": 37,
+          "expressions": 9,
+          "implicit_definitions": 37
+        },
+        "opcodes": {
+          "ADD32ri": 1,
+          "ADD64ri32": 1,
+          "ADD64ri8": 4,
+          "CALL64pcrel32": 3,
+          "CMP32rr": 1,
+          "CMP64ri32": 1,
+          "CMP64rr": 3,
+          "DIV64r": 1,
+          "IMUL64rri32": 1,
+          "JCC_1": 5,
+          "JCC_4": 1,
+          "LEA64r": 1,
+          "MOV16ri": 1,
+          "MOV32ri": 2,
+          "MOV64mr": 2,
+          "MOV64ri": 1,
+          "MOV64rr": 11,
+          "MOV8mr": 1,
+          "POP64r": 8,
+          "PUSH64r": 8,
+          "RET64": 2,
+          "SUB64ri8": 1,
+          "SUB64rr": 1,
+          "TEST64rr": 1,
+          "VADDSSrr_Int": 1,
+          "VCVTTSS2SIrr_Int": 1,
+          "VDIVSSrr_Int": 1,
+          "VFMADD213SSr_Int": 1,
+          "VFMADD231SSm_Int": 1,
+          "VMOVAPSrr": 1,
+          "VMOVDQUYrm": 1,
+          "VMOVSSrm": 2,
+          "VMULSSrm_Int": 1,
+          "VMULSSrr_Int": 1,
+          "VSUBSSrr_Int": 1,
+          "XCHG64rr": 2,
+          "XOR32rr": 1,
+          "XOR64rr": 2
+        },
+        "examples": {
+          "XCHG64rr": {
+            "raw_definition": 121,
+            "primary": 121,
+            "additional": [],
+            "indices": [
+              122,
+              121,
+              122
+            ]
+          },
+          "MOV16ri": {
+            "raw_definition": 178,
+            "primary": 122,
+            "additional": [],
+            "indices": [
+              18446744073709551615
+            ]
+          },
+          "LEA64r": {
+            "raw_definition": 122,
+            "primary": 122,
+            "additional": [],
+            "indices": [
+              122,
+              18446744073709551615,
+              121,
+              18446744073709551615
+            ]
+          },
+          "DIV64r": {
+            "raw_definition": 0,
+            "primary": 0,
+            "additional": [
+              28,
+              51,
+              56
+            ],
+            "indices": [
+              400,
+              51,
+              56
+            ]
+          }
+        },
+        "intervals": 192
+      }
+    },
+    "flags": {
+      "source_pe_sha256": "91cf71fb79ddbe3fd986441088430e3a44dc2ada8a3fdd39cdc689d7b7d1a190",
+      "base": "rsi",
+      "registers_read_after_loop": [],
+      "roles": {
+        "divisor": [
+          400,
+          "RCX"
+        ],
+        "remainder": [
+          404,
+          "RDI"
+        ],
+        "rounded": [
+          408,
+          "RCX"
+        ],
+        "resume_index": [
+          412,
+          "RDI"
+        ],
+        "packed_count": [
+          416,
+          "RDX"
+        ],
+        "packed_index": [
+          420,
+          "RAX"
+        ]
+      },
+      "saved": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "R11",
+        "R15"
+      ],
+      "outputs": [
+        {
+          "entry": 4096,
+          "bytes": 300,
+          "sha256": "6d5f7713f4e8f8b5425360137edda8f52497d7be68d942941e74ef17df8158ce"
+        },
+        {
+          "entry": 36864,
+          "bytes": 300,
+          "sha256": "4d9a0a30fb9fb13af37efa427d6606cb25fe529c61491b70d57ccd3e5dc9bece"
+        }
+      ],
+      "profile_blocks": 13,
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28
+      },
+      "lift": {
+        "counts": {
+          "instructions": 79,
+          "indices": 169,
+          "register_reads": 122,
+          "virtual_reads": 11,
+          "immediates": 38,
+          "expressions": 9,
+          "implicit_definitions": 39
+        },
+        "opcodes": {
+          "ADC64ri8": 1,
+          "ADD32ri": 1,
+          "ADD64ri32": 1,
+          "ADD64ri8": 4,
+          "BT64ri8": 1,
+          "CALL64pcrel32": 3,
+          "CMOV64rr": 1,
+          "CMP32rr": 1,
+          "CMP64ri32": 1,
+          "CMP64rr": 3,
+          "DIV64r": 1,
+          "IMUL64rri32": 1,
+          "JCC_1": 5,
+          "JCC_4": 1,
+          "MOV32ri": 2,
+          "MOV64mr": 2,
+          "MOV64ri": 1,
+          "MOV64rr": 11,
+          "MOV8mr": 1,
+          "POP64r": 8,
+          "PUSH64r": 8,
+          "RET64": 2,
+          "SETCCr": 1,
+          "SUB64ri8": 1,
+          "SUB64rr": 1,
+          "TEST64rr": 1,
+          "VADDSSrr_Int": 1,
+          "VCVTTSS2SIrr_Int": 1,
+          "VDIVSSrr_Int": 1,
+          "VFMADD213SSr_Int": 1,
+          "VFMADD231SSm_Int": 1,
+          "VMOVAPSrr": 1,
+          "VMOVDQUYrm": 1,
+          "VMOVSSrm": 2,
+          "VMULSSrm_Int": 1,
+          "VMULSSrr_Int": 1,
+          "VSUBSSrr_Int": 1,
+          "XOR32rr": 1,
+          "XOR64rr": 2
+        },
+        "examples": {
+          "ADC64ri8": {
+            "raw_definition": 122,
+            "primary": 122,
+            "additional": [
+              28
+            ],
+            "indices": [
+              122,
+              18446744073709551615,
+              28
+            ]
+          },
+          "DIV64r": {
+            "raw_definition": 0,
+            "primary": 0,
+            "additional": [
+              28,
+              51,
+              56
+            ],
+            "indices": [
+              400,
+              51,
+              56
+            ]
+          }
+        },
+        "intervals": 193
+      }
+    },
+    "stack_and_simd": {
+      "source_pe_sha256": "ea6bde4c921d786b49df89d9f601c80fa7b0d5d81e0a86373e647b6abf2dc3be",
+      "base": "rsi",
+      "registers_read_after_loop": [],
+      "roles": {
+        "divisor": [
+          400,
+          "RCX"
+        ],
+        "remainder": [
+          404,
+          "RDI"
+        ],
+        "rounded": [
+          408,
+          "RCX"
+        ],
+        "resume_index": [
+          412,
+          "RDI"
+        ],
+        "packed_count": [
+          416,
+          "RDX"
+        ],
+        "packed_index": [
+          420,
+          "RAX"
+        ]
+      },
+      "saved": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "R15"
+      ],
+      "outputs": [
+        {
+          "entry": 4096,
+          "bytes": 283,
+          "sha256": "f0866b52fff93fd54f3273c57ea823c70d5eb7029475fd30f82f5437e11c7d9a"
+        },
+        {
+          "entry": 36864,
+          "bytes": 283,
+          "sha256": "dee1ef2391a6501aa14cc1d9d81b8b8fd97fa9e7a8a3b5e8ebc5e855b9933b8b"
+        }
+      ],
+      "profile_blocks": 13,
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28
+      },
+      "lift": {
+        "counts": {
+          "instructions": 78,
+          "indices": 163,
+          "register_reads": 120,
+          "virtual_reads": 11,
+          "immediates": 34,
+          "expressions": 9,
+          "implicit_definitions": 39
+        },
+        "opcodes": {
+          "ADD32ri": 1,
+          "ADD64ri32": 1,
+          "ADD64ri8": 4,
+          "CALL64pcrel32": 3,
+          "CMP32rr": 1,
+          "CMP64ri32": 1,
+          "CMP64rr": 3,
+          "DIV64r": 1,
+          "IMUL64rri32": 1,
+          "JCC_1": 5,
+          "JCC_4": 1,
+          "MOV32ri": 2,
+          "MOV64mr": 2,
+          "MOV64ri": 1,
+          "MOV64rr": 11,
+          "MOV8mr": 1,
+          "POP64r": 9,
+          "PUSH64r": 9,
+          "RET64": 2,
+          "SUB64ri8": 1,
+          "SUB64rr": 1,
+          "TEST64rr": 1,
+          "VADDSSrr_Int": 1,
+          "VCVTTSS2SIrr_Int": 1,
+          "VDIVSSrr_Int": 1,
+          "VFMADD213SSr_Int": 1,
+          "VFMADD231SSm_Int": 1,
+          "VMOVAPSrr": 1,
+          "VMOVDQUYrm": 1,
+          "VMOVSSrm": 2,
+          "VMULSSrm_Int": 1,
+          "VMULSSrr_Int": 1,
+          "VPXORrr": 1,
+          "VSUBSSrr_Int": 1,
+          "XOR32rr": 1,
+          "XOR64rr": 2
+        },
+        "examples": {
+          "DIV64r": {
+            "raw_definition": 0,
+            "primary": 0,
+            "additional": [
+              28,
+              51,
+              56
+            ],
+            "indices": [
+              400,
+              51,
+              56
+            ]
+          }
+        },
+        "intervals": 193
+      }
+    },
+    "eight_live": {
+      "source_pe_sha256": "68c7fe4d061a61599f1d7759903572f007d00a6df4c5868c635ff9a5d3d54499",
+      "base": "r13",
+      "registers_read_after_loop": [
+        "rax",
+        "rcx",
+        "rdx",
+        "rsi",
+        "rdi",
+        "r8",
+        "r9",
+        "r10"
+      ],
+      "roles": {
+        "divisor": [
+          400,
+          "RSI"
+        ],
+        "remainder": [
+          404,
+          "R11"
+        ],
+        "rounded": [
+          408,
+          "RSI"
+        ],
+        "resume_index": [
+          412,
+          "RBX"
+        ],
+        "packed_count": [
+          416,
+          "R11"
+        ],
+        "packed_index": [
+          420,
+          "RAX"
+        ]
+      },
+      "saved": [
+        "RBX",
+        "RCX",
+        "RDI",
+        "RSI",
+        "R8",
+        "R9",
+        "R15"
+      ],
+      "outputs": [
+        {
+          "entry": 4096,
+          "bytes": 332,
+          "sha256": "a3f370693228233719a4b10439d5e1bdd80c5563ce8d9cb6a7c0d6ed40c687f5"
+        },
+        {
+          "entry": 36864,
+          "bytes": 332,
+          "sha256": "66ba58c8767024d3b8ece3f0f16cf8d9976196ae1f915ab720ff9a7453ccf5f7"
+        }
+      ],
+      "profile_blocks": 13,
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28
+      },
+      "lift": {
+        "counts": {
+          "instructions": 83,
+          "indices": 174,
+          "register_reads": 131,
+          "virtual_reads": 11,
+          "immediates": 34,
+          "expressions": 9,
+          "implicit_definitions": 45
+        },
+        "opcodes": {
+          "ADD32ri": 1,
+          "ADD64ri32": 1,
+          "ADD64ri8": 4,
+          "CALL64pcrel32": 3,
+          "CMP32rr": 1,
+          "CMP64ri32": 1,
+          "CMP64rr": 3,
+          "DIV64r": 1,
+          "IMUL64rri32": 1,
+          "JCC_1": 5,
+          "JCC_4": 1,
+          "MOV32ri": 2,
+          "MOV64mr": 2,
+          "MOV64ri": 1,
+          "MOV64rr": 11,
+          "MOV8mr": 1,
+          "POP64r": 8,
+          "PUSH64r": 8,
+          "RET64": 2,
+          "SUB64ri8": 1,
+          "SUB64rr": 1,
+          "TEST64rr": 9,
+          "VADDSSrr_Int": 1,
+          "VCVTTSS2SIrr_Int": 1,
+          "VDIVSSrr_Int": 1,
+          "VFMADD213SSr_Int": 1,
+          "VFMADD231SSm_Int": 1,
+          "VMOVAPSrr": 1,
+          "VMOVDQUYrm": 1,
+          "VMOVSSrm": 2,
+          "VMULSSrm_Int": 1,
+          "VMULSSrr_Int": 1,
+          "VSUBSSrr_Int": 1,
+          "XOR32rr": 1,
+          "XOR64rr": 2
+        },
+        "examples": {
+          "DIV64r": {
+            "raw_definition": 0,
+            "primary": 0,
+            "additional": [
+              28,
+              51,
+              56
+            ],
+            "indices": [
+              400,
+              51,
+              56
+            ]
+          }
+        },
+        "intervals": 220
+      }
+    },
+    "fifteen_live": {
+      "source_pe_sha256": "b033c1e3240d5be423dda17fed31d1ef3912228f0cdc07ffedb8745eab33c36b",
+      "base": "rsi",
+      "registers_read_after_loop": [
+        "rax",
+        "rcx",
+        "rdx",
+        "rsi",
+        "rdi",
+        "r8",
+        "r9",
+        "r10",
+        "r11",
+        "rbx",
+        "r14",
+        "r15",
+        "r12",
+        "r13",
+        "rbp"
+      ],
+      "roles": {
+        "divisor": [
+          400,
+          "RCX"
+        ],
+        "remainder": [
+          404,
+          "RDI"
+        ],
+        "rounded": [
+          408,
+          "RCX"
+        ],
+        "resume_index": [
+          412,
+          "R8"
+        ],
+        "packed_count": [
+          416,
+          "RDI"
+        ],
+        "packed_index": [
+          420,
+          "RAX"
+        ]
+      },
+      "saved": [
+        "RBP",
+        "RBX",
+        "RCX",
+        "RDI",
+        "R8",
+        "R9",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "outputs": [
+        {
+          "entry": 4096,
+          "bytes": 386,
+          "sha256": "b60381eb6b5f640a02c9ed1ca614237ea14caf33a4494afef7202abd04696c12"
+        },
+        {
+          "entry": 36864,
+          "bytes": 386,
+          "sha256": "0dd016db1d05c05499cc37ce6743565f093b76074a30ba474108d3aaad3d68bf"
+        }
+      ],
+      "profile_blocks": 13,
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_below": 28,
+        "count_reads_above": 28
+      },
+      "lift": {
+        "counts": {
+          "instructions": 90,
+          "indices": 188,
+          "register_reads": 145,
+          "virtual_reads": 11,
+          "immediates": 34,
+          "expressions": 9,
+          "implicit_definitions": 52
+        },
+        "opcodes": {
+          "ADD32ri": 1,
+          "ADD64ri32": 1,
+          "ADD64ri8": 4,
+          "CALL64pcrel32": 3,
+          "CMP32rr": 1,
+          "CMP64ri32": 1,
+          "CMP64rr": 3,
+          "DIV64r": 1,
+          "IMUL64rri32": 1,
+          "JCC_1": 5,
+          "JCC_4": 1,
+          "MOV32ri": 2,
+          "MOV64mr": 2,
+          "MOV64ri": 1,
+          "MOV64rr": 11,
+          "MOV8mr": 1,
+          "POP64r": 8,
+          "PUSH64r": 8,
+          "RET64": 2,
+          "SUB64ri8": 1,
+          "SUB64rr": 1,
+          "TEST64rr": 16,
+          "VADDSSrr_Int": 1,
+          "VCVTTSS2SIrr_Int": 1,
+          "VDIVSSrr_Int": 1,
+          "VFMADD213SSr_Int": 1,
+          "VFMADD231SSm_Int": 1,
+          "VMOVAPSrr": 1,
+          "VMOVDQUYrm": 1,
+          "VMOVSSrm": 2,
+          "VMULSSrm_Int": 1,
+          "VMULSSrr_Int": 1,
+          "VSUBSSrr_Int": 1,
+          "XOR32rr": 1,
+          "XOR64rr": 2
+        },
+        "examples": {
+          "DIV64r": {
+            "raw_definition": 0,
+            "primary": 0,
+            "additional": [
+              28,
+              51,
+              56
+            ],
+            "indices": [
+              400,
+              51,
+              56
+            ]
+          }
+        },
+        "intervals": 272
+      }
+    }
+  }
+}

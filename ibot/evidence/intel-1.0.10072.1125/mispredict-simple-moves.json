@@ -1,0 +1,65 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "convert_simple_moves_stage": {
+      "start_rva": 8790880,
+      "end_rva": 8790899,
+      "sha256": "bb86849547f2fe7dc0992872131eed6a4ca69ae61416ba9c3544869df1ea0b5c",
+      "instructions": 5
+    },
+    "rewrite_region_move_records": {
+      "start_rva": 8796992,
+      "end_rva": 8798848,
+      "sha256": "44f4282abbf6ebf7cc5dd1d1a78848de0e508307e10bd180f18f56d583852ef8",
+      "instructions": 488
+    },
+    "recognize_simple_moves": {
+      "start_rva": 3805088,
+      "end_rva": 3805259,
+      "sha256": "a1731eac08531bc045e2392a34487d6e0dfa18c2209e03606e9ee26e5f1df49f",
+      "instructions": 52
+    },
+    "stack_pointer_register": {
+      "start_rva": 3805264,
+      "end_rva": 3805270,
+      "sha256": "bbbf292abb75f0c82f7e4dc9ed7e572ff4e94167e1041194cd3068169ee2d0fc",
+      "instructions": 2
+    },
+    "frame_pointer_register": {
+      "start_rva": 3805280,
+      "end_rva": 3805286,
+      "sha256": "bcf1f08b44afac5552d9f3f862c56ffaa519d689f14906117513fee6f0a077ea",
+      "instructions": 2
+    },
+    "stage_block_instructions_before_first_branch": {
+      "start_rva": 8747632,
+      "end_rva": 8747864,
+      "sha256": "60fd43a3cb9d75c8ae6ff5bbea9861e72d13ab183e9b9886face1a40a408cbb8",
+      "instructions": 62
+    }
+  },
+  "move_opcodes": {
+    "MOV8rr": 2565,
+    "MOV16rr": 2508,
+    "MOV32rr": 2528,
+    "MOV64rr": 2545,
+    "LEAVE": 2096,
+    "LEAVE64": 2097
+  },
+  "mov_record_vtable": 31060264,
+  "synthetic_inputs": [
+    "decoded instructions, graph, postdominators and boundary nodes",
+    "region membership and runtime memory services"
+  ],
+  "comparison": {
+    "opcodes": 19817,
+    "recognized_opcodes": 6,
+    "move_operand_cases": 96,
+    "graphs": 200,
+    "original_records": 3584,
+    "rewritten_records": 1848,
+    "repeated_passes": 200,
+    "classifier_calls": 3588,
+    "result_sha256": "e70e03e9474766de2ce1da288a3ebe8dd9fdda045d14aece78e1037a4867674f"
+  }
+}

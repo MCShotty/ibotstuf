@@ -1,0 +1,8138 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "ranges": 514,
+    "cross_section_fixups": 112,
+    "same_section_near": 52,
+    "callers": 60,
+    "measurements": 114,
+    "retained": 44,
+    "rollback": 12,
+    "unchanged": 2,
+    "unmeasured": 2,
+    "aligned": 16
+  },
+  "cases": [
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 41,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              35,
+              41
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 39,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 10,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 5,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              5,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 0,
+      "align": false,
+      "control": "partial_quality",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": []
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 0,
+      "align": false,
+      "control": "unknown_block",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": []
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 0,
+      "align": false,
+      "control": "hot_blocks",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 41,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              35,
+              41
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 39,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 0,
+      "align": false,
+      "control": "immovable_exit",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 41,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              35,
+              41
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 39,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 3,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 44,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              38
+            ],
+            [
+              38,
+              44
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 42,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 13,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              13
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 8,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              8,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 4,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 45,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              39
+            ],
+            [
+              39,
+              45
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 43,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 14,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              14
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 9,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              9,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 5,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 46,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              40
+            ],
+            [
+              40,
+              46
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 44,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 15,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              15
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 10,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              10,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 6,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 47,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              41
+            ],
+            [
+              41,
+              47
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 45,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 16,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              16
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 11,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              11,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 8,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 49,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              43
+            ],
+            [
+              43,
+              49
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 47,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 18,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              18
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 13,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              13,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 77,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              77
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 81,
+          "cold": 1,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 76,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              76,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 3,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 80,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              80
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 81,
+          "cold": 4,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 76,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              76,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 4,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 81,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              81
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 81,
+          "cold": 5,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 76,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              76,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 5,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 82,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              82
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 81,
+          "cold": 6,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 76,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              76,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 6,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 83,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              83
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 81,
+          "cold": 7,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 76,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              76,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 8,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 85,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              85
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 81,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 76,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              76,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 168,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              38,
+              159
+            ],
+            [
+              159,
+              168
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 163,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 130,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              121
+            ],
+            [
+              121,
+              130
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 125,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              125,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 0,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 172,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              42,
+              163
+            ],
+            [
+              163,
+              172
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 167,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 47,
+          "cold": 130,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              47
+            ],
+            [
+              0,
+              121
+            ],
+            [
+              121,
+              130
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 42,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 125,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              42,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              125,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 1,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 169,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              38,
+              160
+            ],
+            [
+              160,
+              169
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 164,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 131,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              122
+            ],
+            [
+              122,
+              131
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 126,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              126,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 1,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 173,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              42,
+              164
+            ],
+            [
+              164,
+              173
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 168,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 47,
+          "cold": 131,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              47
+            ],
+            [
+              0,
+              122
+            ],
+            [
+              122,
+              131
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 42,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 126,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              42,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              126,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 6,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 174,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              38,
+              165
+            ],
+            [
+              165,
+              174
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 169,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 136,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              127
+            ],
+            [
+              127,
+              136
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 131,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              131,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 6,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 178,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              42,
+              169
+            ],
+            [
+              169,
+              178
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 173,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 47,
+          "cold": 136,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              47
+            ],
+            [
+              0,
+              127
+            ],
+            [
+              127,
+              136
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 42,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 131,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              42,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              131,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 12,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 180,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              38,
+              171
+            ],
+            [
+              171,
+              180
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 175,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 142,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              133
+            ],
+            [
+              133,
+              142
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 137,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              137,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 12,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 184,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              42,
+              175
+            ],
+            [
+              175,
+              184
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 179,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 47,
+          "cold": 142,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              47
+            ],
+            [
+              0,
+              133
+            ],
+            [
+              133,
+              142
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 42,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 137,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f85fcffffff"
+            ],
+            [
+              0,
+              42,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              137,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 35,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 120,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              111
+            ],
+            [
+              111,
+              120
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 109,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 116,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              116
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 109,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 111,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              111,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 35,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 154,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              145
+            ],
+            [
+              145,
+              154
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 139,
+              "condition": 5,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 150,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              150
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 139,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 145,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              145,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 36,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 121,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              112
+            ],
+            [
+              112,
+              121
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 110,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 117,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              117
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 110,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 112,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              112,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 36,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 155,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              146
+            ],
+            [
+              146,
+              155
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 140,
+              "condition": 5,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 151,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              151
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 140,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 146,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              146,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 39,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 124,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              115
+            ],
+            [
+              115,
+              124
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 113,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 120,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              120
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 113,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 115,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              115,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 39,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 158,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              149
+            ],
+            [
+              149,
+              158
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 143,
+              "condition": 5,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 154,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              154
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 143,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 149,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              149,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 60,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 149,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              140
+            ],
+            [
+              140,
+              149
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 134,
+              "condition": 5,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 145,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              145
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 134,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 140,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              140,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 4,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 60,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 179,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              170
+            ],
+            [
+              170,
+              179
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 164,
+              "condition": 5,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 175,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              175
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 164,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 170,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              170,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 41,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              35,
+              41
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 39,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 10,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 5,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              5,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 3,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 44,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              38
+            ],
+            [
+              38,
+              44
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 42,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 13,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              13
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 8,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              8,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 4,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 45,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              39
+            ],
+            [
+              39,
+              45
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 43,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 14,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              14
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 9,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              9,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 5,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 46,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              40
+            ],
+            [
+              40,
+              46
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 44,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 15,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              15
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 10,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              10,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 6,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 47,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              41
+            ],
+            [
+              41,
+              47
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 45,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 16,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              16
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 11,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              11,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 8,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 49,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              43
+            ],
+            [
+              43,
+              49
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 32,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 47,
+              "condition": null,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 18,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              18
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 13,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              13,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 77,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              77
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 81,
+          "cold": 1,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 76,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              76,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 3,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 80,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              80
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 81,
+          "cold": 4,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 76,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              76,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 4,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 81,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              81
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 81,
+          "cold": 5,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 76,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              76,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 5,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": [
+        {
+          "hot": 82,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              82
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 81,
+          "cold": 6,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 76,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              76,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 6,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 83,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              83
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 81,
+          "cold": 7,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 76,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              76,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 0,
+      "exit_padding": 0,
+      "exit_nops": 8,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 85,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              85
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 81,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 74,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 76,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              76,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 168,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              38,
+              159
+            ],
+            [
+              159,
+              168
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 163,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 130,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              121
+            ],
+            [
+              121,
+              130
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 125,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              125,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 0,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 172,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              42,
+              163
+            ],
+            [
+              163,
+              172
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 167,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 47,
+          "cold": 130,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              47
+            ],
+            [
+              0,
+              121
+            ],
+            [
+              121,
+              130
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 42,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 125,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              42,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              125,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 1,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 169,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              38,
+              160
+            ],
+            [
+              160,
+              169
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 164,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 131,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              122
+            ],
+            [
+              122,
+              131
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 126,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              126,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 1,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 173,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              42,
+              164
+            ],
+            [
+              164,
+              173
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 168,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 47,
+          "cold": 131,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              47
+            ],
+            [
+              0,
+              122
+            ],
+            [
+              122,
+              131
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 42,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 126,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              42,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              126,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 6,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 174,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              38,
+              165
+            ],
+            [
+              165,
+              174
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 169,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 136,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              127
+            ],
+            [
+              127,
+              136
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 131,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              131,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 6,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 178,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              42,
+              169
+            ],
+            [
+              169,
+              178
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 173,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 47,
+          "cold": 136,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              47
+            ],
+            [
+              0,
+              127
+            ],
+            [
+              127,
+              136
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 42,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 131,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              42,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              131,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 12,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 180,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              38,
+              171
+            ],
+            [
+              171,
+              180
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 175,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 43,
+          "cold": 142,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              133
+            ],
+            [
+              133,
+              142
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 36,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 38,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 137,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              38,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              137,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 0,
+      "conditional_move": false,
+      "loop_padding": 0,
+      "exit_padding": 120,
+      "exit_nops": 12,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 184,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              42,
+              175
+            ],
+            [
+              175,
+              184
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 179,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 47,
+          "cold": 142,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              32,
+              47
+            ],
+            [
+              0,
+              133
+            ],
+            [
+              133,
+              142
+            ]
+          ],
+          "branches": [
+            {
+              "source": 0,
+              "target": 3,
+              "offset": 10,
+              "condition": 4,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 40,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 42,
+              "condition": null,
+              "width": 4
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "offset": 137,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              10,
+              2,
+              "0f84fcffffff"
+            ],
+            [
+              0,
+              42,
+              1,
+              "e9fcffffff"
+            ],
+            [
+              1,
+              137,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 35,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 120,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              111
+            ],
+            [
+              111,
+              120
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 109,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 116,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              116
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 109,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 111,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              111,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 35,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 154,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              145
+            ],
+            [
+              145,
+              154
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 139,
+              "condition": 5,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 150,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              150
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 139,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 145,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              145,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 36,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 121,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              112
+            ],
+            [
+              112,
+              121
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 110,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 117,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              117
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 110,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 112,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              112,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 36,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 155,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              146
+            ],
+            [
+              146,
+              155
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 140,
+              "condition": 5,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 151,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              151
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 140,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 146,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              146,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 39,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 124,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              115
+            ],
+            [
+              115,
+              124
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 113,
+              "condition": 5,
+              "width": 1
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 120,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              120
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 113,
+              "condition": 5,
+              "width": 1
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 115,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              115,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 39,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 158,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              149
+            ],
+            [
+              149,
+              158
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 143,
+              "condition": 5,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 154,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              154
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 143,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 149,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              149,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 60,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": false,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 149,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              140
+            ],
+            [
+              140,
+              149
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 134,
+              "condition": 5,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 145,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              145
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 134,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 140,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              140,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": 5,
+      "mispredictions": 22224,
+      "conditional_move": true,
+      "loop_padding": 60,
+      "exit_padding": 8,
+      "exit_nops": 0,
+      "align": true,
+      "control": "source",
+      "layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "measured": [
+        {
+          "hot": 179,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              170
+            ],
+            [
+              170,
+              179
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 164,
+              "condition": 5,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": []
+        },
+        {
+          "hot": 175,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranges": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              96
+            ],
+            [
+              96,
+              175
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branches": [
+            {
+              "source": 2,
+              "target": 0,
+              "offset": 164,
+              "condition": 5,
+              "width": 4
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "offset": 170,
+              "condition": null,
+              "width": 4
+            }
+          ],
+          "cross_section_fixups": [
+            [
+              0,
+              170,
+              1,
+              "e9fcffffff"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": [
+    "decoded counting loops after native inlining, conditional conversion, block order and scalar dependency recovery",
+    "fixed instruction sizes from the pinned x86 encoder, all local branch roles, widths and section offsets predicted independently",
+    "original profile2 worker and measurement assembler, ordinary blocks without exception bridges"
+  ]
+}

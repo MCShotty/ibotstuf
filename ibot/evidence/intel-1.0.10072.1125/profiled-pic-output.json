@@ -1,0 +1,1830 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "profiles": 36,
+  "measured_calls": 2571,
+  "translated_calls": 5400,
+  "x64_host_return_pairs": 2700,
+  "variants": [
+    {
+      "index_bits": 32,
+      "scheduler_enabled": true,
+      "source_sha256": "dc73be420c1e46ef1f1c324e0ad472c23e749e64d0b9258f6014a5af80ba0062",
+      "source_cases": [
+        56,
+        64,
+        80,
+        88,
+        96,
+        104,
+        32,
+        48
+      ],
+      "reachable_instructions": 31,
+      "unique_orders": 11,
+      "profiles": [
+        {
+          "workload": "balanced",
+          "source_calls": 72,
+          "source_order": [
+            0,
+            5,
+            96,
+            112,
+            56,
+            80,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            30,
+            64,
+            34,
+            44,
+            23,
+            56,
+            50,
+            39
+          ],
+          "placed_default": 27,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 27
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -50,
+            -16,
+            -46,
+            -36,
+            -57,
+            -24,
+            -30,
+            -41
+          ],
+          "static_sha256": "bb85555dacb6a2407221c2fd3584cca990b99b315abbe151566808659336343a",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_0",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            56,
+            112,
+            96,
+            80,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            23,
+            64,
+            34,
+            44,
+            30,
+            56,
+            50,
+            39
+          ],
+          "placed_default": 27,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 27
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -57,
+            -16,
+            -46,
+            -36,
+            -50,
+            -24,
+            -30,
+            -41
+          ],
+          "static_sha256": "d2608c78d252e46fceecaa2a98308c7e9e8c47d7620b9abd40e9d04e3d35ecc4",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_1",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            64,
+            112,
+            96,
+            56,
+            80,
+            48,
+            32,
+            88,
+            104
+          ],
+          "placed_cases": [
+            40,
+            23,
+            44,
+            60,
+            36,
+            66,
+            54,
+            49
+          ],
+          "placed_default": 33,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 33
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -40,
+            -57,
+            -36,
+            -20,
+            -44,
+            -14,
+            -26,
+            -31
+          ],
+          "static_sha256": "8d585ac456881659b8533b529786950a65e104f90238a3362602812781a64857",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_2",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            80,
+            112,
+            96,
+            56,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            35,
+            64,
+            23,
+            44,
+            31,
+            56,
+            50,
+            39
+          ],
+          "placed_default": 28,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 28
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -45,
+            -16,
+            -57,
+            -36,
+            -49,
+            -24,
+            -30,
+            -41
+          ],
+          "static_sha256": "1813d6db6cd361cb70e077ef7a97ad4dfd71f6638c93609d7da878f848e23bac",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_3",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            88,
+            112,
+            96,
+            56,
+            80,
+            48,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            36,
+            64,
+            40,
+            23,
+            32,
+            56,
+            50,
+            45
+          ],
+          "placed_default": 29,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 29
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -44,
+            -16,
+            -40,
+            -57,
+            -48,
+            -24,
+            -30,
+            -35
+          ],
+          "static_sha256": "5f8592549c383d0e05bed9f3ff2254afc4fbab338aaa63070e71d10b7a5ad52e",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_4",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            96,
+            112,
+            56,
+            80,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            30,
+            64,
+            34,
+            44,
+            23,
+            56,
+            50,
+            39
+          ],
+          "placed_default": 27,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 27
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -50,
+            -16,
+            -46,
+            -36,
+            -57,
+            -24,
+            -30,
+            -41
+          ],
+          "static_sha256": "bb85555dacb6a2407221c2fd3584cca990b99b315abbe151566808659336343a",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_5",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            104,
+            112,
+            96,
+            56,
+            80,
+            48,
+            88,
+            32,
+            64
+          ],
+          "placed_cases": [
+            38,
+            64,
+            42,
+            52,
+            34,
+            23,
+            58,
+            47
+          ],
+          "placed_default": 31,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 31
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -42,
+            -16,
+            -38,
+            -28,
+            -46,
+            -57,
+            -22,
+            -33
+          ],
+          "static_sha256": "cba79aa5baae2553415dabe474a7e98e3064f6589b45f0e0dcaaefeea0461530",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_6",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            32,
+            112,
+            96,
+            56,
+            80,
+            48,
+            88,
+            104,
+            64
+          ],
+          "placed_cases": [
+            36,
+            64,
+            40,
+            50,
+            32,
+            56,
+            23,
+            45
+          ],
+          "placed_default": 29,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 29
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -44,
+            -16,
+            -40,
+            -30,
+            -48,
+            -24,
+            -57,
+            -35
+          ],
+          "static_sha256": "033392ad5c9096a6c46aaef437f4069f1c1df06de376328d47a25a05e0f86d02",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_7",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            48,
+            112,
+            96,
+            56,
+            80,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            35,
+            64,
+            39,
+            44,
+            31,
+            56,
+            50,
+            23
+          ],
+          "placed_default": 28,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 28
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -45,
+            -16,
+            -41,
+            -36,
+            -49,
+            -24,
+            -30,
+            -57
+          ],
+          "static_sha256": "01216031a9cab9f0822dd80d5fa4987af034332ea39a000b7b835ea95d110248",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "default",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            112,
+            5,
+            96,
+            56,
+            80,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            30,
+            64,
+            34,
+            44,
+            26,
+            56,
+            50,
+            39
+          ],
+          "placed_default": 5,
+          "guard": {
+            "condition": 6,
+            "offset": 3,
+            "target": 8
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -50,
+            -16,
+            -46,
+            -36,
+            -54,
+            -24,
+            -30,
+            -41
+          ],
+          "static_sha256": "f5661f79e20ee3eef7418cbbdd09fd2e7d7601ef7a90d1abd743118c73b541a5",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "only_case_7",
+          "source_calls": 64,
+          "source_order": [
+            0,
+            5,
+            48,
+            32,
+            56,
+            64,
+            80,
+            88,
+            96,
+            104,
+            112
+          ],
+          "placed_cases": [
+            34,
+            38,
+            48,
+            53,
+            59,
+            63,
+            28,
+            23
+          ],
+          "placed_default": 71,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 71
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -46,
+            -42,
+            -32,
+            -27,
+            -21,
+            -17,
+            -52,
+            -57
+          ],
+          "static_sha256": "01318ecfd30fc9302f60c2ee6766f385d668604bb3345d5d31609dfdf78bfcac",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "only_default",
+          "source_calls": 64,
+          "source_order": [
+            0,
+            112,
+            5,
+            48,
+            32,
+            56,
+            64,
+            80,
+            88,
+            96,
+            104
+          ],
+          "placed_cases": [
+            37,
+            41,
+            51,
+            56,
+            62,
+            66,
+            31,
+            26
+          ],
+          "placed_default": 5,
+          "guard": {
+            "condition": 6,
+            "offset": 3,
+            "target": 8
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -43,
+            -39,
+            -29,
+            -24,
+            -18,
+            -14,
+            -49,
+            -54
+          ],
+          "static_sha256": "2112380fe9608e3a37d70531994319475dcb732916053e8f8d9043f9282bfeb2",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        }
+      ]
+    },
+    {
+      "index_bits": 32,
+      "scheduler_enabled": false,
+      "source_sha256": "11fd962f82de3ed45aceb3b0dd2d60faf35a5a1eb0ed846715e5aeeacefaeb9a",
+      "source_cases": [
+        56,
+        64,
+        80,
+        88,
+        96,
+        104,
+        32,
+        48
+      ],
+      "reachable_instructions": 31,
+      "unique_orders": 11,
+      "profiles": [
+        {
+          "workload": "balanced",
+          "source_calls": 72,
+          "source_order": [
+            0,
+            5,
+            96,
+            112,
+            56,
+            80,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            30,
+            64,
+            34,
+            44,
+            23,
+            56,
+            50,
+            39
+          ],
+          "placed_default": 27,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 27
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -50,
+            -16,
+            -46,
+            -36,
+            -57,
+            -24,
+            -30,
+            -41
+          ],
+          "static_sha256": "3149c431a9d44b3da97da2cfd5e151f35da3b81ea7d9ec18bd52df624b64edc5",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_0",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            56,
+            112,
+            96,
+            80,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            23,
+            64,
+            34,
+            44,
+            30,
+            56,
+            50,
+            39
+          ],
+          "placed_default": 27,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 27
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -57,
+            -16,
+            -46,
+            -36,
+            -50,
+            -24,
+            -30,
+            -41
+          ],
+          "static_sha256": "f7854e1f3cd165591d74b7755609136be8b116360770c15e40c74cb196fc9136",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_1",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            64,
+            112,
+            96,
+            56,
+            80,
+            48,
+            32,
+            88,
+            104
+          ],
+          "placed_cases": [
+            40,
+            23,
+            44,
+            60,
+            36,
+            66,
+            54,
+            49
+          ],
+          "placed_default": 33,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 33
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -40,
+            -57,
+            -36,
+            -20,
+            -44,
+            -14,
+            -26,
+            -31
+          ],
+          "static_sha256": "46ece9174bd90de1e5808cb17c02e50e106c63df9a738b5373473b3f0a3368aa",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_2",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            80,
+            112,
+            96,
+            56,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            35,
+            64,
+            23,
+            44,
+            31,
+            56,
+            50,
+            39
+          ],
+          "placed_default": 28,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 28
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -45,
+            -16,
+            -57,
+            -36,
+            -49,
+            -24,
+            -30,
+            -41
+          ],
+          "static_sha256": "2785275aaae251687707587d0a8314dce5baea7d77ac13f85cd248bbf852a0b7",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_3",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            88,
+            112,
+            96,
+            56,
+            80,
+            48,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            36,
+            64,
+            40,
+            23,
+            32,
+            56,
+            50,
+            45
+          ],
+          "placed_default": 29,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 29
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -44,
+            -16,
+            -40,
+            -57,
+            -48,
+            -24,
+            -30,
+            -35
+          ],
+          "static_sha256": "d1471ba73ee212c8cbf988d0a4d653f3c1ccadf13aebefde8aaab3e1472adec4",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_4",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            96,
+            112,
+            56,
+            80,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            30,
+            64,
+            34,
+            44,
+            23,
+            56,
+            50,
+            39
+          ],
+          "placed_default": 27,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 27
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -50,
+            -16,
+            -46,
+            -36,
+            -57,
+            -24,
+            -30,
+            -41
+          ],
+          "static_sha256": "3149c431a9d44b3da97da2cfd5e151f35da3b81ea7d9ec18bd52df624b64edc5",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_5",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            104,
+            112,
+            96,
+            56,
+            80,
+            48,
+            88,
+            32,
+            64
+          ],
+          "placed_cases": [
+            38,
+            64,
+            42,
+            52,
+            34,
+            23,
+            58,
+            47
+          ],
+          "placed_default": 31,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 31
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -42,
+            -16,
+            -38,
+            -28,
+            -46,
+            -57,
+            -22,
+            -33
+          ],
+          "static_sha256": "37e8bedbbb76dadf655e8af75f7b8407916d04d164804270fa8e8123db91ec98",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_6",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            32,
+            112,
+            96,
+            56,
+            80,
+            48,
+            88,
+            104,
+            64
+          ],
+          "placed_cases": [
+            36,
+            64,
+            40,
+            50,
+            32,
+            56,
+            23,
+            45
+          ],
+          "placed_default": 29,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 29
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -44,
+            -16,
+            -40,
+            -30,
+            -48,
+            -24,
+            -57,
+            -35
+          ],
+          "static_sha256": "ffe3a8d99e88029a000c069fa436becbb12f824a76c46f84a0ddfde906fc179d",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_7",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            5,
+            48,
+            112,
+            96,
+            56,
+            80,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            35,
+            64,
+            39,
+            44,
+            31,
+            56,
+            50,
+            23
+          ],
+          "placed_default": 28,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 28
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -45,
+            -16,
+            -41,
+            -36,
+            -49,
+            -24,
+            -30,
+            -57
+          ],
+          "static_sha256": "59e52f953e89d6a3224cd9cff38c00a47c58b56f57eb059a16134625f13f916c",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "default",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            112,
+            5,
+            96,
+            56,
+            80,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            30,
+            64,
+            34,
+            44,
+            26,
+            56,
+            50,
+            39
+          ],
+          "placed_default": 5,
+          "guard": {
+            "condition": 6,
+            "offset": 3,
+            "target": 8
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -50,
+            -16,
+            -46,
+            -36,
+            -54,
+            -24,
+            -30,
+            -41
+          ],
+          "static_sha256": "b8aed5acfb3430259d9d27cdf37bfb956cb74e1a686544caf750312afc863bb0",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "only_case_7",
+          "source_calls": 64,
+          "source_order": [
+            0,
+            5,
+            48,
+            32,
+            56,
+            64,
+            80,
+            88,
+            96,
+            104,
+            112
+          ],
+          "placed_cases": [
+            34,
+            38,
+            48,
+            53,
+            59,
+            63,
+            28,
+            23
+          ],
+          "placed_default": 71,
+          "guard": {
+            "condition": 7,
+            "offset": 3,
+            "target": 71
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -46,
+            -42,
+            -32,
+            -27,
+            -21,
+            -17,
+            -52,
+            -57
+          ],
+          "static_sha256": "8c13040f90d418e8301606cdd76c459af70fe8904082883c024f611c12088ef0",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "only_default",
+          "source_calls": 64,
+          "source_order": [
+            0,
+            112,
+            5,
+            48,
+            32,
+            56,
+            64,
+            80,
+            88,
+            96,
+            104
+          ],
+          "placed_cases": [
+            37,
+            41,
+            51,
+            56,
+            62,
+            66,
+            31,
+            26
+          ],
+          "placed_default": 5,
+          "guard": {
+            "condition": 6,
+            "offset": 3,
+            "target": 8
+          },
+          "code_bytes": 74,
+          "table_offset": 80,
+          "padding": "660f1f440000",
+          "table_words": [
+            -43,
+            -39,
+            -29,
+            -24,
+            -18,
+            -14,
+            -49,
+            -54
+          ],
+          "static_sha256": "63aeba3503b7e3695338cdfd1a4683e6315418f7569428680de90b74777a5d5b",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        }
+      ]
+    },
+    {
+      "index_bits": 64,
+      "scheduler_enabled": true,
+      "source_sha256": "15b7b293cccdd157c2bee6a4f648a45be980d02eeceffff18e3cf1db8b642589",
+      "source_cases": [
+        56,
+        64,
+        80,
+        88,
+        96,
+        104,
+        32,
+        48
+      ],
+      "reachable_instructions": 30,
+      "unique_orders": 11,
+      "profiles": [
+        {
+          "workload": "balanced",
+          "source_calls": 72,
+          "source_order": [
+            0,
+            6,
+            96,
+            112,
+            56,
+            80,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            29,
+            63,
+            33,
+            43,
+            22,
+            55,
+            49,
+            38
+          ],
+          "placed_default": 26,
+          "guard": {
+            "condition": 7,
+            "offset": 4,
+            "target": 26
+          },
+          "code_bytes": 73,
+          "table_offset": 80,
+          "padding": "0f1f8000000000",
+          "table_words": [
+            -51,
+            -17,
+            -47,
+            -37,
+            -58,
+            -25,
+            -31,
+            -42
+          ],
+          "static_sha256": "3a8b8eda7dcde6c68e88697966601c3ab8ee1479e6bf6d570a253c95d94ed0aa",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_0",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            6,
+            56,
+            112,
+            96,
+            80,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            22,
+            63,
+            33,
+            43,
+            29,
+            55,
+            49,
+            38
+          ],
+          "placed_default": 26,
+          "guard": {
+            "condition": 7,
+            "offset": 4,
+            "target": 26
+          },
+          "code_bytes": 73,
+          "table_offset": 80,
+          "padding": "0f1f8000000000",
+          "table_words": [
+            -58,
+            -17,
+            -47,
+            -37,
+            -51,
+            -25,
+            -31,
+            -42
+          ],
+          "static_sha256": "9fa9f4e6658dbeaa8e7ddbca731aa2c36851ca48678a2337e01c68e8f12fe335",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_1",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            6,
+            64,
+            112,
+            96,
+            56,
+            80,
+            48,
+            32,
+            88,
+            104
+          ],
+          "placed_cases": [
+            39,
+            22,
+            43,
+            59,
+            35,
+            65,
+            53,
+            48
+          ],
+          "placed_default": 32,
+          "guard": {
+            "condition": 7,
+            "offset": 4,
+            "target": 32
+          },
+          "code_bytes": 73,
+          "table_offset": 80,
+          "padding": "0f1f8000000000",
+          "table_words": [
+            -41,
+            -58,
+            -37,
+            -21,
+            -45,
+            -15,
+            -27,
+            -32
+          ],
+          "static_sha256": "23d42928e8a2004b05fa36349d26c0f7a822915362923ff409f6fdbe63339a88",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_2",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            6,
+            80,
+            112,
+            96,
+            56,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            34,
+            63,
+            22,
+            43,
+            30,
+            55,
+            49,
+            38
+          ],
+          "placed_default": 27,
+          "guard": {
+            "condition": 7,
+            "offset": 4,
+            "target": 27
+          },
+          "code_bytes": 73,
+          "table_offset": 80,
+          "padding": "0f1f8000000000",
+          "table_words": [
+            -46,
+            -17,
+            -58,
+            -37,
+            -50,
+            -25,
+            -31,
+            -42
+          ],
+          "static_sha256": "328410b7f92dcc4b1918f3a5e223638b252c06ef81d580eb26a6a9ed4f8b13cf",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_3",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            6,
+            88,
+            112,
+            96,
+            56,
+            80,
+            48,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            35,
+            63,
+            39,
+            22,
+            31,
+            55,
+            49,
+            44
+          ],
+          "placed_default": 28,
+          "guard": {
+            "condition": 7,
+            "offset": 4,
+            "target": 28
+          },
+          "code_bytes": 73,
+          "table_offset": 80,
+          "padding": "0f1f8000000000",
+          "table_words": [
+            -45,
+            -17,
+            -41,
+            -58,
+            -49,
+            -25,
+            -31,
+            -36
+          ],
+          "static_sha256": "c1d024bccc63421d47af30aaa28aa2deb82ba8f2d1c51c5c88dcb15893da867c",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_4",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            6,
+            96,
+            112,
+            56,
+            80,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            29,
+            63,
+            33,
+            43,
+            22,
+            55,
+            49,
+            38
+          ],
+          "placed_default": 26,
+          "guard": {
+            "condition": 7,
+            "offset": 4,
+            "target": 26
+          },
+          "code_bytes": 73,
+          "table_offset": 80,
+          "padding": "0f1f8000000000",
+          "table_words": [
+            -51,
+            -17,
+            -47,
+            -37,
+            -58,
+            -25,
+            -31,
+            -42
+          ],
+          "static_sha256": "3a8b8eda7dcde6c68e88697966601c3ab8ee1479e6bf6d570a253c95d94ed0aa",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_5",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            6,
+            104,
+            112,
+            96,
+            56,
+            80,
+            48,
+            88,
+            32,
+            64
+          ],
+          "placed_cases": [
+            37,
+            63,
+            41,
+            51,
+            33,
+            22,
+            57,
+            46
+          ],
+          "placed_default": 30,
+          "guard": {
+            "condition": 7,
+            "offset": 4,
+            "target": 30
+          },
+          "code_bytes": 73,
+          "table_offset": 80,
+          "padding": "0f1f8000000000",
+          "table_words": [
+            -43,
+            -17,
+            -39,
+            -29,
+            -47,
+            -58,
+            -23,
+            -34
+          ],
+          "static_sha256": "214a9ed9965488cb476e5726e988b57decf9a692e63e23798c8a932669954eac",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_6",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            6,
+            32,
+            112,
+            96,
+            56,
+            80,
+            48,
+            88,
+            104,
+            64
+          ],
+          "placed_cases": [
+            35,
+            63,
+            39,
+            49,
+            31,
+            55,
+            22,
+            44
+          ],
+          "placed_default": 28,
+          "guard": {
+            "condition": 7,
+            "offset": 4,
+            "target": 28
+          },
+          "code_bytes": 73,
+          "table_offset": 80,
+          "padding": "0f1f8000000000",
+          "table_words": [
+            -45,
+            -17,
+            -41,
+            -31,
+            -49,
+            -25,
+            -58,
+            -36
+          ],
+          "static_sha256": "c65454c43069d31e2d2ae38a788a8c92fd6fa80cb4c11d40554cbbc7b82627a5",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "case_7",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            6,
+            48,
+            112,
+            96,
+            56,
+            80,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            34,
+            63,
+            38,
+            43,
+            30,
+            55,
+            49,
+            22
+          ],
+          "placed_default": 27,
+          "guard": {
+            "condition": 7,
+            "offset": 4,
+            "target": 27
+          },
+          "code_bytes": 73,
+          "table_offset": 80,
+          "padding": "0f1f8000000000",
+          "table_words": [
+            -46,
+            -17,
+            -42,
+            -37,
+            -50,
+            -25,
+            -31,
+            -58
+          ],
+          "static_sha256": "4cada75a4e18d0f8bf39d84c08b70a422958f5bacf16c43cc7dc51795b715071",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "default",
+          "source_calls": 73,
+          "source_order": [
+            0,
+            112,
+            6,
+            96,
+            56,
+            80,
+            48,
+            88,
+            32,
+            104,
+            64
+          ],
+          "placed_cases": [
+            29,
+            63,
+            33,
+            43,
+            25,
+            55,
+            49,
+            38
+          ],
+          "placed_default": 6,
+          "guard": {
+            "condition": 6,
+            "offset": 4,
+            "target": 9
+          },
+          "code_bytes": 73,
+          "table_offset": 80,
+          "padding": "0f1f8000000000",
+          "table_words": [
+            -51,
+            -17,
+            -47,
+            -37,
+            -55,
+            -25,
+            -31,
+            -42
+          ],
+          "static_sha256": "c9a99d0633aa5aa543b634fa63a740dd54dd7f4f8d6225fc349121761b4462e3",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "only_case_7",
+          "source_calls": 64,
+          "source_order": [
+            0,
+            6,
+            48,
+            32,
+            56,
+            64,
+            80,
+            88,
+            96,
+            104,
+            112
+          ],
+          "placed_cases": [
+            33,
+            37,
+            47,
+            52,
+            58,
+            62,
+            27,
+            22
+          ],
+          "placed_default": 70,
+          "guard": {
+            "condition": 7,
+            "offset": 4,
+            "target": 70
+          },
+          "code_bytes": 73,
+          "table_offset": 80,
+          "padding": "0f1f8000000000",
+          "table_words": [
+            -47,
+            -43,
+            -33,
+            -28,
+            -22,
+            -18,
+            -53,
+            -58
+          ],
+          "static_sha256": "8c82c49f627ce84327d804557a18405ada5be2d4c0aeb9023b08bcfbe77b2f30",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        },
+        {
+          "workload": "only_default",
+          "source_calls": 64,
+          "source_order": [
+            0,
+            112,
+            6,
+            48,
+            32,
+            56,
+            64,
+            80,
+            88,
+            96,
+            104
+          ],
+          "placed_cases": [
+            36,
+            40,
+            50,
+            55,
+            61,
+            65,
+            30,
+            25
+          ],
+          "placed_default": 6,
+          "guard": {
+            "condition": 6,
+            "offset": 4,
+            "target": 9
+          },
+          "code_bytes": 73,
+          "table_offset": 80,
+          "padding": "0f1f8000000000",
+          "table_words": [
+            -44,
+            -40,
+            -30,
+            -25,
+            -19,
+            -15,
+            -50,
+            -55
+          ],
+          "static_sha256": "aedd5fa9722cb4e8f01916d9ba3d04618881793ee7290db233aba915b4b91b32",
+          "normal_bytes": 112,
+          "translated_calls": 150
+        }
+      ]
+    }
+  ]
+}

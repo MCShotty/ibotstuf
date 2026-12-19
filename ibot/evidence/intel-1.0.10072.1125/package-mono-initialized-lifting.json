@@ -1,0 +1,510 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module_sha256": "9fa3acd4d3a7e99f3c9123b98f47cae1449e82018171ed3557a1ef7c65fb96ed",
+  "shipped_profile": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a",
+  "shipped_sha256": "9b9ef6268c46bdf51565d52904abae3e1464d35723ac4173d4225851859589a8",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "instructions": {
+    "runtime_calls_initializer_table": {
+      "start_rva": 24038163,
+      "end_rva": 24038182,
+      "sha256": "7ef8648987ccebef0632014d0535addd469cb37feac1474e62e9ed3c9dbbb48f",
+      "instructions": 3
+    },
+    "jump_table_initializer": {
+      "start_rva": 2133773,
+      "end_rva": 2133854,
+      "sha256": "605d650d395c5557ba15d68ba1f29ca61883172e36ce2b32a346e339a4295bf5",
+      "instructions": 11
+    },
+    "transition_to_moveable_tables": {
+      "start_rva": 2769414,
+      "end_rva": 2769446,
+      "sha256": "704dfb8ce82bf2e64ad9875eea1844be51432fb614acc8a3f9b4ead36d79261f",
+      "instructions": 5
+    }
+  },
+  "startup": {
+    "crt_entries": 1351,
+    "initializers": {
+      "count": 1313,
+      "sha256": "96d9ebb9091b26eac1c369f04d0bcf1508fb907c969beb79bd05bbcb443849b8"
+    },
+    "exit_callbacks": {
+      "count": 1292,
+      "sha256": "a5df6c483133c152b0af0099c5f2027ca75d30d967659b31d2d7dd2928e378b4"
+    },
+    "tls_bytes": 80,
+    "tls_sha256": "921618ff32b94d405b86ff5d0ba625968263897e0651e338e9a859702a308ba8",
+    "defaults": {
+      "jump_tables": 1,
+      "no_threads": 1,
+      "threads": 1,
+      "batches": 20
+    }
+  },
+  "expanded_profile": {
+    "outgoing": {
+      "addresses": 21284,
+      "edges": 27614,
+      "sha256": "7373b01a60ec4c3909a7323f6500714313086474ca858ce8719aa1a1c8061c70"
+    },
+    "incoming": {
+      "addresses": 12711,
+      "edges": 17135,
+      "sha256": "1409ffcd0dde762948ef0ea171a1ec3dd1c342136b6397d3b53bb68672af595d"
+    }
+  },
+  "jump_tables_after_lifting": 2,
+  "cold_dispatch_input": {
+    "functions": 515,
+    "blocks": 16274,
+    "mc_instructions": 68797,
+    "layout_and_opcodes_sha256": "e6462b32e67dfcf58f08b93d92fd83602b6ad5d00728a367406f077e1f648ef5"
+  },
+  "initialized_dispatch_input": {
+    "functions": 601,
+    "blocks": 46185,
+    "mc_instructions": 324601,
+    "layout_and_opcodes_sha256": "d05573d4af90789efdf4e98fa442ae47fb2afa21f7a4087704393fd2947b983d"
+  },
+  "stages": [
+    {
+      "at": 1282917,
+      "source_functions": {
+        "count": 601,
+        "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+      },
+      "compiler_functions": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "at": 1287708,
+      "source_functions": {
+        "count": 601,
+        "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+      },
+      "compiler_functions": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "at": 1616532,
+      "source_functions": {
+        "count": 601,
+        "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+      },
+      "compiler_functions": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "at": 1616826,
+      "source_functions": {
+        "count": 601,
+        "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+      },
+      "compiler_functions": {
+        "count": 601,
+        "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+      }
+    },
+    {
+      "at": 1616859,
+      "source_functions": {
+        "count": 601,
+        "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+      },
+      "compiler_functions": {
+        "count": 601,
+        "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+      }
+    },
+    {
+      "at": 1531632,
+      "source_functions": {
+        "count": 601,
+        "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+      },
+      "compiler_functions": {
+        "count": 601,
+        "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+      }
+    }
+  ],
+  "functions_recovered": [
+    467664,
+    746880,
+    749856,
+    750144,
+    761984,
+    762832,
+    786592,
+    796512,
+    797120,
+    806272,
+    814160,
+    847472,
+    848592,
+    848976,
+    849360,
+    1032464,
+    1591328,
+    1600400,
+    1607456,
+    1608816,
+    1611840,
+    1620080,
+    1621312,
+    1623760,
+    1628096,
+    1630576,
+    1633408,
+    1761856,
+    1764272,
+    1850112,
+    1872752,
+    2287072,
+    2570928,
+    2571488,
+    2581008,
+    2628368,
+    2645904,
+    2683536,
+    2685664,
+    2690144,
+    2690656,
+    2693616,
+    2694800,
+    2700896,
+    2702096,
+    2759472,
+    2762416,
+    2782016,
+    2782336,
+    3164656,
+    3166672,
+    3168272,
+    3190096,
+    3197712,
+    3236000,
+    3289552,
+    3291248,
+    3294896,
+    3600384,
+    3610960,
+    3612080,
+    3613920,
+    3680144,
+    3694928,
+    3695296,
+    3730288,
+    3743856,
+    3799472,
+    3800832,
+    4013840,
+    4057488,
+    4058768,
+    4062656,
+    4092448,
+    4113216,
+    4350704,
+    4353584,
+    4361952,
+    4365200,
+    4372672,
+    4381392,
+    4386656,
+    4389072,
+    4992912,
+    5112800,
+    5166880
+  ],
+  "table_jumps_with_owner_at_dispatch": [
+    467691,
+    746959,
+    749901,
+    750257,
+    762067,
+    762915,
+    786662,
+    796850,
+    797334,
+    808182,
+    816054,
+    847526,
+    848646,
+    849026,
+    849414,
+    1032810,
+    1591623,
+    1600584,
+    1607631,
+    1608939,
+    1611958,
+    1620238,
+    1620427,
+    1621376,
+    1623893,
+    1628199,
+    1630642,
+    1633586,
+    1762064,
+    1764418,
+    1850698,
+    1872966,
+    2287285,
+    2570988,
+    2571551,
+    2581905,
+    2628452,
+    2647843,
+    2683571,
+    2685766,
+    2690262,
+    2690756,
+    2691199,
+    2691579,
+    2693658,
+    2695110,
+    2701178,
+    2702313,
+    2761921,
+    2762588,
+    2782079,
+    2811601,
+    3004451,
+    3164720,
+    3164901,
+    3167544,
+    3170801,
+    3170979,
+    3171296,
+    3173249,
+    3173618,
+    3173820,
+    3190408,
+    3196387,
+    3199689,
+    3238134,
+    3236325,
+    3236368,
+    3237602,
+    3289651,
+    3294195,
+    3295837,
+    3609202,
+    3609384,
+    3611024,
+    3611082,
+    3611115,
+    3612162,
+    3613971,
+    3683914,
+    3695036,
+    3695358,
+    3695435,
+    3730444,
+    3730498,
+    3744156,
+    3799883,
+    3801368,
+    4014163,
+    4057529,
+    4058853,
+    4066539,
+    4093396,
+    4093724,
+    4124913,
+    4130060,
+    4132997,
+    4350769,
+    4353816,
+    4354914,
+    4362205,
+    4362932,
+    4366123,
+    4373122,
+    4383146,
+    4382644,
+    4386722,
+    4389929,
+    4885913,
+    4391433,
+    4569721,
+    4639443,
+    4995771,
+    5112863,
+    5166923
+  ],
+  "switch_control": [
+    {
+      "owner": 848592,
+      "jump": 848646,
+      "initial_table_mode": 0,
+      "bound_table_mode": 0,
+      "rejection_sites": [
+        1466405,
+        1467728,
+        1470158
+      ],
+      "lifted": {
+        "functions": 0,
+        "blocks": 0,
+        "mc_instructions": 0,
+        "layout_and_opcodes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "passes": []
+    },
+    {
+      "owner": 848592,
+      "jump": 848646,
+      "initial_table_mode": 1,
+      "bound_table_mode": 2,
+      "rejection_sites": [],
+      "lifted": {
+        "functions": 1,
+        "blocks": 10,
+        "mc_instructions": 40,
+        "layout_and_opcodes_sha256": "f304dafaaa1d0db1d3105e25e1e0c26d7acae98e55bddb5d0e9ec3968c51f538"
+      },
+      "passes": [
+        {
+          "pass_name": "RemoveNops",
+          "entry": {
+            "functions": 1,
+            "blocks": 10,
+            "mc_instructions": 40,
+            "layout_and_opcodes_sha256": "f304dafaaa1d0db1d3105e25e1e0c26d7acae98e55bddb5d0e9ec3968c51f538"
+          }
+        },
+        {
+          "pass_name": "NormalizeCFG",
+          "entry": {
+            "functions": 1,
+            "blocks": 10,
+            "mc_instructions": 39,
+            "layout_and_opcodes_sha256": "e588f18180b339e25744d2266d5b1876b066d2da335d7ae45f668aacfd4a139d"
+          }
+        },
+        {
+          "pass_name": "IndirectCallPromotion",
+          "entry": {
+            "functions": 1,
+            "blocks": 10,
+            "mc_instructions": 39,
+            "layout_and_opcodes_sha256": "e588f18180b339e25744d2266d5b1876b066d2da335d7ae45f668aacfd4a139d"
+          }
+        },
+        {
+          "pass_name": "AngelFireInliner",
+          "entry": {
+            "functions": 1,
+            "blocks": 12,
+            "mc_instructions": 43,
+            "layout_and_opcodes_sha256": "c3c9bc9d2ba427fdc5c4aa31aad962aa754c11d24855c0bf1d35d38e03ba7590"
+          }
+        },
+        {
+          "pass_name": "IBTMispredictOpt",
+          "entry": {
+            "functions": 1,
+            "blocks": 12,
+            "mc_instructions": 43,
+            "layout_and_opcodes_sha256": "c3c9bc9d2ba427fdc5c4aa31aad962aa754c11d24855c0bf1d35d38e03ba7590"
+          }
+        },
+        {
+          "pass_name": "ReorderBasicBlocks",
+          "entry": {
+            "functions": 1,
+            "blocks": 12,
+            "mc_instructions": 43,
+            "layout_and_opcodes_sha256": "c3c9bc9d2ba427fdc5c4aa31aad962aa754c11d24855c0bf1d35d38e03ba7590"
+          }
+        },
+        {
+          "pass_name": "AngelFireFalseDepBreaker",
+          "entry": {
+            "functions": 1,
+            "blocks": 12,
+            "mc_instructions": 43,
+            "layout_and_opcodes_sha256": "4ae01faabd727bad2af1c43cfedffd2649c31ea7d7ea71a73e45423ad1a0779e"
+          }
+        },
+        {
+          "pass_name": "SplitFunctions",
+          "entry": {
+            "functions": 1,
+            "blocks": 12,
+            "mc_instructions": 43,
+            "layout_and_opcodes_sha256": "4ae01faabd727bad2af1c43cfedffd2649c31ea7d7ea71a73e45423ad1a0779e"
+          }
+        },
+        {
+          "pass_name": "ReorderFunctions",
+          "entry": {
+            "functions": 1,
+            "blocks": 12,
+            "mc_instructions": 44,
+            "layout_and_opcodes_sha256": "3e28ff16be3aba0fc565147a83da05fc19523c4254159a097ab5b7df45c0c793"
+          }
+        },
+        {
+          "pass_name": "FixupBranches",
+          "entry": {
+            "functions": 1,
+            "blocks": 12,
+            "mc_instructions": 44,
+            "layout_and_opcodes_sha256": "3e28ff16be3aba0fc565147a83da05fc19523c4254159a097ab5b7df45c0c793"
+          }
+        },
+        {
+          "pass_name": "NormalizeCFG",
+          "entry": {
+            "functions": 1,
+            "blocks": 12,
+            "mc_instructions": 44,
+            "layout_and_opcodes_sha256": "3e28ff16be3aba0fc565147a83da05fc19523c4254159a097ab5b7df45c0c793"
+          }
+        },
+        {
+          "pass_name": "AngelFireTPause",
+          "entry": {
+            "functions": 1,
+            "blocks": 12,
+            "mc_instructions": 44,
+            "layout_and_opcodes_sha256": "3e28ff16be3aba0fc565147a83da05fc19523c4254159a097ab5b7df45c0c793"
+          }
+        },
+        {
+          "pass_name": "AlignerPass",
+          "entry": {
+            "functions": 1,
+            "blocks": 12,
+            "mc_instructions": 44,
+            "layout_and_opcodes_sha256": "3e28ff16be3aba0fc565147a83da05fc19523c4254159a097ab5b7df45c0c793"
+          }
+        }
+      ],
+      "returned": {
+        "functions": 1,
+        "blocks": 12,
+        "mc_instructions": 44,
+        "layout_and_opcodes_sha256": "3e28ff16be3aba0fc565147a83da05fc19523c4254159a097ab5b7df45c0c793"
+      }
+    }
+  ],
+  "scope": [
+    "Offline execution of the original compiler initializers in PE table order, with the original TLS template, one modeled processor group and redirected standard streams.",
+    "The comparison covers the original compiler through entry to its optimization dispatcher. The exception reader, source selection and 278 named imports match the control.",
+    "The focused comparison retains the shipped profile and all other initialized settings. It follows the first Mono switch through the thirteen default pass invocations when its function survives."
+  ]
+}

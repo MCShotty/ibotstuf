@@ -1,0 +1,328 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "choose_function_size_measurement": {
+      "start_rva": 8510656,
+      "end_rva": 8511198,
+      "sha256": "e8d4777b7359c18b36b7da320ae3ec08f109a35e524da05cf5cc0e36397599a3",
+      "instructions": 111
+    },
+    "measure_fragment_size_using_profile_or_split": {
+      "start_rva": 8510064,
+      "end_rva": 8510650,
+      "sha256": "01128791ed6e939749d11f7e7e36cfe36ba365cc8a8874eae3979dc022036b72",
+      "instructions": 128
+    },
+    "check_number_of_nonempty_function_fragments": {
+      "start_rva": 2898016,
+      "end_rva": 2898067,
+      "sha256": "0e2933af2a03e3dd0d13d8f9992847d689155e10527e2f444eb7861148a072a6",
+      "instructions": 17
+    },
+    "measure_encoded_instruction_range": {
+      "start_rva": 2794416,
+      "end_rva": 2794792,
+      "sha256": "2ad0809683b7fe50dc761684c3c46d737efa93b69bf30cc4f368d7d9738d72ac",
+      "instructions": 83
+    },
+    "choose_blocks_for_call_offsets": {
+      "start_rva": 8508576,
+      "end_rva": 8508699,
+      "sha256": "cb73566f2b2a93e83b169420df2a94b752736a467850c8fea7f43ac37988d4c6",
+      "instructions": 28
+    },
+    "skip_offset_advance_for_unmeasured_instructions": {
+      "start_rva": 8509198,
+      "end_rva": 8509223,
+      "sha256": "09d16e01104f68c8c519c5e3ae89f9e19fb6942711d3072faef5b4f201b5d844",
+      "instructions": 6
+    }
+  },
+  "components": [
+    "function-order-pipeline.json",
+    "inline-call-graph.json",
+    "hfsort-layout.json"
+  ],
+  "synthetic_inputs": [
+    "decoded instructions, split-function fragment descriptors and block counts",
+    "runtime allocation and copying",
+    "writer context rebuilt from the output index handoff"
+  ],
+  "comparison": {
+    "totals": {
+      "runs": 192,
+      "hot_size": 32,
+      "split_bases": 16,
+      "arc_offsets": 384,
+      "zero_size_functions": 4,
+      "writer_records": 576
+    },
+    "result_sha256": "42888d1a34a588be538eb2cf80af2fc7aca5dc9e8f284d5512344d3f10f28117",
+    "examples": [
+      {
+        "block_order": [
+          0,
+          1,
+          2
+        ],
+        "hot_size": false,
+        "split_hot_size": false,
+        "node_size": 27,
+        "calls": [
+          [
+            0,
+            1,
+            3.0,
+            0.42857142857142855,
+            11.333333333333334
+          ],
+          [
+            0,
+            2,
+            7.0,
+            0.4666666666666667,
+            18.0
+          ]
+        ],
+        "clusters": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "block_order": [
+          0,
+          1,
+          2
+        ],
+        "hot_size": false,
+        "split_hot_size": true,
+        "node_size": 27,
+        "calls": [
+          [
+            0,
+            1,
+            3.0,
+            0.42857142857142855,
+            11.333333333333334
+          ],
+          [
+            0,
+            2,
+            7.0,
+            0.4666666666666667,
+            18.0
+          ]
+        ],
+        "clusters": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "block_order": [
+          0,
+          1,
+          2
+        ],
+        "hot_size": true,
+        "split_hot_size": false,
+        "node_size": 3,
+        "calls": [
+          [
+            0,
+            1,
+            3.0,
+            0.42857142857142855,
+            0.0
+          ],
+          [
+            0,
+            2,
+            7.0,
+            0.4666666666666667,
+            0.0
+          ]
+        ],
+        "clusters": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "block_order": [
+          0,
+          1,
+          2
+        ],
+        "hot_size": true,
+        "split_hot_size": true,
+        "node_size": 21,
+        "calls": [
+          [
+            0,
+            1,
+            3.0,
+            0.42857142857142855,
+            11.333333333333334
+          ],
+          [
+            0,
+            2,
+            7.0,
+            0.4666666666666667,
+            18.0
+          ]
+        ],
+        "clusters": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "block_order": [
+          2,
+          0,
+          1
+        ],
+        "hot_size": false,
+        "split_hot_size": false,
+        "node_size": 27,
+        "calls": [
+          [
+            0,
+            1,
+            7.0,
+            0.4666666666666667,
+            0.0
+          ],
+          [
+            0,
+            2,
+            3.0,
+            0.42857142857142855,
+            7.333333333333333
+          ]
+        ],
+        "clusters": [
+          [
+            0,
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "block_order": [
+          2,
+          0,
+          1
+        ],
+        "hot_size": false,
+        "split_hot_size": true,
+        "node_size": 27,
+        "calls": [
+          [
+            0,
+            1,
+            7.0,
+            0.4666666666666667,
+            0.0
+          ],
+          [
+            0,
+            2,
+            3.0,
+            0.42857142857142855,
+            7.333333333333333
+          ]
+        ],
+        "clusters": [
+          [
+            0,
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "block_order": [
+          2,
+          0,
+          1
+        ],
+        "hot_size": true,
+        "split_hot_size": false,
+        "node_size": 3,
+        "calls": [
+          [
+            0,
+            1,
+            7.0,
+            0.4666666666666667,
+            0.0
+          ],
+          [
+            0,
+            2,
+            3.0,
+            0.42857142857142855,
+            2.0
+          ]
+        ],
+        "clusters": [
+          [
+            0,
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "block_order": [
+          2,
+          0,
+          1
+        ],
+        "hot_size": true,
+        "split_hot_size": true,
+        "node_size": 21,
+        "calls": [
+          [
+            0,
+            1,
+            7.0,
+            0.4666666666666667,
+            0.0
+          ],
+          [
+            0,
+            2,
+            3.0,
+            0.42857142857142855,
+            7.333333333333333
+          ]
+        ],
+        "clusters": [
+          [
+            0,
+            2,
+            1
+          ]
+        ]
+      }
+    ]
+  }
+}

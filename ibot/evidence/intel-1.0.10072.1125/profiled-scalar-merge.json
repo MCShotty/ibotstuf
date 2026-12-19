@@ -1,0 +1,1342 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "empty_mispredict_region_list": {
+      "start_rva": 3579650,
+      "end_rva": 3579717,
+      "sha256": "ed432375d981d34fd0dfd46c90e6ef5d06b284481927ec86f5cda7077010cd58",
+      "instructions": 16
+    },
+    "simulate_candidate_and_rescore": {
+      "start_rva": 3592274,
+      "end_rva": 3592295,
+      "sha256": "754804ef7da62cdc3e89a4b52bddb2248f2792f37bfd0106901e0163eb59a3f4",
+      "instructions": 4
+    },
+    "call_selected_recovery_and_return": {
+      "start_rva": 3592391,
+      "end_rva": 3592400,
+      "sha256": "02e16d053df4af648f378c7a0a621eccf0eca57445ab369548502e745204f583",
+      "instructions": 3
+    },
+    "recover_selected_scalar_lanes": {
+      "start_rva": 3594528,
+      "end_rva": 3594538,
+      "sha256": "ea10ec1cb1b8a1763845224bd84e7aeae03741e7836624bf9d5c74ce47755c15",
+      "instructions": 3
+    },
+    "replace_merge_operand": {
+      "start_rva": 3594969,
+      "end_rva": 3594984,
+      "sha256": "189006c1675106a48b3b4d7dae418417275ea3be92a973618eeec838c0f66177",
+      "instructions": 5
+    },
+    "insert_recovery_instruction": {
+      "start_rva": 3595053,
+      "end_rva": 3595058,
+      "sha256": "ff8ff16b9fbb00621a77bd5c9a6a9479c9bc13cddd4ee2ae5547e33d1ddcfebc",
+      "instructions": 1
+    }
+  },
+  "totals": {
+    "cases": 24,
+    "below_threshold": 12,
+    "converted": 8,
+    "rejected_stack_accesses": 4,
+    "trials": 8,
+    "rewritten": 8,
+    "rewritten_at_defaults": 4
+  },
+  "cases": [
+    {
+      "condition": 4,
+      "loop_backedges": 9999,
+      "sampled_callee_mispredictions": 0,
+      "control": "default",
+      "counted_header": 99999,
+      "discovered_regions": 0,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 1,
+      "merge": 2,
+      "source": "c5ea2ac8c5f259d1",
+      "emitted": "c5ea2ac8c5f259d1",
+      "emitted_instructions": [
+        "c5ea2ac8",
+        "c5f259d1"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "dependency_stages": [],
+      "scores": [],
+      "indexed_count": 0,
+      "changed": null,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 4,
+      "loop_backedges": 9999,
+      "sampled_callee_mispredictions": 22224,
+      "control": "default",
+      "counted_header": 99999,
+      "discovered_regions": 1,
+      "converted": true,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "destination": 1,
+      "merge": 2,
+      "source": "c5ea2ac8c5f259d1",
+      "emitted": "c5ea2ac8c5f259d1",
+      "emitted_instructions": [
+        "c5ea2ac8",
+        "c5f259d1"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "dependency_stages": [],
+      "scores": [],
+      "indexed_count": 0,
+      "changed": null,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 4,
+      "loop_backedges": 9999,
+      "sampled_callee_mispredictions": 22224,
+      "control": "dry_run",
+      "counted_header": 99999,
+      "discovered_regions": 1,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 1,
+      "merge": 2,
+      "source": "c5ea2ac8c5f259d1",
+      "emitted": "c5ea2ac8c5f259d1",
+      "emitted_instructions": [
+        "c5ea2ac8",
+        "c5f259d1"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "dependency_stages": [],
+      "scores": [],
+      "indexed_count": 0,
+      "changed": null,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 4,
+      "loop_backedges": 10000,
+      "sampled_callee_mispredictions": 0,
+      "control": "default",
+      "counted_header": 100000,
+      "discovered_regions": 0,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 1,
+      "merge": 2,
+      "source": "c5ea2ac8c5f259d1",
+      "emitted": "c5822ac8c5ea10c9c5f259d1",
+      "emitted_instructions": [
+        "c5822ac8",
+        "c5ea10c9",
+        "c5f259d1"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm2, xmm1"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "dependency_stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate",
+        "score_trial",
+        "recover"
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              4,
+              1,
+              "VMULSSrr"
+            ],
+            [
+              4,
+              0,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "indexed_count": 11,
+      "changed": true,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 4,
+      "loop_backedges": 10000,
+      "sampled_callee_mispredictions": 22224,
+      "control": "default",
+      "counted_header": 100000,
+      "discovered_regions": 1,
+      "converted": true,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "destination": 1,
+      "merge": 2,
+      "source": "c5ea2ac8c5f259d1",
+      "emitted": "c5ea2ac8c5f259d1",
+      "emitted_instructions": [
+        "c5ea2ac8",
+        "c5f259d1"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "dependency_stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references"
+      ],
+      "scores": [],
+      "indexed_count": 19,
+      "changed": false,
+      "rejected_stack_instruction": [
+        0,
+        3,
+        "LEA64r"
+      ]
+    },
+    {
+      "condition": 4,
+      "loop_backedges": 10000,
+      "sampled_callee_mispredictions": 22224,
+      "control": "dry_run",
+      "counted_header": 100000,
+      "discovered_regions": 1,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 1,
+      "merge": 2,
+      "source": "c5ea2ac8c5f259d1",
+      "emitted": "c5822ac8c5ea10c9c5f259d1",
+      "emitted_instructions": [
+        "c5822ac8",
+        "c5ea10c9",
+        "c5f259d1"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm2, xmm1"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "dependency_stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate",
+        "score_trial",
+        "recover"
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              4,
+              1,
+              "VMULSSrr"
+            ],
+            [
+              4,
+              0,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "indexed_count": 11,
+      "changed": true,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 5,
+      "loop_backedges": 9999,
+      "sampled_callee_mispredictions": 0,
+      "control": "default",
+      "counted_header": 99999,
+      "discovered_regions": 0,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 1,
+      "merge": 2,
+      "source": "c5ea2ac8c5f259d1",
+      "emitted": "c5ea2ac8c5f259d1",
+      "emitted_instructions": [
+        "c5ea2ac8",
+        "c5f259d1"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "dependency_stages": [],
+      "scores": [],
+      "indexed_count": 0,
+      "changed": null,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 5,
+      "loop_backedges": 9999,
+      "sampled_callee_mispredictions": 22224,
+      "control": "default",
+      "counted_header": 99999,
+      "discovered_regions": 1,
+      "converted": true,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "destination": 1,
+      "merge": 2,
+      "source": "c5ea2ac8c5f259d1",
+      "emitted": "c5ea2ac8c5f259d1",
+      "emitted_instructions": [
+        "c5ea2ac8",
+        "c5f259d1"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "dependency_stages": [],
+      "scores": [],
+      "indexed_count": 0,
+      "changed": null,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 5,
+      "loop_backedges": 9999,
+      "sampled_callee_mispredictions": 22224,
+      "control": "dry_run",
+      "counted_header": 99999,
+      "discovered_regions": 1,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 1,
+      "merge": 2,
+      "source": "c5ea2ac8c5f259d1",
+      "emitted": "c5ea2ac8c5f259d1",
+      "emitted_instructions": [
+        "c5ea2ac8",
+        "c5f259d1"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "dependency_stages": [],
+      "scores": [],
+      "indexed_count": 0,
+      "changed": null,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 5,
+      "loop_backedges": 10000,
+      "sampled_callee_mispredictions": 0,
+      "control": "default",
+      "counted_header": 100000,
+      "discovered_regions": 0,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 1,
+      "merge": 2,
+      "source": "c5ea2ac8c5f259d1",
+      "emitted": "c5822ac8c5ea10c9c5f259d1",
+      "emitted_instructions": [
+        "c5822ac8",
+        "c5ea10c9",
+        "c5f259d1"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm2, xmm1"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "dependency_stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate",
+        "score_trial",
+        "recover"
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              4,
+              1,
+              "VMULSSrr"
+            ],
+            [
+              4,
+              0,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "indexed_count": 11,
+      "changed": true,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 5,
+      "loop_backedges": 10000,
+      "sampled_callee_mispredictions": 22224,
+      "control": "default",
+      "counted_header": 100000,
+      "discovered_regions": 1,
+      "converted": true,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "destination": 1,
+      "merge": 2,
+      "source": "c5ea2ac8c5f259d1",
+      "emitted": "c5ea2ac8c5f259d1",
+      "emitted_instructions": [
+        "c5ea2ac8",
+        "c5f259d1"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "dependency_stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references"
+      ],
+      "scores": [],
+      "indexed_count": 19,
+      "changed": false,
+      "rejected_stack_instruction": [
+        0,
+        3,
+        "LEA64r"
+      ]
+    },
+    {
+      "condition": 5,
+      "loop_backedges": 10000,
+      "sampled_callee_mispredictions": 22224,
+      "control": "dry_run",
+      "counted_header": 100000,
+      "discovered_regions": 1,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 1,
+      "merge": 2,
+      "source": "c5ea2ac8c5f259d1",
+      "emitted": "c5822ac8c5ea10c9c5f259d1",
+      "emitted_instructions": [
+        "c5822ac8",
+        "c5ea10c9",
+        "c5f259d1"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm2, xmm1"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "dependency_stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate",
+        "score_trial",
+        "recover"
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              4,
+              1,
+              "VMULSSrr"
+            ],
+            [
+              4,
+              0,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "indexed_count": 11,
+      "changed": true,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 4,
+      "loop_backedges": 9999,
+      "sampled_callee_mispredictions": 0,
+      "control": "default",
+      "counted_header": 99999,
+      "discovered_regions": 0,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 9,
+      "merge": 7,
+      "source": "c5422ac8c4c13259f9",
+      "emitted": "c5422ac8c4c13259f9",
+      "emitted_instructions": [
+        "c5422ac8",
+        "c4c13259f9"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm7, eax"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "dependency_stages": [],
+      "scores": [],
+      "indexed_count": 0,
+      "changed": null,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 4,
+      "loop_backedges": 9999,
+      "sampled_callee_mispredictions": 22224,
+      "control": "default",
+      "counted_header": 99999,
+      "discovered_regions": 1,
+      "converted": true,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "destination": 9,
+      "merge": 7,
+      "source": "c5422ac8c4c13259f9",
+      "emitted": "c5422ac8c4c13259f9",
+      "emitted_instructions": [
+        "c5422ac8",
+        "c4c13259f9"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm7, eax"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "dependency_stages": [],
+      "scores": [],
+      "indexed_count": 0,
+      "changed": null,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 4,
+      "loop_backedges": 9999,
+      "sampled_callee_mispredictions": 22224,
+      "control": "dry_run",
+      "counted_header": 99999,
+      "discovered_regions": 1,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 9,
+      "merge": 7,
+      "source": "c5422ac8c4c13259f9",
+      "emitted": "c5422ac8c4c13259f9",
+      "emitted_instructions": [
+        "c5422ac8",
+        "c4c13259f9"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm7, eax"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "dependency_stages": [],
+      "scores": [],
+      "indexed_count": 0,
+      "changed": null,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 4,
+      "loop_backedges": 10000,
+      "sampled_callee_mispredictions": 0,
+      "control": "default",
+      "counted_header": 100000,
+      "discovered_regions": 0,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 9,
+      "merge": 7,
+      "source": "c5422ac8c4c13259f9",
+      "emitted": "c5022ac8c4414210c9c4c13259f9",
+      "emitted_instructions": [
+        "c5022ac8",
+        "c4414210c9",
+        "c4c13259f9"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm9, xmm7, xmm9"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "dependency_stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate",
+        "score_trial",
+        "recover"
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              4,
+              1,
+              "VMULSSrr"
+            ],
+            [
+              4,
+              0,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "indexed_count": 11,
+      "changed": true,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 4,
+      "loop_backedges": 10000,
+      "sampled_callee_mispredictions": 22224,
+      "control": "default",
+      "counted_header": 100000,
+      "discovered_regions": 1,
+      "converted": true,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "destination": 9,
+      "merge": 7,
+      "source": "c5422ac8c4c13259f9",
+      "emitted": "c5422ac8c4c13259f9",
+      "emitted_instructions": [
+        "c5422ac8",
+        "c4c13259f9"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm7, eax"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "dependency_stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references"
+      ],
+      "scores": [],
+      "indexed_count": 19,
+      "changed": false,
+      "rejected_stack_instruction": [
+        0,
+        3,
+        "LEA64r"
+      ]
+    },
+    {
+      "condition": 4,
+      "loop_backedges": 10000,
+      "sampled_callee_mispredictions": 22224,
+      "control": "dry_run",
+      "counted_header": 100000,
+      "discovered_regions": 1,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 9,
+      "merge": 7,
+      "source": "c5422ac8c4c13259f9",
+      "emitted": "c5022ac8c4414210c9c4c13259f9",
+      "emitted_instructions": [
+        "c5022ac8",
+        "c4414210c9",
+        "c4c13259f9"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm9, xmm7, xmm9"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "dependency_stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate",
+        "score_trial",
+        "recover"
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              4,
+              1,
+              "VMULSSrr"
+            ],
+            [
+              4,
+              0,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "indexed_count": 11,
+      "changed": true,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 5,
+      "loop_backedges": 9999,
+      "sampled_callee_mispredictions": 0,
+      "control": "default",
+      "counted_header": 99999,
+      "discovered_regions": 0,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 9,
+      "merge": 7,
+      "source": "c5422ac8c4c13259f9",
+      "emitted": "c5422ac8c4c13259f9",
+      "emitted_instructions": [
+        "c5422ac8",
+        "c4c13259f9"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm7, eax"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "dependency_stages": [],
+      "scores": [],
+      "indexed_count": 0,
+      "changed": null,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 5,
+      "loop_backedges": 9999,
+      "sampled_callee_mispredictions": 22224,
+      "control": "default",
+      "counted_header": 99999,
+      "discovered_regions": 1,
+      "converted": true,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "destination": 9,
+      "merge": 7,
+      "source": "c5422ac8c4c13259f9",
+      "emitted": "c5422ac8c4c13259f9",
+      "emitted_instructions": [
+        "c5422ac8",
+        "c4c13259f9"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm7, eax"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "dependency_stages": [],
+      "scores": [],
+      "indexed_count": 0,
+      "changed": null,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 5,
+      "loop_backedges": 9999,
+      "sampled_callee_mispredictions": 22224,
+      "control": "dry_run",
+      "counted_header": 99999,
+      "discovered_regions": 1,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 9,
+      "merge": 7,
+      "source": "c5422ac8c4c13259f9",
+      "emitted": "c5422ac8c4c13259f9",
+      "emitted_instructions": [
+        "c5422ac8",
+        "c4c13259f9"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm7, eax"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "dependency_stages": [],
+      "scores": [],
+      "indexed_count": 0,
+      "changed": null,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 5,
+      "loop_backedges": 10000,
+      "sampled_callee_mispredictions": 0,
+      "control": "default",
+      "counted_header": 100000,
+      "discovered_regions": 0,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 9,
+      "merge": 7,
+      "source": "c5422ac8c4c13259f9",
+      "emitted": "c5022ac8c4414210c9c4c13259f9",
+      "emitted_instructions": [
+        "c5022ac8",
+        "c4414210c9",
+        "c4c13259f9"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm9, xmm7, xmm9"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "dependency_stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate",
+        "score_trial",
+        "recover"
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              4,
+              1,
+              "VMULSSrr"
+            ],
+            [
+              4,
+              0,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "indexed_count": 11,
+      "changed": true,
+      "rejected_stack_instruction": null
+    },
+    {
+      "condition": 5,
+      "loop_backedges": 10000,
+      "sampled_callee_mispredictions": 22224,
+      "control": "default",
+      "counted_header": 100000,
+      "discovered_regions": 1,
+      "converted": true,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1
+      ],
+      "destination": 9,
+      "merge": 7,
+      "source": "c5422ac8c4c13259f9",
+      "emitted": "c5422ac8c4c13259f9",
+      "emitted_instructions": [
+        "c5422ac8",
+        "c4c13259f9"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm7, eax"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "dependency_stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references"
+      ],
+      "scores": [],
+      "indexed_count": 19,
+      "changed": false,
+      "rejected_stack_instruction": [
+        0,
+        3,
+        "LEA64r"
+      ]
+    },
+    {
+      "condition": 5,
+      "loop_backedges": 10000,
+      "sampled_callee_mispredictions": 22224,
+      "control": "dry_run",
+      "counted_header": 100000,
+      "discovered_regions": 1,
+      "converted": false,
+      "caller_layout": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "destination": 9,
+      "merge": 7,
+      "source": "c5422ac8c4c13259f9",
+      "emitted": "c5022ac8c4414210c9c4c13259f9",
+      "emitted_instructions": [
+        "c5022ac8",
+        "c4414210c9",
+        "c4c13259f9"
+      ],
+      "disassembly": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm9, xmm7, xmm9"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "dependency_stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate",
+        "score_trial",
+        "recover"
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              4,
+              1,
+              "VMULSSrr"
+            ],
+            [
+              4,
+              0,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "indexed_count": 11,
+      "changed": true,
+      "rejected_stack_instruction": null
+    }
+  ],
+  "fixtures": [
+    "decoded scalar AVX register pairs supplied at the inlined return join",
+    "supplied x64 bodies, BTF0 samples, symbols, allocation and runtime services",
+    "original inliner, region driver, dependency pass and x86 emitter",
+    "source and post-pass bytes cover the two-instruction join and any generated recovery instruction"
+  ]
+}

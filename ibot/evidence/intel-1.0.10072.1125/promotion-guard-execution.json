@@ -1,0 +1,249 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "read_ip_relative_operand_during_native_placement": {
+      "start_rva": 1398951,
+      "end_rva": 1399041,
+      "sha256": "c096b5036bcc3af49436519c826ee2da1d37e41daef83bd52b56116577366b21",
+      "instructions": 17
+    },
+    "read_original_symbol_and_addend": {
+      "start_rva": 1399233,
+      "end_rva": 1399283,
+      "sha256": "60b3c62a7c98b0e5b508937baf889351d7a53688d49db5b01ef0b5edeba7fb6c",
+      "instructions": 9
+    },
+    "decode_x86_memory_operand": {
+      "start_rva": 3798416,
+      "end_rva": 3798762,
+      "sha256": "1c6efa7aa8cdea7d6191e3ce1a9b26cfc045bcba1c63c1a2dae7d6bd17f9a6d9",
+      "instructions": 97
+    },
+    "read_assembler_symbol_and_addend": {
+      "start_rva": 3777088,
+      "end_rva": 3777218,
+      "sha256": "68b74419da11bbaf5410dc8adeb6c03269adca2c5bcc2558e817d09f3e2a66d1",
+      "instructions": 41
+    }
+  },
+  "components": [
+    "decoded-promotion-guards.json",
+    "module-writer-relocations.json"
+  ],
+  "fixtures": [
+    "RIP-relative guards for symbolic targets and three original function definitions",
+    "generated rows and native CFG order copied into encoder state",
+    "two emulated loaded image bases and native helper bodies with known flag results"
+  ],
+  "comparison": {
+    "totals": {
+      "execution_pairs": 216,
+      "direct_paths": 120,
+      "fallback_paths": 96,
+      "images": 36,
+      "original_fixups": 120,
+      "local_fixups": 120
+    },
+    "result_sha256": "f1ab2d2a532a15e450172963906c4d2a5c1c29250a73ac02d82cb4671fa26058",
+    "witnesses": {
+      "ffd0_2": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "calls": {
+          "69644": "direct",
+          "69662": "direct",
+          "69669": "indirect"
+        },
+        "targets": [
+          65664,
+          65712
+        ],
+        "layout": [
+          1,
+          5,
+          2,
+          3,
+          4
+        ],
+        "file_sha256": "d4769c1a9d1cb94223f80155bdcc9e09aa6574c7ac49307487e2546fcd356dfa"
+      },
+      "ffd0_1": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "calls": {
+          "69644": "direct",
+          "69650": "indirect"
+        },
+        "targets": [
+          65664
+        ],
+        "layout": [
+          1,
+          3,
+          2
+        ],
+        "file_sha256": "db529e21ff47f86ab87700f67b8cf647acd981c9632e0be356838d9d72d7f461"
+      },
+      "41ffd2_2": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              10,
+              64
+            ]
+          ]
+        ],
+        "calls": {
+          "69644": "direct",
+          "69662": "direct",
+          "69669": "indirect"
+        },
+        "targets": [
+          65664,
+          65712
+        ],
+        "layout": [
+          1,
+          5,
+          2,
+          3,
+          4
+        ],
+        "file_sha256": "322536c1db58bd087c2f0f0a74d392bddf35275a2a8493d39d2cdd7b439dab66"
+      },
+      "41ffd2_1": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              10,
+              64
+            ]
+          ]
+        ],
+        "calls": {
+          "69644": "direct",
+          "69650": "indirect"
+        },
+        "targets": [
+          65664
+        ],
+        "layout": [
+          1,
+          3,
+          2
+        ],
+        "file_sha256": "cd7b8a286a400425147d58f41ba02f644d5e64d7ca9bd51d760262804724e866"
+      },
+      "ff5020_2": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                32
+              ],
+              64
+            ]
+          ]
+        ],
+        "calls": {
+          "69645": "direct",
+          "69664": "direct",
+          "69671": "indirect"
+        },
+        "targets": [
+          65664,
+          65712
+        ],
+        "layout": [
+          1,
+          5,
+          2,
+          3,
+          4
+        ],
+        "file_sha256": "d0f4f51c205568a3b0d8003468ae1b08bfbdca37b6c4222cc764444b7df2d4d9"
+      },
+      "ff5020_1": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                32
+              ],
+              64
+            ]
+          ]
+        ],
+        "calls": {
+          "69645": "direct",
+          "69651": "indirect"
+        },
+        "targets": [
+          65664
+        ],
+        "layout": [
+          1,
+          3,
+          2
+        ],
+        "file_sha256": "e911ef99da50a5f8c506f56032c90bf4aa886fb120a5f5b9d74cf51b81efe301"
+      }
+    }
+  }
+}

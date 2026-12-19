@@ -1,0 +1,225 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "lift_gs_language_words": {
+      "start_rva": 967760,
+      "end_rva": 967945,
+      "sha256": "6ea09b1746822b773f6539ce0f838c412819ad7da3e16bfcd4d11b9ec7c2d219",
+      "instructions": 47
+    },
+    "drop_empty_gs_record": {
+      "start_rva": 689072,
+      "end_rva": 689131,
+      "sha256": "452695aeca85c260ea8960d5cf5ca2a767bc9244d36ab458d483ca22affeaa4b",
+      "instructions": 18
+    },
+    "free_gs_control_block": {
+      "start_rva": 968096,
+      "end_rva": 968155,
+      "sha256": "33677c6acdc34ff5714b2195b4186b6a2c231e46a6af2f3ed93f60ff164d9a15",
+      "instructions": 18
+    },
+    "prepare_gs_handler_symbol": {
+      "start_rva": 1175936,
+      "end_rva": 1176195,
+      "sha256": "599e01ef991ef42eb3ac87c7d1ceb94b0e954ce5783e1f3f60e13c658cf39a58",
+      "instructions": 79
+    },
+    "emit_gs_only_unwind": {
+      "start_rva": 1176304,
+      "end_rva": 1176943,
+      "sha256": "d24999980757016bc815fa75948c3329316bcfdab8740327fc05522480836f49",
+      "instructions": 192
+    },
+    "emit_unwind_without_handler": {
+      "start_rva": 1175328,
+      "end_rva": 1175574,
+      "sha256": "68d68d76026b58403fb7ca432aebb60f663ea331fc90b65200aa7cc013df7c4f",
+      "instructions": 74
+    },
+    "destroy_language_data": {
+      "start_rva": 963232,
+      "end_rva": 963248,
+      "sha256": "0bc1ff94ec26c4fab8c6913019d6c183ea96676b3dc965109722c27f55a28364",
+      "instructions": 5
+    },
+    "shared_release": {
+      "start_rva": 648928,
+      "end_rva": 648980,
+      "sha256": "ff702e947bddc59dbb65b8466a7319ee791b705aae3192680bf27217b002ab9c",
+      "instructions": 20
+    },
+    "delete_control_via_vtable": {
+      "start_rva": 657536,
+      "end_rva": 657551,
+      "sha256": "07d40606257c33d598688d320fb85bca6bb672c2acb77e98d15536e92a2f8f3d",
+      "instructions": 4
+    },
+    "prepare_cached_handler_address": {
+      "start_rva": 1160912,
+      "end_rva": 1161027,
+      "sha256": "7a1db4d4b70bb9d9c30ae74185cc692ecab7a6dcc63435fe6b50a1a3c286faff",
+      "instructions": 33
+    },
+    "read_cached_handler_symbol": {
+      "start_rva": 1161988,
+      "end_rva": 1162017,
+      "sha256": "f01a31b4dd464161e543b4278299088781c3d92dad2760b32209d0f575c740a0",
+      "instructions": 7
+    },
+    "return_cached_handler_symbol": {
+      "start_rva": 1162736,
+      "end_rva": 1162767,
+      "sha256": "ab31b429a17f2ee0ac79fbc66e04ea172153302a7d7f63168a78b2088d4b0073",
+      "instructions": 13
+    }
+  },
+  "components": [
+    "fh4-image-metadata.json",
+    "fh3-image-metadata.json"
+  ],
+  "fixtures": [
+    "supplied plain and GS source unwind bytes and hot and cold symbol placements",
+    "native GS language-data lifetimes and cached or registered handler symbols"
+  ],
+  "comparison": {
+    "totals": {
+      "replays": 120,
+      "plain": 40,
+      "gs_cases": 80,
+      "bytes": 5120,
+      "reference_rvas": 310,
+      "chained_records": 60
+    },
+    "witnesses": [
+      {
+        "gs": false,
+        "registered_handler": false,
+        "split": false,
+        "writer_mode": true,
+        "slots": 3,
+        "placement": [
+          6442516480,
+          513,
+          6464
+        ],
+        "hot": "01020000610200004c190000010603350001020304050607",
+        "cold": "",
+        "reference_rvas": [
+          6464,
+          6468,
+          6472
+        ]
+      },
+      {
+        "gs": false,
+        "registered_handler": false,
+        "split": true,
+        "writer_mode": true,
+        "slots": 3,
+        "placement": [
+          6442516480,
+          513,
+          6464
+        ],
+        "hot": "01020000610200005c190000010603350001020304050607",
+        "cold": "210c0000a10c00004c19000021000035",
+        "reference_rvas": [
+          6464,
+          6468,
+          6472,
+          6480,
+          6484,
+          6488
+        ]
+      },
+      {
+        "gs": true,
+        "registered_handler": false,
+        "split": false,
+        "writer_mode": true,
+        "slots": 3,
+        "placement": [
+          6442516480,
+          513,
+          6464
+        ],
+        "hot": "01020000610200004c19000009060335000102030405060701030000380000001002000010000000",
+        "cold": "",
+        "reference_rvas": [
+          6464,
+          6468,
+          6472,
+          6488
+        ]
+      },
+      {
+        "gs": true,
+        "registered_handler": false,
+        "split": true,
+        "writer_mode": true,
+        "slots": 3,
+        "placement": [
+          6442516480,
+          513,
+          6464
+        ],
+        "hot": "01020000610200005c19000009060335000102030405060701030000380000001002000010000000",
+        "cold": "210c0000a10c00004c19000021000035",
+        "reference_rvas": [
+          6464,
+          6468,
+          6472,
+          6480,
+          6484,
+          6488,
+          6504
+        ]
+      },
+      {
+        "gs": true,
+        "registered_handler": true,
+        "split": false,
+        "writer_mode": true,
+        "slots": 3,
+        "placement": [
+          6442516480,
+          513,
+          6464
+        ],
+        "hot": "01020000610200004c19000009060335000102030405060701030000380000001002000010000000",
+        "cold": "",
+        "reference_rvas": [
+          6464,
+          6468,
+          6472,
+          6488
+        ]
+      },
+      {
+        "gs": true,
+        "registered_handler": true,
+        "split": true,
+        "writer_mode": true,
+        "slots": 3,
+        "placement": [
+          6442516480,
+          513,
+          6464
+        ],
+        "hot": "01020000610200005c19000009060335000102030405060701030000380000001002000010000000",
+        "cold": "210c0000a10c00004c19000021000035",
+        "reference_rvas": [
+          6464,
+          6468,
+          6472,
+          6480,
+          6484,
+          6488,
+          6504
+        ]
+      }
+    ],
+    "result_sha256": "4bc6691de110ff907f381e916a26dc1692f906c26a210367b553536d86b28ea7"
+  }
+}

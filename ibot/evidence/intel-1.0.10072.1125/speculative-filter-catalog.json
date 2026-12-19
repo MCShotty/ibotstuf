@@ -1,0 +1,296 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "gate_speculative_filter": {
+      "start_rva": 1588393,
+      "end_rva": 1588422,
+      "sha256": "8f7dcec20a19d9828c44376d911df2242d0f1ea37d11c9cbec2f82cca2b4dba8",
+      "instructions": 6
+    },
+    "build_module_catalog_match_signatures_and_remove_functions": {
+      "start_rva": 1769504,
+      "end_rva": 1904138,
+      "sha256": "382477b14ea6cfb91ec8d4975972181de8fe04b1c65fbebd744035ae4da9f639",
+      "instructions": 21393
+    },
+    "copy_signature_segment_vectors": {
+      "start_rva": 1372464,
+      "end_rva": 1372923,
+      "sha256": "075879a94e8658231d0033a32b836adb5622294e8458abd09f164b5b7204ecc1",
+      "instructions": 119
+    },
+    "copy_signature_group_segments": {
+      "start_rva": 2025600,
+      "end_rva": 2025887,
+      "sha256": "3807ac00c639051b54826de2ace9b5382004341014f3c2b0ba1c14b4990236bf",
+      "instructions": 79
+    },
+    "copy_or_assign_signature_groups": {
+      "start_rva": 2026032,
+      "end_rva": 2026824,
+      "sha256": "effb36ac3d02ad7c11813788ca28e9f6ac3c79c689203332de474734a53762db",
+      "instructions": 217
+    },
+    "destroy_signature_groups": {
+      "start_rva": 2027376,
+      "end_rva": 2027554,
+      "sha256": "3b259ff45cd4d24a01ac998ac4403b89de3a10ece254ff9ae916d3462492ed5b",
+      "instructions": 58
+    },
+    "assign_one_signature_group": {
+      "start_rva": 2027744,
+      "end_rva": 2028710,
+      "sha256": "4a6d7a4e1b0e59ef7e7d538989c3fa2db23f7cde81f089a1858ca92bb00d7aaf",
+      "instructions": 266
+    },
+    "copy_signature_segment_bytes": {
+      "start_rva": 2029040,
+      "end_rva": 2029212,
+      "sha256": "3feaf9f9b9257c9d0ea55334632a3e995452af36765afe819618160a5321e323",
+      "instructions": 53
+    },
+    "destroy_signature_segment_vectors": {
+      "start_rva": 1209872,
+      "end_rva": 1210098,
+      "sha256": "82f6c479363a0881fb5b7dee75fcbb052d7b4a5d9b14a5690f362fb6a3fd060f",
+      "instructions": 66
+    },
+    "probe_stack_allocation": {
+      "start_rva": 5573104,
+      "end_rva": 5573182,
+      "sha256": "24ba2f8e6f97e3f8dec9771f775f11294b7da43ba09efabbb1bd3c079ac25b6e",
+      "instructions": 19
+    }
+  },
+  "cases": [
+    {
+      "module": "GameAssembly.dll",
+      "speculative_filter": false,
+      "rules": []
+    },
+    {
+      "module": "GameAssembly.dll",
+      "speculative_filter": true,
+      "rules": [
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 74,
+          "segments": 20,
+          "pattern_bytes": 69,
+          "call_segments": 0,
+          "call_bytes": 0,
+          "segment_digest": "7826eaf291ce0d39d7c2b529f1547ab713e8f59f6b7e66cf78f5d5d8459928a7"
+        },
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 100,
+          "segments": 29,
+          "pattern_bytes": 100,
+          "call_segments": 3,
+          "call_bytes": 15,
+          "segment_digest": "97d36702e7c6a4b4c88f6d9c43b6aaa70c2ad35672029dd08bab14fe78a6317b"
+        },
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 767,
+          "segments": 169,
+          "pattern_bytes": 767,
+          "call_segments": 12,
+          "call_bytes": 60,
+          "segment_digest": "5861b8f2846714b6573428f2c7b69a3ed1b40726c6202314ed1db2e4995010a1"
+        },
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 1825,
+          "segments": 477,
+          "pattern_bytes": 1825,
+          "call_segments": 22,
+          "call_bytes": 110,
+          "segment_digest": "76fcacffaa474c0dcee35e2134549636732d71f9e06d35d2e364f70f64e80e2c"
+        },
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 455,
+          "segments": 122,
+          "pattern_bytes": 455,
+          "call_segments": 5,
+          "call_bytes": 25,
+          "segment_digest": "33d990cb75eb3a0a3b2a2183d5ab718711360b5d31e4f73825fa3dfee5791611"
+        },
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 347,
+          "segments": 107,
+          "pattern_bytes": 347,
+          "call_segments": 10,
+          "call_bytes": 50,
+          "segment_digest": "153efb0cf984a5a6556c0d44f3fa8f97cc1694ec03779624ad39635eda126232"
+        }
+      ]
+    },
+    {
+      "module": "GameAssembly_Super.dll",
+      "speculative_filter": false,
+      "rules": []
+    },
+    {
+      "module": "GameAssembly_Super.dll",
+      "speculative_filter": true,
+      "rules": [
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 74,
+          "segments": 20,
+          "pattern_bytes": 69,
+          "call_segments": 0,
+          "call_bytes": 0,
+          "segment_digest": "7826eaf291ce0d39d7c2b529f1547ab713e8f59f6b7e66cf78f5d5d8459928a7"
+        },
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 100,
+          "segments": 29,
+          "pattern_bytes": 100,
+          "call_segments": 3,
+          "call_bytes": 15,
+          "segment_digest": "97d36702e7c6a4b4c88f6d9c43b6aaa70c2ad35672029dd08bab14fe78a6317b"
+        },
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 767,
+          "segments": 169,
+          "pattern_bytes": 767,
+          "call_segments": 12,
+          "call_bytes": 60,
+          "segment_digest": "5861b8f2846714b6573428f2c7b69a3ed1b40726c6202314ed1db2e4995010a1"
+        },
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 1825,
+          "segments": 477,
+          "pattern_bytes": 1825,
+          "call_segments": 22,
+          "call_bytes": 110,
+          "segment_digest": "76fcacffaa474c0dcee35e2134549636732d71f9e06d35d2e364f70f64e80e2c"
+        },
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 455,
+          "segments": 122,
+          "pattern_bytes": 455,
+          "call_segments": 5,
+          "call_bytes": 25,
+          "segment_digest": "33d990cb75eb3a0a3b2a2183d5ab718711360b5d31e4f73825fa3dfee5791611"
+        },
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 347,
+          "segments": 107,
+          "pattern_bytes": 347,
+          "call_segments": 10,
+          "call_bytes": 50,
+          "segment_digest": "153efb0cf984a5a6556c0d44f3fa8f97cc1694ec03779624ad39635eda126232"
+        }
+      ]
+    },
+    {
+      "module": "FC_m64d3d12.dll",
+      "speculative_filter": false,
+      "rules": []
+    },
+    {
+      "module": "FC_m64d3d12.dll",
+      "speculative_filter": true,
+      "rules": [
+        {
+          "maximum_preferred_start": 5385486336,
+          "function_length": 702,
+          "segments": 204,
+          "pattern_bytes": 702,
+          "call_segments": 11,
+          "call_bytes": 55,
+          "segment_digest": "893d395222acb5c4d1be4b6c0c0e69f97994693b8a23083f6b748903f6e216be"
+        }
+      ]
+    },
+    {
+      "module": "gameassembly.dll",
+      "speculative_filter": false,
+      "rules": []
+    },
+    {
+      "module": "gameassembly.dll",
+      "speculative_filter": true,
+      "rules": []
+    },
+    {
+      "module": "GAMEASSEMBLY_SUPER.DLL",
+      "speculative_filter": false,
+      "rules": []
+    },
+    {
+      "module": "GAMEASSEMBLY_SUPER.DLL",
+      "speculative_filter": true,
+      "rules": []
+    },
+    {
+      "module": "fc_m64d3d12.dll",
+      "speculative_filter": false,
+      "rules": []
+    },
+    {
+      "module": "fc_m64d3d12.dll",
+      "speculative_filter": true,
+      "rules": []
+    },
+    {
+      "module": "C:\\Game\\GameAssembly.dll",
+      "speculative_filter": false,
+      "rules": []
+    },
+    {
+      "module": "C:\\Game\\GameAssembly.dll",
+      "speculative_filter": true,
+      "rules": []
+    },
+    {
+      "module": "GameAssembly.dll ",
+      "speculative_filter": false,
+      "rules": []
+    },
+    {
+      "module": "GameAssembly.dll ",
+      "speculative_filter": true,
+      "rules": []
+    },
+    {
+      "module": "some.dll",
+      "speculative_filter": false,
+      "rules": []
+    },
+    {
+      "module": "some.dll",
+      "speculative_filter": true,
+      "rules": []
+    },
+    {
+      "module": "",
+      "speculative_filter": false,
+      "rules": []
+    },
+    {
+      "module": "",
+      "speculative_filter": true,
+      "rules": []
+    }
+  ],
+  "comparison": {
+    "cases": 20,
+    "module_names": 3,
+    "distinct_signatures": 7
+  },
+  "fixtures": [
+    "module filename and decoded function control",
+    "runtime memory services"
+  ]
+}

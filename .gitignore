@@ -1,41 +1,4 @@
-# Python byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Packaging / build artifacts
-build/
-dist/
-*.egg-info/
-.eggs/
-.installed.cfg
-*.egg
-
-# Virtual environments
 .venv/
-venv/
-ENV/
-
-# Test & coverage caches
-.pytest_cache/
-.coverage
-htmlcov/
-.mypy_cache/
-.ruff_cache/
-
-# OS & editor files
-.DS_Store
-Thumbs.db
-*.swp
-*.swo
-.vscode/
-.idea/
-
-# Local extracted proprietary binaries & temporary dumps
-*.dll
-*.exe
-*.sys
-*.msi
-*.cab
-*.config
-tmp/
+/ibot/inputs/

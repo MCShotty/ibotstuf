@@ -1,0 +1,99 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "enumerate_functions_by_layout_order": {
+      "start_rva": 3145536,
+      "end_rva": 3146065,
+      "sha256": "64b3318ff991f0ef8d81e47d28e1d91d69e9bc4872d441b71835813c8c502448",
+      "instructions": 127
+    },
+    "iterate_function_address_tree": {
+      "start_rva": 2690432,
+      "end_rva": 2690534,
+      "sha256": "9dac814bf30548bc398828c7333c8b48d5bb8c03f174c43442826f199b01629a",
+      "instructions": 32
+    },
+    "insertion_sort_functions": {
+      "start_rva": 3168624,
+      "end_rva": 3168882,
+      "sha256": "e4021030326698a223e07ed28d9bf7d03d48b978f8de44299b1660f369754d65",
+      "instructions": 74
+    },
+    "stable_sort_functions": {
+      "start_rva": 3168896,
+      "end_rva": 3169154,
+      "sha256": "94a6c49e709167a7cc7452821582bdcff5b6072275f1f97036111cb7105477b7",
+      "instructions": 70
+    },
+    "stable_sort_functions_with_buffer": {
+      "start_rva": 3169360,
+      "end_rva": 3170052,
+      "sha256": "c398c211652a6a9a1bb0e91412b919a39a84c9a0b204a7961cf70167cf1207e3",
+      "instructions": 189
+    },
+    "merge_sorted_function_halves": {
+      "start_rva": 3170064,
+      "end_rva": 3170402,
+      "sha256": "8a334f3d9f43e0e53d4635b59d06546b03918ce69a9d5caac495abb19861a630",
+      "instructions": 93
+    },
+    "merge_functions_to_buffer": {
+      "start_rva": 3170912,
+      "end_rva": 3171200,
+      "sha256": "f0717a4abfbc1b395e15913dfeea4a36b9938089130fea47b6b141251a2ab1a6",
+      "instructions": 90
+    },
+    "merge_functions_with_buffer": {
+      "start_rva": 3171200,
+      "end_rva": 3171736,
+      "sha256": "7427cf73428ad94b7d9071eea6c9f04909174fd68502090b0e082dc1e0ffd0b3",
+      "instructions": 145
+    },
+    "merge_functions_by_rotation": {
+      "start_rva": 3172256,
+      "end_rva": 3172706,
+      "sha256": "78469a6580ab03f1e8a749eec38f5defd551931f5f87d423917bae66c98cd7e0",
+      "instructions": 125
+    },
+    "rotate_partial_function_runs": {
+      "start_rva": 3172720,
+      "end_rva": 3173171,
+      "sha256": "1cf8a8b0797af915d179de7aeeff661770d69bf1c5a4eb99061ea684748ee5a6",
+      "instructions": 112
+    },
+    "probe_thread_stack": {
+      "start_rva": 5573104,
+      "end_rva": 5573182,
+      "sha256": "24ba2f8e6f97e3f8dec9771f775f11294b7da43ba09efabbb1bd3c079ac25b6e",
+      "instructions": 19
+    },
+    "check_stack_cookie": {
+      "start_rva": 3910416,
+      "end_rva": 3910446,
+      "sha256": "95daa3808728ed13163a8a5a044dff4472916c65275f2b7c1e720b6a2eff2d3f",
+      "instructions": 8
+    },
+    "reverse_pointer_run": {
+      "start_rva": 3896496,
+      "end_rva": 3896704,
+      "sha256": "cf4384308621f89ca06745b384c717762afe930ef5107367b313118130ecfdd2",
+      "instructions": 57
+    }
+  },
+  "synthetic_inputs": [
+    "original address tree and unsigned layout ordinals",
+    "thread stack and scalar CPU features",
+    "runtime allocation, fill and byte copy"
+  ],
+  "comparison": {
+    "cases": 48,
+    "functions_ordered": 17688,
+    "insertion_sorts": 18,
+    "merge_sorts": 30,
+    "heap_buffers": 6,
+    "stack_buffer_fallbacks": 6,
+    "placements_without_ordinals": 6768,
+    "ordinal_ties": 11695,
+    "result_sha256": "23070151d0be649e45f5b7b6c803852274c0be57834abb9efff9cb5ca312f613"
+  }
+}

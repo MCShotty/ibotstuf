@@ -1,0 +1,545 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "create_named_module_and_empty_function_registry": {
+      "start_rva": 897070,
+      "end_rva": 897239,
+      "sha256": "d5973794912c82cd49e9a60c34d343ef85411d56bbde64e10c85645ed1945be0",
+      "instructions": 35
+    },
+    "register_original_addresses": {
+      "start_rva": 899011,
+      "end_rva": 900441,
+      "sha256": "0e31b79448d6111ba519cad9e897b88a1266066ed9eeda64bf650f9fe6734fd5",
+      "instructions": 347
+    },
+    "destroy_temporary_registry_node_owner": {
+      "start_rva": 887344,
+      "end_rva": 887461,
+      "sha256": "3b355c3a8e64df066b6573a48b07a852d4bae967c7ae3835cd0a9dfe3a49e7d4",
+      "instructions": 35
+    },
+    "destroy_unused_function_entry": {
+      "start_rva": 752048,
+      "end_rva": 752181,
+      "sha256": "12efa161ce40f21c6f541768ee74f02b3fe97fe3c8fbc8d42c49f26740ff297c",
+      "instructions": 39
+    }
+  },
+  "cases": [
+    {
+      "identity_kind": 1,
+      "scenario": "empty",
+      "metadata_sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6",
+      "records": [],
+      "registered_rvas": [],
+      "duplicate_records": 0,
+      "duplicates_on_rebuild": 0,
+      "emitted_thunks": []
+    },
+    {
+      "identity_kind": 1,
+      "scenario": "single",
+      "metadata_sha256": "031f4927abf37668780258c190b42e828f55a884f4afa880f5ab1222f00e88c4",
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "registered_rvas": [
+        1408
+      ],
+      "duplicate_records": 0,
+      "duplicates_on_rebuild": 1,
+      "emitted_thunks": [
+        1408
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "scenario": "writer_order",
+      "metadata_sha256": "c426580c10bf13abb8548453b364dba5f38e986c14c7e017c65651eed12e9b13",
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "registered_rvas": [
+        0,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536,
+        1792,
+        2048
+      ],
+      "duplicate_records": 0,
+      "duplicates_on_rebuild": 8,
+      "emitted_thunks": [
+        1408,
+        1792,
+        0
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "scenario": "reversed",
+      "metadata_sha256": "f30de285a125e4b266a287efdaafe85d786fd9272fae29fa8f751b9410ee1ed5",
+      "records": [
+        [
+          2048,
+          false
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1408,
+          true
+        ]
+      ],
+      "registered_rvas": [
+        0,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536,
+        1792,
+        2048
+      ],
+      "duplicate_records": 0,
+      "duplicates_on_rebuild": 8,
+      "emitted_thunks": [
+        0,
+        1792,
+        1408
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "scenario": "ascending",
+      "metadata_sha256": "30aaef5190f55c3321254b32a07045eec2a87d0b1bc3a52925058bc98617e8c4",
+      "records": [
+        [
+          0,
+          true
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "registered_rvas": [
+        0,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536,
+        1792,
+        2048
+      ],
+      "duplicate_records": 0,
+      "duplicates_on_rebuild": 8,
+      "emitted_thunks": [
+        0,
+        1408,
+        1792
+      ]
+    },
+    {
+      "identity_kind": 1,
+      "scenario": "duplicate_offsets",
+      "metadata_sha256": "4369b56a3055133138fae772e26f30c1a58e30938f8e6082210d189e59991e7b",
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1408,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          1408,
+          true
+        ]
+      ],
+      "registered_rvas": [
+        0,
+        1152,
+        1408,
+        1536,
+        1792,
+        2048
+      ],
+      "duplicate_records": 3,
+      "duplicates_on_rebuild": 9,
+      "emitted_thunks": []
+    },
+    {
+      "identity_kind": 2,
+      "scenario": "empty",
+      "metadata_sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6",
+      "records": [],
+      "registered_rvas": [],
+      "duplicate_records": 0,
+      "duplicates_on_rebuild": 0,
+      "emitted_thunks": []
+    },
+    {
+      "identity_kind": 2,
+      "scenario": "single",
+      "metadata_sha256": "031f4927abf37668780258c190b42e828f55a884f4afa880f5ab1222f00e88c4",
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "registered_rvas": [
+        1408
+      ],
+      "duplicate_records": 0,
+      "duplicates_on_rebuild": 1,
+      "emitted_thunks": [
+        1408
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "scenario": "writer_order",
+      "metadata_sha256": "c426580c10bf13abb8548453b364dba5f38e986c14c7e017c65651eed12e9b13",
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "registered_rvas": [
+        0,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536,
+        1792,
+        2048
+      ],
+      "duplicate_records": 0,
+      "duplicates_on_rebuild": 8,
+      "emitted_thunks": [
+        1408,
+        1792,
+        0
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "scenario": "reversed",
+      "metadata_sha256": "f30de285a125e4b266a287efdaafe85d786fd9272fae29fa8f751b9410ee1ed5",
+      "records": [
+        [
+          2048,
+          false
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1408,
+          true
+        ]
+      ],
+      "registered_rvas": [
+        0,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536,
+        1792,
+        2048
+      ],
+      "duplicate_records": 0,
+      "duplicates_on_rebuild": 8,
+      "emitted_thunks": [
+        0,
+        1792,
+        1408
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "scenario": "ascending",
+      "metadata_sha256": "30aaef5190f55c3321254b32a07045eec2a87d0b1bc3a52925058bc98617e8c4",
+      "records": [
+        [
+          0,
+          true
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "registered_rvas": [
+        0,
+        1024,
+        1152,
+        1280,
+        1408,
+        1536,
+        1792,
+        2048
+      ],
+      "duplicate_records": 0,
+      "duplicates_on_rebuild": 8,
+      "emitted_thunks": [
+        0,
+        1408,
+        1792
+      ]
+    },
+    {
+      "identity_kind": 2,
+      "scenario": "duplicate_offsets",
+      "metadata_sha256": "4369b56a3055133138fae772e26f30c1a58e30938f8e6082210d189e59991e7b",
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1408,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          1408,
+          true
+        ]
+      ],
+      "registered_rvas": [
+        0,
+        1152,
+        1408,
+        1536,
+        1792,
+        2048
+      ],
+      "duplicate_records": 3,
+      "duplicates_on_rebuild": 9,
+      "emitted_thunks": []
+    }
+  ],
+  "comparison": {
+    "files": 12,
+    "registered": 62,
+    "duplicate_records": 6,
+    "rebuild_matches": 68,
+    "emitted_thunks": 20
+  },
+  "fixtures": [
+    "native function metadata and supplied translated offsets",
+    "synthetic stream and bases",
+    "emulated image and existing memory services"
+  ]
+}

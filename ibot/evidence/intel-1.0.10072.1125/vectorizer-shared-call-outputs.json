@@ -1,0 +1,1988 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "gate_runs": 66,
+    "gate_admissions": 42,
+    "automatically_selected": 10,
+    "passed_to_lowering": 8,
+    "normal_scalar_returns": 2
+  },
+  "gate_cases": [
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "EAX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "EAX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        [
+          "XMM1"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": [
+        3
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        [
+          "XMM1"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": [
+        3
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "XMM0",
+          "YMM0"
+        ],
+        [
+          "ZMM0"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "XMM0",
+          "YMM0"
+        ],
+        [
+          "ZMM0"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX",
+          "RCX",
+          "RDX"
+        ],
+        [
+          "RAX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": [
+        3
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX",
+          "RCX",
+          "RDX"
+        ],
+        [
+          "RAX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": [
+        3
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [
+        "ZMM1"
+      ],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": [
+        3
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [
+        "ZMM1"
+      ],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": [
+        3
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [
+        "RBX"
+      ],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": []
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [
+        "RBX"
+      ],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": []
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [
+        "ZMM1"
+      ],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": []
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [
+        "ZMM1"
+      ],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": []
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [
+        "ZMM1"
+      ],
+      "admitted": false,
+      "counts": [
+        3
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [
+        "ZMM1"
+      ],
+      "admitted": false,
+      "counts": [
+        3
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RAX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [
+        "EAX"
+      ],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        0,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RAX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [
+        "EAX"
+      ],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "EAX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "EAX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        [
+          "XMM1"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        [
+          "XMM1"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "XMM0",
+          "YMM0"
+        ],
+        [
+          "ZMM0"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "XMM0",
+          "YMM0"
+        ],
+        [
+          "ZMM0"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX",
+          "RCX",
+          "RDX"
+        ],
+        [
+          "RAX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": [
+        3
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX",
+          "RCX",
+          "RDX"
+        ],
+        [
+          "RAX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": [
+        3
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [
+        "ZMM1"
+      ],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [
+        "ZMM1"
+      ],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [
+        "RBX"
+      ],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": []
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [
+        "RBX"
+      ],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": []
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [
+        "ZMM1"
+      ],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": []
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [
+        "ZMM1"
+      ],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": []
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [
+        "ZMM1"
+      ],
+      "admitted": true,
+      "counts": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [
+        "ZMM1"
+      ],
+      "admitted": true,
+      "counts": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RAX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [
+        "EAX"
+      ],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        0
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RAX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [
+        "EAX"
+      ],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "EAX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "EAX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        [
+          "XMM1"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        [
+          "XMM1"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "XMM0",
+          "YMM0"
+        ],
+        [
+          "ZMM0"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "XMM0",
+          "YMM0"
+        ],
+        [
+          "ZMM0"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX",
+          "RCX",
+          "RDX"
+        ],
+        [
+          "RAX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": [
+        3
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX",
+          "RCX",
+          "RDX"
+        ],
+        [
+          "RAX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": [
+        3
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [
+        "ZMM1"
+      ],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [
+        "ZMM1"
+      ],
+      "other_caller_reads": [],
+      "admitted": true,
+      "counts": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [
+        "RBX"
+      ],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": []
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [
+        "RBX"
+      ],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": []
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [
+        "ZMM1"
+      ],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": [
+        1,
+        0
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [],
+        []
+      ],
+      "same_caller_exit_reads": [
+        "ZMM1"
+      ],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [],
+      "admitted": false,
+      "counts": [
+        1,
+        0
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [
+        "ZMM1"
+      ],
+      "admitted": true,
+      "counts": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RCX"
+        ],
+        []
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [
+        "ZMM1"
+      ],
+      "admitted": true,
+      "counts": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": false,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RAX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [
+        "EAX"
+      ],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "callees": [
+        0,
+        1,
+        2
+      ],
+      "different_symbol_per_site": true,
+      "site_reads": [
+        [
+          "RAX"
+        ],
+        [
+          "RAX"
+        ],
+        [
+          "RAX"
+        ]
+      ],
+      "same_caller_exit_reads": [],
+      "first_helper_internal_reads": [],
+      "other_caller_reads": [
+        "EAX"
+      ],
+      "admitted": true,
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "selected_callers": [
+    {
+      "site_reads": [
+        "",
+        "",
+        ""
+      ],
+      "taken_exit": false,
+      "automatically_selected": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "scalar_return": false,
+      "passed_output_gate": true
+    },
+    {
+      "site_reads": [
+        "RCX",
+        "ECX",
+        "RCX"
+      ],
+      "taken_exit": false,
+      "automatically_selected": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "scalar_return": false,
+      "passed_output_gate": true
+    },
+    {
+      "site_reads": [
+        "RCX",
+        "RDX",
+        "RCX"
+      ],
+      "taken_exit": false,
+      "automatically_selected": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "scalar_return": false,
+      "passed_output_gate": true
+    },
+    {
+      "site_reads": [
+        "XMM0",
+        "YMM0",
+        "RDX"
+      ],
+      "taken_exit": false,
+      "automatically_selected": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "scalar_return": false,
+      "passed_output_gate": true
+    },
+    {
+      "site_reads": [
+        "RCX",
+        "RDX",
+        "XMM0"
+      ],
+      "taken_exit": false,
+      "automatically_selected": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "counts": [
+        3
+      ],
+      "scalar_return": true,
+      "passed_output_gate": false
+    },
+    {
+      "site_reads": [
+        "",
+        "",
+        ""
+      ],
+      "taken_exit": true,
+      "automatically_selected": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "scalar_return": false,
+      "passed_output_gate": true
+    },
+    {
+      "site_reads": [
+        "RCX",
+        "ECX",
+        "RCX"
+      ],
+      "taken_exit": true,
+      "automatically_selected": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "scalar_return": false,
+      "passed_output_gate": true
+    },
+    {
+      "site_reads": [
+        "RCX",
+        "RDX",
+        "RCX"
+      ],
+      "taken_exit": true,
+      "automatically_selected": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "scalar_return": false,
+      "passed_output_gate": true
+    },
+    {
+      "site_reads": [
+        "XMM0",
+        "YMM0",
+        "RDX"
+      ],
+      "taken_exit": true,
+      "automatically_selected": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "scalar_return": false,
+      "passed_output_gate": true
+    },
+    {
+      "site_reads": [
+        "RCX",
+        "RDX",
+        "XMM0"
+      ],
+      "taken_exit": true,
+      "automatically_selected": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "counts": [
+        3
+      ],
+      "scalar_return": true,
+      "passed_output_gate": false
+    }
+  ]
+}

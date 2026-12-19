@@ -1,0 +1,175 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "inline-profile-layout.json",
+    "function-order-pipeline.json",
+    "inline-late-cfg.json"
+  ],
+  "support_sha256": {
+    "0x2ffc00": "fdfc6eb5ae10a67492fcf3f029c71bfbaa5c06d805aa0decf877dbecebef6a6b",
+    "0xa0cc0": "cdb3cbcb539deb4099376333a7bff8b3e4e1b2c782c88db13d14ae695511c71c"
+  },
+  "synthetic_inputs": [
+    "three decoded functions and profile counts",
+    "runtime allocation and locks",
+    "writer context rebuilt from the output index handoff"
+  ],
+  "comparison": {
+    "totals": {
+      "runs": 48,
+      "block_reorders": 48,
+      "merged_functions": 24,
+      "forwarded_blocks": 0,
+      "writer_records": 144,
+      "caller_branch_targets": 96,
+      "caller_padding_bytes": 92
+    },
+    "result_sha256": "787ce3022d1a3028506c884ace6dae8704c2f228c3cf8cc517c025cdf051286f",
+    "examples": [
+      {
+        "edge_weight": 0,
+        "block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "cluster_members": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            2
+          ]
+        ],
+        "function_order": [
+          5368717312,
+          5368713216,
+          5368721408
+        ],
+        "branch_targets": [
+          [
+            10,
+            16,
+            "je"
+          ],
+          [
+            16,
+            15,
+            "jmp"
+          ]
+        ]
+      },
+      {
+        "edge_weight": 300,
+        "block_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "cluster_members": [
+          [
+            1,
+            0
+          ],
+          [
+            2
+          ]
+        ],
+        "function_order": [
+          5368717312,
+          5368713216,
+          5368721408
+        ],
+        "branch_targets": [
+          [
+            10,
+            16,
+            "je"
+          ],
+          [
+            16,
+            15,
+            "jmp"
+          ]
+        ]
+      },
+      {
+        "edge_weight": 0,
+        "block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "cluster_members": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            2
+          ]
+        ],
+        "function_order": [
+          5368717312,
+          5368713216,
+          5368721408
+        ],
+        "branch_targets": [
+          [
+            10,
+            16,
+            "jne"
+          ],
+          [
+            12,
+            19,
+            "jmp"
+          ]
+        ]
+      },
+      {
+        "edge_weight": 300,
+        "block_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "cluster_members": [
+          [
+            1,
+            0
+          ],
+          [
+            2
+          ]
+        ],
+        "function_order": [
+          5368717312,
+          5368713216,
+          5368721408
+        ],
+        "branch_targets": [
+          [
+            10,
+            16,
+            "jne"
+          ],
+          [
+            12,
+            19,
+            "jmp"
+          ]
+        ]
+      }
+    ]
+  }
+}

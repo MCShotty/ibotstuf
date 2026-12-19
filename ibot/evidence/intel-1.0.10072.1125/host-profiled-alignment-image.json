@@ -1,0 +1,64 @@
+{
+  "receipt_sha256": "b5244cb6164ceb11acb18db2b4734e79429be99d046ba15381343e5559f91bc6",
+  "platform": "Linux x86-64 AVX",
+  "compared_emitted_images": [
+    {
+      "head_contains_wait": false,
+      "at_threshold": "500628b6f976bd0eed5c095d35e8f1cb6fc166bd13b0cb816fcf42281bd0fedc",
+      "above_threshold": "0fc1758660300fdeac1b1d4fdfc670bcd38a3b59bd26572b568a23611465be12",
+      "caller_offsets": [
+        18,
+        32
+      ]
+    },
+    {
+      "head_contains_wait": true,
+      "at_threshold": "1e297423043eacf0252a13f9445ef45eefec99d6d5790824c4b52b8b55309d3f",
+      "above_threshold": "137afad681d79ee26779a188acf30b32939ac22d5672cefb2ff260073a711956",
+      "caller_offsets": [
+        18,
+        32
+      ]
+    }
+  ],
+  "caller": {
+    "matched_caller_executions": 768,
+    "retained_split_comparisons": 768,
+    "rolled_back_split_comparisons": 0,
+    "taken_source_condition": 384,
+    "fallthrough_source_condition": 384,
+    "supplied_trip_counts": [
+      1,
+      2,
+      7
+    ],
+    "total_requested_iterations_per_version": 2560,
+    "rounding_modes": 4,
+    "compared": [
+      "return value, four input registers and exhausted loop counter",
+      "return stack depth",
+      "six arithmetic flags",
+      "complete YMM1, YMM2 and YMM15",
+      "MXCSR"
+    ]
+  },
+  "callee": {
+    "matched_callee_executions": 768,
+    "taken_source_condition": 384,
+    "fallthrough_source_condition": 384,
+    "preserved_loop_counter_inputs": [
+      1,
+      2,
+      7
+    ],
+    "rounding_modes": 4,
+    "compared": [
+      "return value, four input registers and unchanged R10",
+      "return stack depth",
+      "six incoming arithmetic flags",
+      "complete YMM1, YMM2 and YMM15",
+      "MXCSR"
+    ]
+  },
+  "matched_entry_pairs": 1536
+}

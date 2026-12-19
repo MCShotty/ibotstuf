@@ -1,0 +1,168 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "choose_worklist_order_for_a_conditional": {
+      "start_rva": 2725261,
+      "end_rva": 2725406,
+      "sha256": "e70a02228e59cc0224a3dec6abab58f3229d3260657b258964c749e18c1a163a",
+      "instructions": 34
+    },
+    "push_second_edge_before_first_for_noncanonical_condition": {
+      "start_rva": 2725788,
+      "end_rva": 2725806,
+      "sha256": "98956f9a1adccfa96d75e6c3791ae3d7be71ddad326f41589cd8babb7bb7b5e6",
+      "instructions": 6
+    },
+    "canonicalize_condition": {
+      "start_rva": 3859248,
+      "end_rva": 3859325,
+      "sha256": "651fa76cee563997d396791249489217428628ddce8df90bb408dbf82a01e6d4",
+      "instructions": 25
+    }
+  },
+  "fallback_order": "vectorizer-lift-order.json",
+  "canonical_conditions": [
+    0,
+    0,
+    2,
+    2,
+    4,
+    4,
+    7,
+    7,
+    8,
+    8,
+    10,
+    10,
+    12,
+    12,
+    15,
+    15
+  ],
+  "fixtures": [
+    "decoded x86 branch forms with symbolic targets",
+    "ordinary and exception adjacency",
+    "emulated allocation and copy"
+  ],
+  "totals": {
+    "cases": 1536,
+    "recognized_two_way_conditions": 256,
+    "first_successor_preferred": 128,
+    "default_order": 1408,
+    "lift_prefixes": 768
+  },
+  "witnesses": [
+    {
+      "form": "conditional",
+      "condition": 4,
+      "original_successor_order": [
+        1,
+        2
+      ],
+      "walked": [
+        0,
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "form": "conditional",
+      "condition": 5,
+      "original_successor_order": [
+        1,
+        2
+      ],
+      "walked": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "form": "with_jump",
+      "condition": 4,
+      "original_successor_order": [
+        1,
+        2
+      ],
+      "walked": [
+        0,
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "form": "with_jump",
+      "condition": 5,
+      "original_successor_order": [
+        1,
+        2
+      ],
+      "walked": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "form": "jump_only",
+      "condition": 4,
+      "original_successor_order": [
+        1,
+        2
+      ],
+      "walked": [
+        0,
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "form": "jump_only",
+      "condition": 5,
+      "original_successor_order": [
+        1,
+        2
+      ],
+      "walked": [
+        0,
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "form": "plain",
+      "condition": 4,
+      "original_successor_order": [
+        1,
+        2
+      ],
+      "walked": [
+        0,
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "form": "plain",
+      "condition": 5,
+      "original_successor_order": [
+        1,
+        2
+      ],
+      "walked": [
+        0,
+        2,
+        1,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1016 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "initialized_source_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+  "setting": "DebugNoOptimizeFuncAddresses",
+  "llvm_version": "19.1.7",
+  "preferred_text": 5368713216,
+  "first_text_global": 35996336,
+  "ranges": {
+    "install_first_code_section_start": {
+      "start_rva": 1577405,
+      "end_rva": 1577426,
+      "sha256": "ef3718ecc31ee18218b04129281739a22464addb7445908c5d12dcff1e0d768a",
+      "instructions": 4
+    },
+    "parse_hexadecimal_address_fields": {
+      "start_rva": 1570512,
+      "end_rva": 1571994,
+      "sha256": "0695eeb64121fc43d2bbcc25cd5fe54e10203875bbdeeaa36fed4b95da53bee3",
+      "instructions": 294
+    },
+    "select_and_remove_exact_function_starts": {
+      "start_rva": 1590534,
+      "end_rva": 1591472,
+      "sha256": "167faf904dfc5b0b43162dbddcdb4d00a881839daaed1004a3881678e33c5888",
+      "instructions": 221
+    },
+    "construct_pre_lift_function_object": {
+      "start_rva": 1691200,
+      "end_rva": 1691548,
+      "sha256": "93966af8d5fa4824b8519f72e6c4c00912c44747f8fda0fe1c597f16b6c37593",
+      "instructions": 89
+    }
+  },
+  "index": {
+    "preferred_candidates": [
+      5368713344,
+      5368713376,
+      5390367103,
+      5390367104,
+      5390367105,
+      5428556847,
+      5428556848,
+      5428556849,
+      5428657951,
+      5428657952,
+      5428657953,
+      5429721151,
+      5429721152,
+      5429721153,
+      5464976671,
+      5464976672,
+      5464976673
+    ],
+    "load_addresses": [
+      5368709120,
+      139637976727552
+    ],
+    "result": {
+      "text_rva": 4096,
+      "presets": [
+        {
+          "path": "C:\\Tests\\ExtentLab.exe",
+          "callback_rva": null,
+          "text": "",
+          "parsed": [],
+          "comparisons": 0,
+          "destroyed": 0,
+          "excluded_rvas": [],
+          "retained_rvas": [
+            4224,
+            4256,
+            21657983,
+            21657984,
+            21657985,
+            59847727,
+            59847728,
+            59847729,
+            59948831,
+            59948832,
+            59948833,
+            61012031,
+            61012032,
+            61012033,
+            96267551,
+            96267552,
+            96267553
+          ]
+        },
+        {
+          "path": "D:/Tests/hOLLOW kNIGHT sILKSONG.ExE",
+          "callback_rva": 571360,
+          "text": "0x1414a7980",
+          "parsed": [
+            5390367104
+          ],
+          "comparisons": 17,
+          "destroyed": 1,
+          "excluded_rvas": [
+            21657984
+          ],
+          "retained_rvas": [
+            4224,
+            4256,
+            21657983,
+            21657985,
+            59847727,
+            59847728,
+            59847729,
+            59948831,
+            59948832,
+            59948833,
+            61012031,
+            61012032,
+            61012033,
+            96267551,
+            96267552,
+            96267553
+          ]
+        },
+        {
+          "path": "D:/Tests/hOGWARTSlEGACY.ExE",
+          "callback_rva": 583024,
+          "text": "0x143a2f840,0x145bced20,0x14392bf20,0x143913430",
+          "parsed": [
+            5429721152,
+            5464976672,
+            5428657952,
+            5428556848
+          ],
+          "comparisons": 17,
+          "destroyed": 4,
+          "excluded_rvas": [
+            59847728,
+            59948832,
+            61012032,
+            96267552
+          ],
+          "retained_rvas": [
+            4224,
+            4256,
+            21657983,
+            21657984,
+            21657985,
+            59847727,
+            59847729,
+            59948831,
+            59948833,
+            61012031,
+            61012033,
+            96267551,
+            96267553
+          ]
+        }
+      ]
+    },
+    "parsing": [
+      {
+        "text": "",
+        "addresses": []
+      },
+      {
+        "text": "0x140001100,140001101, +0X140001102-terminator",
+        "addresses": [
+          5368713472,
+          5368713473,
+          5368713474
+        ]
+      },
+      {
+        "text": "xyz,0x,+1,-1",
+        "addresses": [
+          0,
+          0,
+          1,
+          18446744073709551615
+        ]
+      },
+      {
+        "text": "0xffffffffffffffff,0x10000000000000000",
+        "addresses": [
+          18446744073709551615,
+          18446744073709551615
+        ]
+      },
+      {
+        "text": "0x140001100,, \t,0x140001102,",
+        "addresses": [
+          5368713472,
+          5368713472,
+          5368713472,
+          5368713474
+        ]
+      },
+      {
+        "text": "0x140001100 0x140001102",
+        "addresses": [
+          5368713472
+        ]
+      }
+    ]
+  },
+  "ordinary_pe": {
+    "source_sha256": "0fdec75eef3253594318aaf26086d34fe3b136e020bc4dc7db0a804c080f3890",
+    "exports": {
+      "driver": 4096,
+      "exact": 4160,
+      "short_nop": 4208,
+      "short_one": 4176,
+      "short_ret": 4192
+    },
+    "profile_sha256": "d4dc1463d19d43402c68cb8089c853ff2263ba29f57b5d96fb81da4d6987f313",
+    "represented_driver_calls": 64,
+    "source_execution": {
+      "arguments": [
+        0,
+        1,
+        -7,
+        1342177279
+      ],
+      "entry_rvas": {
+        "driver": 4096,
+        "exact": 4160,
+        "short_nop": 4208,
+        "short_one": 4176,
+        "short_ret": 4192
+      },
+      "returns": {
+        "driver": [
+          26,
+          30,
+          222,
+          2147483678
+        ],
+        "exact": [
+          3,
+          4,
+          52,
+          1610612740
+        ],
+        "short_nop": [
+          11,
+          12,
+          60,
+          1610612748
+        ],
+        "short_one": [
+          5,
+          6,
+          54,
+          1610612742
+        ],
+        "short_ret": [
+          7,
+          8,
+          56,
+          1610612744
+        ]
+      },
+      "driver_calls": [
+        [
+          4104,
+          4160,
+          4
+        ],
+        [
+          4117,
+          4176,
+          4
+        ],
+        [
+          4130,
+          4192,
+          4
+        ],
+        [
+          4143,
+          4208,
+          4
+        ]
+      ],
+      "hardware_invocations": 20
+    },
+    "source_placement_execution": [
+      {
+        "loaded": 5368709120,
+        "returns": 20
+      },
+      {
+        "loaded": 139637976727552,
+        "returns": 20
+      }
+    ],
+    "load_addresses": [
+      5368709120,
+      139637976727552
+    ],
+    "cases": [
+      {
+        "setting": "",
+        "removed": [],
+        "retained": [
+          4096,
+          4160,
+          4176,
+          4192,
+          4208
+        ],
+        "bindings": [
+          [
+            4104,
+            "function",
+            4160
+          ],
+          [
+            4117,
+            "function",
+            4176
+          ],
+          [
+            4130,
+            "function",
+            4192
+          ],
+          [
+            4143,
+            "function",
+            4208
+          ]
+        ],
+        "source": {
+          "branch_rows": 8,
+          "range_rows": 9,
+          "candidates": {
+            "count": 5,
+            "sha256": "d8f8ff3f3feed8ae4ccda8049edda8afab38be94d2134758817a15dfe6f5faab"
+          },
+          "admitted": {
+            "count": 5,
+            "sha256": "d8f8ff3f3feed8ae4ccda8049edda8afab38be94d2134758817a15dfe6f5faab"
+          },
+          "admitted_import_thunks": 0,
+          "selected": {
+            "count": 5,
+            "sha256": "d8f8ff3f3feed8ae4ccda8049edda8afab38be94d2134758817a15dfe6f5faab"
+          },
+          "selected_import_thunks": 0,
+          "blocks": 6,
+          "edges": 0,
+          "instructions": 34,
+          "symbolic_operands": 4,
+          "committed_range_edges": 0,
+          "direct_count_sites": 4,
+          "indirect_profile_sites": 0,
+          "switches": []
+        },
+        "compiler": {
+          "stages": [
+            {
+              "name": "input",
+              "shape": {
+                "functions": 5,
+                "blocks": 6,
+                "mc_instructions": 34,
+                "layout_and_opcodes_sha256": "b40fbaa7fa0a58e0d3088a8762bc5d5cd0d32e556c1d854ad7fbe023c5fe62b7"
+              },
+              "rank_fragment_alignment_sha256": "8e8668cf4573d817a79392584a6e917827cb78acead9bd2d619eec7a16556ca9"
+            },
+            {
+              "name": "RemoveNops",
+              "shape": {
+                "functions": 5,
+                "blocks": 6,
+                "mc_instructions": 32,
+                "layout_and_opcodes_sha256": "e7a160e398cd93b42ed978fe303d98f2230fa5b82b7eed526a6654b75f71b4d7"
+              },
+              "rank_fragment_alignment_sha256": "8e8668cf4573d817a79392584a6e917827cb78acead9bd2d619eec7a16556ca9"
+            },
+            {
+              "name": "NormalizeCFG",
+              "shape": {
+                "functions": 5,
+                "blocks": 6,
+                "mc_instructions": 32,
+                "layout_and_opcodes_sha256": "e7a160e398cd93b42ed978fe303d98f2230fa5b82b7eed526a6654b75f71b4d7"
+              },
+              "rank_fragment_alignment_sha256": "8e8668cf4573d817a79392584a6e917827cb78acead9bd2d619eec7a16556ca9"
+            },
+            {
+              "name": "IndirectCallPromotion",
+              "shape": {
+                "functions": 5,
+                "blocks": 6,
+                "mc_instructions": 32,
+                "layout_and_opcodes_sha256": "e7a160e398cd93b42ed978fe303d98f2230fa5b82b7eed526a6654b75f71b4d7"
+              },
+              "rank_fragment_alignment_sha256": "8e8668cf4573d817a79392584a6e917827cb78acead9bd2d619eec7a16556ca9"
+            },
+            {
+              "name": "AngelFireInliner",
+              "shape": {
+                "functions": 5,
+                "blocks": 7,
+                "mc_instructions": 40,
+                "layout_and_opcodes_sha256": "ac6d6eaf8cfe91f122b71efdc34a190df9328bc2d4b0983a29ee115dd0e79963"
+              },
+              "rank_fragment_alignment_sha256": "e582465f4b41a9e134de82d218e3b0d3dde6db1d06da9befca29950e0e48f9fa"
+            },
+            {
+              "name": "IBTMispredictOpt",
+              "shape": {
+                "functions": 5,
+                "blocks": 7,
+                "mc_instructions": 40,
+                "layout_and_opcodes_sha256": "ac6d6eaf8cfe91f122b71efdc34a190df9328bc2d4b0983a29ee115dd0e79963"
+              },
+              "rank_fragment_alignment_sha256": "e582465f4b41a9e134de82d218e3b0d3dde6db1d06da9befca29950e0e48f9fa"
+            },
+            {
+              "name": "ReorderBasicBlocks",
+              "shape": {
+                "functions": 5,
+                "blocks": 7,
+                "mc_instructions": 40,
+                "layout_and_opcodes_sha256": "ac6d6eaf8cfe91f122b71efdc34a190df9328bc2d4b0983a29ee115dd0e79963"
+              },
+              "rank_fragment_alignment_sha256": "e582465f4b41a9e134de82d218e3b0d3dde6db1d06da9befca29950e0e48f9fa"
+            },
+            {
+              "name": "AngelFireFalseDepBreaker",
+              "shape": {
+                "functions": 5,
+                "blocks": 7,
+                "mc_instructions": 40,
+                "layout_and_opcodes_sha256": "ac6d6eaf8cfe91f122b71efdc34a190df9328bc2d4b0983a29ee115dd0e79963"
+              },
+              "rank_fragment_alignment_sha256": "e582465f4b41a9e134de82d218e3b0d3dde6db1d06da9befca29950e0e48f9fa"
+            },
+            {
+              "name": "SplitFunctions",
+              "shape": {
+                "functions": 5,
+                "blocks": 7,
+                "mc_instructions": 40,
+                "layout_and_opcodes_sha256": "ac6d6eaf8cfe91f122b71efdc34a190df9328bc2d4b0983a29ee115dd0e79963"
+              },
+              "rank_fragment_alignment_sha256": "e582465f4b41a9e134de82d218e3b0d3dde6db1d06da9befca29950e0e48f9fa"
+            },
+            {
+              "name": "ReorderFunctions",
+              "shape": {
+                "functions": 5,
+                "blocks": 7,
+                "mc_instructions": 40,
+                "layout_and_opcodes_sha256": "ac6d6eaf8cfe91f122b71efdc34a190df9328bc2d4b0983a29ee115dd0e79963"
+              },
+              "rank_fragment_alignment_sha256": "27a182ec54eb3c8974ef8115271f5e7f063943ed673d5dbd36204cee2297ffde"
+            },
+            {
+              "name": "FixupBranches",
+              "shape": {
+                "functions": 5,
+                "blocks": 7,
+                "mc_instructions": 40,
+                "layout_and_opcodes_sha256": "ac6d6eaf8cfe91f122b71efdc34a190df9328bc2d4b0983a29ee115dd0e79963"
+              },
+              "rank_fragment_alignment_sha256": "27a182ec54eb3c8974ef8115271f5e7f063943ed673d5dbd36204cee2297ffde"
+            },
+            {
+              "name": "NormalizeCFG",
+              "shape": {
+                "functions": 5,
+                "blocks": 7,
+                "mc_instructions": 40,
+                "layout_and_opcodes_sha256": "ac6d6eaf8cfe91f122b71efdc34a190df9328bc2d4b0983a29ee115dd0e79963"
+              },
+              "rank_fragment_alignment_sha256": "27a182ec54eb3c8974ef8115271f5e7f063943ed673d5dbd36204cee2297ffde"
+            },
+            {
+              "name": "AngelFireTPause",
+              "shape": {
+                "functions": 5,
+                "blocks": 7,
+                "mc_instructions": 40,
+                "layout_and_opcodes_sha256": "ac6d6eaf8cfe91f122b71efdc34a190df9328bc2d4b0983a29ee115dd0e79963"
+              },
+              "rank_fragment_alignment_sha256": "27a182ec54eb3c8974ef8115271f5e7f063943ed673d5dbd36204cee2297ffde"
+            },
+            {
+              "name": "AlignerPass",
+              "shape": {
+                "functions": 5,
+                "blocks": 7,
+                "mc_instructions": 40,
+                "layout_and_opcodes_sha256": "ac6d6eaf8cfe91f122b71efdc34a190df9328bc2d4b0983a29ee115dd0e79963"
+              },
+              "rank_fragment_alignment_sha256": "03f6af541989874d806c80887d7b69f996773d48e40fed1450521c25c62462ea"
+            }
+          ],
+          "decisions": {
+            "indirect_transfers": {
+              "switch_tables": 0,
+              "profile_sites": 0,
+              "ranked_sites": 0,
+              "budget": 0,
+              "marked_sites": 0,
+              "rewritten_sites": 0,
+              "added_blocks": 0
+            },
+            "inlined_sites": 4,
+            "conditional_blocks": 0,
+            "misprediction_regions": 0,
+            "false_dependency": {
+              "natural_loops": 0,
+              "admitted_loops": []
+            },
+            "wait_replacements": 0
+          },
+          "function_order": [
+            4096,
+            4160,
+            4176,
+            4192,
+            4208
+          ],
+          "symbolic_inputs_sha256": "4b97b4cc09b05944bf99007bf6b3b50306b86bdde83ee2f9cfe69cc4441bbb7c",
+          "writer": {
+            "functions": 5,
+            "blocks": 7,
+            "instructions": 40,
+            "llvm_forms_with_width_alternatives": 14,
+            "branches": 0,
+            "branch_targets": {},
+            "widths": [],
+            "changed_widths": 0,
+            "symbolic_instruction_fields": 0,
+            "llvm_fixup_kinds": [],
+            "table_slots_with_relocations": 0,
+            "handler_jumps": 0,
+            "block_positions_sha256": "7361b4d82ad5440ff8f335cd6db8c872ef38b4f9f73269e78769917d0a4b1eea",
+            "image_bytes": 224,
+            "unlinked_sha256": "a4cde49ce508ed1ae3bab404c1681946c53f78b852371a73b7d9ce6a4cd6c9c2",
+            "initial_descriptors_sha256": "9fd279af7b372427cebe1b0bc3d5c0637bb530b2a9d2b8e6554099292c22c3c0",
+            "initial_aligned_blocks": 5,
+            "layout_relocations": 0,
+            "source_relocations": 0,
+            "layout_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "unwind_alignment_padding": 3
+          },
+          "linked_sha256": "a4cde49ce508ed1ae3bab404c1681946c53f78b852371a73b7d9ce6a4cd6c9c2",
+          "fragment_ranges_compared": 5
+        },
+        "ranges": {
+          "4096": [
+            [
+              0,
+              80
+            ],
+            null
+          ],
+          "4160": [
+            [
+              80,
+              96
+            ],
+            null
+          ],
+          "4176": [
+            [
+              96,
+              112
+            ],
+            null
+          ],
+          "4192": [
+            [
+              112,
+              128
+            ],
+            null
+          ],
+          "4208": [
+            [
+              128,
+              137
+            ],
+            null
+          ]
+        },
+        "output_rva": 65536,
+        "linked_bytes": 224,
+        "execution": {
+          "arguments": [
+            0,
+            1,
+            -7,
+            1342177279
+          ],
+          "entry_rvas": {
+            "driver": 65536,
+            "exact": 65616,
+            "short_nop": 65664,
+            "short_one": 65632,
+            "short_ret": 65648
+          },
+          "returns": {
+            "driver": [
+              26,
+              30,
+              222,
+              2147483678
+            ],
+            "exact": [
+              3,
+              4,
+              52,
+              1610612740
+            ],
+            "short_nop": [
+              11,
+              12,
+              60,
+              1610612748
+            ],
+            "short_one": [
+              5,
+              6,
+              54,
+              1610612742
+            ],
+            "short_ret": [
+              7,
+              8,
+              56,
+              1610612744
+            ]
+          },
+          "driver_calls": [],
+          "hardware_invocations": 20
+        },
+        "placement_execution": {
+          "returns": 20,
+          "driver_source_calls": []
+        }
+      },
+      {
+        "setting": "0x140001040,0x140001051,0x140001070",
+        "removed": [
+          4160,
+          4208
+        ],
+        "retained": [
+          4096,
+          4176,
+          4192
+        ],
+        "bindings": [
+          [
+            4104,
+            "source",
+            4160
+          ],
+          [
+            4117,
+            "function",
+            4176
+          ],
+          [
+            4130,
+            "function",
+            4192
+          ],
+          [
+            4143,
+            "source",
+            4208
+          ]
+        ],
+        "source": {
+          "branch_rows": 8,
+          "range_rows": 9,
+          "candidates": {
+            "count": 5,
+            "sha256": "d8f8ff3f3feed8ae4ccda8049edda8afab38be94d2134758817a15dfe6f5faab"
+          },
+          "admitted": {
+            "count": 5,
+            "sha256": "d8f8ff3f3feed8ae4ccda8049edda8afab38be94d2134758817a15dfe6f5faab"
+          },
+          "admitted_import_thunks": 0,
+          "selected": {
+            "count": 3,
+            "sha256": "f98ecb4b90f3b71a9e01b1d197d9922ea7d5cd47b6c3e5e5410cde3fc3744b22"
+          },
+          "selected_import_thunks": 0,
+          "debug_address_filter": {
+            "first_text_rva": 4096,
+            "removed": [
+              4160,
+              4208
+            ]
+          },
+          "blocks": 4,
+          "edges": 0,
+          "instructions": 26,
+          "symbolic_operands": 4,
+          "committed_range_edges": 0,
+          "direct_count_sites": 4,
+          "indirect_profile_sites": 0,
+          "switches": []
+        },
+        "compiler": {
+          "stages": [
+            {
+              "name": "input",
+              "shape": {
+                "functions": 3,
+                "blocks": 4,
+                "mc_instructions": 26,
+                "layout_and_opcodes_sha256": "d4700276da029aa5975866ca2c17fb2f3907d5ffd0f22390e8fde6bd2188110d"
+              },
+              "rank_fragment_alignment_sha256": "1c06df5ecc5e48be0c3416899fa21199cedf2b7fcac01af2717826a594728731"
+            },
+            {
+              "name": "RemoveNops",
+              "shape": {
+                "functions": 3,
+                "blocks": 4,
+                "mc_instructions": 24,
+                "layout_and_opcodes_sha256": "4bc968d8cf0783fe753f825e15cd8389308a05dc5df9fa3f9b622673efbe1ed8"
+              },
+              "rank_fragment_alignment_sha256": "1c06df5ecc5e48be0c3416899fa21199cedf2b7fcac01af2717826a594728731"
+            },
+            {
+              "name": "NormalizeCFG",
+              "shape": {
+                "functions": 3,
+                "blocks": 4,
+                "mc_instructions": 24,
+                "layout_and_opcodes_sha256": "4bc968d8cf0783fe753f825e15cd8389308a05dc5df9fa3f9b622673efbe1ed8"
+              },
+              "rank_fragment_alignment_sha256": "1c06df5ecc5e48be0c3416899fa21199cedf2b7fcac01af2717826a594728731"
+            },
+            {
+              "name": "IndirectCallPromotion",
+              "shape": {
+                "functions": 3,
+                "blocks": 4,
+                "mc_instructions": 24,
+                "layout_and_opcodes_sha256": "4bc968d8cf0783fe753f825e15cd8389308a05dc5df9fa3f9b622673efbe1ed8"
+              },
+              "rank_fragment_alignment_sha256": "1c06df5ecc5e48be0c3416899fa21199cedf2b7fcac01af2717826a594728731"
+            },
+            {
+              "name": "AngelFireInliner",
+              "shape": {
+                "functions": 3,
+                "blocks": 5,
+                "mc_instructions": 28,
+                "layout_and_opcodes_sha256": "1bdb23850d1fbe29267b03f930fe2627bab9f45df67d8abf4dde857c4b678a2e"
+              },
+              "rank_fragment_alignment_sha256": "256cb5a3526198088fd40dae43519c55d78488fcd9b87e0d34f0d76ad488714e"
+            },
+            {
+              "name": "IBTMispredictOpt",
+              "shape": {
+                "functions": 3,
+                "blocks": 5,
+                "mc_instructions": 28,
+                "layout_and_opcodes_sha256": "1bdb23850d1fbe29267b03f930fe2627bab9f45df67d8abf4dde857c4b678a2e"
+              },
+              "rank_fragment_alignment_sha256": "256cb5a3526198088fd40dae43519c55d78488fcd9b87e0d34f0d76ad488714e"
+            },
+            {
+              "name": "ReorderBasicBlocks",
+              "shape": {
+                "functions": 3,
+                "blocks": 5,
+                "mc_instructions": 28,
+                "layout_and_opcodes_sha256": "1bdb23850d1fbe29267b03f930fe2627bab9f45df67d8abf4dde857c4b678a2e"
+              },
+              "rank_fragment_alignment_sha256": "256cb5a3526198088fd40dae43519c55d78488fcd9b87e0d34f0d76ad488714e"
+            },
+            {
+              "name": "AngelFireFalseDepBreaker",
+              "shape": {
+                "functions": 3,
+                "blocks": 5,
+                "mc_instructions": 28,
+                "layout_and_opcodes_sha256": "1bdb23850d1fbe29267b03f930fe2627bab9f45df67d8abf4dde857c4b678a2e"
+              },
+              "rank_fragment_alignment_sha256": "256cb5a3526198088fd40dae43519c55d78488fcd9b87e0d34f0d76ad488714e"
+            },
+            {
+              "name": "SplitFunctions",
+              "shape": {
+                "functions": 3,
+                "blocks": 5,
+                "mc_instructions": 28,
+                "layout_and_opcodes_sha256": "1bdb23850d1fbe29267b03f930fe2627bab9f45df67d8abf4dde857c4b678a2e"
+              },
+              "rank_fragment_alignment_sha256": "256cb5a3526198088fd40dae43519c55d78488fcd9b87e0d34f0d76ad488714e"
+            },
+            {
+              "name": "ReorderFunctions",
+              "shape": {
+                "functions": 3,
+                "blocks": 5,
+                "mc_instructions": 28,
+                "layout_and_opcodes_sha256": "1bdb23850d1fbe29267b03f930fe2627bab9f45df67d8abf4dde857c4b678a2e"
+              },
+              "rank_fragment_alignment_sha256": "704436b60fe314bf20b54bac3f3ce6c7e7c97dd2b5372a3b23b2a884408185a0"
+            },
+            {
+              "name": "FixupBranches",
+              "shape": {
+                "functions": 3,
+                "blocks": 5,
+                "mc_instructions": 28,
+                "layout_and_opcodes_sha256": "1bdb23850d1fbe29267b03f930fe2627bab9f45df67d8abf4dde857c4b678a2e"
+              },
+              "rank_fragment_alignment_sha256": "704436b60fe314bf20b54bac3f3ce6c7e7c97dd2b5372a3b23b2a884408185a0"
+            },
+            {
+              "name": "NormalizeCFG",
+              "shape": {
+                "functions": 3,
+                "blocks": 5,
+                "mc_instructions": 28,
+                "layout_and_opcodes_sha256": "1bdb23850d1fbe29267b03f930fe2627bab9f45df67d8abf4dde857c4b678a2e"
+              },
+              "rank_fragment_alignment_sha256": "704436b60fe314bf20b54bac3f3ce6c7e7c97dd2b5372a3b23b2a884408185a0"
+            },
+            {
+              "name": "AngelFireTPause",
+              "shape": {
+                "functions": 3,
+                "blocks": 5,
+                "mc_instructions": 28,
+                "layout_and_opcodes_sha256": "1bdb23850d1fbe29267b03f930fe2627bab9f45df67d8abf4dde857c4b678a2e"
+              },
+              "rank_fragment_alignment_sha256": "704436b60fe314bf20b54bac3f3ce6c7e7c97dd2b5372a3b23b2a884408185a0"
+            },
+            {
+              "name": "AlignerPass",
+              "shape": {
+                "functions": 3,
+                "blocks": 5,
+                "mc_instructions": 28,
+                "layout_and_opcodes_sha256": "1bdb23850d1fbe29267b03f930fe2627bab9f45df67d8abf4dde857c4b678a2e"
+              },
+              "rank_fragment_alignment_sha256": "e2531cbb17bb1b2d543c79584f279dd2cad61555cce296b4023b7e88282bbea4"
+            }
+          ],
+          "decisions": {
+            "indirect_transfers": {
+              "switch_tables": 0,
+              "profile_sites": 0,
+              "ranked_sites": 0,
+              "budget": 0,
+              "marked_sites": 0,
+              "rewritten_sites": 0,
+              "added_blocks": 0
+            },
+            "inlined_sites": 2,
+            "conditional_blocks": 0,
+            "misprediction_regions": 0,
+            "false_dependency": {
+              "natural_loops": 0,
+              "admitted_loops": []
+            },
+            "wait_replacements": 0
+          },
+          "function_order": [
+            4096,
+            4176,
+            4192
+          ],
+          "symbolic_inputs_sha256": "f23cb5b6aae7bb0659b0be3246ac1ec5d69fe294dbd57a1d3927add805b2b128",
+          "writer": {
+            "functions": 3,
+            "blocks": 5,
+            "instructions": 28,
+            "llvm_forms_with_width_alternatives": 13,
+            "branches": 0,
+            "branch_targets": {},
+            "widths": [],
+            "changed_widths": 0,
+            "symbolic_instruction_fields": 2,
+            "llvm_fixup_kinds": [
+              [
+                136,
+                2
+              ]
+            ],
+            "table_slots_with_relocations": 0,
+            "handler_jumps": 0,
+            "block_positions_sha256": "598a65316e8b836e4afd0a31f1704d45f0ad881e82870bd1b0ae1bbea7639ab3",
+            "image_bytes": 160,
+            "unlinked_sha256": "04b9b22f389af5c588665e8c133c9fcbe7ed4ef26e7284b1b92afe142bcecf0b",
+            "initial_descriptors_sha256": "59c7fb168c11d7318099af6f4b1f8bbc9fb64e8c4ab1fd5fe1e3036065a7a513",
+            "initial_aligned_blocks": 3,
+            "layout_relocations": 0,
+            "source_relocations": 2,
+            "layout_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "source_relocations_sha256": "831b0d94ed310b389b1faa765693480679791443d9cfcad5357cf3cdd76e88bd",
+            "unwind_alignment_padding": 2
+          },
+          "linked_sha256": "288dbeba5f79edd1f41b672869fe6c7801a19bea79ef25c8b403a87ba7e8c2ac",
+          "fragment_ranges_compared": 3
+        },
+        "ranges": {
+          "4096": [
+            [
+              0,
+              80
+            ],
+            null
+          ],
+          "4176": [
+            [
+              80,
+              96
+            ],
+            null
+          ],
+          "4192": [
+            [
+              96,
+              106
+            ],
+            null
+          ]
+        },
+        "output_rva": 65536,
+        "linked_bytes": 160,
+        "execution": {
+          "arguments": [
+            0,
+            1,
+            -7,
+            1342177279
+          ],
+          "entry_rvas": {
+            "driver": 65536,
+            "short_one": 65616,
+            "short_ret": 65632
+          },
+          "returns": {
+            "driver": [
+              26,
+              30,
+              222,
+              2147483678
+            ],
+            "short_one": [
+              5,
+              6,
+              54,
+              1610612742
+            ],
+            "short_ret": [
+              7,
+              8,
+              56,
+              1610612744
+            ]
+          },
+          "driver_calls": [
+            [
+              65544,
+              4160,
+              4
+            ],
+            [
+              65589,
+              4208,
+              4
+            ]
+          ],
+          "hardware_invocations": 12
+        },
+        "placement_execution": {
+          "returns": 12,
+          "driver_source_calls": [
+            [
+              65544,
+              4160,
+              4
+            ],
+            [
+              65589,
+              4208,
+              4
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "fixture": {
+    "windows_services": [
+      "LoadLibraryExW",
+      "GetProcAddress",
+      "VirtualProtect",
+      "AreFileApisANSI",
+      "EncodePointer",
+      "FlsAlloc",
+      "FlsGetValue",
+      "FlsSetValue",
+      "SetLastError"
+    ],
+    "index": "Synthetic starts in native pre-lift function objects with shipped preset settings",
+    "ordinary_pe": "Compiled numerical PE and measured profile with a configured local address list, hardware execution and execution at the two emulated image placements"
+  }
+}

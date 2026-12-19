@@ -1,0 +1,394 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "ext_tsp_solver": {
+      "start_rva": 8825584,
+      "end_rva": 8827084,
+      "sha256": "cc9c9e02b5ce4d3d64b91694590a2e87f21ee59bd8d2c340316aee1b9a3aea34",
+      "instructions": 376
+    },
+    "merge_chain_nodes": {
+      "start_rva": 8829152,
+      "end_rva": 8829536,
+      "sha256": "d251a41ad64ea6e8eef3698aa11587b0dee0579872e790aef74c43169a76b3d8",
+      "instructions": 112
+    },
+    "construct_candidate_segments": {
+      "start_rva": 8830960,
+      "end_rva": 8831198,
+      "sha256": "337600183537b91a5f8dc8835e9a2794a8fc74deb2704d312c0adb3fce673703",
+      "instructions": 64
+    },
+    "merge_forced_pairs": {
+      "start_rva": 8834464,
+      "end_rva": 8835198,
+      "sha256": "98755376c838a4fa09ce1ce53baf1936b412a29e221960adca173724f8462527",
+      "instructions": 184
+    },
+    "select_profitable_merges": {
+      "start_rva": 8835200,
+      "end_rva": 8836192,
+      "sha256": "aeae508a49382d849cde0b94af094aa4df6d624da6e431b5316926fec967a356",
+      "instructions": 238
+    },
+    "find_best_pair_gain": {
+      "start_rva": 8836448,
+      "end_rva": 8838206,
+      "sha256": "ded82bc50441db145a1106301154867baab2b88e118c04576cad1567ebeb1111",
+      "instructions": 426
+    },
+    "join_adjacent_chains": {
+      "start_rva": 8838208,
+      "end_rva": 8838635,
+      "sha256": "f217209ee55f81d0cdba5cda6be1f451654790ef8dbcb6cb8a1c60702dfd95f0",
+      "instructions": 99
+    },
+    "concatenate_chains_by_density": {
+      "start_rva": 8838640,
+      "end_rva": 8839522,
+      "sha256": "27827244f3e2c1564a116d59251b0d114e0c9a060b737dc0141156f916c7fc3b",
+      "instructions": 210
+    }
+  },
+  "support": {
+    "solver_code_and_merge_helpers": {
+      "start_rva": 8825584,
+      "end_rva": 8839568,
+      "sha256": "9929ddef3469e2c0b9722d2f462936ef09da8192402885c31f6d9f5191b367c7"
+    },
+    "chain_sort_and_storage": {
+      "start_rva": 8852432,
+      "end_rva": 8863744,
+      "sha256": "1ccf29dfbedf1037351aa3587abefc867344bbd0569b1f68f7afc1cfbe7e161d"
+    },
+    "reserve_ordinal_vector": {
+      "start_rva": 2057360,
+      "end_rva": 2057669,
+      "sha256": "95f9f3a4fbd8c1ec444e8b5190869c42136b66718a3e4ae658839e47953a8ba1"
+    },
+    "insert_pointer_range": {
+      "start_rva": 2829664,
+      "end_rva": 2830147,
+      "sha256": "e381e480fb4146625a0d296bf6765c33a2467349bdce37b8b7a76e6b7171db3c"
+    },
+    "free_jump_vector": {
+      "start_rva": 3092640,
+      "end_rva": 3092748,
+      "sha256": "bb362b57e9ac511d4deb1dd3b722ab4c3e0d9cfc606dcea0a25bb1b345aa74ef"
+    },
+    "find_pointer": {
+      "start_rva": 3900224,
+      "end_rva": 3900473,
+      "sha256": "46497961fd8ca2cee43e2318120576805189f4424db916bd9e39f0e860b7130b"
+    },
+    "find_different_pointer": {
+      "start_rva": 3904640,
+      "end_rva": 3904912,
+      "sha256": "e668c3f129685b09d353a7d1690c5356de50ca921049e8a8da1393a7a26097a8"
+    }
+  },
+  "synthetic_inputs": [
+    "solver graph arrays and custom option values",
+    "runtime memory allocation, zeroing, and movement"
+  ],
+  "comparison": {
+    "solver_cases": 737,
+    "native_wrapper_cases": 70,
+    "forced_merges": 323,
+    "scored_merges": 1892,
+    "split_merges": 118,
+    "adjacent_merges": 1218,
+    "ordered_blocks": 6599,
+    "boundary_cases": {
+      "split_at_limit": {
+        "order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "forced_merges": [],
+        "scored_merges": [
+          [
+            0,
+            2,
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            0,
+            3,
+            [
+              0,
+              2,
+              3
+            ]
+          ],
+          [
+            0,
+            1,
+            [
+              0,
+              2,
+              1,
+              3
+            ]
+          ]
+        ],
+        "adjacent_merges": []
+      },
+      "above_split_limit": {
+        "order": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "forced_merges": [],
+        "scored_merges": [
+          [
+            0,
+            2,
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            0,
+            3,
+            [
+              0,
+              2,
+              3
+            ]
+          ],
+          [
+            0,
+            1,
+            [
+              0,
+              2,
+              3,
+              1
+            ]
+          ]
+        ],
+        "adjacent_merges": []
+      },
+      "density_ratio_at_limit": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "forced_merges": [],
+        "scored_merges": [
+          [
+            0,
+            1,
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        "adjacent_merges": []
+      },
+      "density_ratio_above_limit": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "forced_merges": [],
+        "scored_merges": [],
+        "adjacent_merges": [
+          [
+            0,
+            1,
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      "chain_size_at_limit": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "forced_merges": [],
+        "scored_merges": [],
+        "adjacent_merges": [
+          [
+            0,
+            1,
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      "chain_size_below_limit": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "forced_merges": [],
+        "scored_merges": [
+          [
+            0,
+            1,
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        "adjacent_merges": []
+      },
+      "gain_at_epsilon": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "forced_merges": [],
+        "scored_merges": [],
+        "adjacent_merges": [
+          [
+            0,
+            1,
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      "gain_above_epsilon": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "forced_merges": [],
+        "scored_merges": [
+          [
+            0,
+            1,
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        "adjacent_merges": []
+      },
+      "tied_pair": {
+        "order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "forced_merges": [],
+        "scored_merges": [
+          [
+            1,
+            3,
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            0,
+            1,
+            [
+              0,
+              1,
+              3
+            ]
+          ],
+          [
+            0,
+            2,
+            [
+              0,
+              2,
+              1,
+              3
+            ]
+          ]
+        ],
+        "adjacent_merges": []
+      },
+      "forced_cycle": {
+        "order": [
+          0,
+          4,
+          1,
+          3,
+          2
+        ],
+        "forced_merges": [
+          [
+            0,
+            4,
+            [
+              0,
+              4
+            ]
+          ],
+          [
+            1,
+            3,
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            1,
+            2,
+            [
+              1,
+              3,
+              2
+            ]
+          ]
+        ],
+        "scored_merges": [],
+        "adjacent_merges": []
+      },
+      "reverse_cold_successors": {
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "forced_merges": [],
+        "scored_merges": [],
+        "adjacent_merges": [
+          [
+            1,
+            3,
+            [
+              1,
+              3
+            ]
+          ]
+        ]
+      }
+    }
+  }
+}

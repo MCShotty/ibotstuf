@@ -1,0 +1,58 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "validate_callee_and_collect_constant_loads": {
+      "start_rva": 3404880,
+      "end_rva": 3406032,
+      "sha256": "cdb87a37a52375de6291aa72db648d3b9ee340ca90cfd33c46ddd31a141ca613",
+      "instructions": 271
+    },
+    "has_instruction_pointer_base": {
+      "start_rva": 3813136,
+      "end_rva": 3813197,
+      "sha256": "f6f85d91a01d4a3f8e26f40e3ebf4d1aeedac016d5bab734e1ea59f8d360aecc",
+      "instructions": 20
+    },
+    "decode_x86_memory_reference": {
+      "start_rva": 3798416,
+      "end_rva": 3798762,
+      "sha256": "1c6efa7aa8cdea7d6191e3ce1a9b26cfc045bcba1c63c1a2dae7d6bd17f9a6d9",
+      "instructions": 97
+    },
+    "resolve_symbol_and_addend": {
+      "start_rva": 3777088,
+      "end_rva": 3777218,
+      "sha256": "68b74419da11bbaf5410dc8adeb6c03269adca2c5bcc2558e817d09f3e2a66d1",
+      "instructions": 41
+    }
+  },
+  "global_constant_vector": 35681712,
+  "fixtures": [
+    "decoded callee CFGs and supplied abstract block groups",
+    "named source data objects",
+    "runtime memory and symbol-map storage"
+  ],
+  "totals": {
+    "cases": 220,
+    "accepted": 36,
+    "reached_analysis": 184,
+    "retained_addresses": 1937
+  },
+  "examples": [
+    {
+      "case": "cycle_without_abstract_group",
+      "accepted": true,
+      "constant_count": 16
+    },
+    {
+      "case": "cycle_with_abstract_group",
+      "accepted": false,
+      "constant_count": 0
+    },
+    {
+      "case": "exit_without_return",
+      "accepted": false,
+      "constant_count": 16
+    }
+  ]
+}

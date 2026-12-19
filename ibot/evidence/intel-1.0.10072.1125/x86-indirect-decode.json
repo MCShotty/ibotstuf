@@ -1,0 +1,251 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "store_memory_operand_and_registers": {
+      "start_rva": 1227634,
+      "end_rva": 1227738,
+      "sha256": "bd53b8a4ac178bd134234ee781bb7380a397fa94da6b922fb960c172027c9cc0",
+      "instructions": 23
+    }
+  },
+  "components": [
+    "x86-native-decode.json"
+  ],
+  "fixtures": [
+    "bounded generated indirect call and jump instructions",
+    "comparison against Capstone operand fields with EIZ and RIZ treated as absent indices"
+  ],
+  "comparison": {
+    "totals": {
+      "call": 372,
+      "register": 64,
+      "jmp": 372,
+      "base_displacement": 384,
+      "segmented_index": 256,
+      "instruction_pointer": 24,
+      "without_base": 16,
+      "truncations": 5
+    },
+    "result_sha256": "050d352f975ef05d3c52e1240763eed8e6fae975047617417a6513bd7b81609a",
+    "witnesses": {
+      "call_register": {
+        "code": "ffd0",
+        "decoded": [
+          5368713216,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ]
+      },
+      "jmp_register": {
+        "code": "ffe0",
+        "decoded": [
+          5368713216,
+          2,
+          12,
+          386,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ]
+      },
+      "call_base_displacement": {
+        "code": "ff5080",
+        "decoded": [
+          5368713216,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                -128
+              ],
+              64
+            ]
+          ]
+        ]
+      },
+      "jmp_base_displacement": {
+        "code": "ff6080",
+        "decoded": [
+          5368713216,
+          3,
+          12,
+          386,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                -128
+              ],
+              64
+            ]
+          ]
+        ]
+      },
+      "call_segmented_index": {
+        "code": "6440ff540bf0",
+        "decoded": [
+          5368713216,
+          6,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                "fs",
+                "rbx",
+                "rcx",
+                1,
+                -16
+              ],
+              64
+            ]
+          ]
+        ]
+      },
+      "jmp_segmented_index": {
+        "code": "6440ff640bf0",
+        "decoded": [
+          5368713216,
+          6,
+          12,
+          386,
+          null,
+          [
+            [
+              6,
+              [
+                "fs",
+                "rbx",
+                "rcx",
+                1,
+                -16
+              ],
+              64
+            ]
+          ]
+        ]
+      },
+      "call_instruction_pointer": {
+        "code": "ff15ccedffff",
+        "decoded": [
+          5368713216,
+          6,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rip",
+                null,
+                0,
+                -4660
+              ],
+              64
+            ]
+          ]
+        ]
+      },
+      "jmp_instruction_pointer": {
+        "code": "ff25ccedffff",
+        "decoded": [
+          5368713216,
+          6,
+          12,
+          386,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rip",
+                null,
+                0,
+                -4660
+              ],
+              64
+            ]
+          ]
+        ]
+      },
+      "call_without_base": {
+        "code": "ff148534120000",
+        "decoded": [
+          5368713216,
+          7,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                null,
+                "rax",
+                4,
+                4660
+              ],
+              64
+            ]
+          ]
+        ]
+      },
+      "jmp_without_base": {
+        "code": "ff248534120000",
+        "decoded": [
+          5368713216,
+          7,
+          12,
+          386,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                null,
+                "rax",
+                4,
+                4660
+              ],
+              64
+            ]
+          ]
+        ]
+      }
+    }
+  }
+}

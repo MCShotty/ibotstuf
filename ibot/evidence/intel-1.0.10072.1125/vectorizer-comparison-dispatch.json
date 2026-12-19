@@ -1,0 +1,755 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "upstream": {
+    "tag": "llvmorg-19.1.7",
+    "commit": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "VPInstruction_compare_constructor": "llvm/lib/Transforms/Vectorize/VPlanRecipes.cpp#L330-L337",
+    "VPInstruction_generatePerPart": "llvm/lib/Transforms/Vectorize/VPlanRecipes.cpp#L382-L405",
+    "VPInstruction_execute": "llvm/lib/Transforms/Vectorize/VPlanRecipes.cpp#L702-L744",
+    "VPlan_createInitialVPlan": "llvm/lib/Transforms/Vectorize/VPlan.cpp#L875-L912",
+    "VPBasicBlock_executeRecipes": "llvm/lib/Transforms/Vectorize/VPlan.cpp#L537-L545",
+    "IRBuilderBase_CreateCmp": "llvm/include/llvm/IR/IRBuilder.h#L2371-L2375",
+    "Instruction_ICmp": "llvm/include/llvm/IR/Instruction.def#L205-L207"
+  },
+  "ranges": {
+    "plan_recipe_execution": {
+      "start_rva": 2593149,
+      "end_rva": 2593200,
+      "sha256": "c711e6d0d385c618c8b7a5b11ef5068890a053acc2b112f18b8719fed12e10b9",
+      "instructions": 16
+    },
+    "imported_x86_recipe_constructor": {
+      "start_rva": 3393491,
+      "end_rva": 3393552,
+      "sha256": "a92c65d059b90f04a9cb83a8bcdc9a66d8ec94b1be367b49286779c92f4a7ea6",
+      "instructions": 12
+    },
+    "imported_x86_comparison_opcode_selection": {
+      "start_rva": 8662448,
+      "end_rva": 8662504,
+      "sha256": "24b7c73d1e15f9441ac1c4816ce026e33c6bb118ad4686d2c4a266f4198fe5bb",
+      "instructions": 11
+    },
+    "typed_icmp_constructor": {
+      "start_rva": 5511576,
+      "end_rva": 5511629,
+      "sha256": "5d0ff194ee6ea35840f7d0a4f59447131a16329ce7f7c430346393a98974def4",
+      "instructions": 10
+    },
+    "typed_per_part_virtual_call": {
+      "start_rva": 5512905,
+      "end_rva": 5512928,
+      "sha256": "de2283afdfb5a5db7cf5143f084d56a66ec26508f56c4371072b18e9b7409fe6",
+      "instructions": 6
+    },
+    "typed_opcode_jump_table_access": {
+      "start_rva": 5505401,
+      "end_rva": 5505423,
+      "sha256": "4bf638a3c7bdb5e27b514cc021ad81247610009cba902ac5e0b43ef8260ce32c",
+      "instructions": 5
+    },
+    "typed_icmp_recipe_lowering": {
+      "start_rva": 5505676,
+      "end_rva": 5505823,
+      "sha256": "2334a18e80cf79d3fb6803c183aa0b55992730c526f54d2eb2954173a0d73316",
+      "instructions": 36
+    },
+    "middle_block_comparison_and_branch": {
+      "start_rva": 8672675,
+      "end_rva": 8672852,
+      "sha256": "a1d9d3d61904f475311da0e16431f2d65010c0f01c1cde65eb7391f7d011bfe7",
+      "instructions": 34
+    },
+    "use_machine_vtable_after_comparison_construction": {
+      "start_rva": 3388417,
+      "end_rva": 3388466,
+      "sha256": "92fc3f639a6c9c0619e7f9affe4a88fbd279c16b8492a9a509f9267dababeeab",
+      "instructions": 11
+    },
+    "machine_per_part_virtual_call": {
+      "start_rva": 8648976,
+      "end_rva": 8648991,
+      "sha256": "3fc85311f948ab928656aa828d07f0058b15e05262bda3e5fad1e7fec77f5614",
+      "instructions": 5
+    },
+    "machine_control_opcode_switch": {
+      "start_rva": 8646328,
+      "end_rva": 8646384,
+      "sha256": "77bcf137260c1389e23b6e103a315242f8c00dc90fe13ede0e8ad226ed680742",
+      "instructions": 13
+    },
+    "machine_icmp_recipe_lowering": {
+      "start_rva": 8647723,
+      "end_rva": 8647761,
+      "sha256": "2763625b4470c6774e8208bc1b976f459438bcc3a8db7a055f455a51cf8398ba",
+      "instructions": 10
+    },
+    "call_x86_register_compare_builder": {
+      "start_rva": 8665991,
+      "end_rva": 8666071,
+      "sha256": "bbfa1d2e6b56cae2047b00de009d377be02e0e5fe58ec9b6e2c6925b5979a7b6",
+      "instructions": 17
+    },
+    "select_x86_comparison_for_64_bits": {
+      "start_rva": 3817916,
+      "end_rva": 3817991,
+      "sha256": "71606be7281f68ecb0bebafc158216df1bcb361e51d724256b045b5983e74e7e",
+      "instructions": 18
+    },
+    "select_x86_comparison_for_32_bits": {
+      "start_rva": 3818101,
+      "end_rva": 3818161,
+      "sha256": "c2a1702dc5e81d4750eeb830d184b2457cce9d6b0bb54f5bd75f9d38608ed5b6",
+      "instructions": 15
+    },
+    "append_machine_count_comparison": {
+      "start_rva": 8666071,
+      "end_rva": 8666107,
+      "sha256": "858632599aabeb27bf087f73509dee67b20ab529b8d6240028df73fa2dcfeb0b",
+      "instructions": 7
+    },
+    "machine_conditional_branch_selector": {
+      "start_rva": 8646590,
+      "end_rva": 8646650,
+      "sha256": "587045a12e68403b3ef6c19d8d472a05f125f28ea371682b50aa64461cef0c9b",
+      "instructions": 11
+    },
+    "x86_conditions_for_integer_predicates": {
+      "start_rva": 3817376,
+      "end_rva": 3817468,
+      "sha256": "67a96bb4e6b6e1c94307dba421587e3f30f4cae774c1756d2c1723a66715e0aa",
+      "instructions": 30
+    }
+  },
+  "dispatch_vtables": {
+    "typed_ir_recipe": {
+      "vtable": "0x1753500",
+      "execute": "0x541a20",
+      "generate_per_part": "0x53ffa0"
+    },
+    "machine_control_recipe": {
+      "vtable": "0x1b6e798",
+      "execute": "0x83f870",
+      "generate_per_part": "0x83edd0"
+    },
+    "imported_x86_recipe": {
+      "vtable": "0x1b6e818",
+      "execute": "0x841d70",
+      "generate_per_part": null
+    }
+  },
+  "x86_packed_comparison_selector": "0x3a72b0",
+  "x86_register_comparison_builder": "0x3a4180",
+  "x86_integer_branch_conditions": {
+    "32": 4,
+    "33": 5,
+    "34": 7,
+    "35": 3,
+    "36": 2,
+    "37": 6,
+    "38": 15,
+    "39": 13,
+    "40": 12,
+    "41": 14
+  },
+  "matched": [
+    {
+      "producer": "ADD32ri8",
+      "immediate": 1,
+      "local_register_source": false,
+      "prepared_branch_bytes": "83c10181f900000000740331c0c3b801000000c3",
+      "planner_inserted": {
+        "opcode": "CMP32ri",
+        "marked": false,
+        "imported_recipe": 36,
+        "compare_execute": "0x841d70",
+        "consumer": "0x83edd0",
+        "lookup_call": "0x83f2cb"
+      },
+      "preexisting": {
+        "opcode": "CMP32ri",
+        "marked": true,
+        "imported_recipe": null,
+        "compare_execute": null,
+        "consumer": "0x83edd0",
+        "lookup_call": "0x83f2cb"
+      },
+      "packed_selector": [
+        32,
+        256
+      ],
+      "packed_opcode": "VPCMPEQDYrr",
+      "helper_published": true,
+      "count_comparisons": [
+        {
+          "name": "cmp.n",
+          "predicate": 32,
+          "kind": 3,
+          "opcode": 53,
+          "block": "middle.block",
+          "inputs": [
+            "trip_count",
+            "vector_trip_count"
+          ],
+          "execute": "0x83f870",
+          "per_part": "0x83edd0",
+          "comparison_worker": "0x843a60",
+          "compare_width": 32,
+          "compare_opcode": "CMP32rr",
+          "branch_condition": 4
+        },
+        {
+          "name": "cmp.n",
+          "predicate": 32,
+          "kind": 3,
+          "opcode": 53,
+          "block": "middle.block",
+          "inputs": [
+            "trip_count",
+            "vector_trip_count"
+          ],
+          "execute": "0x83f870",
+          "per_part": "0x83edd0",
+          "comparison_worker": "0x843a60",
+          "compare_width": 64,
+          "compare_opcode": "CMP64rr",
+          "branch_condition": 4
+        }
+      ]
+    },
+    {
+      "producer": "ADD32ri8",
+      "immediate": 1,
+      "local_register_source": true,
+      "prepared_branch_bytes": "83c10181f900000000740331c0c3b801000000c3",
+      "planner_inserted": {
+        "opcode": "CMP32ri",
+        "marked": false,
+        "imported_recipe": 36,
+        "compare_execute": "0x841d70",
+        "consumer": "0x83edd0",
+        "lookup_call": "0x83f2cb"
+      },
+      "preexisting": {
+        "opcode": "CMP32ri",
+        "marked": true,
+        "imported_recipe": null,
+        "compare_execute": null,
+        "consumer": "0x83edd0",
+        "lookup_call": "0x83f2cb"
+      },
+      "packed_selector": [
+        32,
+        256
+      ],
+      "packed_opcode": "VPCMPEQDYrr",
+      "helper_published": true,
+      "count_comparisons": [
+        {
+          "name": "cmp.n",
+          "predicate": 32,
+          "kind": 3,
+          "opcode": 53,
+          "block": "middle.block",
+          "inputs": [
+            "trip_count",
+            "vector_trip_count"
+          ],
+          "execute": "0x83f870",
+          "per_part": "0x83edd0",
+          "comparison_worker": "0x843a60",
+          "compare_width": 32,
+          "compare_opcode": "CMP32rr",
+          "branch_condition": 4
+        },
+        {
+          "name": "cmp.n",
+          "predicate": 32,
+          "kind": 3,
+          "opcode": 53,
+          "block": "middle.block",
+          "inputs": [
+            "trip_count",
+            "vector_trip_count"
+          ],
+          "execute": "0x83f870",
+          "per_part": "0x83edd0",
+          "comparison_worker": "0x843a60",
+          "compare_width": 64,
+          "compare_opcode": "CMP64rr",
+          "branch_condition": 4
+        }
+      ]
+    },
+    {
+      "producer": "AND32ri",
+      "immediate": 7,
+      "local_register_source": false,
+      "prepared_branch_bytes": "81e10700000081f900000000740331c0c3b801000000c3",
+      "planner_inserted": {
+        "opcode": "CMP32ri",
+        "marked": false,
+        "imported_recipe": 36,
+        "compare_execute": "0x841d70",
+        "consumer": "0x83edd0",
+        "lookup_call": "0x83f2cb"
+      },
+      "preexisting": {
+        "opcode": "CMP32ri",
+        "marked": true,
+        "imported_recipe": null,
+        "compare_execute": null,
+        "consumer": "0x83edd0",
+        "lookup_call": "0x83f2cb"
+      },
+      "packed_selector": [
+        32,
+        256
+      ],
+      "packed_opcode": "VPCMPEQDYrr",
+      "helper_published": true,
+      "count_comparisons": [
+        {
+          "name": "cmp.n",
+          "predicate": 32,
+          "kind": 3,
+          "opcode": 53,
+          "block": "middle.block",
+          "inputs": [
+            "trip_count",
+            "vector_trip_count"
+          ],
+          "execute": "0x83f870",
+          "per_part": "0x83edd0",
+          "comparison_worker": "0x843a60",
+          "compare_width": 32,
+          "compare_opcode": "CMP32rr",
+          "branch_condition": 4
+        },
+        {
+          "name": "cmp.n",
+          "predicate": 32,
+          "kind": 3,
+          "opcode": 53,
+          "block": "middle.block",
+          "inputs": [
+            "trip_count",
+            "vector_trip_count"
+          ],
+          "execute": "0x83f870",
+          "per_part": "0x83edd0",
+          "comparison_worker": "0x843a60",
+          "compare_width": 64,
+          "compare_opcode": "CMP64rr",
+          "branch_condition": 4
+        }
+      ]
+    },
+    {
+      "producer": "AND32ri",
+      "immediate": 7,
+      "local_register_source": true,
+      "prepared_branch_bytes": "81e10700000081f900000000740331c0c3b801000000c3",
+      "planner_inserted": {
+        "opcode": "CMP32ri",
+        "marked": false,
+        "imported_recipe": 36,
+        "compare_execute": "0x841d70",
+        "consumer": "0x83edd0",
+        "lookup_call": "0x83f2cb"
+      },
+      "preexisting": {
+        "opcode": "CMP32ri",
+        "marked": true,
+        "imported_recipe": null,
+        "compare_execute": null,
+        "consumer": "0x83edd0",
+        "lookup_call": "0x83f2cb"
+      },
+      "packed_selector": [
+        32,
+        256
+      ],
+      "packed_opcode": "VPCMPEQDYrr",
+      "helper_published": true,
+      "count_comparisons": [
+        {
+          "name": "cmp.n",
+          "predicate": 32,
+          "kind": 3,
+          "opcode": 53,
+          "block": "middle.block",
+          "inputs": [
+            "trip_count",
+            "vector_trip_count"
+          ],
+          "execute": "0x83f870",
+          "per_part": "0x83edd0",
+          "comparison_worker": "0x843a60",
+          "compare_width": 32,
+          "compare_opcode": "CMP32rr",
+          "branch_condition": 4
+        },
+        {
+          "name": "cmp.n",
+          "predicate": 32,
+          "kind": 3,
+          "opcode": 53,
+          "block": "middle.block",
+          "inputs": [
+            "trip_count",
+            "vector_trip_count"
+          ],
+          "execute": "0x83f870",
+          "per_part": "0x83edd0",
+          "comparison_worker": "0x843a60",
+          "compare_width": 64,
+          "compare_opcode": "CMP64rr",
+          "branch_condition": 4
+        }
+      ]
+    }
+  ],
+  "standalone": [
+    {
+      "bits": 32,
+      "condition": 4,
+      "local_register_sources": false,
+      "opcode": "CMP32rr",
+      "marked": true,
+      "imported_recipe": null,
+      "compare_execute": null,
+      "consumer": "0x83edd0",
+      "lookup_call": "0x83f2cb"
+    },
+    {
+      "bits": 32,
+      "condition": 5,
+      "local_register_sources": false,
+      "opcode": "CMP32rr",
+      "marked": true,
+      "imported_recipe": null,
+      "compare_execute": null,
+      "consumer": "0x83edd0",
+      "lookup_call": "0x83f2cb"
+    },
+    {
+      "bits": 64,
+      "condition": 4,
+      "local_register_sources": false,
+      "opcode": "CMP64rr",
+      "marked": true,
+      "imported_recipe": null,
+      "compare_execute": null,
+      "consumer": "0x83edd0",
+      "lookup_call": "0x83f2cb"
+    },
+    {
+      "bits": 64,
+      "condition": 5,
+      "local_register_sources": false,
+      "opcode": "CMP64rr",
+      "marked": true,
+      "imported_recipe": null,
+      "compare_execute": null,
+      "consumer": "0x83edd0",
+      "lookup_call": "0x83f2cb"
+    },
+    {
+      "bits": 32,
+      "condition": 4,
+      "local_register_sources": true,
+      "opcode": "CMP32rr",
+      "marked": true,
+      "imported_recipe": null,
+      "compare_execute": null,
+      "consumer": "0x83edd0",
+      "lookup_call": "0x83f2cb"
+    },
+    {
+      "bits": 32,
+      "condition": 5,
+      "local_register_sources": true,
+      "opcode": "CMP32rr",
+      "marked": true,
+      "imported_recipe": null,
+      "compare_execute": null,
+      "consumer": "0x83edd0",
+      "lookup_call": "0x83f2cb"
+    },
+    {
+      "bits": 64,
+      "condition": 4,
+      "local_register_sources": true,
+      "opcode": "CMP64rr",
+      "marked": true,
+      "imported_recipe": null,
+      "compare_execute": null,
+      "consumer": "0x83edd0",
+      "lookup_call": "0x83f2cb"
+    },
+    {
+      "bits": 64,
+      "condition": 5,
+      "local_register_sources": true,
+      "opcode": "CMP64rr",
+      "marked": true,
+      "imported_recipe": null,
+      "compare_execute": null,
+      "consumer": "0x83edd0",
+      "lookup_call": "0x83f2cb"
+    }
+  ],
+  "typed": {
+    "dispatch_order": [
+      "0x541a20",
+      "0x541ed5",
+      "0x53ffa0",
+      "0x540315",
+      "0x538450"
+    ],
+    "cases": [
+      {
+        "bits": 32,
+        "width": 1,
+        "predicate": "eq",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 32,
+        "width": 1,
+        "predicate": "ne",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 32,
+        "width": 1,
+        "predicate": "ugt",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 32,
+        "width": 1,
+        "predicate": "uge",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 32,
+        "width": 1,
+        "predicate": "ult",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 32,
+        "width": 1,
+        "predicate": "ule",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 32,
+        "width": 1,
+        "predicate": "sgt",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 32,
+        "width": 1,
+        "predicate": "sge",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 32,
+        "width": 1,
+        "predicate": "slt",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 32,
+        "width": 1,
+        "predicate": "sle",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 32,
+        "width": 8,
+        "predicate": "eq",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 32,
+        "width": 8,
+        "predicate": "ne",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 32,
+        "width": 8,
+        "predicate": "ugt",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 32,
+        "width": 8,
+        "predicate": "uge",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 32,
+        "width": 8,
+        "predicate": "ult",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 32,
+        "width": 8,
+        "predicate": "ule",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 32,
+        "width": 8,
+        "predicate": "sgt",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 32,
+        "width": 8,
+        "predicate": "sge",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 32,
+        "width": 8,
+        "predicate": "slt",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 32,
+        "width": 8,
+        "predicate": "sle",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 64,
+        "width": 1,
+        "predicate": "eq",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 64,
+        "width": 1,
+        "predicate": "ne",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 64,
+        "width": 1,
+        "predicate": "ugt",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 64,
+        "width": 1,
+        "predicate": "uge",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 64,
+        "width": 1,
+        "predicate": "ult",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 64,
+        "width": 1,
+        "predicate": "ule",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 64,
+        "width": 1,
+        "predicate": "sgt",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 64,
+        "width": 1,
+        "predicate": "sge",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 64,
+        "width": 1,
+        "predicate": "slt",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 64,
+        "width": 1,
+        "predicate": "sle",
+        "preheader_broadcasts": 0
+      },
+      {
+        "bits": 64,
+        "width": 8,
+        "predicate": "eq",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 64,
+        "width": 8,
+        "predicate": "ne",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 64,
+        "width": 8,
+        "predicate": "ugt",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 64,
+        "width": 8,
+        "predicate": "uge",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 64,
+        "width": 8,
+        "predicate": "ult",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 64,
+        "width": 8,
+        "predicate": "ule",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 64,
+        "width": 8,
+        "predicate": "sgt",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 64,
+        "width": 8,
+        "predicate": "sge",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 64,
+        "width": 8,
+        "predicate": "slt",
+        "preheader_broadcasts": 2
+      },
+      {
+        "bits": 64,
+        "width": 8,
+        "predicate": "sle",
+        "preheader_broadcasts": 2
+      }
+    ]
+  },
+  "scope": "Successful generated helper and caller fixtures reach publication. External x86 comparisons are observed at the operand lookup call. Typed controls execute LLVM recipes in original builders."
+}

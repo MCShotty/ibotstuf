@@ -1,0 +1,1326 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "msi_table_sha256": {
+    "!File": "ee720034e49faa64a141065ba2768fc0379435d241f3ae6cc8709dee6ceec1fe",
+    "!_StringPool": "60a27846c78e4cc8ce7047fbbc4916fa74dfa58b732aeccdf64fd714619eff61",
+    "!_StringData": "10d80c5b63ff8d3019f288f794efac29a854cfe72dbcd6f86f3b46bbef334207"
+  },
+  "profiles": {
+    "005128fe-06a5-400f-8cda-c481add2a651.bin": {
+      "module": "MetroExodus.exe",
+      "sha256": "1079653a414d01bc0644e3a140b617623dd598f9a4d8a7e686e64d5926746b0f",
+      "counts": {
+        "branch_rows": 62408,
+        "sources": 48344,
+        "multiple_destination_sources": 3258,
+        "candidate_destinations": 17322,
+        "candidate_weight": 6776912,
+        "selected_call_weight": 3237573,
+        "selected_table_weight": 4829534
+      },
+      "prefix_matrix": [
+        [
+          216,
+          53,
+          41,
+          386
+        ],
+        [
+          0,
+          435,
+          804,
+          412
+        ],
+        [
+          0,
+          0,
+          834,
+          77
+        ]
+      ],
+      "largest_fanout": 440,
+      "largest_total": 479237
+    },
+    "10aabafd-97d8-4e05-aada-696f24a2371c.bin": {
+      "module": "FC_m64d3d12.dll",
+      "sha256": "1d339c4c5a4afe86f00d437ad809749573620198c5a388f086fc1bd48f946f77",
+      "counts": {
+        "branch_rows": 250287,
+        "sources": 185599,
+        "multiple_destination_sources": 10160,
+        "candidate_destinations": 74848,
+        "candidate_weight": 14264611,
+        "selected_call_weight": 5211154,
+        "selected_table_weight": 7890741
+      },
+      "prefix_matrix": [
+        [
+          999,
+          218,
+          133,
+          1413
+        ],
+        [
+          0,
+          957,
+          2378,
+          1092
+        ],
+        [
+          0,
+          0,
+          2730,
+          240
+        ]
+      ],
+      "largest_fanout": 3120,
+      "largest_total": 779038
+    },
+    "1710e6a6-e018-4905-8411-79a9e23fc420.bin": {
+      "module": "ACMirage.exe",
+      "sha256": "f3cc38c9294aca885276b90a236cb9bfde296ed872bf95d609fabe3e15e8c62a",
+      "counts": {
+        "branch_rows": 302722,
+        "sources": 224135,
+        "multiple_destination_sources": 11278,
+        "candidate_destinations": 89865,
+        "candidate_weight": 18693338,
+        "selected_call_weight": 7225651,
+        "selected_table_weight": 10573944
+      },
+      "prefix_matrix": [
+        [
+          1031,
+          232,
+          135,
+          1495
+        ],
+        [
+          0,
+          1364,
+          2751,
+          1273
+        ],
+        [
+          0,
+          0,
+          2702,
+          295
+        ]
+      ],
+      "largest_fanout": 3928,
+      "largest_total": 1751845
+    },
+    "1dc82a0c-6133-412b-8e72-bd63ef090186.bin": {
+      "module": "ACMirage.exe",
+      "sha256": "372b0725a0ea65419caac1fd81806a4227fb3599f5d121d9e6db6d1e2cde1f62",
+      "counts": {
+        "branch_rows": 295668,
+        "sources": 218812,
+        "multiple_destination_sources": 10933,
+        "candidate_destinations": 87789,
+        "candidate_weight": 19373512,
+        "selected_call_weight": 7521849,
+        "selected_table_weight": 10934342
+      },
+      "prefix_matrix": [
+        [
+          992,
+          231,
+          151,
+          1461
+        ],
+        [
+          0,
+          1316,
+          2632,
+          1244
+        ],
+        [
+          0,
+          0,
+          2646,
+          260
+        ]
+      ],
+      "largest_fanout": 3893,
+      "largest_total": 1943283
+    },
+    "2978004a-3499-4a36-91b2-c4011d9c1a10.bin": {
+      "module": "Homeworld3.exe",
+      "sha256": "a1c40f307d128f3d7ad8f37c200988305eeaeb81d5eb923f1c3fd70d911a2d75",
+      "counts": {
+        "branch_rows": 150857,
+        "sources": 116515,
+        "multiple_destination_sources": 5927,
+        "candidate_destinations": 40269,
+        "candidate_weight": 11223380,
+        "selected_call_weight": 4971036,
+        "selected_table_weight": 6818695
+      },
+      "prefix_matrix": [
+        [
+          456,
+          122,
+          91,
+          797
+        ],
+        [
+          0,
+          849,
+          1338,
+          674
+        ],
+        [
+          0,
+          0,
+          1459,
+          141
+        ]
+      ],
+      "largest_fanout": 1277,
+      "largest_total": 562239
+    },
+    "2d47c61f-974b-4a3e-8537-328e3940a945.bin": {
+      "module": "tlou-ii.exe",
+      "sha256": "9a60d7b8aafd09e1094ba5441c8f1407d9064c7a91cccc7be164e1b23faf0c04",
+      "counts": {
+        "branch_rows": 190170,
+        "sources": 138239,
+        "multiple_destination_sources": 6669,
+        "candidate_destinations": 58600,
+        "candidate_weight": 65896456,
+        "selected_call_weight": 22888152,
+        "selected_table_weight": 34407971
+      },
+      "prefix_matrix": [
+        [
+          800,
+          161,
+          96,
+          856
+        ],
+        [
+          0,
+          800,
+          1520,
+          639
+        ],
+        [
+          0,
+          0,
+          1621,
+          176
+        ]
+      ],
+      "largest_fanout": 4262,
+      "largest_total": 10230369
+    },
+    "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a.bin": {
+      "module": "mono-2.0-bdwgc.dll",
+      "sha256": "9b9ef6268c46bdf51565d52904abae3e1464d35723ac4173d4225851859589a8",
+      "counts": {
+        "branch_rows": 17135,
+        "sources": 13562,
+        "multiple_destination_sources": 647,
+        "candidate_destinations": 4220,
+        "candidate_weight": 452863,
+        "selected_call_weight": 378571,
+        "selected_table_weight": 406388
+      },
+      "prefix_matrix": [
+        [
+          54,
+          15,
+          10,
+          86
+        ],
+        [
+          0,
+          51,
+          160,
+          108
+        ],
+        [
+          0,
+          0,
+          139,
+          24
+        ]
+      ],
+      "largest_fanout": 270,
+      "largest_total": 39840
+    },
+    "30fa9ba0-d776-4473-8bc6-a149a9619af2.bin": {
+      "module": "Returnal-Engine-Win64-Shipping.dll",
+      "sha256": "5ea9db09d993d915780fde1abd79f722803231917b1ee1439b2907bb9d7e5a17",
+      "counts": {
+        "branch_rows": 27863,
+        "sources": 24197,
+        "multiple_destination_sources": 1201,
+        "candidate_destinations": 4867,
+        "candidate_weight": 3079414,
+        "selected_call_weight": 1859179,
+        "selected_table_weight": 2544495
+      },
+      "prefix_matrix": [
+        [
+          53,
+          7,
+          13,
+          126
+        ],
+        [
+          0,
+          193,
+          349,
+          125
+        ],
+        [
+          0,
+          0,
+          306,
+          29
+        ]
+      ],
+      "largest_fanout": 303,
+      "largest_total": 146736
+    },
+    "3f3df77f-8a58-4e54-aa28-858774e93039.bin": {
+      "module": "ffxiv_dx11.exe",
+      "sha256": "091cfe782ab70ef1c9cb803d71c78af9e4de2cd019c3b12eb868ac8731326b1c",
+      "counts": {
+        "branch_rows": 77108,
+        "sources": 61000,
+        "multiple_destination_sources": 3452,
+        "candidate_destinations": 19560,
+        "candidate_weight": 15349983,
+        "selected_call_weight": 6238360,
+        "selected_table_weight": 9458270
+      },
+      "prefix_matrix": [
+        [
+          280,
+          66,
+          48,
+          416
+        ],
+        [
+          0,
+          584,
+          832,
+          323
+        ],
+        [
+          0,
+          0,
+          823,
+          80
+        ]
+      ],
+      "largest_fanout": 851,
+      "largest_total": 915673
+    },
+    "42f84e7a-a8d3-45dc-982a-6378fc35db2d.bin": {
+      "module": "nvwgf2umx.dll",
+      "sha256": "03abbef85bfe17f80b341568bb626c593abdd69e1c38da2c4e4c32c0bc1c635c",
+      "counts": {
+        "branch_rows": 67889,
+        "sources": 55266,
+        "multiple_destination_sources": 2107,
+        "candidate_destinations": 14730,
+        "candidate_weight": 11328133,
+        "selected_call_weight": 4162497,
+        "selected_table_weight": 6006068
+      },
+      "prefix_matrix": [
+        [
+          150,
+          35,
+          36,
+          277
+        ],
+        [
+          0,
+          313,
+          492,
+          203
+        ],
+        [
+          0,
+          0,
+          543,
+          58
+        ]
+      ],
+      "largest_fanout": 1074,
+      "largest_total": 2468227
+    },
+    "586092c7-eaaf-4f0d-bd48-77da423a9586.bin": {
+      "module": "GameAssembly.dll",
+      "sha256": "2a6be506f99b6eb5d353751a33bee2226362be4c9ddf7b8ae1e04b8cc60a8087",
+      "counts": {
+        "branch_rows": 57489,
+        "sources": 43984,
+        "multiple_destination_sources": 1980,
+        "candidate_destinations": 15485,
+        "candidate_weight": 2305355,
+        "selected_call_weight": 639130,
+        "selected_table_weight": 1053593
+      },
+      "prefix_matrix": [
+        [
+          250,
+          44,
+          20,
+          337
+        ],
+        [
+          0,
+          189,
+          432,
+          217
+        ],
+        [
+          0,
+          0,
+          443,
+          48
+        ]
+      ],
+      "largest_fanout": 947,
+      "largest_total": 206477
+    },
+    "5a32250a-a46c-48d4-b885-19402d92d119.bin": {
+      "module": "SOTTR.exe",
+      "sha256": "60261b1d95df6d984093f351495ce487554541024462f81cab229df643edad80",
+      "counts": {
+        "branch_rows": 95571,
+        "sources": 76062,
+        "multiple_destination_sources": 3677,
+        "candidate_destinations": 23186,
+        "candidate_weight": 28778816,
+        "selected_call_weight": 16106325,
+        "selected_table_weight": 22099380
+      },
+      "prefix_matrix": [
+        [
+          305,
+          59,
+          50,
+          505
+        ],
+        [
+          0,
+          549,
+          869,
+          375
+        ],
+        [
+          0,
+          0,
+          871,
+          94
+        ]
+      ],
+      "largest_fanout": 493,
+      "largest_total": 1386552
+    },
+    "7ea09e57-28fb-4d43-8797-9eda83721777.bin": {
+      "module": "Warframe.x64.exe",
+      "sha256": "233f132525f5aaebdb1c2600586110227e0dbb77c00ea1a792f9c00f15314e36",
+      "counts": {
+        "branch_rows": 88626,
+        "sources": 64152,
+        "multiple_destination_sources": 4459,
+        "candidate_destinations": 28933,
+        "candidate_weight": 6790105,
+        "selected_call_weight": 3092572,
+        "selected_table_weight": 4246404
+      },
+      "prefix_matrix": [
+        [
+          315,
+          73,
+          51,
+          508
+        ],
+        [
+          0,
+          392,
+          1006,
+          328
+        ],
+        [
+          0,
+          0,
+          1682,
+          104
+        ]
+      ],
+      "largest_fanout": 2910,
+      "largest_total": 829680
+    },
+    "80eb0d34-17d7-4ff6-ae9a-ec8e625c7c59.bin": {
+      "module": "UnityPlayer_LVB.dll",
+      "sha256": "c88663b078c1520109d5c9d25c66056713e89b7d4aa192486dc64968afa1aff3",
+      "counts": {
+        "branch_rows": 61858,
+        "sources": 50308,
+        "multiple_destination_sources": 1942,
+        "candidate_destinations": 13492,
+        "candidate_weight": 10436870,
+        "selected_call_weight": 5021167,
+        "selected_table_weight": 7097937
+      },
+      "prefix_matrix": [
+        [
+          177,
+          40,
+          31,
+          248
+        ],
+        [
+          0,
+          233,
+          455,
+          247
+        ],
+        [
+          0,
+          0,
+          460,
+          51
+        ]
+      ],
+      "largest_fanout": 689,
+      "largest_total": 367881
+    },
+    "9385fb2b-c245-43bb-a2ed-1e7572249655.bin": {
+      "module": "ffxiv_dx11.exe",
+      "sha256": "76f645a73b121dd45cb545c4ab71a01b1bccaa8541eed4053693d3628b4e7fd6",
+      "counts": {
+        "branch_rows": 77490,
+        "sources": 61207,
+        "multiple_destination_sources": 3482,
+        "candidate_destinations": 19765,
+        "candidate_weight": 7505828,
+        "selected_call_weight": 3533503,
+        "selected_table_weight": 5184668
+      },
+      "prefix_matrix": [
+        [
+          290,
+          74,
+          45,
+          429
+        ],
+        [
+          0,
+          503,
+          889,
+          343
+        ],
+        [
+          0,
+          0,
+          838,
+          71
+        ]
+      ],
+      "largest_fanout": 829,
+      "largest_total": 476387
+    },
+    "93a8f7fa-0637-4e24-adaf-21353b756037.bin": {
+      "module": "ffxiv_dx11.exe",
+      "sha256": "3124bf7e64a1a7bf0642f73d78f0925fa2578517829b941cb42289319636d19e",
+      "counts": {
+        "branch_rows": 62312,
+        "sources": 49247,
+        "multiple_destination_sources": 3041,
+        "candidate_destinations": 16106,
+        "candidate_weight": 22695844,
+        "selected_call_weight": 10436741,
+        "selected_table_weight": 15536324
+      },
+      "prefix_matrix": [
+        [
+          197,
+          52,
+          41,
+          363
+        ],
+        [
+          0,
+          559,
+          794,
+          284
+        ],
+        [
+          0,
+          0,
+          694,
+          57
+        ]
+      ],
+      "largest_fanout": 582,
+      "largest_total": 1635887
+    },
+    "a7b2a922-c2a7-4762-9db3-f05d26aa1c8a.bin": {
+      "module": "UnityPlayer.dll",
+      "sha256": "6aa3cc5295e022fcf9d9a7bda818ef6a37765b9f5d545658ec2679806fb76b2d",
+      "counts": {
+        "branch_rows": 39964,
+        "sources": 32254,
+        "multiple_destination_sources": 1664,
+        "candidate_destinations": 9374,
+        "candidate_weight": 7478080,
+        "selected_call_weight": 3952700,
+        "selected_table_weight": 5257413
+      },
+      "prefix_matrix": [
+        [
+          148,
+          23,
+          20,
+          204
+        ],
+        [
+          0,
+          232,
+          382,
+          182
+        ],
+        [
+          0,
+          0,
+          438,
+          35
+        ]
+      ],
+      "largest_fanout": 392,
+      "largest_total": 474424
+    },
+    "b86e9f2b-53bc-4b7c-8e05-21865acbe7fb.bin": {
+      "module": "TheCallistoProtocol-Win64-Shipping.exe",
+      "sha256": "7181990945bf891741630720e49e11e3f292fe597073c2831286f244e801f502",
+      "counts": {
+        "branch_rows": 123725,
+        "sources": 97281,
+        "multiple_destination_sources": 4997,
+        "candidate_destinations": 31441,
+        "candidate_weight": 6110832,
+        "selected_call_weight": 2286389,
+        "selected_table_weight": 3410686
+      },
+      "prefix_matrix": [
+        [
+          449,
+          87,
+          71,
+          663
+        ],
+        [
+          0,
+          569,
+          1181,
+          565
+        ],
+        [
+          0,
+          0,
+          1281,
+          131
+        ]
+      ],
+      "largest_fanout": 1136,
+      "largest_total": 307696
+    },
+    "b8bbeea6-7cc1-42f3-af75-0e660d798240.bin": {
+      "module": "HogwartsLegacy.exe",
+      "sha256": "2c322662175a61c99c9c56a22c1196bad6bbecb970ccaecbda509dd5256aa136",
+      "counts": {
+        "branch_rows": 227872,
+        "sources": 178897,
+        "multiple_destination_sources": 8181,
+        "candidate_destinations": 57156,
+        "candidate_weight": 12444124,
+        "selected_call_weight": 4881039,
+        "selected_table_weight": 7530677
+      },
+      "prefix_matrix": [
+        [
+          713,
+          170,
+          109,
+          1177
+        ],
+        [
+          0,
+          921,
+          1928,
+          900
+        ],
+        [
+          0,
+          0,
+          2066,
+          197
+        ]
+      ],
+      "largest_fanout": 1974,
+      "largest_total": 790474
+    },
+    "c8d6f4cc-f373-413a-bde8-12f237121cde.bin": {
+      "module": "Borderlands3.exe",
+      "sha256": "e1c72f641b819fdcf02a3540e7b5fe2e722ae18b7092d30fc5a3eb0491d24f53",
+      "counts": {
+        "branch_rows": 153449,
+        "sources": 120905,
+        "multiple_destination_sources": 6415,
+        "candidate_destinations": 38959,
+        "candidate_weight": 8966334,
+        "selected_call_weight": 4872776,
+        "selected_table_weight": 6078709
+      },
+      "prefix_matrix": [
+        [
+          515,
+          149,
+          71,
+          862
+        ],
+        [
+          0,
+          771,
+          1504,
+          697
+        ],
+        [
+          0,
+          0,
+          1662,
+          184
+        ]
+      ],
+      "largest_fanout": 1067,
+      "largest_total": 788342
+    },
+    "ca71066f-3753-4252-ad28-c866f9f9e96b.bin": {
+      "module": "HITMAN3.exe",
+      "sha256": "dc1fdf2f7f00e6b111187ee981bed3191171280c2bf7aa72089f097aa4f02ebd",
+      "counts": {
+        "branch_rows": 90111,
+        "sources": 72978,
+        "multiple_destination_sources": 3652,
+        "candidate_destinations": 20785,
+        "candidate_weight": 12002479,
+        "selected_call_weight": 5765223,
+        "selected_table_weight": 8955112
+      },
+      "prefix_matrix": [
+        [
+          294,
+          73,
+          41,
+          490
+        ],
+        [
+          0,
+          480,
+          830,
+          375
+        ],
+        [
+          0,
+          0,
+          974,
+          95
+        ]
+      ],
+      "largest_fanout": 483,
+      "largest_total": 835250
+    },
+    "cbd7dcc2-270f-4b4c-911e-31cffe2227aa.bin": {
+      "module": "UnityPlayer.dll",
+      "sha256": "4f1b49a559b8eb7a3956c84f0014b93a4cc7868277ca57fff8b2e9cae8ea00c5",
+      "counts": {
+        "branch_rows": 46201,
+        "sources": 36557,
+        "multiple_destination_sources": 1824,
+        "candidate_destinations": 11468,
+        "candidate_weight": 10975604,
+        "selected_call_weight": 6312099,
+        "selected_table_weight": 8689477
+      },
+      "prefix_matrix": [
+        [
+          133,
+          44,
+          25,
+          237
+        ],
+        [
+          0,
+          285,
+          439,
+          193
+        ],
+        [
+          0,
+          0,
+          421,
+          47
+        ]
+      ],
+      "largest_fanout": 469,
+      "largest_total": 834954
+    },
+    "cc8a3289-b037-4a4d-a613-ff4c7b31e274.bin": {
+      "module": "Remnant2-Win64-Shipping.exe",
+      "sha256": "0873678ca723a7e2c8238a3efb82040efe0713c25a39f99645dc106e5d49f270",
+      "counts": {
+        "branch_rows": 153482,
+        "sources": 121065,
+        "multiple_destination_sources": 6097,
+        "candidate_destinations": 38514,
+        "candidate_weight": 15943535,
+        "selected_call_weight": 6871004,
+        "selected_table_weight": 10478232
+      },
+      "prefix_matrix": [
+        [
+          495,
+          129,
+          76,
+          839
+        ],
+        [
+          0,
+          785,
+          1500,
+          606
+        ],
+        [
+          0,
+          0,
+          1521,
+          146
+        ]
+      ],
+      "largest_fanout": 1788,
+      "largest_total": 778217
+    },
+    "ce1fc526-0925-417b-b47c-112d65940655.bin": {
+      "module": "LittleNightmaresIII.exe",
+      "sha256": "69b58973702e417aceb3c40d071e32d75c6169d47cf05f04f5c6000aaa9ff11c",
+      "counts": {
+        "branch_rows": 122094,
+        "sources": 97396,
+        "multiple_destination_sources": 4687,
+        "candidate_destinations": 29385,
+        "candidate_weight": 16133077,
+        "selected_call_weight": 6146963,
+        "selected_table_weight": 9188353
+      },
+      "prefix_matrix": [
+        [
+          374,
+          77,
+          60,
+          655
+        ],
+        [
+          0,
+          645,
+          1078,
+          476
+        ],
+        [
+          0,
+          0,
+          1231,
+          91
+        ]
+      ],
+      "largest_fanout": 1216,
+      "largest_total": 1128774
+    },
+    "d9c5bdd4-2291-47f3-965a-b693dec29488.bin": {
+      "module": "Spider-Man.exe",
+      "sha256": "56c83d9bf2c265aa4430656c3362b48c0d2a0bd2e2f1139acb097bddfb509a61",
+      "counts": {
+        "branch_rows": 119820,
+        "sources": 91843,
+        "multiple_destination_sources": 4834,
+        "candidate_destinations": 32811,
+        "candidate_weight": 33393539,
+        "selected_call_weight": 16985330,
+        "selected_table_weight": 24486456
+      },
+      "prefix_matrix": [
+        [
+          391,
+          88,
+          86,
+          613
+        ],
+        [
+          0,
+          685,
+          1116,
+          477
+        ],
+        [
+          0,
+          0,
+          1272,
+          106
+        ]
+      ],
+      "largest_fanout": 884,
+      "largest_total": 4111932
+    },
+    "e3aee33d-ba43-44c0-967e-c65b11578881.bin": {
+      "module": "UnityPlayer.dll",
+      "sha256": "da3ffd4e37752579d9614009aa0a309d0a98592edddb002e1c16b3c035c2cec9",
+      "counts": {
+        "branch_rows": 74446,
+        "sources": 58197,
+        "multiple_destination_sources": 2953,
+        "candidate_destinations": 19202,
+        "candidate_weight": 27529726,
+        "selected_call_weight": 15871759,
+        "selected_table_weight": 21272171
+      },
+      "prefix_matrix": [
+        [
+          248,
+          63,
+          42,
+          389
+        ],
+        [
+          0,
+          375,
+          651,
+          337
+        ],
+        [
+          0,
+          0,
+          765,
+          83
+        ]
+      ],
+      "largest_fanout": 603,
+      "largest_total": 2905060
+    },
+    "ea6394aa-fa77-402c-bdf1-59dbc7bca52d.bin": {
+      "module": "ffxiv_dx11.exe",
+      "sha256": "b3e37b3b5573084cb202b120d3deac29234846a5b01b8a5ec55601cf7fda6d31",
+      "counts": {
+        "branch_rows": 66536,
+        "sources": 53124,
+        "multiple_destination_sources": 2912,
+        "candidate_destinations": 16324,
+        "candidate_weight": 7755526,
+        "selected_call_weight": 3600885,
+        "selected_table_weight": 5179837
+      },
+      "prefix_matrix": [
+        [
+          251,
+          55,
+          34,
+          363
+        ],
+        [
+          0,
+          446,
+          673,
+          291
+        ],
+        [
+          0,
+          0,
+          738,
+          61
+        ]
+      ],
+      "largest_fanout": 755,
+      "largest_total": 481139
+    },
+    "f1d65d50-9413-4aae-b83e-5e71cc56241b.bin": {
+      "module": "Returnal-Renderer-Win64-Shipping.dll",
+      "sha256": "1909fd15c2e5c4965e2016437445da334d973cb757c692cdbd54aa455bed99b8",
+      "counts": {
+        "branch_rows": 17572,
+        "sources": 14795,
+        "multiple_destination_sources": 620,
+        "candidate_destinations": 3397,
+        "candidate_weight": 2905965,
+        "selected_call_weight": 1238702,
+        "selected_table_weight": 1715180
+      },
+      "prefix_matrix": [
+        [
+          64,
+          18,
+          5,
+          103
+        ],
+        [
+          0,
+          68,
+          117,
+          67
+        ],
+        [
+          0,
+          0,
+          163,
+          15
+        ]
+      ],
+      "largest_fanout": 219,
+      "largest_total": 343950
+    },
+    "f48edb60-d041-4610-9661-d9264cd0c1b9.bin": {
+      "module": "Wonderlands.exe",
+      "sha256": "cba6a49e720b38d52fd213c131b08c644a3ef988c31e45b28a18bd5abdd3e1a9",
+      "counts": {
+        "branch_rows": 145731,
+        "sources": 114419,
+        "multiple_destination_sources": 5937,
+        "candidate_destinations": 37249,
+        "candidate_weight": 13772309,
+        "selected_call_weight": 6974613,
+        "selected_table_weight": 9128861
+      },
+      "prefix_matrix": [
+        [
+          481,
+          128,
+          64,
+          831
+        ],
+        [
+          0,
+          792,
+          1396,
+          619
+        ],
+        [
+          0,
+          0,
+          1484,
+          142
+        ]
+      ],
+      "largest_fanout": 1135,
+      "largest_total": 622927
+    },
+    "f4b06e35-cea6-4550-9944-257e515c2e12.bin": {
+      "module": "OblivionRemastered-Win64-Shipping.exe",
+      "sha256": "b73a473c16b93e1feea263f4dbda005883120febf917bd161c9fb196be7a31c5",
+      "counts": {
+        "branch_rows": 118207,
+        "sources": 92205,
+        "multiple_destination_sources": 4531,
+        "candidate_destinations": 30533,
+        "candidate_weight": 29969991,
+        "selected_call_weight": 11702065,
+        "selected_table_weight": 17341696
+      },
+      "prefix_matrix": [
+        [
+          551,
+          103,
+          45,
+          694
+        ],
+        [
+          0,
+          505,
+          797,
+          464
+        ],
+        [
+          0,
+          0,
+          1287,
+          85
+        ]
+      ],
+      "largest_fanout": 1455,
+      "largest_total": 2119974
+    },
+    "f98d558b-2c7b-4aca-beaf-3abfb08ec582.bin": {
+      "module": "MetroExodus.exe",
+      "sha256": "6e7adb757ba5809bd03d1763af689d343c0adda7b5256bf45c352884b82307de",
+      "counts": {
+        "branch_rows": 62017,
+        "sources": 48052,
+        "multiple_destination_sources": 3308,
+        "candidate_destinations": 17273,
+        "candidate_weight": 5861560,
+        "selected_call_weight": 2783280,
+        "selected_table_weight": 4044106
+      },
+      "prefix_matrix": [
+        [
+          221,
+          52,
+          39,
+          389
+        ],
+        [
+          0,
+          407,
+          839,
+          400
+        ],
+        [
+          0,
+          0,
+          891,
+          70
+        ]
+      ],
+      "largest_fanout": 436,
+      "largest_total": 365613
+    },
+    "fba415b5-d181-43e0-b373-df7afc14dc6c.bin": {
+      "module": "WHGame.dll",
+      "sha256": "4fb00a660100f6c5e8d21051c7a09e232d646cdc1ee49c53ab020295fde12330",
+      "counts": {
+        "branch_rows": 242737,
+        "sources": 179103,
+        "multiple_destination_sources": 11813,
+        "candidate_destinations": 75447,
+        "candidate_weight": 64368066,
+        "selected_call_weight": 42396600,
+        "selected_table_weight": 52913966
+      },
+      "prefix_matrix": [
+        [
+          934,
+          212,
+          138,
+          1557
+        ],
+        [
+          0,
+          1388,
+          2822,
+          1437
+        ],
+        [
+          0,
+          0,
+          3004,
+          321
+        ]
+      ],
+      "largest_fanout": 2269,
+      "largest_total": 28304112
+    }
+  },
+  "totals": {
+    "branch_rows": 3689417,
+    "sources": 2839700,
+    "multiple_destination_sources": 148638,
+    "candidate_destinations": 998355,
+    "candidate_weight": 520562167,
+    "selected_call_weight": 245164887,
+    "selected_table_weight": 344759686
+  },
+  "prefix_matrix": [
+    [
+      12827,
+      2953,
+      1918,
+      19769
+    ],
+    [
+      0,
+      18641,
+      34954,
+      15973
+    ],
+    [
+      0,
+      0,
+      37989,
+      3614
+    ]
+  ],
+  "distinct_weight_vectors": 90523,
+  "three_target_examples": [
+    {
+      "profile": "cbd7dcc2-270f-4b4c-911e-31cffe2227aa.bin",
+      "source_rva": 5650207,
+      "weight": 34736,
+      "targets": [
+        [
+          5660011,
+          17290
+        ],
+        [
+          5659990,
+          16999
+        ],
+        [
+          9186690,
+          447
+        ]
+      ],
+      "call_prefix": 0,
+      "table_prefix": 2
+    },
+    {
+      "profile": "f4b06e35-cea6-4550-9944-257e515c2e12.bin",
+      "source_rva": 14368034,
+      "weight": 533504,
+      "targets": [
+        [
+          14513353,
+          183699
+        ],
+        [
+          14513483,
+          177562
+        ],
+        [
+          14513417,
+          172243
+        ]
+      ],
+      "call_prefix": 0,
+      "table_prefix": 3
+    },
+    {
+      "profile": "10aabafd-97d8-4e05-aada-696f24a2371c.bin",
+      "source_rva": 2475336,
+      "weight": 432532,
+      "targets": [
+        [
+          2484484,
+          432093
+        ],
+        [
+          2534696,
+          435
+        ],
+        [
+          2484348,
+          4
+        ]
+      ],
+      "call_prefix": 1,
+      "table_prefix": 1
+    },
+    {
+      "profile": "e3aee33d-ba43-44c0-967e-c65b11578881.bin",
+      "source_rva": 8695037,
+      "weight": 778756,
+      "targets": [
+        [
+          8417936,
+          570963
+        ],
+        [
+          8416643,
+          205450
+        ],
+        [
+          8423781,
+          2343
+        ]
+      ],
+      "call_prefix": 1,
+      "table_prefix": 2
+    },
+    {
+      "profile": "b8bbeea6-7cc1-42f3-af75-0e660d798240.bin",
+      "source_rva": 66550182,
+      "weight": 275158,
+      "targets": [
+        [
+          66456406,
+          147457
+        ],
+        [
+          66456086,
+          79746
+        ],
+        [
+          66456566,
+          47955
+        ]
+      ],
+      "call_prefix": 1,
+      "table_prefix": 3
+    },
+    {
+      "profile": "5a32250a-a46c-48d4-b885-19402d92d119.bin",
+      "source_rva": 3015166,
+      "weight": 219129,
+      "targets": [
+        [
+          3976188,
+          145373
+        ],
+        [
+          3975755,
+          70813
+        ],
+        [
+          3975827,
+          2943
+        ]
+      ],
+      "call_prefix": 2,
+      "table_prefix": 2
+    },
+    {
+      "profile": "f4b06e35-cea6-4550-9944-257e515c2e12.bin",
+      "source_rva": 40556340,
+      "weight": 78195,
+      "targets": [
+        [
+          40557553,
+          39491
+        ],
+        [
+          40569090,
+          24533
+        ],
+        [
+          40556515,
+          14171
+        ]
+      ],
+      "call_prefix": 2,
+      "table_prefix": 3
+    }
+  ],
+  "unsigned_controls": [
+    {
+      "equal_weight": 122978293824730344,
+      "call_prefix": 0,
+      "table_prefix": 3
+    },
+    {
+      "equal_weight": 122978293824730345,
+      "call_prefix": 3,
+      "table_prefix": 3
+    }
+  ],
+  "scope": [
+    "Rows of each matrix are call prefix lengths 0\u20132. Columns are by-target jump-table prefix lengths 0\u20133.",
+    "Each full target count distribution is supplied in descending count order with all destinations available.",
+    "The comparison starts after site admission and target resolution. Original game instructions and CFGs are unavailable."
+  ]
+}

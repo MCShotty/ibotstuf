@@ -1,0 +1,249 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "dispatches": 192,
+    "native_wait_workers": 96,
+    "native_aligner_callbacks": 96,
+    "waits_replaced": 72,
+    "selected_functions": 24,
+    "wait_changes_alignment_budget": 9,
+    "wait_changes_hot_address": 2
+  },
+  "replay_sha256": "9c05fffd2aeea458f992d43c5643a6d3a1698a7b570c9e6deb8732bbaae5590e",
+  "witnesses": [
+    {
+      "prefix_moves": 4,
+      "hot_source": "T",
+      "block_count": 1100,
+      "profile_quality": 1.0,
+      "wait_pass": false,
+      "align_pass": false,
+      "total_pass_calls": 11,
+      "hot_instructions": "T",
+      "replaced_waits": 0,
+      "hot_alignment": [
+        1,
+        0
+      ],
+      "hot_offset": 12,
+      "output_size": 17,
+      "padding": 0,
+      "fragment_stream": [
+        [
+          0,
+          "4889c84889c84889c84889c8660faef1c3"
+        ]
+      ]
+    },
+    {
+      "prefix_moves": 4,
+      "hot_source": "T",
+      "block_count": 1100,
+      "profile_quality": 1.0,
+      "wait_pass": false,
+      "align_pass": true,
+      "total_pass_calls": 12,
+      "hot_instructions": "T",
+      "replaced_waits": 0,
+      "hot_alignment": [
+        16,
+        4
+      ],
+      "hot_offset": 16,
+      "output_size": 21,
+      "padding": 4,
+      "fragment_stream": [
+        [
+          0,
+          "4889c84889c84889c84889c8"
+        ],
+        [
+          12,
+          16,
+          4
+        ],
+        [
+          16,
+          "660faef1c3"
+        ]
+      ]
+    },
+    {
+      "prefix_moves": 4,
+      "hot_source": "T",
+      "block_count": 1100,
+      "profile_quality": 1.0,
+      "wait_pass": true,
+      "align_pass": false,
+      "total_pass_calls": 12,
+      "hot_instructions": "P",
+      "replaced_waits": 1,
+      "hot_alignment": [
+        1,
+        0
+      ],
+      "hot_offset": 12,
+      "output_size": 15,
+      "padding": 0,
+      "fragment_stream": [
+        [
+          0,
+          "4889c84889c84889c84889c8f390c3"
+        ]
+      ]
+    },
+    {
+      "prefix_moves": 4,
+      "hot_source": "T",
+      "block_count": 1100,
+      "profile_quality": 1.0,
+      "wait_pass": true,
+      "align_pass": true,
+      "total_pass_calls": 13,
+      "hot_instructions": "P",
+      "replaced_waits": 1,
+      "hot_alignment": [
+        16,
+        2
+      ],
+      "hot_offset": 12,
+      "output_size": 15,
+      "padding": 0,
+      "fragment_stream": [
+        [
+          0,
+          "4889c84889c84889c84889c8"
+        ],
+        [
+          12,
+          16,
+          2
+        ],
+        [
+          12,
+          "f390c3"
+        ]
+      ]
+    },
+    {
+      "prefix_moves": 4,
+      "hot_source": "TT",
+      "block_count": 1100,
+      "profile_quality": 1.0,
+      "wait_pass": false,
+      "align_pass": false,
+      "total_pass_calls": 11,
+      "hot_instructions": "TT",
+      "replaced_waits": 0,
+      "hot_alignment": [
+        1,
+        0
+      ],
+      "hot_offset": 12,
+      "output_size": 21,
+      "padding": 0,
+      "fragment_stream": [
+        [
+          0,
+          "4889c84889c84889c84889c8660faef1660faef1c3"
+        ]
+      ]
+    },
+    {
+      "prefix_moves": 4,
+      "hot_source": "TT",
+      "block_count": 1100,
+      "profile_quality": 1.0,
+      "wait_pass": false,
+      "align_pass": true,
+      "total_pass_calls": 12,
+      "hot_instructions": "TT",
+      "replaced_waits": 0,
+      "hot_alignment": [
+        16,
+        8
+      ],
+      "hot_offset": 16,
+      "output_size": 25,
+      "padding": 4,
+      "fragment_stream": [
+        [
+          0,
+          "4889c84889c84889c84889c8"
+        ],
+        [
+          12,
+          16,
+          8
+        ],
+        [
+          16,
+          "660faef1660faef1c3"
+        ]
+      ]
+    },
+    {
+      "prefix_moves": 4,
+      "hot_source": "TT",
+      "block_count": 1100,
+      "profile_quality": 1.0,
+      "wait_pass": true,
+      "align_pass": false,
+      "total_pass_calls": 12,
+      "hot_instructions": "PT",
+      "replaced_waits": 1,
+      "hot_alignment": [
+        1,
+        0
+      ],
+      "hot_offset": 12,
+      "output_size": 19,
+      "padding": 0,
+      "fragment_stream": [
+        [
+          0,
+          "4889c84889c84889c84889c8f390660faef1c3"
+        ]
+      ]
+    },
+    {
+      "prefix_moves": 4,
+      "hot_source": "TT",
+      "block_count": 1100,
+      "profile_quality": 1.0,
+      "wait_pass": true,
+      "align_pass": true,
+      "total_pass_calls": 13,
+      "hot_instructions": "PT",
+      "replaced_waits": 1,
+      "hot_alignment": [
+        16,
+        6
+      ],
+      "hot_offset": 16,
+      "output_size": 23,
+      "padding": 4,
+      "fragment_stream": [
+        [
+          0,
+          "4889c84889c84889c84889c8"
+        ],
+        [
+          12,
+          16,
+          6
+        ],
+        [
+          16,
+          "f390660faef1c3"
+        ]
+      ]
+    }
+  ],
+  "fixtures": [
+    "original dispatcher gates, constructor-default suffix and individual option controls",
+    "the two native function workers share the profiled function, MC instructions, block objects and layout vector",
+    "other dispatched pass results and per-function scheduler delivery are supplied",
+    "native fragment writer consumes the resulting MC operands and per-block alignment budgets"
+  ]
+}

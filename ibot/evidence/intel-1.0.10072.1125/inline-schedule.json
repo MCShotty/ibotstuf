@@ -1,0 +1,147 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "choose_order_and_call_inliner": {
+      "start_rva": 3570185,
+      "end_rva": 3571242,
+      "sha256": "390aea338297912ad93db57f87fe6699a65bbfa4e8f1c7496836295f6216cdca",
+      "instructions": 263
+    },
+    "release_traversal_queues": {
+      "start_rva": 3571976,
+      "end_rva": 3572028,
+      "sha256": "49545702b8944d0a726eaf1249ece8c531918fcde6bb77a23503037fd998bdd0",
+      "instructions": 11
+    },
+    "top_down_option": {
+      "start_rva": 2170440,
+      "end_rva": 2170511,
+      "sha256": "074f0ddb6b07474b74f4a93f6bf59afe51e1279b1321e580e39ba4b9a3181047",
+      "instructions": 11
+    },
+    "grow_deque": {
+      "start_rva": 2793616,
+      "end_rva": 2794030,
+      "sha256": "8b941527969cbe1af09a8c7d324b1021addf89602463262a8faebaab4a446887",
+      "instructions": 109
+    },
+    "destroy_postorder_worklist": {
+      "start_rva": 2793360,
+      "end_rva": 2793616,
+      "sha256": "c689c92e24aa09ef2572718efcb8afe2ce6eba89b6b987c150a715977a82d2b2",
+      "instructions": 83
+    },
+    "destroy_disabled_timer": {
+      "start_rva": 5758256,
+      "end_rva": 5758592,
+      "sha256": "04e0a7e021f92f784df9f9c3b10d3d7fb2781802088a6b7770f1271818d3169a",
+      "instructions": 74
+    },
+    "collect_postorder": {
+      "start_rva": 8505856,
+      "end_rva": 8507468,
+      "sha256": "e7b0664bb1c739e6cd86b1b6b23b32c9e5057a281634b287f1f7876f63ad2542",
+      "instructions": 402
+    },
+    "destroy_summary_queue": {
+      "start_rva": 3575312,
+      "end_rva": 3575497,
+      "sha256": "c812a0de57b29cedaae373a6ed4cdd36f1e1034f8cc30d01bbb2be4e7e8858df",
+      "instructions": 51
+    },
+    "disabled_timer_path": {
+      "start_rva": 5758592,
+      "end_rva": 5758804,
+      "sha256": "5c99a226ca63004e3e084da838ae78c60411e4aa15da00f26fbec781759faf53",
+      "instructions": 50
+    }
+  },
+  "ordering_option": {
+    "name": "use-top-down-order",
+    "rva": 35687888,
+    "default": false
+  },
+  "fixtures": [
+    "call graph nodes, outgoing edge order and function records",
+    "per-function callback result",
+    "allocator, copy and fill services"
+  ],
+  "comparisons": {
+    "cases": 824,
+    "function_visits": 2644,
+    "skipped_functions": 528,
+    "modified_functions": 1612
+  },
+  "chain_witnesses": [
+    {
+      "edges": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        []
+      ],
+      "top_down_option": false,
+      "skipped_middle": false,
+      "visit_order": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "edges": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        []
+      ],
+      "top_down_option": false,
+      "skipped_middle": true,
+      "visit_order": [
+        0,
+        2
+      ]
+    },
+    {
+      "edges": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        []
+      ],
+      "top_down_option": true,
+      "skipped_middle": false,
+      "visit_order": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "edges": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        []
+      ],
+      "top_down_option": true,
+      "skipped_middle": true,
+      "visit_order": [
+        2,
+        0
+      ]
+    }
+  ]
+}

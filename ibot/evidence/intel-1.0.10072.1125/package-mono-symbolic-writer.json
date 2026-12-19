@@ -1,0 +1,138 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module_sha256": "9fa3acd4d3a7e99f3c9123b98f47cae1449e82018171ed3557a1ef7c65fb96ed",
+  "shipped_profile": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a",
+  "shipped_sha256": "9b9ef6268c46bdf51565d52904abae3e1464d35723ac4173d4225851859589a8",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "llvm_version": "19.1.7",
+  "symbolic_input_load_address": 5368709120,
+  "symbolic_input_sha256": "37b0f0d55bcde094d7c806d8793973f5d4bc823d9dcd37e76cbf765bb9b3cb4c",
+  "source_symbols": {
+    "referenced_source_registry_symbols": 2640,
+    "other_source_symbols_with_values": 0,
+    "original_function_address_operands": {
+      "LEA64r": 48,
+      "MOV64ri": 18
+    },
+    "original_function_address_targets": 20
+  },
+  "initial_descriptor_comparison_load_address": 5368709120,
+  "result": {
+    "functions": 601,
+    "blocks": 47401,
+    "instructions": 331178,
+    "llvm_forms_with_width_alternatives": 24920,
+    "branches": 38533,
+    "branch_targets": {
+      "block": 38482,
+      "function": 27,
+      "source": 24
+    },
+    "widths": [
+      [
+        "JCC_1",
+        "JCC_1",
+        11930
+      ],
+      [
+        "JCC_1",
+        "JCC_4",
+        7187
+      ],
+      [
+        "JCC_4",
+        "JCC_1",
+        1165
+      ],
+      [
+        "JCC_4",
+        "JCC_4",
+        8182
+      ],
+      [
+        "JMP_1",
+        "JMP_1",
+        1486
+      ],
+      [
+        "JMP_1",
+        "JMP_4",
+        8448
+      ],
+      [
+        "JMP_4",
+        "JMP_1",
+        1
+      ],
+      [
+        "JMP_4",
+        "JMP_4",
+        134
+      ]
+    ],
+    "changed_widths": 16801,
+    "symbolic_instruction_fields": 55346,
+    "llvm_fixup_kinds": [
+      [
+        4,
+        18
+      ],
+      [
+        6,
+        14582
+      ],
+      [
+        128,
+        5856
+      ],
+      [
+        129,
+        689
+      ],
+      [
+        130,
+        668
+      ],
+      [
+        131,
+        152
+      ],
+      [
+        132,
+        115
+      ],
+      [
+        136,
+        33266
+      ]
+    ],
+    "table_slots_with_relocations": 2767,
+    "handler_jumps": 2,
+    "block_positions_sha256": "638165a1437ddf69d58c46557639b2a48c8dc285b738f660f953eb91c2607c0c",
+    "image_bytes": 1504272,
+    "unlinked_sha256": "348b1f685a4a810b972bf6a59a2b288b0361177546315ad96dba1b2061dd31c4",
+    "initial_descriptors_sha256": "39cc3bbab605d012635f35071d81d1082fcdd3d43e51f51b6223e4e498c63dd1",
+    "initial_aligned_blocks": 739,
+    "layout_relocations": 46122,
+    "source_relocations": 11995,
+    "layout_relocations_sha256": "7c57ca452dd3bfa520551a410607dd08e8f21c7cce69c7faa1194c1053299b97",
+    "source_relocations_sha256": "14d03fc582d5aca4daa45ddbe51d8744c08f1c54ff2a692cb6e2d9ad6639a583"
+  },
+  "linked_images": [
+    {
+      "load_address": 5368709120,
+      "sha256": "973f997f12715b97f0fbef83bf5a2edaed37909946610f87e8f519b21ad14ad4"
+    },
+    {
+      "load_address": 139637976727552,
+      "sha256": "92c706b027a642b7ae76e8863c57f74deab1d03848420981bdb888a715d80e23"
+    }
+  ],
+  "scope": [
+    "The original compiler supplies the instructions, physical block order, fragments and symbolic operands at the return from its last default pass at the first load address. The same module-relative instruction stream and symbol identities are used for both placements.",
+    "Using checkpoint 706 alignment requests, checkpoint 707 function ranks, the source PE and LLVM encodings, the reconstruction chooses branch widths and creates all relocation rows before the original writer runs. Provisional descriptors are compared at the first address. Final block positions, branch widths, relocation rows and linked bytes are compared at both."
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "run_revectorization": {
+      "start_rva": 3757056,
+      "end_rva": 3757626,
+      "sha256": "56b358bb0637b7093464d786d4cc112d5c41296af6aa82e63b9607ed8aaa777e",
+      "instructions": 138
+    },
+    "copy_function_callback": {
+      "start_rva": 3765328,
+      "end_rva": 3765350,
+      "sha256": "1bd45d95d4498ce728f296d5838e3036eed9204a233081c1c9dd612966c2a2e7",
+      "instructions": 6
+    },
+    "visit_function_roots": {
+      "start_rva": 3765360,
+      "end_rva": 3765672,
+      "sha256": "b8fb855db8a9e507ebe7ea2f0fcce92f9916e35e14e71a21fc62e3cd648347be",
+      "instructions": 77
+    },
+    "visit_loop_tree": {
+      "start_rva": 3764912,
+      "end_rva": 3765095,
+      "sha256": "8f8399bf778e7164abcff6e46581698352b012e79e4ef60260aea43b4da886c1",
+      "instructions": 51
+    },
+    "find_completed_loop": {
+      "start_rva": 3900224,
+      "end_rva": 3900476,
+      "sha256": "ded2dfcc3e85492935d6bcd7c1dffc423954caf1579e4c788b826cc0afc21f8f",
+      "instructions": 86
+    },
+    "append_pass_summary": {
+      "start_rva": 2885280,
+      "end_rva": 2885622,
+      "sha256": "aceae73157c7bc07cef56a51aff9aea50fe70087bbc05f2cd2818f619bfe2784",
+      "instructions": 97
+    },
+    "calculate_and_dispatch_function_batches": {
+      "start_rva": 3279056,
+      "end_rva": 3280167,
+      "sha256": "b62d1b993b53f5a85814d05f1841b897d733f798731d904197a1bdc78c411b6b",
+      "instructions": 299
+    },
+    "run_function_range": {
+      "start_rva": 3280720,
+      "end_rva": 3281151,
+      "sha256": "2db57fc629decd2a363ad31f51b9e81fe83273451d9e326ce382b39b4c1a0ee3",
+      "instructions": 111
+    },
+    "release_event_name": {
+      "start_rva": 2571344,
+      "end_rva": 2571432,
+      "sha256": "6abef307d3d8b9288adc9c17bf2a915514384eeaa7d46d8fdbe39fe3cdb50efb",
+      "instructions": 24
+    },
+    "destroy_scheduler_callable": {
+      "start_rva": 2675152,
+      "end_rva": 2675167,
+      "sha256": "ed809d08821d1d5ae20f7985001013ceb4e5ba702013a1aec49e0ca4a54132c3",
+      "instructions": 5
+    }
+  },
+  "pass_table": 32277240,
+  "callback_table": 28765728,
+  "fixtures": [
+    "decoded functions and discovered loop trees",
+    "dominator and liveness analysis inputs",
+    "runtime allocation and diagnostic formatting"
+  ],
+  "totals": {
+    "passes": 72,
+    "functions": 156,
+    "loop_attempts": 732,
+    "optimized_loops": 84,
+    "optimized_functions": 84
+  },
+  "samples": [
+    {
+      "initial_counts": [
+        0,
+        0
+      ],
+      "counters": [
+        2,
+        2
+      ],
+      "attempts": [
+        [
+          4096,
+          "pair"
+        ],
+        [
+          4096,
+          "vector"
+        ],
+        [
+          4096,
+          "scalar"
+        ],
+        [
+          4096,
+          "pair"
+        ],
+        [
+          4096,
+          "vector"
+        ],
+        [
+          4096,
+          "scalar"
+        ],
+        [
+          10240,
+          "pair"
+        ],
+        [
+          10240,
+          "vector"
+        ],
+        [
+          10240,
+          "scalar"
+        ],
+        [
+          10240,
+          "vector"
+        ],
+        [
+          10240,
+          "scalar"
+        ],
+        [
+          12800,
+          "root"
+        ],
+        [
+          12800,
+          "pair"
+        ],
+        [
+          12800,
+          "vector"
+        ],
+        [
+          12800,
+          "scalar"
+        ],
+        [
+          12800,
+          "root"
+        ],
+        [
+          12800,
+          "vector"
+        ],
+        [
+          12800,
+          "scalar"
+        ]
+      ],
+      "log": "IBOT-INFO: AngelFireReVectorizer modified 2 loops.\nIBOT-INFO: AngelFireReVectorizer modified 2 functions.\n"
+    },
+    {
+      "initial_counts": [
+        7,
+        3
+      ],
+      "counters": [
+        9,
+        5
+      ],
+      "attempts": [
+        [
+          4096,
+          "pair"
+        ],
+        [
+          4096,
+          "vector"
+        ],
+        [
+          4096,
+          "scalar"
+        ],
+        [
+          4096,
+          "pair"
+        ],
+        [
+          4096,
+          "vector"
+        ],
+        [
+          4096,
+          "scalar"
+        ],
+        [
+          10240,
+          "pair"
+        ],
+        [
+          10240,
+          "vector"
+        ],
+        [
+          10240,
+          "scalar"
+        ],
+        [
+          10240,
+          "vector"
+        ],
+        [
+          10240,
+          "scalar"
+        ],
+        [
+          12800,
+          "root"
+        ],
+        [
+          12800,
+          "pair"
+        ],
+        [
+          12800,
+          "vector"
+        ],
+        [
+          12800,
+          "scalar"
+        ],
+        [
+          12800,
+          "root"
+        ],
+        [
+          12800,
+          "vector"
+        ],
+        [
+          12800,
+          "scalar"
+        ]
+      ],
+      "log": "IBOT-INFO: AngelFireReVectorizer modified 9 loops.\nIBOT-INFO: AngelFireReVectorizer modified 5 functions.\n"
+    }
+  ]
+}

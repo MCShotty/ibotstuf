@@ -1,0 +1,1576 @@
+{
+  "compiler_placements": [
+    25165824,
+    41943040
+  ],
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "execution_inputs": [
+    0,
+    1,
+    2,
+    3,
+    42,
+    255,
+    305419896,
+    4294967279
+  ],
+  "exports": {
+    "bridge": 4128,
+    "driver": 4096,
+    "invoke": 4176,
+    "operation": 4224
+  },
+  "mingw_version": "14-posix",
+  "profiles": {
+    "even": {
+      "compiler": {
+        "decisions": {
+          "conditional_blocks": 1,
+          "false_dependency": {
+            "admitted_loops": [],
+            "natural_loops": 0
+          },
+          "indirect_transfers": {
+            "added_blocks": 0,
+            "budget": 0,
+            "marked_sites": 0,
+            "profile_sites": 1,
+            "ranked_sites": 1,
+            "rewritten_sites": 0,
+            "switch_tables": 0
+          },
+          "inlined_sites": 0,
+          "misprediction_regions": 0,
+          "wait_replacements": 0
+        },
+        "fragment_ranges_compared": 3,
+        "function_order": [
+          4128,
+          4176,
+          4096
+        ],
+        "linked_sha256": "e4d2a7d3921572afdf4f948f495e9b8d6fdcd326ee9c2cf782ce851ec3c273c9",
+        "stages": [
+          {
+            "name": "input",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "RemoveNops",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "NormalizeCFG",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "IndirectCallPromotion",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "AngelFireInliner",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "IBTMispredictOpt",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "ReorderBasicBlocks",
+            "rank_fragment_alignment_sha256": "95859f839f44e38e3ee3e7e84c281cfb06d678e5c7666bc5ade20f3582540870",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "221be404cb69271dc090ced7de1db534bf47063c02ec8cc8cdb8f0c8786b5a82",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "AngelFireFalseDepBreaker",
+            "rank_fragment_alignment_sha256": "95859f839f44e38e3ee3e7e84c281cfb06d678e5c7666bc5ade20f3582540870",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "221be404cb69271dc090ced7de1db534bf47063c02ec8cc8cdb8f0c8786b5a82",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "SplitFunctions",
+            "rank_fragment_alignment_sha256": "cf51d0a1ce7eaf7fa743caa57608e271ef807c430e6baa41d21ab0e914b47b5d",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "367ee4cc74263ba303cac56225020096605b0ec9822a04a4c0db40554e7fa983",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "ReorderFunctions",
+            "rank_fragment_alignment_sha256": "1de8f1e469458a2a02b1867a7f26f744021ea629a4f494827a72c87340c7ac07",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "367ee4cc74263ba303cac56225020096605b0ec9822a04a4c0db40554e7fa983",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "FixupBranches",
+            "rank_fragment_alignment_sha256": "1de8f1e469458a2a02b1867a7f26f744021ea629a4f494827a72c87340c7ac07",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "367ee4cc74263ba303cac56225020096605b0ec9822a04a4c0db40554e7fa983",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "NormalizeCFG",
+            "rank_fragment_alignment_sha256": "1de8f1e469458a2a02b1867a7f26f744021ea629a4f494827a72c87340c7ac07",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "367ee4cc74263ba303cac56225020096605b0ec9822a04a4c0db40554e7fa983",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "AngelFireTPause",
+            "rank_fragment_alignment_sha256": "1de8f1e469458a2a02b1867a7f26f744021ea629a4f494827a72c87340c7ac07",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "367ee4cc74263ba303cac56225020096605b0ec9822a04a4c0db40554e7fa983",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "AlignerPass",
+            "rank_fragment_alignment_sha256": "ee93b1998fd99bcdd21b8e1e2394943713ac76cbfa710b1317849f36b503d873",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "367ee4cc74263ba303cac56225020096605b0ec9822a04a4c0db40554e7fa983",
+              "mc_instructions": 39
+            }
+          }
+        ],
+        "symbolic_inputs_sha256": "d61e3ca1d0d4d2124674b20b144b587c7abaefa2e9ebc00fc1cbeb8fb6a54608",
+        "writer": {
+          "block_positions_sha256": "16006ca3b3d759585ebfa2d6e07ccfc370b715479e227006d45cb1871f3ac2fb",
+          "blocks": 6,
+          "branch_targets": {
+            "block": 2
+          },
+          "branches": 2,
+          "changed_widths": 0,
+          "functions": 3,
+          "handler_jumps": 0,
+          "image_bytes": 216,
+          "initial_aligned_blocks": 3,
+          "initial_descriptors_sha256": "300f4ffe156fcac2a162bea0dd1656016d2a312d35fdb73d602ec1a9dd8cbaae",
+          "instructions": 39,
+          "layout_relocations": 4,
+          "layout_relocations_sha256": "98a39e9250db811dbcca063bdbaa17404431a45a31dab2baba7715519e25809f",
+          "llvm_fixup_kinds": [
+            [
+              6,
+              2
+            ],
+            [
+              128,
+              1
+            ],
+            [
+              136,
+              2
+            ]
+          ],
+          "llvm_forms_with_width_alternatives": 34,
+          "source_relocations": 1,
+          "source_relocations_sha256": "540ffc4c1d3219e5a37a87b64999cd68eeca111bc9129c1f894c651213496076",
+          "symbolic_instruction_fields": 5,
+          "table_slots_with_relocations": 0,
+          "unlinked_sha256": "65fbd07ff6482064ef25e8c2f665197aec172e1ee629edd91205ffd392f3c78c",
+          "unwind_alignment_padding": 3,
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              1
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ]
+        }
+      },
+      "hosts": [
+        {
+          "directory_rows": 107,
+          "embedded_ranges": 8,
+          "fixture_rva": 6080,
+          "loaded_base": 5368709120,
+          "pe_sha256": "056ffcd81699512163ffa265f39fe5c0c69700bcb1ddfc01c813ab7a70b0d1be",
+          "rebased_section_words": 12
+        },
+        {
+          "directory_rows": 107,
+          "embedded_ranges": 8,
+          "fixture_rva": 6080,
+          "loaded_base": 5905580032,
+          "pe_sha256": "771a03eac5e05ad99b7fb105264c712a4f7b6f8b17e9fcdcb22ea87e87ec3280",
+          "rebased_section_words": 12
+        }
+      ],
+      "linked_bytes": 216,
+      "live_execution": {
+        "calls": 96,
+        "cases": [
+          {
+            "bridge_return_rva": 0,
+            "inner_frame": "source",
+            "inner_return_rva": 4200,
+            "input": "even",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "direct"
+          },
+          {
+            "bridge_return_rva": 0,
+            "inner_frame": "source",
+            "inner_return_rva": 4212,
+            "input": "odd",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "direct"
+          },
+          {
+            "bridge_return_rva": 0,
+            "inner_frame": "translated_cold",
+            "inner_return_rva": 65661,
+            "input": "odd",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "direct"
+          },
+          {
+            "bridge_return_rva": 0,
+            "inner_frame": "translated_hot",
+            "inner_return_rva": 65608,
+            "input": "even",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "direct"
+          },
+          {
+            "bridge_return_rva": 4150,
+            "inner_frame": "source",
+            "inner_return_rva": 4200,
+            "input": "even",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "nested"
+          },
+          {
+            "bridge_return_rva": 4150,
+            "inner_frame": "source",
+            "inner_return_rva": 4212,
+            "input": "odd",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "nested"
+          },
+          {
+            "bridge_return_rva": 65558,
+            "inner_frame": "translated_cold",
+            "inner_return_rva": 65661,
+            "input": "odd",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "nested"
+          },
+          {
+            "bridge_return_rva": 65558,
+            "inner_frame": "translated_hot",
+            "inner_return_rva": 65608,
+            "input": "even",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "nested"
+          }
+        ],
+        "exception_deliveries": {
+          "source": 16,
+          "translated_cold": 8,
+          "translated_hot": 8
+        },
+        "normal_after": 32,
+        "normal_before": 32,
+        "observations_sha256": "2ae90b66d6eef72d3f659aac338c71d0ff41f7414a7a9b2fa848149b567466a0"
+      },
+      "measurement": {
+        "branch_rows": [
+          [
+            4107,
+            4128,
+            200,
+            0
+          ],
+          [
+            4145,
+            4176,
+            200,
+            0
+          ],
+          [
+            4164,
+            4112,
+            200,
+            0
+          ],
+          [
+            4198,
+            4224,
+            200,
+            0
+          ],
+          [
+            4202,
+            4214,
+            200,
+            0
+          ],
+          [
+            4221,
+            4150,
+            200,
+            0
+          ],
+          [
+            4228,
+            4200,
+            200,
+            0
+          ]
+        ],
+        "even_inputs": 200,
+        "instructions": 7400,
+        "interval_rows": [
+          [
+            4096,
+            4107,
+            200
+          ],
+          [
+            4112,
+            4116,
+            200
+          ],
+          [
+            4128,
+            4145,
+            200
+          ],
+          [
+            4150,
+            4164,
+            200
+          ],
+          [
+            4176,
+            4198,
+            200
+          ],
+          [
+            4200,
+            4202,
+            200
+          ],
+          [
+            4214,
+            4221,
+            200
+          ],
+          [
+            4224,
+            4228,
+            200
+          ]
+        ],
+        "odd_inputs": 0,
+        "profile_sha256": "172b17acd3adbf7a31ba7e852ca3084f50d527cc040f9abd273a91350bb1aba4",
+        "training_calls": 200
+      },
+      "output_rva": 65536,
+      "records": [
+        [
+          4128,
+          0,
+          0,
+          0,
+          48,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          132,
+          156,
+          132,
+          132
+        ],
+        [
+          4176,
+          1,
+          0,
+          48,
+          96,
+          117,
+          129,
+          0,
+          0,
+          0,
+          0,
+          172,
+          196,
+          156,
+          172
+        ],
+        [
+          4096,
+          0,
+          0,
+          96,
+          117,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          196,
+          216,
+          196,
+          196
+        ]
+      ]
+    },
+    "mixed": {
+      "compiler": {
+        "decisions": {
+          "conditional_blocks": 1,
+          "false_dependency": {
+            "admitted_loops": [],
+            "natural_loops": 0
+          },
+          "indirect_transfers": {
+            "added_blocks": 0,
+            "budget": 0,
+            "marked_sites": 0,
+            "profile_sites": 2,
+            "ranked_sites": 2,
+            "rewritten_sites": 0,
+            "switch_tables": 0
+          },
+          "inlined_sites": 0,
+          "misprediction_regions": 0,
+          "wait_replacements": 0
+        },
+        "fragment_ranges_compared": 3,
+        "function_order": [
+          4128,
+          4176,
+          4096
+        ],
+        "linked_sha256": "388a32ddbde4a11c53001be3a91106aa1c5160c755a4c463e13815b87f3c433b",
+        "stages": [
+          {
+            "name": "input",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "RemoveNops",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "NormalizeCFG",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "IndirectCallPromotion",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "AngelFireInliner",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "IBTMispredictOpt",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "ReorderBasicBlocks",
+            "rank_fragment_alignment_sha256": "95859f839f44e38e3ee3e7e84c281cfb06d678e5c7666bc5ade20f3582540870",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "221be404cb69271dc090ced7de1db534bf47063c02ec8cc8cdb8f0c8786b5a82",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "AngelFireFalseDepBreaker",
+            "rank_fragment_alignment_sha256": "95859f839f44e38e3ee3e7e84c281cfb06d678e5c7666bc5ade20f3582540870",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "221be404cb69271dc090ced7de1db534bf47063c02ec8cc8cdb8f0c8786b5a82",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "SplitFunctions",
+            "rank_fragment_alignment_sha256": "95859f839f44e38e3ee3e7e84c281cfb06d678e5c7666bc5ade20f3582540870",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "367ee4cc74263ba303cac56225020096605b0ec9822a04a4c0db40554e7fa983",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "ReorderFunctions",
+            "rank_fragment_alignment_sha256": "7cee31b52db9bb9cb3ded085965073e16f3507ed30e6d2b02ab542fc0d59ed19",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "367ee4cc74263ba303cac56225020096605b0ec9822a04a4c0db40554e7fa983",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "FixupBranches",
+            "rank_fragment_alignment_sha256": "7cee31b52db9bb9cb3ded085965073e16f3507ed30e6d2b02ab542fc0d59ed19",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "367ee4cc74263ba303cac56225020096605b0ec9822a04a4c0db40554e7fa983",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "NormalizeCFG",
+            "rank_fragment_alignment_sha256": "7cee31b52db9bb9cb3ded085965073e16f3507ed30e6d2b02ab542fc0d59ed19",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "367ee4cc74263ba303cac56225020096605b0ec9822a04a4c0db40554e7fa983",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "AngelFireTPause",
+            "rank_fragment_alignment_sha256": "7cee31b52db9bb9cb3ded085965073e16f3507ed30e6d2b02ab542fc0d59ed19",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "367ee4cc74263ba303cac56225020096605b0ec9822a04a4c0db40554e7fa983",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "AlignerPass",
+            "rank_fragment_alignment_sha256": "1bc51ddde610a5342ac75875d2187bb52107cd2ed3cd132d90b220027564d3d9",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "367ee4cc74263ba303cac56225020096605b0ec9822a04a4c0db40554e7fa983",
+              "mc_instructions": 39
+            }
+          }
+        ],
+        "symbolic_inputs_sha256": "baecc6964beafa06c22e15151c76abcf5d94ada5b87c1f7e5daa1da0854800f8",
+        "writer": {
+          "block_positions_sha256": "18f88f11b75858d324813f428a0f9de875ef8dd78de970e004986fe68427e931",
+          "blocks": 6,
+          "branch_targets": {
+            "block": 2
+          },
+          "branches": 2,
+          "changed_widths": 0,
+          "functions": 3,
+          "handler_jumps": 0,
+          "image_bytes": 188,
+          "initial_aligned_blocks": 3,
+          "initial_descriptors_sha256": "c147cfc3557348d26764cba5910ac338d3920f79c22f5683f24720ab760bbb98",
+          "instructions": 39,
+          "layout_relocations": 4,
+          "layout_relocations_sha256": "4ee9678fb974875105bb771db428f32a620b4354bad6afca2bd20b2449be4305",
+          "llvm_fixup_kinds": [
+            [
+              6,
+              2
+            ],
+            [
+              128,
+              1
+            ],
+            [
+              136,
+              2
+            ]
+          ],
+          "llvm_forms_with_width_alternatives": 34,
+          "source_relocations": 1,
+          "source_relocations_sha256": "540ffc4c1d3219e5a37a87b64999cd68eeca111bc9129c1f894c651213496076",
+          "symbolic_instruction_fields": 5,
+          "table_slots_with_relocations": 0,
+          "unlinked_sha256": "708be6eaddc0bd9eeaf39894d7ebe036f14fe09267e6ea34be73ef5bbf104472",
+          "unwind_alignment_padding": 3,
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              1
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ]
+        }
+      },
+      "hosts": [
+        {
+          "directory_rows": 106,
+          "embedded_ranges": 7,
+          "fixture_rva": 6080,
+          "loaded_base": 5368709120,
+          "pe_sha256": "0881fa65fc33fd6be1cb85b0a4cc27bd2635e79c6e52f7f81d19a688822c3fb1",
+          "rebased_section_words": 9
+        },
+        {
+          "directory_rows": 106,
+          "embedded_ranges": 7,
+          "fixture_rva": 6080,
+          "loaded_base": 5905580032,
+          "pe_sha256": "438bdf22aa688c02a7342b4cd27bd5805de5332645f1202663903d1bf993e62d",
+          "rebased_section_words": 9
+        }
+      ],
+      "linked_bytes": 188,
+      "live_execution": {
+        "calls": 96,
+        "cases": [
+          {
+            "bridge_return_rva": 0,
+            "inner_frame": "source",
+            "inner_return_rva": 4200,
+            "input": "even",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "direct"
+          },
+          {
+            "bridge_return_rva": 0,
+            "inner_frame": "source",
+            "inner_return_rva": 4212,
+            "input": "odd",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "direct"
+          },
+          {
+            "bridge_return_rva": 0,
+            "inner_frame": "translated_hot",
+            "inner_return_rva": 65608,
+            "input": "even",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "direct"
+          },
+          {
+            "bridge_return_rva": 0,
+            "inner_frame": "translated_hot",
+            "inner_return_rva": 65626,
+            "input": "odd",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "direct"
+          },
+          {
+            "bridge_return_rva": 4150,
+            "inner_frame": "source",
+            "inner_return_rva": 4200,
+            "input": "even",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "nested"
+          },
+          {
+            "bridge_return_rva": 4150,
+            "inner_frame": "source",
+            "inner_return_rva": 4212,
+            "input": "odd",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "nested"
+          },
+          {
+            "bridge_return_rva": 65558,
+            "inner_frame": "translated_hot",
+            "inner_return_rva": 65608,
+            "input": "even",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "nested"
+          },
+          {
+            "bridge_return_rva": 65558,
+            "inner_frame": "translated_hot",
+            "inner_return_rva": 65626,
+            "input": "odd",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "nested"
+          }
+        ],
+        "exception_deliveries": {
+          "source": 16,
+          "translated_hot": 16
+        },
+        "normal_after": 32,
+        "normal_before": 32,
+        "observations_sha256": "5fa49bd7becfc69f7c1362ebfe29a57ab1969f862e5d30de592a1263079d4be4"
+      },
+      "measurement": {
+        "branch_rows": [
+          [
+            4107,
+            4128,
+            200,
+            0
+          ],
+          [
+            4145,
+            4176,
+            200,
+            0
+          ],
+          [
+            4164,
+            4112,
+            200,
+            0
+          ],
+          [
+            4191,
+            4204,
+            100,
+            0
+          ],
+          [
+            4198,
+            4224,
+            100,
+            0
+          ],
+          [
+            4202,
+            4214,
+            100,
+            0
+          ],
+          [
+            4210,
+            4224,
+            100,
+            0
+          ],
+          [
+            4221,
+            4150,
+            200,
+            0
+          ],
+          [
+            4228,
+            4200,
+            100,
+            0
+          ],
+          [
+            4228,
+            4212,
+            100,
+            0
+          ]
+        ],
+        "even_inputs": 100,
+        "instructions": 7300,
+        "interval_rows": [
+          [
+            4096,
+            4107,
+            200
+          ],
+          [
+            4112,
+            4116,
+            200
+          ],
+          [
+            4128,
+            4145,
+            200
+          ],
+          [
+            4150,
+            4164,
+            200
+          ],
+          [
+            4176,
+            4191,
+            100
+          ],
+          [
+            4176,
+            4198,
+            100
+          ],
+          [
+            4200,
+            4202,
+            100
+          ],
+          [
+            4204,
+            4210,
+            100
+          ],
+          [
+            4212,
+            4221,
+            100
+          ],
+          [
+            4214,
+            4221,
+            100
+          ],
+          [
+            4224,
+            4228,
+            200
+          ]
+        ],
+        "odd_inputs": 100,
+        "profile_sha256": "7d870c2d99fb1def28441086a5ea200fef2773e10f693adc3068312ffff52619",
+        "training_calls": 200
+      },
+      "output_rva": 65536,
+      "records": [
+        [
+          4128,
+          0,
+          0,
+          0,
+          48,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          120,
+          144,
+          120,
+          120
+        ],
+        [
+          4176,
+          1,
+          0,
+          48,
+          96,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          144,
+          168,
+          144,
+          144
+        ],
+        [
+          4096,
+          0,
+          0,
+          96,
+          117,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          168,
+          188,
+          168,
+          168
+        ]
+      ]
+    },
+    "odd": {
+      "compiler": {
+        "decisions": {
+          "conditional_blocks": 1,
+          "false_dependency": {
+            "admitted_loops": [],
+            "natural_loops": 0
+          },
+          "indirect_transfers": {
+            "added_blocks": 0,
+            "budget": 0,
+            "marked_sites": 0,
+            "profile_sites": 1,
+            "ranked_sites": 1,
+            "rewritten_sites": 0,
+            "switch_tables": 0
+          },
+          "inlined_sites": 0,
+          "misprediction_regions": 0,
+          "wait_replacements": 0
+        },
+        "fragment_ranges_compared": 3,
+        "function_order": [
+          4128,
+          4176,
+          4096
+        ],
+        "linked_sha256": "4b6eab3a62d8e403a94d1e66d3ed32d87e11ce46f1ce63f7d5c48ecc066f5fc1",
+        "stages": [
+          {
+            "name": "input",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "RemoveNops",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "NormalizeCFG",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "IndirectCallPromotion",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "AngelFireInliner",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "IBTMispredictOpt",
+            "rank_fragment_alignment_sha256": "ced334604bad9e4486fcc54b38c3ecb886aca962dcd240cbca17da83159691e0",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "4abd8e8fdf7c3a5298c992d41548cc467be225fab838196907c69efdf4b0fc05",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "ReorderBasicBlocks",
+            "rank_fragment_alignment_sha256": "c4440348d8c4170522bf215a4fde5253736d5cdd080cc348458aace4c1ec427d",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "8fd717a79807308476bd5fbd5f41f95f668f8689339996b21202e0a6e3620297",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "AngelFireFalseDepBreaker",
+            "rank_fragment_alignment_sha256": "c4440348d8c4170522bf215a4fde5253736d5cdd080cc348458aace4c1ec427d",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "8fd717a79807308476bd5fbd5f41f95f668f8689339996b21202e0a6e3620297",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "SplitFunctions",
+            "rank_fragment_alignment_sha256": "121b6e86c0d2da63b3b5957d4f00e018e598c76483e34a14293a1af3cf7160c3",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "8fd717a79807308476bd5fbd5f41f95f668f8689339996b21202e0a6e3620297",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "ReorderFunctions",
+            "rank_fragment_alignment_sha256": "2eb4064915cac96fcb872ea3132a74816335abb6a29439e7ac3f9817d3111444",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "8fd717a79807308476bd5fbd5f41f95f668f8689339996b21202e0a6e3620297",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "FixupBranches",
+            "rank_fragment_alignment_sha256": "2eb4064915cac96fcb872ea3132a74816335abb6a29439e7ac3f9817d3111444",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "8fd717a79807308476bd5fbd5f41f95f668f8689339996b21202e0a6e3620297",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "NormalizeCFG",
+            "rank_fragment_alignment_sha256": "2eb4064915cac96fcb872ea3132a74816335abb6a29439e7ac3f9817d3111444",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "8fd717a79807308476bd5fbd5f41f95f668f8689339996b21202e0a6e3620297",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "AngelFireTPause",
+            "rank_fragment_alignment_sha256": "2eb4064915cac96fcb872ea3132a74816335abb6a29439e7ac3f9817d3111444",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "8fd717a79807308476bd5fbd5f41f95f668f8689339996b21202e0a6e3620297",
+              "mc_instructions": 39
+            }
+          },
+          {
+            "name": "AlignerPass",
+            "rank_fragment_alignment_sha256": "051aa70f10284f24cf1fb26fe4921c6c8b8f43ea3994ca55e7838f284b8a102d",
+            "shape": {
+              "blocks": 6,
+              "functions": 3,
+              "layout_and_opcodes_sha256": "8fd717a79807308476bd5fbd5f41f95f668f8689339996b21202e0a6e3620297",
+              "mc_instructions": 39
+            }
+          }
+        ],
+        "symbolic_inputs_sha256": "50394f8f33d25a20fa71a281dc7dce0a3e5d533441968a3cd42c332c79684b9b",
+        "writer": {
+          "block_positions_sha256": "c9b25241eea98f06e627ff4f74c9bebb442b2b1982b89e8075b70dc579e0bb86",
+          "blocks": 6,
+          "branch_targets": {
+            "block": 2
+          },
+          "branches": 2,
+          "changed_widths": 0,
+          "functions": 3,
+          "handler_jumps": 0,
+          "image_bytes": 212,
+          "initial_aligned_blocks": 3,
+          "initial_descriptors_sha256": "f577a5af782ae38a7a0a43f7f22139ec618480d60575dbb1a0e70abdc91f396d",
+          "instructions": 39,
+          "layout_relocations": 4,
+          "layout_relocations_sha256": "48d82697c387f3b168f1b8ed6c44ffbc484ca63c59a63fcdb0c67e8018c4c09e",
+          "llvm_fixup_kinds": [
+            [
+              6,
+              2
+            ],
+            [
+              128,
+              1
+            ],
+            [
+              136,
+              2
+            ]
+          ],
+          "llvm_forms_with_width_alternatives": 34,
+          "source_relocations": 1,
+          "source_relocations_sha256": "540ffc4c1d3219e5a37a87b64999cd68eeca111bc9129c1f894c651213496076",
+          "symbolic_instruction_fields": 5,
+          "table_slots_with_relocations": 0,
+          "unlinked_sha256": "01e999adb4ef9dd98a9ee29f80134f82201d812fdfed66b6a66656e3da47c436",
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              1
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ]
+        }
+      },
+      "hosts": [
+        {
+          "directory_rows": 107,
+          "embedded_ranges": 8,
+          "fixture_rva": 6080,
+          "loaded_base": 5368709120,
+          "pe_sha256": "68a8ab13aa51f28904dbe551b5cff1002adbcf791db7b6e4871badcd36811a79",
+          "rebased_section_words": 12
+        },
+        {
+          "directory_rows": 107,
+          "embedded_ranges": 8,
+          "fixture_rva": 6080,
+          "loaded_base": 5905580032,
+          "pe_sha256": "15708120cb8f7203deee4bb87402670d71192feb4ef5fb5bf48819bb3d8b8a96",
+          "rebased_section_words": 12
+        }
+      ],
+      "linked_bytes": 212,
+      "live_execution": {
+        "calls": 96,
+        "cases": [
+          {
+            "bridge_return_rva": 0,
+            "inner_frame": "source",
+            "inner_return_rva": 4200,
+            "input": "even",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "direct"
+          },
+          {
+            "bridge_return_rva": 0,
+            "inner_frame": "source",
+            "inner_return_rva": 4212,
+            "input": "odd",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "direct"
+          },
+          {
+            "bridge_return_rva": 0,
+            "inner_frame": "translated_cold",
+            "inner_return_rva": 65660,
+            "input": "even",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "direct"
+          },
+          {
+            "bridge_return_rva": 0,
+            "inner_frame": "translated_hot",
+            "inner_return_rva": 65609,
+            "input": "odd",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "direct"
+          },
+          {
+            "bridge_return_rva": 4150,
+            "inner_frame": "source",
+            "inner_return_rva": 4200,
+            "input": "even",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "nested"
+          },
+          {
+            "bridge_return_rva": 4150,
+            "inner_frame": "source",
+            "inner_return_rva": 4212,
+            "input": "odd",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "nested"
+          },
+          {
+            "bridge_return_rva": 65558,
+            "inner_frame": "translated_cold",
+            "inner_return_rva": 65660,
+            "input": "even",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "nested"
+          },
+          {
+            "bridge_return_rva": 65558,
+            "inner_frame": "translated_hot",
+            "inner_return_rva": 65609,
+            "input": "odd",
+            "normal_raise_normal": [
+              4,
+              4,
+              4
+            ],
+            "route": "nested"
+          }
+        ],
+        "exception_deliveries": {
+          "source": 16,
+          "translated_cold": 8,
+          "translated_hot": 8
+        },
+        "normal_after": 32,
+        "normal_before": 32,
+        "observations_sha256": "040a02f22a6d77c0f363931e43a7ecc19332450d1d70bc5bf266a36b539218c3"
+      },
+      "measurement": {
+        "branch_rows": [
+          [
+            4107,
+            4128,
+            200,
+            0
+          ],
+          [
+            4145,
+            4176,
+            200,
+            0
+          ],
+          [
+            4164,
+            4112,
+            200,
+            0
+          ],
+          [
+            4191,
+            4204,
+            200,
+            0
+          ],
+          [
+            4210,
+            4224,
+            200,
+            0
+          ],
+          [
+            4221,
+            4150,
+            200,
+            0
+          ],
+          [
+            4228,
+            4212,
+            200,
+            0
+          ]
+        ],
+        "even_inputs": 0,
+        "instructions": 7200,
+        "interval_rows": [
+          [
+            4096,
+            4107,
+            200
+          ],
+          [
+            4112,
+            4116,
+            200
+          ],
+          [
+            4128,
+            4145,
+            200
+          ],
+          [
+            4150,
+            4164,
+            200
+          ],
+          [
+            4176,
+            4191,
+            200
+          ],
+          [
+            4204,
+            4210,
+            200
+          ],
+          [
+            4212,
+            4221,
+            200
+          ],
+          [
+            4224,
+            4228,
+            200
+          ]
+        ],
+        "odd_inputs": 200,
+        "profile_sha256": "3a211083b5ded4dbcb3dcb0c83a806c10d417c520b90e694d3286817ec51a9ab",
+        "training_calls": 200
+      },
+      "output_rva": 65536,
+      "records": [
+        [
+          4128,
+          0,
+          0,
+          0,
+          48,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          128,
+          152,
+          128,
+          128
+        ],
+        [
+          4176,
+          1,
+          0,
+          48,
+          96,
+          117,
+          128,
+          0,
+          0,
+          0,
+          0,
+          168,
+          192,
+          152,
+          168
+        ],
+        [
+          4096,
+          0,
+          0,
+          96,
+          117,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          192,
+          212,
+          192,
+          192
+        ]
+      ]
+    }
+  },
+  "scope": "Each static Windows test PE contains the source and independently rebuilt code. All default passes, code, relocations and unwind bytes were compared with the pinned Intel compiler using modeled Windows services. Wine on x86-64 delivered the application exception through plain hot and chained cold frames to a caller with a C filter. Each placement was executed separately.",
+  "source_directory": [
+    [
+      4096,
+      4117,
+      16384
+    ],
+    [
+      4128,
+      4165,
+      16392
+    ],
+    [
+      4176,
+      4222,
+      16404
+    ],
+    [
+      4224,
+      4229,
+      16416
+    ]
+  ],
+  "source_pe_sha256": "7c9c8460fbb6d8449e5ff6f29d14dc6c373c8e891e39f0387531ce36e7e0302c",
+  "wine_version": "wine-10.0 (Debian 10.0~repack-6)"
+}

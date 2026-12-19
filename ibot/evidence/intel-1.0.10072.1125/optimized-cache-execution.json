@@ -1,0 +1,96 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "optimized-static-execution.json",
+    "thunk-layout-offsets.json",
+    "module-identity.json",
+    "translation-cache-reuse.json"
+  ],
+  "fixtures": [
+    "synthetic PE source, native optimized bytes and relocation rows",
+    "simulated file reads, module queries, and Cabinet services"
+  ],
+  "comparison": {
+    "totals": {
+      "cache_reads": 12,
+      "paired_executions": 48,
+      "reused_images": 6,
+      "relocated_fields": 12,
+      "recovered_code_bytes": 129,
+      "identity_rejections": 6
+    },
+    "result_sha256": "5c548f59fe3d1a73130bb3531a64ff0daa1279690d014fdd32ebe901d1f232f1",
+    "witnesses": [
+      {
+        "callee_edge_counts": [
+          30,
+          4
+        ],
+        "order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "function_rva": 4096,
+        "relocated_fields": [
+          [
+            3,
+            1,
+            1,
+            16,
+            10,
+            11,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            15,
+            16,
+            17,
+            1
+          ]
+        ],
+        "cache_sha256": "654e6e7518600ce9d92f60ca88d8e13bff96e816c8d83a90fdd43fc1eb125169",
+        "code_sha256": "1189113c1548393b4dec6f902aca1dcb9bc5497a3a4f47d76c4ff96169164d11"
+      },
+      {
+        "callee_edge_counts": [
+          4,
+          30
+        ],
+        "order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "function_rva": 4096,
+        "relocated_fields": [
+          [
+            3,
+            1,
+            1,
+            16,
+            10,
+            11,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            19,
+            12,
+            13,
+            1
+          ]
+        ],
+        "cache_sha256": "0a09f7a69fb4388f412271fd8cc716e93c5fe9254a8961054994cc73a4441925",
+        "code_sha256": "98629513a6b8df675e20f624edb183a96c21f31194c960e14814411552a823f1"
+      }
+    ]
+  }
+}

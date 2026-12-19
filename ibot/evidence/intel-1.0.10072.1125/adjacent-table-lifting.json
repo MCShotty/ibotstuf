@@ -1,0 +1,925 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "load_addresses": [
+    25165824,
+    41943040
+  ],
+  "instructions": {
+    "next_registered_table": {
+      "start_rva": 3127214,
+      "end_rva": 3127296,
+      "sha256": "5c69b43413ff3230256031f7808b4e3d67c183019fb755a24d09d125de2c5757",
+      "instructions": 18
+    },
+    "bound_last_whole_word": {
+      "start_rva": 3125427,
+      "end_rva": 3125496,
+      "sha256": "790c6541981d9e773eab5d3b35c24b2597a0c4d99abfb190b38665e3b35ade8d",
+      "instructions": 19
+    },
+    "decoder_vector_size": {
+      "start_rva": 1469088,
+      "end_rva": 1469117,
+      "sha256": "191fca6e0a9b2bad771869cbf9c5800789a1990242524a2563b596c949f89355",
+      "instructions": 6
+    },
+    "lifted_vector_size": {
+      "start_rva": 1469489,
+      "end_rva": 1469516,
+      "sha256": "6c9c4179ae2ccbc60efff727b65260d8ac8ec7503407d34cc99f3d008781045b",
+      "instructions": 5
+    },
+    "queue_owner": {
+      "start_rva": 1470125,
+      "end_rva": 1470163,
+      "sha256": "744940c19286ac90218d4ed0b0ba04dc9ff3bd7b09a4a8236dbd2ffa0b68b6d6",
+      "instructions": 6
+    }
+  },
+  "cases": [
+    {
+      "same_function": false,
+      "padding_bytes": 0,
+      "extra_zero_slots": 0,
+      "separated": false,
+      "cold_neighbor": false,
+      "pe_sha256": "705f6acfbcd2c2f5a361080f77393420b13767e85d22955f10f86c7b13481ef1",
+      "profile_sha256": "4627c9bdcd554fd1d5d75912daccae1b49719bf9b3a4f3eb50b309971568473c",
+      "registered": [
+        4167,
+        4218
+      ],
+      "bounds": [
+        [
+          12288,
+          12296,
+          12292
+        ],
+        [
+          12296,
+          null,
+          12436
+        ]
+      ],
+      "slots": [
+        [
+          4144,
+          4167,
+          12288,
+          4,
+          2
+        ],
+        [
+          4192,
+          4218,
+          12296,
+          4,
+          4
+        ]
+      ],
+      "omitted": [
+        4144
+      ],
+      "functions": [
+        4192,
+        4096
+      ],
+      "join_rva": 4125,
+      "returns_to_join": 72,
+      "join_count": 72,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "linked_bytes": 140,
+      "linked_sha256": "be35f49fa9f1ae1141cd33e25d417e27f135a27d898815ff823830b3e0b7d272",
+      "source_paths_sha256": "19f23277b6d9dc18ca11bde621c772014a44bbdb980dfb5c4006c39e1abda3e8",
+      "linked_paths_sha256": "84f7c5fc635321e77b1d093cea671e498307689bebe72ae11d923214095831b1",
+      "checked_calls": 176,
+      "source_visits_in_linked": {
+        "first": 88,
+        "second": 0
+      },
+      "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+    },
+    {
+      "same_function": false,
+      "padding_bytes": 1,
+      "extra_zero_slots": 0,
+      "separated": false,
+      "cold_neighbor": false,
+      "pe_sha256": "ebb4ba3ed538712481563b188c268457fba54a9670782ed8cfcfa5829a7a1e17",
+      "profile_sha256": "65004b04c01c1b06d19bfac616e33ec4aa8cbd5a2e2b64ce6b7989d81e0bf43c",
+      "registered": [
+        4167,
+        4218
+      ],
+      "bounds": [
+        [
+          12288,
+          12297,
+          12293
+        ],
+        [
+          12297,
+          null,
+          12437
+        ]
+      ],
+      "slots": [
+        [
+          4144,
+          4167,
+          12288,
+          4,
+          2
+        ],
+        [
+          4192,
+          4218,
+          12297,
+          4,
+          4
+        ]
+      ],
+      "omitted": [
+        4144
+      ],
+      "functions": [
+        4192,
+        4096
+      ],
+      "join_rva": 4125,
+      "returns_to_join": 72,
+      "join_count": 72,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "linked_bytes": 140,
+      "linked_sha256": "be35f49fa9f1ae1141cd33e25d417e27f135a27d898815ff823830b3e0b7d272",
+      "source_paths_sha256": "19f23277b6d9dc18ca11bde621c772014a44bbdb980dfb5c4006c39e1abda3e8",
+      "linked_paths_sha256": "84f7c5fc635321e77b1d093cea671e498307689bebe72ae11d923214095831b1",
+      "checked_calls": 176,
+      "source_visits_in_linked": {
+        "first": 88,
+        "second": 0
+      },
+      "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+    },
+    {
+      "same_function": false,
+      "padding_bytes": 2,
+      "extra_zero_slots": 0,
+      "separated": false,
+      "cold_neighbor": false,
+      "pe_sha256": "0852d3b48a0ceed16ae711aa66aaa89b3df6dd373cbcda66bba3dce1a4af9b29",
+      "profile_sha256": "cefe789ae851254b19de324755fd5f0a8a1da63542c415e0a8c80303156e6ad4",
+      "registered": [
+        4167,
+        4218
+      ],
+      "bounds": [
+        [
+          12288,
+          12298,
+          12294
+        ],
+        [
+          12298,
+          null,
+          12438
+        ]
+      ],
+      "slots": [
+        [
+          4144,
+          4167,
+          12288,
+          4,
+          2
+        ],
+        [
+          4192,
+          4218,
+          12298,
+          4,
+          4
+        ]
+      ],
+      "omitted": [
+        4144
+      ],
+      "functions": [
+        4192,
+        4096
+      ],
+      "join_rva": 4125,
+      "returns_to_join": 72,
+      "join_count": 72,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "linked_bytes": 140,
+      "linked_sha256": "be35f49fa9f1ae1141cd33e25d417e27f135a27d898815ff823830b3e0b7d272",
+      "source_paths_sha256": "19f23277b6d9dc18ca11bde621c772014a44bbdb980dfb5c4006c39e1abda3e8",
+      "linked_paths_sha256": "84f7c5fc635321e77b1d093cea671e498307689bebe72ae11d923214095831b1",
+      "checked_calls": 176,
+      "source_visits_in_linked": {
+        "first": 88,
+        "second": 0
+      },
+      "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+    },
+    {
+      "same_function": false,
+      "padding_bytes": 3,
+      "extra_zero_slots": 0,
+      "separated": false,
+      "cold_neighbor": false,
+      "pe_sha256": "fb9748ea8b848a3302c9e462b284532f3ac4e6e271122abc031cff016c44895b",
+      "profile_sha256": "5294447313e380d77e11bb71f6d83dcbb5c9b1f9db98e0108bc155f621d07127",
+      "registered": [
+        4167,
+        4218
+      ],
+      "bounds": [
+        [
+          12288,
+          12299,
+          12295
+        ],
+        [
+          12299,
+          null,
+          12439
+        ]
+      ],
+      "slots": [
+        [
+          4144,
+          4167,
+          12288,
+          4,
+          2
+        ],
+        [
+          4192,
+          4218,
+          12299,
+          4,
+          4
+        ]
+      ],
+      "omitted": [
+        4144
+      ],
+      "functions": [
+        4192,
+        4096
+      ],
+      "join_rva": 4125,
+      "returns_to_join": 72,
+      "join_count": 72,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "linked_bytes": 140,
+      "linked_sha256": "be35f49fa9f1ae1141cd33e25d417e27f135a27d898815ff823830b3e0b7d272",
+      "source_paths_sha256": "19f23277b6d9dc18ca11bde621c772014a44bbdb980dfb5c4006c39e1abda3e8",
+      "linked_paths_sha256": "84f7c5fc635321e77b1d093cea671e498307689bebe72ae11d923214095831b1",
+      "checked_calls": 176,
+      "source_visits_in_linked": {
+        "first": 88,
+        "second": 0
+      },
+      "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+    },
+    {
+      "same_function": true,
+      "padding_bytes": 0,
+      "extra_zero_slots": 0,
+      "separated": false,
+      "cold_neighbor": false,
+      "pe_sha256": "3ebaabf73ddcda485847963b1c8842e5bf76dc163935b11a9be8de7b9d21bbb5",
+      "profile_sha256": "ea147a020f26cc279d343ad4cae62734676c3ab4777244f8c4f189f03aa80881",
+      "registered": [
+        4146,
+        4188
+      ],
+      "bounds": [
+        [
+          12288,
+          12296,
+          12292
+        ],
+        [
+          12296,
+          null,
+          12436
+        ]
+      ],
+      "slots": [
+        [
+          4112,
+          4146,
+          12288,
+          2,
+          2
+        ],
+        [
+          4112,
+          4188,
+          12296,
+          4,
+          4
+        ]
+      ],
+      "omitted": [],
+      "functions": [
+        4112,
+        4096
+      ],
+      "join_rva": 4096,
+      "returns_to_join": 0,
+      "join_count": 144,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "linked_bytes": 172,
+      "linked_sha256": "1e36114844ccffd23f5ef97612abc415a53363b9ed6ab81df1435ca691ee0658",
+      "source_paths_sha256": "f6ca632fc2aadc7a7effe321c7bd01dd2806cf25d0e42fff5bbab447a2cdf51a",
+      "linked_paths_sha256": "101716892aca6f045b1731c97c867028bb4c136d16f6b852295a78857dff1aa4",
+      "checked_calls": 176,
+      "source_visits_in_linked": {
+        "both": 0
+      },
+      "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+    },
+    {
+      "same_function": true,
+      "padding_bytes": 1,
+      "extra_zero_slots": 0,
+      "separated": false,
+      "cold_neighbor": false,
+      "pe_sha256": "880c19d66713c964788fa580456656ca8464a464ce04863a05a4746633f7e3c5",
+      "profile_sha256": "27cfe2fce9968cc3c75fb216fae4270158bf23ae324ab16678f531f702c93a00",
+      "registered": [
+        4146,
+        4188
+      ],
+      "bounds": [
+        [
+          12288,
+          12297,
+          12293
+        ],
+        [
+          12297,
+          null,
+          12437
+        ]
+      ],
+      "slots": [
+        [
+          4112,
+          4146,
+          12288,
+          2,
+          2
+        ],
+        [
+          4112,
+          4188,
+          12297,
+          4,
+          4
+        ]
+      ],
+      "omitted": [],
+      "functions": [
+        4112,
+        4096
+      ],
+      "join_rva": 4096,
+      "returns_to_join": 0,
+      "join_count": 144,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "linked_bytes": 172,
+      "linked_sha256": "1e36114844ccffd23f5ef97612abc415a53363b9ed6ab81df1435ca691ee0658",
+      "source_paths_sha256": "f6ca632fc2aadc7a7effe321c7bd01dd2806cf25d0e42fff5bbab447a2cdf51a",
+      "linked_paths_sha256": "101716892aca6f045b1731c97c867028bb4c136d16f6b852295a78857dff1aa4",
+      "checked_calls": 176,
+      "source_visits_in_linked": {
+        "both": 0
+      },
+      "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+    },
+    {
+      "same_function": true,
+      "padding_bytes": 2,
+      "extra_zero_slots": 0,
+      "separated": false,
+      "cold_neighbor": false,
+      "pe_sha256": "5ba98af21eef1d8f13df526b12bb9187360403ef4afa13b0561d9d5f2f95c50a",
+      "profile_sha256": "d1f7c0da453bbcfe96a945099467a0e76c6075790915762ed2607bc0848dd89a",
+      "registered": [
+        4146,
+        4188
+      ],
+      "bounds": [
+        [
+          12288,
+          12298,
+          12294
+        ],
+        [
+          12298,
+          null,
+          12438
+        ]
+      ],
+      "slots": [
+        [
+          4112,
+          4146,
+          12288,
+          2,
+          2
+        ],
+        [
+          4112,
+          4188,
+          12298,
+          4,
+          4
+        ]
+      ],
+      "omitted": [],
+      "functions": [
+        4112,
+        4096
+      ],
+      "join_rva": 4096,
+      "returns_to_join": 0,
+      "join_count": 144,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "linked_bytes": 172,
+      "linked_sha256": "1e36114844ccffd23f5ef97612abc415a53363b9ed6ab81df1435ca691ee0658",
+      "source_paths_sha256": "f6ca632fc2aadc7a7effe321c7bd01dd2806cf25d0e42fff5bbab447a2cdf51a",
+      "linked_paths_sha256": "101716892aca6f045b1731c97c867028bb4c136d16f6b852295a78857dff1aa4",
+      "checked_calls": 176,
+      "source_visits_in_linked": {
+        "both": 0
+      },
+      "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+    },
+    {
+      "same_function": true,
+      "padding_bytes": 3,
+      "extra_zero_slots": 0,
+      "separated": false,
+      "cold_neighbor": false,
+      "pe_sha256": "34459dd69fe8e8f716c3d1e5117dac4720128008d0a102d459c290322ca54f4a",
+      "profile_sha256": "9ce948272cf3d86fef945356adc84fa57d213bcd1ed30aab57d7d271ee6b81fc",
+      "registered": [
+        4146,
+        4188
+      ],
+      "bounds": [
+        [
+          12288,
+          12299,
+          12295
+        ],
+        [
+          12299,
+          null,
+          12439
+        ]
+      ],
+      "slots": [
+        [
+          4112,
+          4146,
+          12288,
+          2,
+          2
+        ],
+        [
+          4112,
+          4188,
+          12299,
+          4,
+          4
+        ]
+      ],
+      "omitted": [],
+      "functions": [
+        4112,
+        4096
+      ],
+      "join_rva": 4096,
+      "returns_to_join": 0,
+      "join_count": 144,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "linked_bytes": 172,
+      "linked_sha256": "1e36114844ccffd23f5ef97612abc415a53363b9ed6ab81df1435ca691ee0658",
+      "source_paths_sha256": "f6ca632fc2aadc7a7effe321c7bd01dd2806cf25d0e42fff5bbab447a2cdf51a",
+      "linked_paths_sha256": "101716892aca6f045b1731c97c867028bb4c136d16f6b852295a78857dff1aa4",
+      "checked_calls": 176,
+      "source_visits_in_linked": {
+        "both": 0
+      },
+      "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+    },
+    {
+      "same_function": false,
+      "padding_bytes": 0,
+      "extra_zero_slots": 0,
+      "separated": true,
+      "cold_neighbor": false,
+      "pe_sha256": "be1c236def81593c0e00fce92299912581acdafb5dd58d6249fbd264a5a5830e",
+      "profile_sha256": "ffec996b7d0cdf332e270d4a4b753225257747c8ad4e6cfe1f956edde332cc95",
+      "registered": [
+        4167,
+        4218
+      ],
+      "bounds": [
+        [
+          12288,
+          12300,
+          12296
+        ],
+        [
+          12300,
+          null,
+          12440
+        ]
+      ],
+      "slots": [
+        [
+          4144,
+          4167,
+          12288,
+          2,
+          2
+        ],
+        [
+          4192,
+          4218,
+          12300,
+          4,
+          4
+        ]
+      ],
+      "omitted": [],
+      "functions": [
+        4144,
+        4192,
+        4096
+      ],
+      "join_rva": 4125,
+      "returns_to_join": 72,
+      "join_count": 72,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "linked_bytes": 212,
+      "linked_sha256": "21b9d73e793b2a431551a4f1fc2eecf7368cc649dc7815206d5c85e9895e49ca",
+      "source_paths_sha256": "19f23277b6d9dc18ca11bde621c772014a44bbdb980dfb5c4006c39e1abda3e8",
+      "linked_paths_sha256": "985fff2063a42036d4a7c28cb4e5824bd8374aa19ec5690ece77909602b6c7bc",
+      "checked_calls": 176,
+      "source_visits_in_linked": {
+        "first": 0,
+        "second": 0
+      },
+      "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+    },
+    {
+      "same_function": false,
+      "padding_bytes": 0,
+      "extra_zero_slots": 2,
+      "separated": true,
+      "cold_neighbor": false,
+      "pe_sha256": "a26a94942d1333d01ad1cfb7431a19071c0197c3acba39d395aa800277a388bb",
+      "profile_sha256": "16f7a1deea11720d631d4ae600bc7268e986d1ed15b09733d9ec95ac88665c54",
+      "registered": [
+        4167,
+        4218
+      ],
+      "bounds": [
+        [
+          12288,
+          12308,
+          12304
+        ],
+        [
+          12308,
+          null,
+          12448
+        ]
+      ],
+      "slots": [
+        [
+          4144,
+          4167,
+          12288,
+          4,
+          4
+        ],
+        [
+          4192,
+          4218,
+          12308,
+          4,
+          4
+        ]
+      ],
+      "omitted": [],
+      "functions": [
+        4144,
+        4192,
+        4096
+      ],
+      "join_rva": 4125,
+      "returns_to_join": 72,
+      "join_count": 72,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "linked_bytes": 220,
+      "linked_sha256": "a38f9d18f03cae5b26781bb4a96ffeebf8847110d76b3ffb1f40885396f0ddab",
+      "source_paths_sha256": "19f23277b6d9dc18ca11bde621c772014a44bbdb980dfb5c4006c39e1abda3e8",
+      "linked_paths_sha256": "985fff2063a42036d4a7c28cb4e5824bd8374aa19ec5690ece77909602b6c7bc",
+      "checked_calls": 176,
+      "source_visits_in_linked": {
+        "first": 0,
+        "second": 0
+      },
+      "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+    },
+    {
+      "same_function": false,
+      "padding_bytes": 0,
+      "extra_zero_slots": 2,
+      "separated": false,
+      "cold_neighbor": false,
+      "pe_sha256": "d211a6ef86351cf08b549cafa0aba12151bdbd56945d969caedfb4d430c5b643",
+      "profile_sha256": "e02f244b68594fb45c9e8457a67668678b5dcaf800ceb76899233305d10f5edd",
+      "registered": [
+        4167,
+        4218
+      ],
+      "bounds": [
+        [
+          12288,
+          12304,
+          12300
+        ],
+        [
+          12304,
+          null,
+          12444
+        ]
+      ],
+      "slots": [
+        [
+          4144,
+          4167,
+          12288,
+          6,
+          4
+        ],
+        [
+          4192,
+          4218,
+          12304,
+          4,
+          4
+        ]
+      ],
+      "omitted": [
+        4144
+      ],
+      "functions": [
+        4192,
+        4096
+      ],
+      "join_rva": 4125,
+      "returns_to_join": 72,
+      "join_count": 72,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "linked_bytes": 140,
+      "linked_sha256": "be35f49fa9f1ae1141cd33e25d417e27f135a27d898815ff823830b3e0b7d272",
+      "source_paths_sha256": "19f23277b6d9dc18ca11bde621c772014a44bbdb980dfb5c4006c39e1abda3e8",
+      "linked_paths_sha256": "84f7c5fc635321e77b1d093cea671e498307689bebe72ae11d923214095831b1",
+      "checked_calls": 176,
+      "source_visits_in_linked": {
+        "first": 88,
+        "second": 0
+      },
+      "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+    },
+    {
+      "same_function": false,
+      "padding_bytes": 0,
+      "extra_zero_slots": 0,
+      "separated": false,
+      "cold_neighbor": true,
+      "pe_sha256": "705f6acfbcd2c2f5a361080f77393420b13767e85d22955f10f86c7b13481ef1",
+      "profile_sha256": "31621397bb1099a9b080548e55df79303376a7279520256f6480df27da81074c",
+      "registered": [
+        4167
+      ],
+      "bounds": [
+        [
+          12288,
+          null,
+          12428
+        ]
+      ],
+      "slots": [
+        [
+          4144,
+          4167,
+          12288,
+          4,
+          4
+        ]
+      ],
+      "omitted": [],
+      "functions": [
+        4144,
+        4096
+      ],
+      "join_rva": 4125,
+      "returns_to_join": 0,
+      "join_count": 144,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "linked_bytes": 156,
+      "linked_sha256": "1424b859a5cead251b7022eeec9d7dc159610646e43165ae1376e2aadb905228",
+      "source_paths_sha256": "19f23277b6d9dc18ca11bde621c772014a44bbdb980dfb5c4006c39e1abda3e8",
+      "linked_paths_sha256": "0231c2e19b82f64f219e64c9ab1e08cd4d6f652c87bbbb179604ec7756b06310",
+      "checked_calls": 176,
+      "source_visits_in_linked": {
+        "first": 0,
+        "second": 88
+      },
+      "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+    }
+  ],
+  "scope": "Stock Intel compiler with modeled Windows services. PE arithmetic ran on x86-64 hardware and in emulation."
+}

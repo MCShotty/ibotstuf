@@ -1,0 +1,109 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "prepare_data_and_label_offsets": {
+      "start_rva": 1393396,
+      "end_rva": 1398141,
+      "sha256": "3dde06994ae684df5dff00f92525167e9c75fdfed93f5c002978d788d3a111cc",
+      "instructions": 940
+    },
+    "append_data_and_set_fixup_locations": {
+      "start_rva": 1404976,
+      "end_rva": 1405434,
+      "sha256": "467378c78a3cf0a3560f412b27a2fedeb7066415dba135aa1f647481f9d27f3e",
+      "instructions": 94
+    },
+    "load_pending_symbolic_fixup": {
+      "start_rva": 1407528,
+      "end_rva": 1407773,
+      "sha256": "cbc8e0f98a453b0d778791cda61499d161c67e2e88cc5b7a36d7bad9327cba5c",
+      "instructions": 50
+    },
+    "resolve_normal_item_and_eh_trampoline": {
+      "start_rva": 1408576,
+      "end_rva": 1410060,
+      "sha256": "71985cdaab2b163d781eda3a2a9dce4860a13840fbb5ad74b08e2ab56107c4c1",
+      "instructions": 287
+    },
+    "test_first_symbol_map_key": {
+      "start_rva": 1410687,
+      "end_rva": 1410711,
+      "sha256": "e588947688b185ceecdd843c9a2ae3b195ea65778c90c8a5a2627b5eed2d9165",
+      "instructions": 5
+    },
+    "test_second_symbol_map_and_append_fixup": {
+      "start_rva": 1411199,
+      "end_rva": 1411269,
+      "sha256": "d112f7c5b62cee34589e6161f3f8f9e60272ed6c28ff05869f760fdc948329cf",
+      "instructions": 16
+    },
+    "append_pending_item": {
+      "start_rva": 512720,
+      "end_rva": 513133,
+      "sha256": "63aca6169e961a9eb46c1616b14e0948d8f31bae62ace44f7e79fb440faf20f2",
+      "instructions": 120
+    },
+    "validate_block_owner": {
+      "start_rva": 2907200,
+      "end_rva": 2907227,
+      "sha256": "4a8372abea077b96577da7ae32fc7cf21fc6389647c5eb0eed6d56d9eaf1e4c8",
+      "instructions": 11
+    },
+    "append_output_bytes": {
+      "start_rva": 891952,
+      "end_rva": 893248,
+      "sha256": "7ff0231ca3313dfd61a1b2d92317d398b61b9acc63bbd61d352b54775d2eb727",
+      "instructions": 356
+    },
+    "offset_from_base": {
+      "start_rva": 1175584,
+      "end_rva": 1175766,
+      "sha256": "9941e723e79c2e3e1920661bab2c1e2c496aaff888e4e0d1239b58f35c129953",
+      "instructions": 46
+    },
+    "build_fixup_row": {
+      "start_rva": 896192,
+      "end_rva": 896318,
+      "sha256": "9f665bb371610b2d6fa59efdd5af1f4b4b280a10e8618d4a8909cb614cbf5359",
+      "instructions": 27
+    },
+    "append_fixup_row": {
+      "start_rva": 869936,
+      "end_rva": 871850,
+      "sha256": "4081347187b9a461f0a51548fa06b3dd1a6f4ccc32c3754e9463e159005549e5",
+      "instructions": 401
+    },
+    "destroy_fixup_row": {
+      "start_rva": 698784,
+      "end_rva": 698843,
+      "sha256": "b225411aa7e3b69f1c3cd169874f9b10f1f7ce0f53d769c99c08d2681f6e30b9",
+      "instructions": 18
+    },
+    "initialize_relocation_state": {
+      "start_rva": 1567504,
+      "end_rva": 1567602,
+      "sha256": "9316ec19bac7f01096f0abd0afc698b896cf4378448bcd9e59d8011c84e4fe91",
+      "instructions": 18
+    }
+  },
+  "runtime_shims": {
+    "zero": 2112048,
+    "begin_diagnostic": 606224,
+    "end_diagnostic": 369296
+  },
+  "synthetic_inputs": [
+    "function data and original writer state",
+    "laid-out target symbol addresses",
+    "symbol membership maps and relocation flag",
+    "ready TLS and allocation state"
+  ],
+  "comparison": {
+    "cases": 160,
+    "byte_words": 416,
+    "pointer_writes": 128,
+    "trampoline_writes": 96,
+    "normal_item_rows": 64,
+    "trampoline_rows": 96,
+    "relocation_diagnostics": 64
+  }
+}

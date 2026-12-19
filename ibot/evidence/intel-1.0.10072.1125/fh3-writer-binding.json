@@ -1,0 +1,658 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "bind_fh3_ip_and_catch_symbols": {
+      "start_rva": 1211984,
+      "end_rva": 1212550,
+      "sha256": "7d6838e9ec62cf24bd865647062fa12eb2d63bd123d16148ee2d0ee6adede638",
+      "instructions": 151
+    },
+    "assign_fh3_exception_states": {
+      "start_rva": 1213040,
+      "end_rva": 1213318,
+      "sha256": "af40c0f3fd882da60f1bca90826b97f009f8f4c1f98c371342b64025e1834ffb",
+      "instructions": 84
+    },
+    "find_instruction_by_offset": {
+      "start_rva": 2735376,
+      "end_rva": 2735474,
+      "sha256": "9b82673e900892656ca91dfd2452d19690a252378cab1d7ea3baa278c4800273",
+      "instructions": 36
+    },
+    "lookup_local_label": {
+      "start_rva": 2714192,
+      "end_rva": 2714560,
+      "sha256": "b84604dcaa42f5fb848ae22bebb5bf0efdd5a07868477459d03d4bfab498031e",
+      "instructions": 89
+    },
+    "resolve_catch_handler": {
+      "start_rva": 1173568,
+      "end_rva": 1174135,
+      "sha256": "36c9ea824c31ed39a99dd3e51410792a571123dc5ff4f272d9d9db3a415a92b6",
+      "instructions": 165
+    }
+  },
+  "components": [
+    "fh3-lift.json"
+  ],
+  "fixtures": [
+    "native lifted source IP rows and supplied decoded-instruction and label trees",
+    "supplied original function size, exact catch handler entry and block order"
+  ],
+  "comparison": {
+    "totals": {
+      "replays": 120,
+      "ip_rows": 480,
+      "preceding_byte_matches": 120,
+      "out_of_range": 150,
+      "assignments": 528
+    },
+    "witnesses": [
+      {
+        "gs": true,
+        "owner_length": 16,
+        "ip_rows": [
+          [
+            0,
+            -1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            -1
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            49,
+            4
+          ]
+        ],
+        "block_order": [
+          0,
+          7,
+          10,
+          15,
+          32,
+          48
+        ],
+        "labels": [
+          0,
+          7,
+          7,
+          10,
+          10,
+          null,
+          null,
+          null
+        ],
+        "states": [
+          -1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "gs": true,
+        "owner_length": 16,
+        "ip_rows": [
+          [
+            0,
+            -1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            -1
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            49,
+            4
+          ]
+        ],
+        "block_order": [
+          0,
+          10,
+          15,
+          32,
+          48
+        ],
+        "labels": [
+          0,
+          7,
+          7,
+          10,
+          10,
+          null,
+          null,
+          null
+        ],
+        "states": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      {
+        "gs": true,
+        "owner_length": 16,
+        "ip_rows": [
+          [
+            0,
+            -1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            -1
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            49,
+            4
+          ]
+        ],
+        "block_order": [
+          0,
+          10,
+          7,
+          15,
+          32,
+          48
+        ],
+        "labels": [
+          0,
+          7,
+          7,
+          10,
+          10,
+          null,
+          null,
+          null
+        ],
+        "states": [
+          -1,
+          -1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "gs": true,
+        "owner_length": 16,
+        "ip_rows": [
+          [
+            0,
+            -1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            -1
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            49,
+            4
+          ]
+        ],
+        "block_order": [
+          0,
+          7,
+          10,
+          15,
+          32
+        ],
+        "labels": [
+          0,
+          7,
+          7,
+          10,
+          10,
+          null,
+          null,
+          null
+        ],
+        "states": [
+          -1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "gs": true,
+        "owner_length": 16,
+        "ip_rows": [
+          [
+            0,
+            -1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            -1
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            49,
+            4
+          ]
+        ],
+        "block_order": [],
+        "labels": [
+          0,
+          7,
+          7,
+          10,
+          10,
+          null,
+          null,
+          null
+        ],
+        "states": []
+      },
+      {
+        "gs": true,
+        "owner_length": 64,
+        "ip_rows": [
+          [
+            0,
+            -1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            -1
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            49,
+            4
+          ]
+        ],
+        "block_order": [
+          0,
+          7,
+          10,
+          15,
+          32,
+          48
+        ],
+        "labels": [
+          0,
+          7,
+          7,
+          10,
+          10,
+          15,
+          32,
+          48
+        ],
+        "states": [
+          -1,
+          2,
+          2,
+          -1,
+          3,
+          4
+        ]
+      },
+      {
+        "gs": true,
+        "owner_length": 64,
+        "ip_rows": [
+          [
+            0,
+            -1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            -1
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            49,
+            4
+          ]
+        ],
+        "block_order": [
+          0,
+          10,
+          15,
+          32,
+          48
+        ],
+        "labels": [
+          0,
+          7,
+          7,
+          10,
+          10,
+          15,
+          32,
+          48
+        ],
+        "states": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      {
+        "gs": true,
+        "owner_length": 64,
+        "ip_rows": [
+          [
+            0,
+            -1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            -1
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            49,
+            4
+          ]
+        ],
+        "block_order": [
+          0,
+          10,
+          7,
+          15,
+          32,
+          48
+        ],
+        "labels": [
+          0,
+          7,
+          7,
+          10,
+          10,
+          15,
+          32,
+          48
+        ],
+        "states": [
+          -1,
+          -1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "gs": true,
+        "owner_length": 64,
+        "ip_rows": [
+          [
+            0,
+            -1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            -1
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            49,
+            4
+          ]
+        ],
+        "block_order": [
+          0,
+          7,
+          10,
+          15,
+          32
+        ],
+        "labels": [
+          0,
+          7,
+          7,
+          10,
+          10,
+          15,
+          32,
+          48
+        ],
+        "states": [
+          -1,
+          2,
+          2,
+          -1,
+          3
+        ]
+      },
+      {
+        "gs": true,
+        "owner_length": 64,
+        "ip_rows": [
+          [
+            0,
+            -1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            -1
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            49,
+            4
+          ]
+        ],
+        "block_order": [],
+        "labels": [
+          0,
+          7,
+          7,
+          10,
+          10,
+          15,
+          32,
+          48
+        ],
+        "states": []
+      }
+    ],
+    "result_sha256": "ab0ac957c9bc8d3e495ea104791f2cfd3f4b6bdf94ce2e437d77de12af78019e"
+  }
+}

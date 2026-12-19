@@ -1,0 +1,146 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "initialize_dependency_resources": {
+      "start_rva": 3606112,
+      "end_rva": 3608699,
+      "sha256": "fa2b460536bfd89c5be359fae187e598d49c119fbcc1fa6686e1f4a4dd85234a",
+      "instructions": 667
+    },
+    "x86_general_register_mask": {
+      "start_rva": 3800288,
+      "end_rva": 3801014,
+      "sha256": "1e299f76a0645c1bd5a45ccf442f50295af00f3fa43c42fe427cfc934835d81d",
+      "instructions": 175
+    },
+    "x86_vector_register_mask": {
+      "start_rva": 3801024,
+      "end_rva": 3801234,
+      "sha256": "c5721e9ed5fe9f7a6bbaa86f41810013609cdff69b2fb4f1997facdb53b7899e",
+      "instructions": 42
+    },
+    "fill_register_mask": {
+      "start_rva": 3202688,
+      "end_rva": 3203037,
+      "sha256": "e1318bd848aaf357e583c25e03b08f9517410c8f5739077a62e8d963af84db8d",
+      "instructions": 103
+    },
+    "initialize_register_map": {
+      "start_rva": 3603184,
+      "end_rva": 3603224,
+      "sha256": "2adf50cca77ae96d70edba2d25645598e26ca23fff2e2e2d3357af396e0497f1",
+      "instructions": 14
+    },
+    "initialize_stack_resource_map": {
+      "start_rva": 3604336,
+      "end_rva": 3604376,
+      "sha256": "2adf50cca77ae96d70edba2d25645598e26ca23fff2e2e2d3357af396e0497f1",
+      "instructions": 14
+    },
+    "initialize_dependency_links": {
+      "start_rva": 3584112,
+      "end_rva": 3584152,
+      "sha256": "2adf50cca77ae96d70edba2d25645598e26ca23fff2e2e2d3357af396e0497f1",
+      "instructions": 14
+    },
+    "move_dependency_links": {
+      "start_rva": 3585008,
+      "end_rva": 3585116,
+      "sha256": "7ae9c6a4548db00a0f017672eed8a61c68a28ce3495670d6529defd5a0a80c34",
+      "instructions": 34
+    },
+    "grow_register_resource_map": {
+      "start_rva": 3602944,
+      "end_rva": 3603178,
+      "sha256": "77805379ccd75b7a8d40aa65e2bc812ddb8e6d3a07d484cfd78f7966fd8bd1b7",
+      "instructions": 70
+    },
+    "relocate_register_resources": {
+      "start_rva": 3602576,
+      "end_rva": 3602937,
+      "sha256": "53907df2fc6e049c38b4f2a961f1601eda2dbba731a77038800b20d4852799b3",
+      "instructions": 101
+    },
+    "find_register_resource": {
+      "start_rva": 3642240,
+      "end_rva": 3642432,
+      "sha256": "665e40e984b8b5baa998aa1f3135ffcec6233347a446d99ad102ffb7097b3080",
+      "instructions": 64
+    },
+    "grow_stack_resource_map": {
+      "start_rva": 3604096,
+      "end_rva": 3604331,
+      "sha256": "2f53b5d653482bd3c1b226f8b33e7a6bb18ea334b09a9fc4f1637fe46a7073a9",
+      "instructions": 70
+    },
+    "relocate_stack_resources": {
+      "start_rva": 3603728,
+      "end_rva": 3604083,
+      "sha256": "4cb36ea1ad25c1e20d814af838b17b5e2cfd7e20abd8d453d54d82bdd4345e0e",
+      "instructions": 96
+    },
+    "find_stack_resource": {
+      "start_rva": 3642064,
+      "end_rva": 3642240,
+      "sha256": "2971bdf1be4c42334e24ef754e62460a1c24e001c9aca2a33aad338c8a5db3a1",
+      "instructions": 52
+    }
+  },
+  "methods": [
+    [
+      1592,
+      3800288
+    ],
+    [
+      1600,
+      3801024
+    ]
+  ],
+  "general_register_roots": [
+    "RAX",
+    "RBX",
+    "RBP",
+    "RSI",
+    "RDI",
+    "RDX",
+    "RCX",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+  ],
+  "vector_registers": [
+    "ZMM0",
+    "ZMM1",
+    "ZMM2",
+    "ZMM3",
+    "ZMM4",
+    "ZMM5",
+    "ZMM6",
+    "ZMM7",
+    "ZMM8",
+    "ZMM9",
+    "ZMM10",
+    "ZMM11",
+    "ZMM12",
+    "ZMM13",
+    "ZMM14",
+    "ZMM15"
+  ],
+  "synthetic_inputs": [
+    "decoded register alias caches",
+    "stack slot tree",
+    "runtime allocation"
+  ],
+  "comparison": {
+    "cases": 64,
+    "register_resources": 6784,
+    "stack_resources": 336,
+    "multiple_widths_at_same_offset": 672,
+    "result_sha256": "cdabc70c82df090b644d251bca5f25767ce7232a30d2c987c6e774e7e5e19051"
+  }
+}

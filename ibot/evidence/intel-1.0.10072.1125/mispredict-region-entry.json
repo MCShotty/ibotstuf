@@ -1,0 +1,110 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "select_conditional_region_entry": {
+      "start_rva": 8767920,
+      "end_rva": 8769554,
+      "sha256": "bbec474f72b608d98b0edd9c637ba71cb308c340746101a89f4b15586f716c52",
+      "instructions": 462
+    },
+    "scan_and_remember_block_suitability": {
+      "start_rva": 8765152,
+      "end_rva": 8765405,
+      "sha256": "88fcc1319c0ac022ae79bf0c81c0951208a0ba4f61d07494964ce6d7e2f3d1b2",
+      "instructions": 78
+    },
+    "instruction_suitability_boundary": {
+      "start_rva": 8763664,
+      "end_rva": 8763669,
+      "sha256": "098c8ddc676bc41f03074b3bea5caff2965136092c3121f156e5327b69aff44d",
+      "instructions": 1
+    },
+    "recursive_path_boundary": {
+      "start_rva": 8765408,
+      "end_rva": 8765413,
+      "sha256": "7c545ca0a82cff006d2c8b011e2c71f4551b9c433e72d743f0623d8efd184f9a",
+      "instructions": 1
+    },
+    "read_x86_condition": {
+      "start_rva": 3792416,
+      "end_rva": 3792520,
+      "sha256": "6fb368903273fc30430b8bf1e08a1294891d4937cc7d0b3fc5931463887e43b9",
+      "instructions": 32
+    },
+    "is_x86_jcc_opcode": {
+      "start_rva": 3178384,
+      "end_rva": 3178408,
+      "sha256": "9a74d8393844a17071be7497e6017259da5fe6645d177c31787b7e5316456bd8",
+      "instructions": 10
+    },
+    "is_two_way_conditional_block": {
+      "start_rva": 18226672,
+      "end_rva": 18226755,
+      "sha256": "0930f57721856b1b20f09cd172174be57dcfa11119e37f08f22c913e002c0cc1",
+      "instructions": 26
+    },
+    "find_seen_block": {
+      "start_rva": 3585232,
+      "end_rva": 3585354,
+      "sha256": "4107b1893154c4ddf808b98190a0edb73977a9c3a850015644a03ff95c1edf24",
+      "instructions": 38
+    },
+    "look_up_region_node": {
+      "start_rva": 8757312,
+      "end_rva": 8757591,
+      "sha256": "c700b030b27d02976fa1ad6a8056f0e992e5a44acef6badd17e68dad6b9ba560",
+      "instructions": 91
+    },
+    "attach_parent_to_arm": {
+      "start_rva": 8771248,
+      "end_rva": 8771467,
+      "sha256": "29a98cea365003ccf7f304ba50eefb03fb009709bd399ba2600fdf52a7565c9b",
+      "instructions": 63
+    },
+    "push_arm_to_vector": {
+      "start_rva": 3107904,
+      "end_rva": 3107974,
+      "sha256": "10549ea7087825c6ceb88228cce47400db3f8fd4055cfd69d3c970b674e9b697",
+      "instructions": 21
+    },
+    "lookup_or_insert_block_check": {
+      "start_rva": 8188032,
+      "end_rva": 8188257,
+      "sha256": "b76129de90d073a9b7ef8775857a13e51419b8e0c0589706edb406ebd29318ab",
+      "instructions": 64
+    },
+    "probe_bool_map_bucket": {
+      "start_rva": 2621600,
+      "end_rva": 2621796,
+      "sha256": "85dcbf790f51563b7defbec8b3db34d1e99c20a69ab1e374d61d90f0bbe68961",
+      "instructions": 59
+    },
+    "lookup_region_members": {
+      "start_rva": 8762784,
+      "end_rva": 8763017,
+      "sha256": "28b9eeb54a9d19602e415f8ca34223258de3e99a834c4cb329a127635e7c1d48",
+      "instructions": 66
+    },
+    "probe_region_members_map": {
+      "start_rva": 3276064,
+      "end_rva": 3276260,
+      "sha256": "8190711204726361c342fb7bad04e616a540abb6f1c241cdaa3c2b69388718ea",
+      "instructions": 59
+    }
+  },
+  "synthetic_inputs": [
+    "decoded block graph, postdominator map and region node records",
+    "instruction suitability and recursive arm outcome callbacks",
+    "initial cache, seen set and runtime allocation"
+  ],
+  "comparison": {
+    "entries": 3072,
+    "accepted": 222,
+    "direct_edges": 40,
+    "block_checks": 104,
+    "instruction_checks": 240,
+    "path_checks": 40,
+    "prior_cache_hits": 192,
+    "result_sha256": "3a8725db0412648c37f7c4bbca387884267b7e36a3b7312c2dc90c075c0499ae"
+  }
+}

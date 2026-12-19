@@ -1,0 +1,4848 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "pairs": 8,
+    "scalar_recoveries": 8,
+    "one_sample_rejections": 8,
+    "static_images": 8,
+    "runtime_translations": 8
+  },
+  "cases": [
+    {
+      "source_bytes": "eb00ffd0c5ea2ac8c5f259d14983e80175f0c3",
+      "relative": false,
+      "call": "ffd0",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 0,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1346,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          16,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4040
+      ],
+      "charged_inline_counts": [
+        6060,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 0,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          0,
+          "CALL64r"
+        ]
+      ],
+      "executed_checks": [
+        3631826
+      ],
+      "reached_dependency_graph": true,
+      "route": "runtime",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ffd0c5ea2ac8c5f259d14983e80175f0c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [
+          "copy_graph",
+          "index_instructions",
+          "optimize_region",
+          "collect_stack_references",
+          "seed_resources",
+          "solve_definitions",
+          "collect_reads",
+          "score_baseline",
+          "find_candidate",
+          "find_candidate",
+          "score_trial",
+          "recover"
+        ],
+        "scores": [
+          {
+            "stage": "baseline",
+            "complete": true,
+            "path": [
+              [
+                3,
+                1,
+                "VMULSSrr"
+              ],
+              [
+                3,
+                0,
+                "VCVTSI2SSrr"
+              ]
+            ]
+          },
+          {
+            "stage": "trial",
+            "complete": true,
+            "path": []
+          }
+        ],
+        "inserted_recovery": true
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm2, xmm1"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          71,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 41,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 39,
+          "opcode": "je",
+          "target": 84,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 54,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 69,
+          "opcode": "jne",
+          "target": 80,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 78,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 82,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb27662e0f1f8400000000000f1f4000b90100000031d2c5822ac8c5ea10c9c5f259d14983e801742b49ba80000140010000004939c274d849bab0000140010000004939c27509b90200000031d2ebc7ffd0ebc3c3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb27662e0f1f8400000000000f1f4000b90100000031d2c5822ac8c5ea10c9c5f259d14983e801742b49ba80000100007f00004939c274d849bab0000100007f00004939c27509b90200000031d2ebc7ffd0ebc3c3"
+        }
+      ],
+      "pe_sha256": null
+    },
+    {
+      "source_bytes": "eb00ffd0c5ea2ac8c5f259d14983e80175f0c3",
+      "relative": false,
+      "call": "ffd0",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 1,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1347,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          16,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4041
+      ],
+      "charged_inline_counts": [
+        6059,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 1,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          1,
+          "CALL64r"
+        ]
+      ],
+      "executed_checks": [
+        3631906,
+        3631919,
+        3633824
+      ],
+      "reached_dependency_graph": false,
+      "route": "runtime",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ffd0c5ea2ac8c5f259d14983e80175f0c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [],
+        "scores": [],
+        "inserted_recovery": false
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          67,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 37,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 35,
+          "opcode": "je",
+          "target": 80,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 50,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 65,
+          "opcode": "jne",
+          "target": 76,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 74,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 78,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb23662e0f1f8400000000000f1f4000b90100000031d2c5ea2ac8c5f259d14983e801742b49ba80000140010000004939c274dc49bab0000140010000004939c27509b90200000031d2ebcbffd0ebc7c3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb23662e0f1f8400000000000f1f4000b90100000031d2c5ea2ac8c5f259d14983e801742b49ba80000100007f00004939c274dc49bab0000100007f00004939c27509b90200000031d2ebcbffd0ebc7c3"
+        }
+      ],
+      "pe_sha256": null
+    },
+    {
+      "source_bytes": "eb00ffd0c5422ac8c4c13259f94983e80175efc3",
+      "relative": false,
+      "call": "ffd0",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 0,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1346,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          17,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4040
+      ],
+      "charged_inline_counts": [
+        6060,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 0,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          0,
+          "CALL64r"
+        ]
+      ],
+      "executed_checks": [
+        3631826
+      ],
+      "reached_dependency_graph": true,
+      "route": "runtime",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ffd0c5422ac8c4c13259f94983e80175efc3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [
+          "copy_graph",
+          "index_instructions",
+          "optimize_region",
+          "collect_stack_references",
+          "seed_resources",
+          "solve_definitions",
+          "collect_reads",
+          "score_baseline",
+          "find_candidate",
+          "find_candidate",
+          "score_trial",
+          "recover"
+        ],
+        "scores": [
+          {
+            "stage": "baseline",
+            "complete": true,
+            "path": [
+              [
+                3,
+                1,
+                "VMULSSrr"
+              ],
+              [
+                3,
+                0,
+                "VCVTSI2SSrr"
+              ]
+            ]
+          },
+          {
+            "stage": "trial",
+            "complete": true,
+            "path": []
+          }
+        ],
+        "inserted_recovery": true
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm9, xmm7, xmm9"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          73,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 43,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 41,
+          "opcode": "je",
+          "target": 86,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 56,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 71,
+          "opcode": "jne",
+          "target": 82,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 80,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 84,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb29662e0f1f8400000000000f1f4000b90100000031d2c5022ac8c4414210c9c4c13259f94983e801742b49ba80000140010000004939c274d649bab0000140010000004939c27509b90200000031d2ebc5ffd0ebc1c3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb29662e0f1f8400000000000f1f4000b90100000031d2c5022ac8c4414210c9c4c13259f94983e801742b49ba80000100007f00004939c274d649bab0000100007f00004939c27509b90200000031d2ebc5ffd0ebc1c3"
+        }
+      ],
+      "pe_sha256": null
+    },
+    {
+      "source_bytes": "eb00ffd0c5422ac8c4c13259f94983e80175efc3",
+      "relative": false,
+      "call": "ffd0",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 1,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1347,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          17,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4041
+      ],
+      "charged_inline_counts": [
+        6059,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 1,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          1,
+          "CALL64r"
+        ]
+      ],
+      "executed_checks": [
+        3631906,
+        3631919,
+        3633824
+      ],
+      "reached_dependency_graph": false,
+      "route": "runtime",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ffd0c5422ac8c4c13259f94983e80175efc3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [],
+        "scores": [],
+        "inserted_recovery": false
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm7, eax"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          68,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 38,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 36,
+          "opcode": "je",
+          "target": 81,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 51,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 66,
+          "opcode": "jne",
+          "target": 77,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 75,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 79,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb24662e0f1f8400000000000f1f4000b90100000031d2c5422ac8c4c13259f94983e801742b49ba80000140010000004939c274db49bab0000140010000004939c27509b90200000031d2ebcaffd0ebc6c3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb24662e0f1f8400000000000f1f4000b90100000031d2c5422ac8c4c13259f94983e801742b49ba80000100007f00004939c274db49bab0000100007f00004939c27509b90200000031d2ebcaffd0ebc6c3"
+        }
+      ],
+      "pe_sha256": null
+    },
+    {
+      "source_bytes": "eb00ffd0c5ea2ac8c5f259d14983e80175f0c3",
+      "relative": true,
+      "call": "ffd0",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 0,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1346,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          16,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4040
+      ],
+      "charged_inline_counts": [
+        6060,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 0,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          0,
+          "CALL64r"
+        ]
+      ],
+      "executed_checks": [
+        3631826
+      ],
+      "reached_dependency_graph": true,
+      "route": "static_pe",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ffd0c5ea2ac8c5f259d14983e80175f0c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [
+          "copy_graph",
+          "index_instructions",
+          "optimize_region",
+          "collect_stack_references",
+          "seed_resources",
+          "solve_definitions",
+          "collect_reads",
+          "score_baseline",
+          "find_candidate",
+          "find_candidate",
+          "score_trial",
+          "recover"
+        ],
+        "scores": [
+          {
+            "stage": "baseline",
+            "complete": true,
+            "path": [
+              [
+                3,
+                1,
+                "VMULSSrr"
+              ],
+              [
+                3,
+                0,
+                "VCVTSI2SSrr"
+              ]
+            ]
+          },
+          {
+            "stage": "trial",
+            "complete": true,
+            "path": []
+          }
+        ],
+        "inserted_recovery": true
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm2, xmm1"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          65,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 41,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 39,
+          "opcode": "je",
+          "target": 78,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 51,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 63,
+          "opcode": "jne",
+          "target": 74,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 72,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 76,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb27662e0f1f8400000000000f1f4000b90100000031d2c5822ac8c5ea10c9c5f259d14983e80174254c8d1550f0ffff4939c274db4c8d1574f0ffff4939c27509b90200000031d2ebcdffd0ebc9c3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb27662e0f1f8400000000000f1f4000b90100000031d2c5822ac8c5ea10c9c5f259d14983e80174254c8d1550f0ffff4939c274db4c8d1574f0ffff4939c27509b90200000031d2ebcdffd0ebc9c3"
+        }
+      ],
+      "pe_sha256": "f4ccd42c5490e7cc0c14a715e6de9292b13219394b70444bb626b9533e27a7c6"
+    },
+    {
+      "source_bytes": "eb00ffd0c5ea2ac8c5f259d14983e80175f0c3",
+      "relative": true,
+      "call": "ffd0",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 1,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1347,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          16,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4041
+      ],
+      "charged_inline_counts": [
+        6059,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 1,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          1,
+          "CALL64r"
+        ]
+      ],
+      "executed_checks": [
+        3631906,
+        3631919,
+        3633824
+      ],
+      "reached_dependency_graph": false,
+      "route": "static_pe",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ffd0c5ea2ac8c5f259d14983e80175f0c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [],
+        "scores": [],
+        "inserted_recovery": false
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          61,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 37,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 35,
+          "opcode": "je",
+          "target": 74,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 47,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 59,
+          "opcode": "jne",
+          "target": 70,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 68,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 72,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb23662e0f1f8400000000000f1f4000b90100000031d2c5ea2ac8c5f259d14983e80174254c8d1554f0ffff4939c274df4c8d1578f0ffff4939c27509b90200000031d2ebd1ffd0ebcdc3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb23662e0f1f8400000000000f1f4000b90100000031d2c5ea2ac8c5f259d14983e80174254c8d1554f0ffff4939c274df4c8d1578f0ffff4939c27509b90200000031d2ebd1ffd0ebcdc3"
+        }
+      ],
+      "pe_sha256": "b840e24edd58bd1bf928ff4d3f9bceac81c8a61844bf2879d3d55203ef881761"
+    },
+    {
+      "source_bytes": "eb00ffd0c5422ac8c4c13259f94983e80175efc3",
+      "relative": true,
+      "call": "ffd0",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 0,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1346,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          17,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4040
+      ],
+      "charged_inline_counts": [
+        6060,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 0,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          0,
+          "CALL64r"
+        ]
+      ],
+      "executed_checks": [
+        3631826
+      ],
+      "reached_dependency_graph": true,
+      "route": "static_pe",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ffd0c5422ac8c4c13259f94983e80175efc3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [
+          "copy_graph",
+          "index_instructions",
+          "optimize_region",
+          "collect_stack_references",
+          "seed_resources",
+          "solve_definitions",
+          "collect_reads",
+          "score_baseline",
+          "find_candidate",
+          "find_candidate",
+          "score_trial",
+          "recover"
+        ],
+        "scores": [
+          {
+            "stage": "baseline",
+            "complete": true,
+            "path": [
+              [
+                3,
+                1,
+                "VMULSSrr"
+              ],
+              [
+                3,
+                0,
+                "VCVTSI2SSrr"
+              ]
+            ]
+          },
+          {
+            "stage": "trial",
+            "complete": true,
+            "path": []
+          }
+        ],
+        "inserted_recovery": true
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm9, xmm7, xmm9"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          67,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 43,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 41,
+          "opcode": "je",
+          "target": 80,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 53,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 65,
+          "opcode": "jne",
+          "target": 76,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 74,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 78,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb29662e0f1f8400000000000f1f4000b90100000031d2c5022ac8c4414210c9c4c13259f94983e80174254c8d154ef0ffff4939c274d94c8d1572f0ffff4939c27509b90200000031d2ebcbffd0ebc7c3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb29662e0f1f8400000000000f1f4000b90100000031d2c5022ac8c4414210c9c4c13259f94983e80174254c8d154ef0ffff4939c274d94c8d1572f0ffff4939c27509b90200000031d2ebcbffd0ebc7c3"
+        }
+      ],
+      "pe_sha256": "d6e96b7eed377ddac79774d61e70b6fc076ee5e7f889932c0343284a37a2143a"
+    },
+    {
+      "source_bytes": "eb00ffd0c5422ac8c4c13259f94983e80175efc3",
+      "relative": true,
+      "call": "ffd0",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 1,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1347,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          17,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4041
+      ],
+      "charged_inline_counts": [
+        6059,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 1,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          1,
+          "CALL64r"
+        ]
+      ],
+      "executed_checks": [
+        3631906,
+        3631919,
+        3633824
+      ],
+      "reached_dependency_graph": false,
+      "route": "static_pe",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ffd0c5422ac8c4c13259f94983e80175efc3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [],
+        "scores": [],
+        "inserted_recovery": false
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm7, eax"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          62,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 38,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 36,
+          "opcode": "je",
+          "target": 75,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 48,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 60,
+          "opcode": "jne",
+          "target": 71,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 69,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 73,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb24662e0f1f8400000000000f1f4000b90100000031d2c5422ac8c4c13259f94983e80174254c8d1553f0ffff4939c274de4c8d1577f0ffff4939c27509b90200000031d2ebd0ffd0ebccc3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb24662e0f1f8400000000000f1f4000b90100000031d2c5422ac8c4c13259f94983e80174254c8d1553f0ffff4939c274de4c8d1577f0ffff4939c27509b90200000031d2ebd0ffd0ebccc3"
+        }
+      ],
+      "pe_sha256": "60561436e359b1d501b4a346ffd7c44d84a721092a1c887bd3816fe62fa2d4ed"
+    },
+    {
+      "source_bytes": "eb00ff5020c5ea2ac8c5f259d14983e80175efc3",
+      "relative": false,
+      "call": "ff5020",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 0,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1346,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          17,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4040
+      ],
+      "charged_inline_counts": [
+        6060,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 0,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          0,
+          "CALL64m"
+        ]
+      ],
+      "executed_checks": [
+        3631826
+      ],
+      "reached_dependency_graph": true,
+      "route": "runtime",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ff5020c5ea2ac8c5f259d14983e80175efc3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [
+          "copy_graph",
+          "index_instructions",
+          "optimize_region",
+          "collect_stack_references",
+          "seed_resources",
+          "solve_definitions",
+          "collect_reads",
+          "score_baseline",
+          "find_candidate",
+          "find_candidate",
+          "score_trial",
+          "recover"
+        ],
+        "scores": [
+          {
+            "stage": "baseline",
+            "complete": true,
+            "path": [
+              [
+                3,
+                1,
+                "VMULSSrr"
+              ],
+              [
+                3,
+                0,
+                "VCVTSI2SSrr"
+              ]
+            ]
+          },
+          {
+            "stage": "trial",
+            "complete": true,
+            "path": []
+          }
+        ],
+        "inserted_recovery": true
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm2, xmm1"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          74,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 41,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 39,
+          "opcode": "je",
+          "target": 87,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 55,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 71,
+          "opcode": "jne",
+          "target": 82,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 80,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 85,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb27662e0f1f8400000000000f1f4000b90100000031d2c5822ac8c5ea10c9c5f259d14983e801742e49ba80000140010000004c3b502074d749bab0000140010000004c3b50207509b90200000031d2ebc5ff5020ebc0c3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb27662e0f1f8400000000000f1f4000b90100000031d2c5822ac8c5ea10c9c5f259d14983e801742e49ba80000100007f00004c3b502074d749bab0000100007f00004c3b50207509b90200000031d2ebc5ff5020ebc0c3"
+        }
+      ],
+      "pe_sha256": null
+    },
+    {
+      "source_bytes": "eb00ff5020c5ea2ac8c5f259d14983e80175efc3",
+      "relative": false,
+      "call": "ff5020",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 1,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1347,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          17,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4041
+      ],
+      "charged_inline_counts": [
+        6059,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 1,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          1,
+          "CALL64m"
+        ]
+      ],
+      "executed_checks": [
+        3631906,
+        3633824
+      ],
+      "reached_dependency_graph": false,
+      "route": "runtime",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ff5020c5ea2ac8c5f259d14983e80175efc3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [],
+        "scores": [],
+        "inserted_recovery": false
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          70,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 37,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 35,
+          "opcode": "je",
+          "target": 83,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 51,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 67,
+          "opcode": "jne",
+          "target": 78,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 76,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 81,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb23662e0f1f8400000000000f1f4000b90100000031d2c5ea2ac8c5f259d14983e801742e49ba80000140010000004c3b502074db49bab0000140010000004c3b50207509b90200000031d2ebc9ff5020ebc4c3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb23662e0f1f8400000000000f1f4000b90100000031d2c5ea2ac8c5f259d14983e801742e49ba80000100007f00004c3b502074db49bab0000100007f00004c3b50207509b90200000031d2ebc9ff5020ebc4c3"
+        }
+      ],
+      "pe_sha256": null
+    },
+    {
+      "source_bytes": "eb00ff5020c5422ac8c4c13259f94983e80175eec3",
+      "relative": false,
+      "call": "ff5020",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 0,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1346,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          18,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4040
+      ],
+      "charged_inline_counts": [
+        6060,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 0,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          0,
+          "CALL64m"
+        ]
+      ],
+      "executed_checks": [
+        3631826
+      ],
+      "reached_dependency_graph": true,
+      "route": "runtime",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ff5020c5422ac8c4c13259f94983e80175eec3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [
+          "copy_graph",
+          "index_instructions",
+          "optimize_region",
+          "collect_stack_references",
+          "seed_resources",
+          "solve_definitions",
+          "collect_reads",
+          "score_baseline",
+          "find_candidate",
+          "find_candidate",
+          "score_trial",
+          "recover"
+        ],
+        "scores": [
+          {
+            "stage": "baseline",
+            "complete": true,
+            "path": [
+              [
+                3,
+                1,
+                "VMULSSrr"
+              ],
+              [
+                3,
+                0,
+                "VCVTSI2SSrr"
+              ]
+            ]
+          },
+          {
+            "stage": "trial",
+            "complete": true,
+            "path": []
+          }
+        ],
+        "inserted_recovery": true
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm9, xmm7, xmm9"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          76,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 43,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 41,
+          "opcode": "je",
+          "target": 89,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 57,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 73,
+          "opcode": "jne",
+          "target": 84,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 82,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 87,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb29662e0f1f8400000000000f1f4000b90100000031d2c5022ac8c4414210c9c4c13259f94983e801742e49ba80000140010000004c3b502074d549bab0000140010000004c3b50207509b90200000031d2ebc3ff5020ebbec3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb29662e0f1f8400000000000f1f4000b90100000031d2c5022ac8c4414210c9c4c13259f94983e801742e49ba80000100007f00004c3b502074d549bab0000100007f00004c3b50207509b90200000031d2ebc3ff5020ebbec3"
+        }
+      ],
+      "pe_sha256": null
+    },
+    {
+      "source_bytes": "eb00ff5020c5422ac8c4c13259f94983e80175eec3",
+      "relative": false,
+      "call": "ff5020",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 1,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1347,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          18,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4041
+      ],
+      "charged_inline_counts": [
+        6059,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 1,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          1,
+          "CALL64m"
+        ]
+      ],
+      "executed_checks": [
+        3631906,
+        3633824
+      ],
+      "reached_dependency_graph": false,
+      "route": "runtime",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ff5020c5422ac8c4c13259f94983e80175eec3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [],
+        "scores": [],
+        "inserted_recovery": false
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm7, eax"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          71,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 38,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 36,
+          "opcode": "je",
+          "target": 84,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 52,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 68,
+          "opcode": "jne",
+          "target": 79,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 77,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 82,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb24662e0f1f8400000000000f1f4000b90100000031d2c5422ac8c4c13259f94983e801742e49ba80000140010000004c3b502074da49bab0000140010000004c3b50207509b90200000031d2ebc8ff5020ebc3c3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb24662e0f1f8400000000000f1f4000b90100000031d2c5422ac8c4c13259f94983e801742e49ba80000100007f00004c3b502074da49bab0000100007f00004c3b50207509b90200000031d2ebc8ff5020ebc3c3"
+        }
+      ],
+      "pe_sha256": null
+    },
+    {
+      "source_bytes": "eb00ff5020c5ea2ac8c5f259d14983e80175efc3",
+      "relative": true,
+      "call": "ff5020",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 0,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1346,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          17,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4040
+      ],
+      "charged_inline_counts": [
+        6060,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 0,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          0,
+          "CALL64m"
+        ]
+      ],
+      "executed_checks": [
+        3631826
+      ],
+      "reached_dependency_graph": true,
+      "route": "static_pe",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ff5020c5ea2ac8c5f259d14983e80175efc3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [
+          "copy_graph",
+          "index_instructions",
+          "optimize_region",
+          "collect_stack_references",
+          "seed_resources",
+          "solve_definitions",
+          "collect_reads",
+          "score_baseline",
+          "find_candidate",
+          "find_candidate",
+          "score_trial",
+          "recover"
+        ],
+        "scores": [
+          {
+            "stage": "baseline",
+            "complete": true,
+            "path": [
+              [
+                3,
+                1,
+                "VMULSSrr"
+              ],
+              [
+                3,
+                0,
+                "VCVTSI2SSrr"
+              ]
+            ]
+          },
+          {
+            "stage": "trial",
+            "complete": true,
+            "path": []
+          }
+        ],
+        "inserted_recovery": true
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm2, xmm1"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          68,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 41,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 39,
+          "opcode": "je",
+          "target": 81,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 52,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 65,
+          "opcode": "jne",
+          "target": 76,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 74,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 79,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb27662e0f1f8400000000000f1f4000b90100000031d2c5822ac8c5ea10c9c5f259d14983e80174284c8d1550f0ffff4c3b502074da4c8d1573f0ffff4c3b50207509b90200000031d2ebcbff5020ebc6c3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb27662e0f1f8400000000000f1f4000b90100000031d2c5822ac8c5ea10c9c5f259d14983e80174284c8d1550f0ffff4c3b502074da4c8d1573f0ffff4c3b50207509b90200000031d2ebcbff5020ebc6c3"
+        }
+      ],
+      "pe_sha256": "6dad26085ad2820059374cdc5992312d5c74f3e9bfb1768dab0bb9dd064469f8"
+    },
+    {
+      "source_bytes": "eb00ff5020c5ea2ac8c5f259d14983e80175efc3",
+      "relative": true,
+      "call": "ff5020",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 1,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1347,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          17,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4041
+      ],
+      "charged_inline_counts": [
+        6059,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 1,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          1,
+          "CALL64m"
+        ]
+      ],
+      "executed_checks": [
+        3631906,
+        3633824
+      ],
+      "reached_dependency_graph": false,
+      "route": "static_pe",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ff5020c5ea2ac8c5f259d14983e80175efc3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [],
+        "scores": [],
+        "inserted_recovery": false
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          64,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 37,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 35,
+          "opcode": "je",
+          "target": 77,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 48,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 61,
+          "opcode": "jne",
+          "target": 72,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 70,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 75,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb23662e0f1f8400000000000f1f4000b90100000031d2c5ea2ac8c5f259d14983e80174284c8d1554f0ffff4c3b502074de4c8d1577f0ffff4c3b50207509b90200000031d2ebcfff5020ebcac3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb23662e0f1f8400000000000f1f4000b90100000031d2c5ea2ac8c5f259d14983e80174284c8d1554f0ffff4c3b502074de4c8d1577f0ffff4c3b50207509b90200000031d2ebcfff5020ebcac3"
+        }
+      ],
+      "pe_sha256": "362456cfe6a2366f96932e3abde867cbe9c9078c591867c5465a832c76c426d2"
+    },
+    {
+      "source_bytes": "eb00ff5020c5422ac8c4c13259f94983e80175eec3",
+      "relative": true,
+      "call": "ff5020",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 0,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1346,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          18,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4040
+      ],
+      "charged_inline_counts": [
+        6060,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 0,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          0,
+          "CALL64m"
+        ]
+      ],
+      "executed_checks": [
+        3631826
+      ],
+      "reached_dependency_graph": true,
+      "route": "static_pe",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ff5020c5422ac8c4c13259f94983e80175eec3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [
+          "copy_graph",
+          "index_instructions",
+          "optimize_region",
+          "collect_stack_references",
+          "seed_resources",
+          "solve_definitions",
+          "collect_reads",
+          "score_baseline",
+          "find_candidate",
+          "find_candidate",
+          "score_trial",
+          "recover"
+        ],
+        "scores": [
+          {
+            "stage": "baseline",
+            "complete": true,
+            "path": [
+              [
+                3,
+                1,
+                "VMULSSrr"
+              ],
+              [
+                3,
+                0,
+                "VCVTSI2SSrr"
+              ]
+            ]
+          },
+          {
+            "stage": "trial",
+            "complete": true,
+            "path": []
+          }
+        ],
+        "inserted_recovery": true
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm15, eax"
+        ],
+        [
+          "vmovss",
+          "xmm9, xmm7, xmm9"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          70,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 43,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 41,
+          "opcode": "je",
+          "target": 83,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 54,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 67,
+          "opcode": "jne",
+          "target": 78,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 76,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 81,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb29662e0f1f8400000000000f1f4000b90100000031d2c5022ac8c4414210c9c4c13259f94983e80174284c8d154ef0ffff4c3b502074d84c8d1571f0ffff4c3b50207509b90200000031d2ebc9ff5020ebc4c3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb29662e0f1f8400000000000f1f4000b90100000031d2c5022ac8c4414210c9c4c13259f94983e80174284c8d154ef0ffff4c3b502074d84c8d1571f0ffff4c3b50207509b90200000031d2ebc9ff5020ebc4c3"
+        }
+      ],
+      "pe_sha256": "7259bf64257305ac8cb824fa39f7ac8b9292eef5279da064112d60eed4692e68"
+    },
+    {
+      "source_bytes": "eb00ff5020c5422ac8c4c13259f94983e80175eec3",
+      "relative": true,
+      "call": "ff5020",
+      "entries": 100,
+      "backedges": 10000,
+      "extra_target_sample": 1,
+      "raw_branch_records": [
+        [
+          0,
+          0,
+          0,
+          2,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          2020,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          4096,
+          4040,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          1347,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          12288,
+          2694,
+          1
+        ],
+        [
+          0,
+          0,
+          18,
+          2,
+          10000,
+          0
+        ]
+      ],
+      "selected_counts": [
+        6060,
+        4041
+      ],
+      "charged_inline_counts": [
+        6059,
+        4040
+      ],
+      "transferred_continuation_edges": [
+        [
+          5,
+          0,
+          10000,
+          0
+        ],
+        [
+          5,
+          10,
+          100,
+          0
+        ]
+      ],
+      "fallback_block": 6,
+      "fallback_count": 1,
+      "ordered_blocks": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "original_loop": {
+        "header": 1,
+        "members": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          3
+        ],
+        "counts": [
+          10000,
+          100,
+          100
+        ],
+        "children": []
+      },
+      "instruction_checks": [
+        [
+          6,
+          1,
+          "CALL64m"
+        ]
+      ],
+      "executed_checks": [
+        3631906,
+        3633824
+      ],
+      "reached_dependency_graph": false,
+      "route": "static_pe",
+      "source_rva": 65536,
+      "translated_rva": 69632,
+      "source_section": "eb00ff5020c5422ac8c4c13259f94983e80175eec3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90100000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90200000031d2c3ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccb90300000031d2c3cccccccccccccccc",
+      "selected": [
+        65664,
+        65712
+      ],
+      "scalar": {
+        "stages": [],
+        "scores": [],
+        "inserted_recovery": false
+      },
+      "final_vector_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm9, xmm7, eax"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm9, xmm9"
+        ]
+      ],
+      "fragments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "split_sizes": [
+        [
+          65,
+          0
+        ]
+      ],
+      "linked_branches": [
+        {
+          "offset": 0,
+          "opcode": "jmp",
+          "target": 38,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 36,
+          "opcode": "je",
+          "target": 78,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 49,
+          "opcode": "je",
+          "target": 16,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 62,
+          "opcode": "jne",
+          "target": 73,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 71,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 76,
+          "opcode": "jmp",
+          "target": 23,
+          "width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        }
+      ],
+      "workers": [
+        [
+          5368774656,
+          2781616
+        ],
+        [
+          5368774784,
+          2781616
+        ],
+        [
+          5368774832,
+          2781616
+        ],
+        [
+          5368774656,
+          3341952
+        ],
+        [
+          5368774784,
+          3341952
+        ],
+        [
+          5368774832,
+          3341952
+        ],
+        [
+          5368774656,
+          3766176
+        ],
+        [
+          5368774784,
+          3766176
+        ],
+        [
+          5368774832,
+          3766176
+        ],
+        [
+          5368774656,
+          3769424
+        ],
+        [
+          5368774784,
+          3769424
+        ],
+        [
+          5368774832,
+          3769424
+        ]
+      ],
+      "encodings": [
+        {
+          "base": 5368709120,
+          "bytes": "eb24662e0f1f8400000000000f1f4000b90100000031d2c5422ac8c4c13259f94983e80174284c8d1553f0ffff4c3b502074dd4c8d1576f0ffff4c3b50207509b90200000031d2ebceff5020ebc9c3"
+        },
+        {
+          "base": 139637976727552,
+          "bytes": "eb24662e0f1f8400000000000f1f4000b90100000031d2c5422ac8c4c13259f94983e80174284c8d1553f0ffff4c3b502074dd4c8d1576f0ffff4c3b50207509b90200000031d2ebceff5020ebc9c3"
+        }
+      ],
+      "pe_sha256": "dbcbf33caf3b2c1fe70c99e43e34869d749b9765333468f99f612307e2954c82"
+    }
+  ]
+}

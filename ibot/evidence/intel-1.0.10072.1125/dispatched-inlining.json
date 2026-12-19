@@ -1,0 +1,385 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "native_workers": {
+    "remove": 3352464,
+    "normalize": 3341952,
+    "inliner": 3561408
+  },
+  "fixtures": [
+    "separate dispatcher and module VMs, success callbacks for the other pass bodies",
+    "three decoded functions with resolved symbols, instruction annotations and branch profiles",
+    "ordinary direct calls to single-block returning helpers, physical fallthrough in the caller"
+  ],
+  "opcodes_classified": 19817,
+  "nop_opcodes": {
+    "NOOP": 2820,
+    "NOOPL": 2821,
+    "NOOPLr": 2822,
+    "NOOPQ": 2823,
+    "NOOPQr": 2824,
+    "NOOPW": 2825,
+    "NOOPWr": 2826
+  },
+  "comparison": {
+    "early CFG blocks removed": 224,
+    "late CFG blocks removed": 148,
+    "modules": 848,
+    "dispatched_calls": 10928,
+    "compared_stages": 3296,
+    "clones": 2208,
+    "function_visits": 2496,
+    "heap_pops": 6800
+  },
+  "state_sha256": "45ac77a6498c6ebc8b0195ac5325c84e363fd9aac364f7a470c6783f59346b0c",
+  "witnesses": [
+    {
+      "case": {
+        "layout": [
+          0,
+          1,
+          4,
+          2,
+          3
+        ],
+        "counts": [
+          19,
+          19,
+          38,
+          38,
+          38
+        ],
+        "padding": "nops",
+        "nested": false,
+        "leaf_add": true,
+        "top_down": false,
+        "cascade": true
+      },
+      "function_order": [
+        0,
+        1,
+        2
+      ],
+      "clone_order": [
+        [
+          [
+            0,
+            2
+          ],
+          22,
+          1
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          4,
+          2
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          15,
+          1
+        ]
+      ],
+      "caller_layouts": {
+        "remove NOPs": [
+          0,
+          1,
+          4,
+          2,
+          3
+        ],
+        "early CFG": [
+          0,
+          4,
+          2,
+          3
+        ],
+        "inliner": [
+          0,
+          4,
+          2,
+          3
+        ],
+        "late CFG": [
+          0,
+          4,
+          2,
+          3
+        ]
+      },
+      "callee_entry_counts": [
+        0,
+        0
+      ],
+      "charged_count": 114,
+      "annotated_count": 23
+    },
+    {
+      "case": {
+        "layout": [
+          0,
+          1,
+          4,
+          2,
+          3
+        ],
+        "counts": [
+          19,
+          19,
+          38,
+          38,
+          38
+        ],
+        "padding": "add",
+        "nested": false,
+        "leaf_add": true,
+        "top_down": false,
+        "cascade": true
+      },
+      "function_order": [
+        0,
+        1,
+        2
+      ],
+      "clone_order": [
+        [
+          [
+            0,
+            4
+          ],
+          15,
+          1
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          4,
+          2
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          22,
+          1
+        ]
+      ],
+      "caller_layouts": {
+        "remove NOPs": [
+          0,
+          1,
+          4,
+          2,
+          3
+        ],
+        "early CFG": [
+          0,
+          1,
+          4,
+          2,
+          3
+        ],
+        "inliner": [
+          0,
+          1,
+          4,
+          2,
+          3
+        ],
+        "late CFG": [
+          0,
+          1,
+          4,
+          2,
+          3
+        ]
+      },
+      "callee_entry_counts": [
+        0,
+        0
+      ],
+      "charged_count": 114,
+      "annotated_count": 23
+    },
+    {
+      "case": {
+        "layout": [
+          0,
+          3,
+          1,
+          2,
+          4
+        ],
+        "counts": [
+          19,
+          19,
+          38,
+          38,
+          38
+        ],
+        "padding": "nops",
+        "nested": true,
+        "leaf_add": false,
+        "top_down": false,
+        "cascade": true
+      },
+      "function_order": [
+        0,
+        1,
+        2
+      ],
+      "clone_order": [
+        [
+          [
+            0,
+            3
+          ],
+          4,
+          2
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          4,
+          2
+        ]
+      ],
+      "caller_layouts": {
+        "remove NOPs": [
+          0,
+          3,
+          1,
+          2,
+          4
+        ],
+        "early CFG": [
+          0,
+          3,
+          2,
+          4
+        ],
+        "inliner": [
+          0,
+          3,
+          2,
+          4
+        ],
+        "late CFG": [
+          0,
+          2,
+          4
+        ]
+      },
+      "callee_entry_counts": [
+        40,
+        0
+      ],
+      "charged_count": 78,
+      "annotated_count": 20
+    },
+    {
+      "case": {
+        "layout": [
+          0,
+          3,
+          1,
+          2,
+          4
+        ],
+        "counts": [
+          19,
+          19,
+          38,
+          38,
+          38
+        ],
+        "padding": "nops",
+        "nested": true,
+        "leaf_add": false,
+        "top_down": true,
+        "cascade": true
+      },
+      "function_order": [
+        2,
+        1,
+        0
+      ],
+      "clone_order": [
+        [
+          [
+            1,
+            0
+          ],
+          4,
+          2
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          22,
+          1
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          15,
+          1
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          4,
+          2
+        ]
+      ],
+      "caller_layouts": {
+        "remove NOPs": [
+          0,
+          3,
+          1,
+          2,
+          4
+        ],
+        "early CFG": [
+          0,
+          3,
+          2,
+          4
+        ],
+        "inliner": [
+          0,
+          3,
+          2,
+          4
+        ],
+        "late CFG": [
+          0,
+          2,
+          4
+        ]
+      },
+      "callee_entry_counts": [
+        0,
+        0
+      ],
+      "charged_count": 154,
+      "annotated_count": 33
+    }
+  ]
+}

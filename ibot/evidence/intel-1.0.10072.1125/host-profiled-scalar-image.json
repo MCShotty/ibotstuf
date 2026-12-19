@@ -1,0 +1,24 @@
+{
+  "receipt_sha256": "7e6af155f6997faa70cf864fd169d94316c2a4603a081438e5e1b63d4502766a",
+  "platform": "Linux x86-64 AVX",
+  "pe_fixtures": 12,
+  "matched_caller_executions": 4608,
+  "retained_split_comparisons": 2304,
+  "rolled_back_split_comparisons": 2304,
+  "taken_source_condition": 2304,
+  "fallthrough_source_condition": 2304,
+  "supplied_trip_counts": [
+    1,
+    2,
+    7
+  ],
+  "total_requested_iterations_per_version": 15360,
+  "rounding_modes": 4,
+  "compared": [
+    "return value, four input registers and exhausted loop counter",
+    "return stack depth",
+    "six arithmetic flags",
+    "complete YMM1, YMM2 and YMM15",
+    "MXCSR"
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "builder": "0x3b03e0",
+    "rewrite": "0x358620",
+    "repair": "0x359390",
+    "insert": "0x29db40"
+  },
+  "scope": [
+    "ordinary register and memory calls in attached fixture modules",
+    "native scan, marker reads, x86 target builder, MC rewrite and CFG insertion share one VM",
+    "fixture invokes workers on original sites in source order and supplies temporary symbol identities",
+    "portable code receives fresh label identities from the builder; independently computes contents and order"
+  ],
+  "comparison": {
+    "totals": {
+      "modules": 64,
+      "marker_boundaries": 64,
+      "compared_site_boundaries": 320,
+      "budget_skips": 64,
+      "marked_cold": 16,
+      "exhausted_scratch": 16,
+      "rewritten_calls": 180,
+      "retained_fallbacks": 180,
+      "generated_blocks": 732,
+      "symbolic_hot_arms": 260,
+      "numeric_hot_arms": 16,
+      "continuations_with_successors": 92
+    },
+    "result_sha256": "504a811af8d8277a9a66cab5870837adf359d87b276b9d39e634b3c2f328ac6b",
+    "witnesses": {
+      "cutoff_60_0": [],
+      "cutoff_99_0": [],
+      "numeric_60_0": [
+        {
+          "source": 4,
+          "targets": [
+            1358966784,
+            1358966912
+          ],
+          "arm_and_guard_counts": [
+            100,
+            100,
+            60,
+            40,
+            200
+          ],
+          "source_offset": null,
+          "fallback_profile_removed": true,
+          "continuation_successors": 0
+        }
+      ],
+      "numeric_60_1": [
+        {
+          "source": 0,
+          "targets": [
+            20015998343868
+          ],
+          "arm_and_guard_counts": [
+            190,
+            10,
+            200
+          ],
+          "source_offset": 0,
+          "fallback_profile_removed": true,
+          "continuation_successors": 1
+        },
+        {
+          "source": 4,
+          "targets": [
+            1358966784,
+            1358966912
+          ],
+          "arm_and_guard_counts": [
+            100,
+            100,
+            60,
+            40,
+            200
+          ],
+          "source_offset": null,
+          "fallback_profile_removed": true,
+          "continuation_successors": 0
+        }
+      ],
+      "numeric_99_0": [
+        {
+          "source": 0,
+          "targets": [
+            1358966912
+          ],
+          "arm_and_guard_counts": [
+            200,
+            0,
+            200
+          ],
+          "source_offset": 0,
+          "fallback_profile_removed": true,
+          "continuation_successors": 1
+        },
+        {
+          "source": 1,
+          "targets": [
+            1358966784,
+            1358966912
+          ],
+          "arm_and_guard_counts": [
+            70,
+            30,
+            30,
+            0,
+            100
+          ],
+          "source_offset": 91,
+          "fallback_profile_removed": true,
+          "continuation_successors": 0
+        },
+        {
+          "source": 2,
+          "targets": [
+            1358966784
+          ],
+          "arm_and_guard_counts": [
+            73,
+            28,
+            101
+          ],
+          "source_offset": null,
+          "fallback_profile_removed": true,
+          "continuation_successors": 1
+        },
+        {
+          "source": 4,
+          "targets": [
+            1358966784,
+            1358966912
+          ],
+          "arm_and_guard_counts": [
+            100,
+            100,
+            60,
+            40,
+            200
+          ],
+          "source_offset": null,
+          "fallback_profile_removed": true,
+          "continuation_successors": 0
+        }
+      ],
+      "numeric_99_1": [
+        {
+          "source": 0,
+          "targets": [
+            20015998343868
+          ],
+          "arm_and_guard_counts": [
+            190,
+            10,
+            200
+          ],
+          "source_offset": 0,
+          "fallback_profile_removed": true,
+          "continuation_successors": 1
+        },
+        {
+          "source": 1,
+          "targets": [
+            1358966784,
+            1358966912
+          ],
+          "arm_and_guard_counts": [
+            70,
+            30,
+            30,
+            0,
+            100
+          ],
+          "source_offset": 91,
+          "fallback_profile_removed": true,
+          "continuation_successors": 0
+        },
+        {
+          "source": 2,
+          "targets": [
+            1358966784
+          ],
+          "arm_and_guard_counts": [
+            73,
+            28,
+            101
+          ],
+          "source_offset": null,
+          "fallback_profile_removed": true,
+          "continuation_successors": 1
+        },
+        {
+          "source": 4,
+          "targets": [
+            1358966784,
+            1358966912
+          ],
+          "arm_and_guard_counts": [
+            100,
+            100,
+            60,
+            40,
+            200
+          ],
+          "source_offset": null,
+          "fallback_profile_removed": true,
+          "continuation_successors": 0
+        }
+      ],
+      "balanced_60_0": [
+        {
+          "source": 0,
+          "targets": [
+            1358966784,
+            1358966912
+          ],
+          "arm_and_guard_counts": [
+            408,
+            392,
+            248,
+            144,
+            800
+          ],
+          "source_offset": 0,
+          "fallback_profile_removed": true,
+          "continuation_successors": 1
+        },
+        {
+          "source": 1,
+          "targets": [
+            1358966912,
+            1358966784
+          ],
+          "arm_and_guard_counts": [
+            100,
+            100,
+            100,
+            0,
+            200
+          ],
+          "source_offset": 91,
+          "fallback_profile_removed": true,
+          "continuation_successors": 0
+        },
+        {
+          "source": 2,
+          "targets": [
+            1358966784
+          ],
+          "arm_and_guard_counts": [
+            200,
+            0,
+            200
+          ],
+          "source_offset": null,
+          "fallback_profile_removed": true,
+          "continuation_successors": 1
+        }
+      ],
+      "balanced_99_0": [
+        {
+          "source": 0,
+          "targets": [
+            1358966784,
+            1358966912
+          ],
+          "arm_and_guard_counts": [
+            408,
+            392,
+            248,
+            144,
+            800
+          ],
+          "source_offset": 0,
+          "fallback_profile_removed": true,
+          "continuation_successors": 1
+        },
+        {
+          "source": 1,
+          "targets": [
+            1358966912,
+            1358966784
+          ],
+          "arm_and_guard_counts": [
+            100,
+            100,
+            100,
+            0,
+            200
+          ],
+          "source_offset": 91,
+          "fallback_profile_removed": true,
+          "continuation_successors": 0
+        },
+        {
+          "source": 2,
+          "targets": [
+            1358966784
+          ],
+          "arm_and_guard_counts": [
+            200,
+            0,
+            200
+          ],
+          "source_offset": null,
+          "fallback_profile_removed": true,
+          "continuation_successors": 1
+        }
+      ]
+    }
+  }
+}

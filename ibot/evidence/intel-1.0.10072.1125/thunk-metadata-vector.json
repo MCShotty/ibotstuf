@@ -1,0 +1,1021 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "serialize_native_function_vector_and_related_arrays": {
+      "start_rva": 809115,
+      "end_rva": 810653,
+      "sha256": "030c012e445c4d442bc569a395b1f2a69db46d865ee6d393bf211055eecd2aa0",
+      "instructions": 372
+    },
+    "serialize_one_function_record_in_the_vector": {
+      "start_rva": 866528,
+      "end_rva": 866654,
+      "sha256": "48ccf4ce1d4128c2a27f39355a1b628119c67093a659aa273db0211490822c24",
+      "instructions": 38
+    }
+  },
+  "cases": [
+    {
+      "writer_capacity": 0,
+      "builder_capacity": 16,
+      "related_arrays": false,
+      "records": [],
+      "size": 112,
+      "sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6"
+    },
+    {
+      "writer_capacity": 0,
+      "builder_capacity": 16,
+      "related_arrays": true,
+      "records": [],
+      "size": 488,
+      "sha256": "b02c97fb0d80cf6d163c3e2607eec630dc068197d023e64fb088ee3f55d0c81a"
+    },
+    {
+      "writer_capacity": 0,
+      "builder_capacity": 1024,
+      "related_arrays": false,
+      "records": [],
+      "size": 112,
+      "sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6"
+    },
+    {
+      "writer_capacity": 0,
+      "builder_capacity": 1024,
+      "related_arrays": true,
+      "records": [],
+      "size": 488,
+      "sha256": "b02c97fb0d80cf6d163c3e2607eec630dc068197d023e64fb088ee3f55d0c81a"
+    },
+    {
+      "writer_capacity": 0,
+      "builder_capacity": 16,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 152,
+      "sha256": "b58303b1346ca0fd95e5bebbba53bbade7b6ba9fdb1e80b4ae78f4e8066a7c2d"
+    },
+    {
+      "writer_capacity": 0,
+      "builder_capacity": 16,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 528,
+      "sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4"
+    },
+    {
+      "writer_capacity": 0,
+      "builder_capacity": 1024,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 152,
+      "sha256": "b58303b1346ca0fd95e5bebbba53bbade7b6ba9fdb1e80b4ae78f4e8066a7c2d"
+    },
+    {
+      "writer_capacity": 0,
+      "builder_capacity": 1024,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 528,
+      "sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4"
+    },
+    {
+      "writer_capacity": 0,
+      "builder_capacity": 16,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 336,
+      "sha256": "c7cf5e3b065d96e2c0faee4abf244cfb20e0c0a602a11bbd9170ba1bcd4697c2"
+    },
+    {
+      "writer_capacity": 0,
+      "builder_capacity": 16,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 712,
+      "sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9"
+    },
+    {
+      "writer_capacity": 0,
+      "builder_capacity": 1024,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 336,
+      "sha256": "c7cf5e3b065d96e2c0faee4abf244cfb20e0c0a602a11bbd9170ba1bcd4697c2"
+    },
+    {
+      "writer_capacity": 0,
+      "builder_capacity": 1024,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 712,
+      "sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9"
+    },
+    {
+      "writer_capacity": 1,
+      "builder_capacity": 16,
+      "related_arrays": false,
+      "records": [],
+      "size": 112,
+      "sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6"
+    },
+    {
+      "writer_capacity": 1,
+      "builder_capacity": 16,
+      "related_arrays": true,
+      "records": [],
+      "size": 488,
+      "sha256": "b02c97fb0d80cf6d163c3e2607eec630dc068197d023e64fb088ee3f55d0c81a"
+    },
+    {
+      "writer_capacity": 1,
+      "builder_capacity": 1024,
+      "related_arrays": false,
+      "records": [],
+      "size": 112,
+      "sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6"
+    },
+    {
+      "writer_capacity": 1,
+      "builder_capacity": 1024,
+      "related_arrays": true,
+      "records": [],
+      "size": 488,
+      "sha256": "b02c97fb0d80cf6d163c3e2607eec630dc068197d023e64fb088ee3f55d0c81a"
+    },
+    {
+      "writer_capacity": 1,
+      "builder_capacity": 16,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 152,
+      "sha256": "b58303b1346ca0fd95e5bebbba53bbade7b6ba9fdb1e80b4ae78f4e8066a7c2d"
+    },
+    {
+      "writer_capacity": 1,
+      "builder_capacity": 16,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 528,
+      "sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4"
+    },
+    {
+      "writer_capacity": 1,
+      "builder_capacity": 1024,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 152,
+      "sha256": "b58303b1346ca0fd95e5bebbba53bbade7b6ba9fdb1e80b4ae78f4e8066a7c2d"
+    },
+    {
+      "writer_capacity": 1,
+      "builder_capacity": 1024,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 528,
+      "sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4"
+    },
+    {
+      "writer_capacity": 1,
+      "builder_capacity": 16,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 336,
+      "sha256": "c7cf5e3b065d96e2c0faee4abf244cfb20e0c0a602a11bbd9170ba1bcd4697c2"
+    },
+    {
+      "writer_capacity": 1,
+      "builder_capacity": 16,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 712,
+      "sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9"
+    },
+    {
+      "writer_capacity": 1,
+      "builder_capacity": 1024,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 336,
+      "sha256": "c7cf5e3b065d96e2c0faee4abf244cfb20e0c0a602a11bbd9170ba1bcd4697c2"
+    },
+    {
+      "writer_capacity": 1,
+      "builder_capacity": 1024,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 712,
+      "sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9"
+    },
+    {
+      "writer_capacity": 4,
+      "builder_capacity": 16,
+      "related_arrays": false,
+      "records": [],
+      "size": 112,
+      "sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6"
+    },
+    {
+      "writer_capacity": 4,
+      "builder_capacity": 16,
+      "related_arrays": true,
+      "records": [],
+      "size": 488,
+      "sha256": "b02c97fb0d80cf6d163c3e2607eec630dc068197d023e64fb088ee3f55d0c81a"
+    },
+    {
+      "writer_capacity": 4,
+      "builder_capacity": 1024,
+      "related_arrays": false,
+      "records": [],
+      "size": 112,
+      "sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6"
+    },
+    {
+      "writer_capacity": 4,
+      "builder_capacity": 1024,
+      "related_arrays": true,
+      "records": [],
+      "size": 488,
+      "sha256": "b02c97fb0d80cf6d163c3e2607eec630dc068197d023e64fb088ee3f55d0c81a"
+    },
+    {
+      "writer_capacity": 4,
+      "builder_capacity": 16,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 152,
+      "sha256": "b58303b1346ca0fd95e5bebbba53bbade7b6ba9fdb1e80b4ae78f4e8066a7c2d"
+    },
+    {
+      "writer_capacity": 4,
+      "builder_capacity": 16,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 528,
+      "sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4"
+    },
+    {
+      "writer_capacity": 4,
+      "builder_capacity": 1024,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 152,
+      "sha256": "b58303b1346ca0fd95e5bebbba53bbade7b6ba9fdb1e80b4ae78f4e8066a7c2d"
+    },
+    {
+      "writer_capacity": 4,
+      "builder_capacity": 1024,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 528,
+      "sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4"
+    },
+    {
+      "writer_capacity": 4,
+      "builder_capacity": 16,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 336,
+      "sha256": "c7cf5e3b065d96e2c0faee4abf244cfb20e0c0a602a11bbd9170ba1bcd4697c2"
+    },
+    {
+      "writer_capacity": 4,
+      "builder_capacity": 16,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 712,
+      "sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9"
+    },
+    {
+      "writer_capacity": 4,
+      "builder_capacity": 1024,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 336,
+      "sha256": "c7cf5e3b065d96e2c0faee4abf244cfb20e0c0a602a11bbd9170ba1bcd4697c2"
+    },
+    {
+      "writer_capacity": 4,
+      "builder_capacity": 1024,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 712,
+      "sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9"
+    },
+    {
+      "writer_capacity": 12,
+      "builder_capacity": 16,
+      "related_arrays": false,
+      "records": [],
+      "size": 112,
+      "sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6"
+    },
+    {
+      "writer_capacity": 12,
+      "builder_capacity": 16,
+      "related_arrays": true,
+      "records": [],
+      "size": 488,
+      "sha256": "b02c97fb0d80cf6d163c3e2607eec630dc068197d023e64fb088ee3f55d0c81a"
+    },
+    {
+      "writer_capacity": 12,
+      "builder_capacity": 1024,
+      "related_arrays": false,
+      "records": [],
+      "size": 112,
+      "sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6"
+    },
+    {
+      "writer_capacity": 12,
+      "builder_capacity": 1024,
+      "related_arrays": true,
+      "records": [],
+      "size": 488,
+      "sha256": "b02c97fb0d80cf6d163c3e2607eec630dc068197d023e64fb088ee3f55d0c81a"
+    },
+    {
+      "writer_capacity": 12,
+      "builder_capacity": 16,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 152,
+      "sha256": "b58303b1346ca0fd95e5bebbba53bbade7b6ba9fdb1e80b4ae78f4e8066a7c2d"
+    },
+    {
+      "writer_capacity": 12,
+      "builder_capacity": 16,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 528,
+      "sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4"
+    },
+    {
+      "writer_capacity": 12,
+      "builder_capacity": 1024,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 152,
+      "sha256": "b58303b1346ca0fd95e5bebbba53bbade7b6ba9fdb1e80b4ae78f4e8066a7c2d"
+    },
+    {
+      "writer_capacity": 12,
+      "builder_capacity": 1024,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ]
+      ],
+      "size": 528,
+      "sha256": "8e89539579f3772674abf93f1808b6f052be5846534706b6c9b57e8c7108bef4"
+    },
+    {
+      "writer_capacity": 12,
+      "builder_capacity": 16,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 336,
+      "sha256": "c7cf5e3b065d96e2c0faee4abf244cfb20e0c0a602a11bbd9170ba1bcd4697c2"
+    },
+    {
+      "writer_capacity": 12,
+      "builder_capacity": 16,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 712,
+      "sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9"
+    },
+    {
+      "writer_capacity": 12,
+      "builder_capacity": 1024,
+      "related_arrays": false,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 336,
+      "sha256": "c7cf5e3b065d96e2c0faee4abf244cfb20e0c0a602a11bbd9170ba1bcd4697c2"
+    },
+    {
+      "writer_capacity": 12,
+      "builder_capacity": 1024,
+      "related_arrays": true,
+      "records": [
+        [
+          1408,
+          true
+        ],
+        [
+          1536,
+          false
+        ],
+        [
+          1024,
+          false
+        ],
+        [
+          1152,
+          false
+        ],
+        [
+          1280,
+          false
+        ],
+        [
+          1792,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2048,
+          false
+        ]
+      ],
+      "size": 712,
+      "sha256": "d9dc5fffc4891acec81801b54b0853db08885b837abe0658436f9d70dcf83da9"
+    }
+  ],
+  "comparison": {
+    "buffers": 48,
+    "functions": 144,
+    "empty_function_vectors": 16
+  },
+  "fixtures": [
+    "native emitted function records",
+    "three neighboring word arrays and relocation vectors",
+    "builder storage and runtime memory services"
+  ]
+}

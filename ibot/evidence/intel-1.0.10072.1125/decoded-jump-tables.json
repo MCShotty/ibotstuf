@@ -1,0 +1,2104 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "x86-native-decode.json",
+    "icp-pic-classification.json",
+    "icp-jump-validation.json"
+  ],
+  "fixtures": [
+    "PE text and read-only data sections",
+    "decoded instructions copied to the native classifier's MC operand layout",
+    "function boundaries from the native decoder supplied to the native table scanner"
+  ],
+  "comparison": {
+    "totals": {
+      "decoded_switches": 588,
+      "classified_pic": 432,
+      "rejected_fetches": 156,
+      "validated_tables": 324,
+      "rejected_tables": 108,
+      "read_destinations": 972,
+      "truncated_tables": 216,
+      "self_defined_indices": 216
+    },
+    "witnesses": {
+      "9_10_8_False_False_False_-32_50_60": {
+        "code": "9090909090909090904c8d0d10000700478b5481e04d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ]
+      },
+      "9_10_8_False_False_False_-32_40_60": {
+        "code": "9090909090909090904c8d0d10000700478b5481e04d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ]
+      },
+      "9_10_8_False_False_False_-32_41_60": {
+        "code": "9090909090909090904c8d0d10000700478b5481e04d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ]
+      },
+      "9_10_8_False_False_False_-32_50_61": {
+        "code": "9090909090909090904c8d0d10000700478b5481e04d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ]
+      },
+      "9_10_8_False_False_False_0_50_60": {
+        "code": "9090909090909090904c8d0df0ff0600478b14814d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ]
+      },
+      "9_10_8_False_False_False_0_40_60": {
+        "code": "9090909090909090904c8d0df0ff0600478b14814d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ]
+      },
+      "9_10_8_False_False_False_0_41_60": {
+        "code": "9090909090909090904c8d0df0ff0600478b14814d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ]
+      },
+      "9_10_8_False_False_False_0_50_61": {
+        "code": "9090909090909090904c8d0df0ff0600478b14814d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ]
+      },
+      "9_10_8_False_False_True_-32_50_60": {
+        "code": "9090909090909090904c8d0d10000700478b5491e04d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ]
+      },
+      "9_10_8_False_False_True_-32_40_60": {
+        "code": "9090909090909090904c8d0d10000700478b5491e04d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ]
+      },
+      "9_10_8_False_False_True_-32_41_60": {
+        "code": "9090909090909090904c8d0d10000700478b5491e04d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ]
+      },
+      "9_10_8_False_False_True_-32_50_61": {
+        "code": "9090909090909090904c8d0d10000700478b5491e04d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ]
+      },
+      "9_10_8_False_False_True_0_50_60": {
+        "code": "9090909090909090904c8d0df0ff0600478b14914d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ]
+      },
+      "9_10_8_False_False_True_0_40_60": {
+        "code": "9090909090909090904c8d0df0ff0600478b14914d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ]
+      },
+      "9_10_8_False_False_True_0_41_60": {
+        "code": "9090909090909090904c8d0df0ff0600478b14914d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ]
+      },
+      "9_10_8_False_False_True_0_50_61": {
+        "code": "9090909090909090904c8d0df0ff0600478b14914d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ]
+      },
+      "9_10_8_False_True_False_-32_50_60": {
+        "code": "9090909090909090904c8d0d100007004f635481e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "9_10_8_False_True_False_-32_40_60": {
+        "code": "9090909090909090904c8d0d100007004f635481e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": -32,
+        "data": "4000f9ff2000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "9_10_8_False_True_False_-32_41_60": {
+        "code": "9090909090909090904c8d0d100007004f635481e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": -32,
+        "data": "2000f9ff2100f9ff4000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "9_10_8_False_True_False_-32_50_61": {
+        "code": "9090909090909090904c8d0d100007004f635481e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "9_10_8_False_True_False_0_50_60": {
+        "code": "9090909090909090904c8d0df0ff06004f6314814d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "9_10_8_False_True_False_0_40_60": {
+        "code": "9090909090909090904c8d0df0ff06004f6314814d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": 0,
+        "data": "6000f9ff4000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "9_10_8_False_True_False_0_41_60": {
+        "code": "9090909090909090904c8d0df0ff06004f6314814d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": 0,
+        "data": "4000f9ff4100f9ff6000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "9_10_8_False_True_False_0_50_61": {
+        "code": "9090909090909090904c8d0df0ff06004f6314814d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "9_10_8_False_True_True_-32_50_60": {
+        "code": "9090909090909090904c8d0d100007004f635491e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 121,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "9_10_8_False_True_True_-32_40_60": {
+        "code": "9090909090909090904c8d0d100007004f635491e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 121,
+        "bias": -32,
+        "data": "4000f9ff2000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "9_10_8_False_True_True_-32_41_60": {
+        "code": "9090909090909090904c8d0d100007004f635491e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 121,
+        "bias": -32,
+        "data": "2000f9ff2100f9ff4000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "9_10_8_False_True_True_-32_50_61": {
+        "code": "9090909090909090904c8d0d100007004f635491e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 121,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "9_10_8_False_True_True_0_50_60": {
+        "code": "9090909090909090904c8d0df0ff06004f6314914d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 121,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "9_10_8_False_True_True_0_40_60": {
+        "code": "9090909090909090904c8d0df0ff06004f6314914d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 121,
+        "bias": 0,
+        "data": "6000f9ff4000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "9_10_8_False_True_True_0_41_60": {
+        "code": "9090909090909090904c8d0df0ff06004f6314914d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 121,
+        "bias": 0,
+        "data": "4000f9ff4100f9ff6000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "9_10_8_False_True_True_0_50_61": {
+        "code": "9090909090909090904c8d0df0ff06004f6314914d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 121,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "9_10_8_True_False_False_-32_50_60": {
+        "code": "9090909090909090904c8d1510000700478b4c82e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "9_10_8_True_False_False_-32_40_60": {
+        "code": "9090909090909090904c8d1510000700478b4c82e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": -32,
+        "data": "4000f9ff2000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "9_10_8_True_False_False_-32_41_60": {
+        "code": "9090909090909090904c8d1510000700478b4c82e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": -32,
+        "data": "2000f9ff2100f9ff4000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "9_10_8_True_False_False_-32_50_61": {
+        "code": "9090909090909090904c8d1510000700478b4c82e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "9_10_8_True_False_False_0_50_60": {
+        "code": "9090909090909090904c8d15f0ff0600478b0c824d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "9_10_8_True_False_False_0_40_60": {
+        "code": "9090909090909090904c8d15f0ff0600478b0c824d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": 0,
+        "data": "6000f9ff4000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "9_10_8_True_False_False_0_41_60": {
+        "code": "9090909090909090904c8d15f0ff0600478b0c824d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": 0,
+        "data": "4000f9ff4100f9ff6000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "9_10_8_True_False_False_0_50_61": {
+        "code": "9090909090909090904c8d15f0ff0600478b0c824d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "9_10_8_True_False_True_-32_50_60": {
+        "code": "9090909090909090904c8d1510000700478b4c8ae04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "9_10_8_True_False_True_-32_40_60": {
+        "code": "9090909090909090904c8d1510000700478b4c8ae04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": -32,
+        "data": "4000f9ff2000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "9_10_8_True_False_True_-32_41_60": {
+        "code": "9090909090909090904c8d1510000700478b4c8ae04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": -32,
+        "data": "2000f9ff2100f9ff4000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "9_10_8_True_False_True_-32_50_61": {
+        "code": "9090909090909090904c8d1510000700478b4c8ae04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "9_10_8_True_False_True_0_50_60": {
+        "code": "9090909090909090904c8d15f0ff0600478b0c8a4d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "9_10_8_True_False_True_0_40_60": {
+        "code": "9090909090909090904c8d15f0ff0600478b0c8a4d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": 0,
+        "data": "6000f9ff4000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "9_10_8_True_False_True_0_41_60": {
+        "code": "9090909090909090904c8d15f0ff0600478b0c8a4d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": 0,
+        "data": "4000f9ff4100f9ff6000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "9_10_8_True_False_True_0_50_61": {
+        "code": "9090909090909090904c8d15f0ff0600478b0c8a4d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "9_10_8_True_True_False_-32_50_60": {
+        "code": "9090909090909090904c8d15100007004f634c82e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "9_10_8_True_True_False_-32_40_60": {
+        "code": "9090909090909090904c8d15100007004f634c82e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": -32,
+        "data": "4000f9ff2000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "9_10_8_True_True_False_-32_41_60": {
+        "code": "9090909090909090904c8d15100007004f634c82e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": -32,
+        "data": "2000f9ff2100f9ff4000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "9_10_8_True_True_False_-32_50_61": {
+        "code": "9090909090909090904c8d15100007004f634c82e04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "9_10_8_True_True_False_0_50_60": {
+        "code": "9090909090909090904c8d15f0ff06004f630c824d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "9_10_8_True_True_False_0_40_60": {
+        "code": "9090909090909090904c8d15f0ff06004f630c824d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": 0,
+        "data": "6000f9ff4000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "9_10_8_True_True_False_0_41_60": {
+        "code": "9090909090909090904c8d15f0ff06004f630c824d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": 0,
+        "data": "4000f9ff4100f9ff6000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "9_10_8_True_True_False_0_50_61": {
+        "code": "9090909090909090904c8d15f0ff06004f630c824d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 119,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "9_10_8_True_True_True_-32_50_60": {
+        "code": "9090909090909090904c8d15100007004f634c8ae04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "9_10_8_True_True_True_-32_40_60": {
+        "code": "9090909090909090904c8d15100007004f634c8ae04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": -32,
+        "data": "4000f9ff2000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "9_10_8_True_True_True_-32_41_60": {
+        "code": "9090909090909090904c8d15100007004f634c8ae04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": -32,
+        "data": "2000f9ff2100f9ff4000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "9_10_8_True_True_True_-32_50_61": {
+        "code": "9090909090909090904c8d15100007004f634c8ae04d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "9_10_8_True_True_True_0_50_60": {
+        "code": "9090909090909090904c8d15f0ff06004f630c8a4d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "9_10_8_True_True_True_0_40_60": {
+        "code": "9090909090909090904c8d15f0ff06004f630c8a4d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": 0,
+        "data": "6000f9ff4000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "9_10_8_True_True_True_0_41_60": {
+        "code": "9090909090909090904c8d15f0ff06004f630c8a4d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": 0,
+        "data": "4000f9ff4100f9ff6000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "9_10_8_True_True_True_0_50_61": {
+        "code": "9090909090909090904c8d15f0ff06004f630c8a4d01d141ffe1",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 120,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "12_15_13_False_False_False_-32_50_60": {
+        "code": "9090909090909090904c8d2510000700478b7cace04d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ]
+      },
+      "12_15_13_False_False_False_-32_40_60": {
+        "code": "9090909090909090904c8d2510000700478b7cace04d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ]
+      },
+      "12_15_13_False_False_False_-32_41_60": {
+        "code": "9090909090909090904c8d2510000700478b7cace04d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ]
+      },
+      "12_15_13_False_False_False_-32_50_61": {
+        "code": "9090909090909090904c8d2510000700478b7cace04d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ]
+      },
+      "12_15_13_False_False_False_0_50_60": {
+        "code": "9090909090909090904c8d25f0ff0600478b3cac4d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ]
+      },
+      "12_15_13_False_False_False_0_40_60": {
+        "code": "9090909090909090904c8d25f0ff0600478b3cac4d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ]
+      },
+      "12_15_13_False_False_False_0_41_60": {
+        "code": "9090909090909090904c8d25f0ff0600478b3cac4d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ]
+      },
+      "12_15_13_False_False_False_0_50_61": {
+        "code": "9090909090909090904c8d25f0ff0600478b3cac4d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ]
+      },
+      "12_15_13_False_False_True_-32_50_60": {
+        "code": "9090909090909090904c8d2510000700478b7cbce04d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ]
+      },
+      "12_15_13_False_False_True_-32_40_60": {
+        "code": "9090909090909090904c8d2510000700478b7cbce04d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ]
+      },
+      "12_15_13_False_False_True_-32_41_60": {
+        "code": "9090909090909090904c8d2510000700478b7cbce04d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ]
+      },
+      "12_15_13_False_False_True_-32_50_61": {
+        "code": "9090909090909090904c8d2510000700478b7cbce04d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ]
+      },
+      "12_15_13_False_False_True_0_50_60": {
+        "code": "9090909090909090904c8d25f0ff0600478b3cbc4d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ]
+      },
+      "12_15_13_False_False_True_0_40_60": {
+        "code": "9090909090909090904c8d25f0ff0600478b3cbc4d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ]
+      },
+      "12_15_13_False_False_True_0_41_60": {
+        "code": "9090909090909090904c8d25f0ff0600478b3cbc4d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ]
+      },
+      "12_15_13_False_False_True_0_50_61": {
+        "code": "9090909090909090904c8d25f0ff0600478b3cbc4d01fc41ffe4",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ]
+      },
+      "12_15_13_False_True_False_-32_50_60": {
+        "code": "9090909090909090904c8d25100007004f637cace04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "12_15_13_False_True_False_-32_40_60": {
+        "code": "9090909090909090904c8d25100007004f637cace04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": -32,
+        "data": "4000f9ff2000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "12_15_13_False_True_False_-32_41_60": {
+        "code": "9090909090909090904c8d25100007004f637cace04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": -32,
+        "data": "2000f9ff2100f9ff4000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "12_15_13_False_True_False_-32_50_61": {
+        "code": "9090909090909090904c8d25100007004f637cace04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "12_15_13_False_True_False_0_50_60": {
+        "code": "9090909090909090904c8d25f0ff06004f633cac4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "12_15_13_False_True_False_0_40_60": {
+        "code": "9090909090909090904c8d25f0ff06004f633cac4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": 0,
+        "data": "6000f9ff4000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "12_15_13_False_True_False_0_41_60": {
+        "code": "9090909090909090904c8d25f0ff06004f633cac4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": 0,
+        "data": "4000f9ff4100f9ff6000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "12_15_13_False_True_False_0_50_61": {
+        "code": "9090909090909090904c8d25f0ff06004f633cac4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "12_15_13_False_True_True_-32_50_60": {
+        "code": "9090909090909090904c8d25100007004f637cbce04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 126,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "12_15_13_False_True_True_-32_40_60": {
+        "code": "9090909090909090904c8d25100007004f637cbce04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 126,
+        "bias": -32,
+        "data": "4000f9ff2000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "12_15_13_False_True_True_-32_41_60": {
+        "code": "9090909090909090904c8d25100007004f637cbce04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 126,
+        "bias": -32,
+        "data": "2000f9ff2100f9ff4000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "12_15_13_False_True_True_-32_50_61": {
+        "code": "9090909090909090904c8d25100007004f637cbce04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 126,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "12_15_13_False_True_True_0_50_60": {
+        "code": "9090909090909090904c8d25f0ff06004f633cbc4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 126,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "12_15_13_False_True_True_0_40_60": {
+        "code": "9090909090909090904c8d25f0ff06004f633cbc4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 126,
+        "bias": 0,
+        "data": "6000f9ff4000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "12_15_13_False_True_True_0_41_60": {
+        "code": "9090909090909090904c8d25f0ff06004f633cbc4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 126,
+        "bias": 0,
+        "data": "4000f9ff4100f9ff6000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "12_15_13_False_True_True_0_50_61": {
+        "code": "9090909090909090904c8d25f0ff06004f633cbc4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 126,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "12_15_13_True_False_False_-32_50_60": {
+        "code": "9090909090909090904c8d3d10000700478b64afe04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "12_15_13_True_False_False_-32_40_60": {
+        "code": "9090909090909090904c8d3d10000700478b64afe04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": -32,
+        "data": "4000f9ff2000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "12_15_13_True_False_False_-32_41_60": {
+        "code": "9090909090909090904c8d3d10000700478b64afe04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": -32,
+        "data": "2000f9ff2100f9ff4000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "12_15_13_True_False_False_-32_50_61": {
+        "code": "9090909090909090904c8d3d10000700478b64afe04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "12_15_13_True_False_False_0_50_60": {
+        "code": "9090909090909090904c8d3df0ff0600478b24af4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "12_15_13_True_False_False_0_40_60": {
+        "code": "9090909090909090904c8d3df0ff0600478b24af4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": 0,
+        "data": "6000f9ff4000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "12_15_13_True_False_False_0_41_60": {
+        "code": "9090909090909090904c8d3df0ff0600478b24af4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": 0,
+        "data": "4000f9ff4100f9ff6000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "12_15_13_True_False_False_0_50_61": {
+        "code": "9090909090909090904c8d3df0ff0600478b24af4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "12_15_13_True_False_True_-32_50_60": {
+        "code": "9090909090909090904c8d3d10000700478b64a7e04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "12_15_13_True_False_True_-32_40_60": {
+        "code": "9090909090909090904c8d3d10000700478b64a7e04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": -32,
+        "data": "4000f9ff2000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "12_15_13_True_False_True_-32_41_60": {
+        "code": "9090909090909090904c8d3d10000700478b64a7e04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": -32,
+        "data": "2000f9ff2100f9ff4000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "12_15_13_True_False_True_-32_50_61": {
+        "code": "9090909090909090904c8d3d10000700478b64a7e04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "12_15_13_True_False_True_0_50_60": {
+        "code": "9090909090909090904c8d3df0ff0600478b24a74d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "12_15_13_True_False_True_0_40_60": {
+        "code": "9090909090909090904c8d3df0ff0600478b24a74d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": 0,
+        "data": "6000f9ff4000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "12_15_13_True_False_True_0_41_60": {
+        "code": "9090909090909090904c8d3df0ff0600478b24a74d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": 0,
+        "data": "4000f9ff4100f9ff6000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "12_15_13_True_False_True_0_50_61": {
+        "code": "9090909090909090904c8d3df0ff0600478b24a74d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "12_15_13_True_True_False_-32_50_60": {
+        "code": "9090909090909090904c8d3d100007004f6364afe04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "12_15_13_True_True_False_-32_40_60": {
+        "code": "9090909090909090904c8d3d100007004f6364afe04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": -32,
+        "data": "4000f9ff2000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "12_15_13_True_True_False_-32_41_60": {
+        "code": "9090909090909090904c8d3d100007004f6364afe04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": -32,
+        "data": "2000f9ff2100f9ff4000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "12_15_13_True_True_False_-32_50_61": {
+        "code": "9090909090909090904c8d3d100007004f6364afe04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "12_15_13_True_True_False_0_50_60": {
+        "code": "9090909090909090904c8d3df0ff06004f6324af4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "12_15_13_True_True_False_0_40_60": {
+        "code": "9090909090909090904c8d3df0ff06004f6324af4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": 0,
+        "data": "6000f9ff4000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "12_15_13_True_True_False_0_41_60": {
+        "code": "9090909090909090904c8d3df0ff06004f6324af4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": 0,
+        "data": "4000f9ff4100f9ff6000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "12_15_13_True_True_False_0_50_61": {
+        "code": "9090909090909090904c8d3df0ff06004f6324af4d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 124,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "12_15_13_True_True_True_-32_50_60": {
+        "code": "9090909090909090904c8d3d100007004f6364a7e04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "12_15_13_True_True_True_-32_40_60": {
+        "code": "9090909090909090904c8d3d100007004f6364a7e04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": -32,
+        "data": "4000f9ff2000f9ff4000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "12_15_13_True_True_True_-32_41_60": {
+        "code": "9090909090909090904c8d3d100007004f6364a7e04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": -32,
+        "data": "2000f9ff2100f9ff4000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "12_15_13_True_True_True_-32_50_61": {
+        "code": "9090909090909090904c8d3d100007004f6364a7e04d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": -32,
+        "data": "2000f9ff3000f9ff4100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "12_15_13_True_True_True_0_50_60": {
+        "code": "9090909090909090904c8d3df0ff06004f6324a74d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736,
+          5368774752
+        ]
+      },
+      "12_15_13_True_True_True_0_40_60": {
+        "code": "9090909090909090904c8d3df0ff06004f6324a74d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          96,
+          64,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": 0,
+        "data": "6000f9ff4000f9ff6000f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774752,
+          5368774720,
+          5368774752
+        ]
+      },
+      "12_15_13_True_True_True_0_41_60": {
+        "code": "9090909090909090904c8d3df0ff06004f6324a74d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          65,
+          96
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": 0,
+        "data": "4000f9ff4100f9ff6000f9ff",
+        "accepted": false,
+        "destinations": [
+          5368774720
+        ]
+      },
+      "12_15_13_True_True_True_0_50_61": {
+        "code": "9090909090909090904c8d3df0ff06004f6324a74d01fc41ffe4",
+        "kind": 3,
+        "table_offsets": [
+          64,
+          80,
+          97
+        ],
+        "table_address": 5369233408,
+        "index_register": 123,
+        "bias": 0,
+        "data": "4000f9ff5000f9ff6100f9ff",
+        "accepted": true,
+        "destinations": [
+          5368774720,
+          5368774736
+        ]
+      },
+      "non_rip_lea": {
+        "code": "9090909090909090904d8d8af0ff06004f6314814d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ]
+      },
+      "wrong_scale": {
+        "code": "9090909090909090904c8d0df0ff06004f6314c14d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ]
+      },
+      "missing_index": {
+        "code": "9090909090909090904c8d0df0ff06004d63114d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ]
+      },
+      "segment_override": {
+        "code": "9090909090909090904c8d0df0ff0600654f6314814d01d141ffe1",
+        "kind": 0,
+        "table_offsets": [
+          64,
+          80,
+          96
+        ]
+      }
+    },
+    "result_sha256": "ef9222e12ef7e92311ed67569df7cddc8274b79191210848b88a8d22ff650d26"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "destroy_queued_decoded_graph_and_erase_its_index_node": {
+      "start_rva": 1472348,
+      "end_rva": 1476172,
+      "sha256": "c2be881e2eccd26f19d9de40e807e3eadcbf4a7e97c24cdf862743e9b012b9af",
+      "instructions": 1039
+    },
+    "advance_to_next_address_after_translated_lookup_miss": {
+      "start_rva": 1480656,
+      "end_rva": 1480876,
+      "sha256": "6f456bf129c0a3a6f53b7db8965acc7dd4b95275e9ae65802bc0e33e55da1f26",
+      "instructions": 58
+    },
+    "test_original_translated_lookup_result": {
+      "start_rva": 1476172,
+      "end_rva": 1476192,
+      "sha256": "975579b25bcb5dc8dbab3b98e671606b82606ee5ae8cf9d464bcf67c5e994678",
+      "instructions": 5
+    },
+    "find_corresponding_translated_function": {
+      "start_rva": 3120704,
+      "end_rva": 3121210,
+      "sha256": "b9ab5b2363caad9ce4167435c4ff7c1eb467f8c8696dabf7055523991ee258b3",
+      "instructions": 141
+    },
+    "queue_function_address": {
+      "start_rva": 1497008,
+      "end_rva": 1497304,
+      "sha256": "f92889311fce2c39bdac37ecf90efbd18749f732f483d9ac8c55089aa0933380",
+      "instructions": 85
+    },
+    "rebalance_queued_addresses": {
+      "start_rva": 1503584,
+      "end_rva": 1504114,
+      "sha256": "3f14b785049a7cf893ef8bbec0ff94c6d33ab957db4b1d6a1e875b1ddc2c3f89",
+      "instructions": 153
+    }
+  },
+  "cases": [
+    {
+      "removed": [],
+      "retained": [
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024
+      ],
+      "freed": 0,
+      "translated_match": false
+    },
+    {
+      "removed": [
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024
+      ],
+      "retained": [],
+      "freed": 210,
+      "translated_match": false
+    },
+    {
+      "removed": [
+        256,
+        512,
+        768,
+        1024
+      ],
+      "retained": [
+        384,
+        640,
+        896
+      ],
+      "freed": 120,
+      "translated_match": false
+    },
+    {
+      "removed": [
+        384,
+        640,
+        896
+      ],
+      "retained": [
+        256,
+        512,
+        768,
+        1024
+      ],
+      "freed": 90,
+      "translated_match": false
+    },
+    {
+      "removed": [
+        256
+      ],
+      "retained": [
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024
+      ],
+      "freed": 30,
+      "translated_match": true
+    },
+    {
+      "removed": [
+        640
+      ],
+      "retained": [
+        256,
+        384,
+        512,
+        768,
+        896,
+        1024
+      ],
+      "freed": 30,
+      "translated_match": true
+    },
+    {
+      "removed": [
+        1024
+      ],
+      "retained": [
+        256,
+        384,
+        512,
+        640,
+        768,
+        896
+      ],
+      "freed": 30,
+      "translated_match": true
+    }
+  ],
+  "comparison": {
+    "runs": 7,
+    "removed": 17,
+    "freed_allocations": 510
+  },
+  "fixtures": [
+    "native incomplete-function decisions replayed into the native removal queue",
+    "decoded functions and owned blocks and instructions",
+    "translated lookup entries",
+    "the translated-match cases stop at the original lookup return"
+  ]
+}

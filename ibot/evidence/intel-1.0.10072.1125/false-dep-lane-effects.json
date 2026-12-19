@@ -1,0 +1,455 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "describe_defined_and_used_register_lanes": {
+      "start_rva": 3815136,
+      "end_rva": 3817005,
+      "sha256": "f73b572fcfc7f2df1ed9b1b513f9365c1c03ef0c625756487e502f2491dababe",
+      "instructions": 363
+    },
+    "append_lane_group": {
+      "start_rva": 3778976,
+      "end_rva": 3779150,
+      "sha256": "9fff64522618e7d0a20bd27ec9bea051b2305548721bd2eef1449fc529e4bab4",
+      "instructions": 50
+    },
+    "grow_lane_group_storage": {
+      "start_rva": 3778800,
+      "end_rva": 3778966,
+      "sha256": "a3efe23d4b54fbc777a6debc547546ac8273f38514b35ca6d817f6d13e4c2eee",
+      "instructions": 50
+    },
+    "move_lane_group_vector": {
+      "start_rva": 3779280,
+      "end_rva": 3779614,
+      "sha256": "0b859027ee5e2cc07adcf24c0da272f89b0ba4ca51bcf3fe4600f0aa67958862",
+      "instructions": 98
+    },
+    "resize_lane_group_vector": {
+      "start_rva": 3778720,
+      "end_rva": 3778800,
+      "sha256": "501fc5b0d7fbc4693b8320e493e56e76164a392a883f7ab999432a50a7ba5d57",
+      "instructions": 27
+    },
+    "release_lane_group_vector": {
+      "start_rva": 3779152,
+      "end_rva": 3779280,
+      "sha256": "f2921744545381f66d6f12432d44756ae4c1766857c9b562468ccce963f01b2d",
+      "instructions": 40
+    },
+    "append_source_lane_range": {
+      "start_rva": 3773888,
+      "end_rva": 3773977,
+      "sha256": "7c2e4ee871fe6d5981eba0cb3ff1ab35dfae380623d7292753c56e5cac4efe84",
+      "instructions": 26
+    },
+    "move_source_lane_ranges": {
+      "start_rva": 3773984,
+      "end_rva": 3774319,
+      "sha256": "883293683852ac73b0746a8ce20878158c4b406ce73bf97c84f3040b070aa818",
+      "instructions": 95
+    },
+    "move_lane_groups": {
+      "start_rva": 3880416,
+      "end_rva": 3880523,
+      "sha256": "c82f6291166d206966bedb309c901e743d4614db1c4699b3720fd1bf456e0710",
+      "instructions": 32
+    },
+    "move_lane_group_records": {
+      "start_rva": 3880240,
+      "end_rva": 3880259,
+      "sha256": "8bad90260b8718e9eb1614d55d6ed251862e7917b650ef60371f13be42bef01a",
+      "instructions": 5
+    },
+    "copy_source_ranges": {
+      "start_rva": 3880176,
+      "end_rva": 3880240,
+      "sha256": "3ef0a3058c98569fab4fd845510b46e3c15e5bca474344a0e2516c4f04e0bc17",
+      "instructions": 22
+    },
+    "call_from_dependency_recovery": {
+      "start_rva": 3592592,
+      "end_rva": 3592598,
+      "sha256": "006d2e51234df7b2948b8dd4eaa45564b9a0074090bcb8f4b12fb8adb8f5b1a1",
+      "instructions": 1
+    }
+  },
+  "switch_sha256": "c909315b674e70d6e2f8cf33f4ca9c829581d92454f924ac43bc209eb0134659",
+  "synthetic_inputs": [
+    "opcode IDs and runtime allocation"
+  ],
+  "comparison": {
+    "catalog_opcodes": 19817,
+    "supported": 12,
+    "definitions": 22,
+    "source_ranges": 24,
+    "copy_ranges": 10,
+    "decoded_groups": {
+      "VCVTSI2SDrm": [
+        [
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            [
+              -1,
+              0,
+              32
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            0,
+            64,
+            128
+          ],
+          [
+            [
+              1,
+              64,
+              128
+            ]
+          ],
+          true
+        ]
+      ],
+      "VCVTSI2SDrm_Int": [
+        [
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            [
+              -1,
+              0,
+              32
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            0,
+            64,
+            128
+          ],
+          [
+            [
+              1,
+              64,
+              128
+            ]
+          ],
+          true
+        ]
+      ],
+      "VCVTSI2SDrr": [
+        [
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            [
+              2,
+              0,
+              32
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            0,
+            64,
+            128
+          ],
+          [
+            [
+              1,
+              64,
+              128
+            ]
+          ],
+          true
+        ]
+      ],
+      "VCVTSI2SDrr_Int": [
+        [
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            [
+              2,
+              0,
+              32
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            0,
+            64,
+            128
+          ],
+          [
+            [
+              1,
+              64,
+              128
+            ]
+          ],
+          true
+        ]
+      ],
+      "VCVTSI2SSrm": [
+        [
+          [
+            0,
+            0,
+            32
+          ],
+          [
+            [
+              -1,
+              0,
+              32
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            0,
+            32,
+            128
+          ],
+          [
+            [
+              1,
+              32,
+              128
+            ]
+          ],
+          true
+        ]
+      ],
+      "VCVTSI2SSrm_Int": [
+        [
+          [
+            0,
+            0,
+            32
+          ],
+          [
+            [
+              -1,
+              0,
+              32
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            0,
+            32,
+            128
+          ],
+          [
+            [
+              1,
+              32,
+              128
+            ]
+          ],
+          true
+        ]
+      ],
+      "VCVTSI2SSrr": [
+        [
+          [
+            0,
+            0,
+            32
+          ],
+          [
+            [
+              2,
+              0,
+              32
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            0,
+            32,
+            128
+          ],
+          [
+            [
+              1,
+              32,
+              128
+            ]
+          ],
+          true
+        ]
+      ],
+      "VCVTSI2SSrr_Int": [
+        [
+          [
+            0,
+            0,
+            32
+          ],
+          [
+            [
+              2,
+              0,
+              32
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            0,
+            32,
+            128
+          ],
+          [
+            [
+              1,
+              32,
+              128
+            ]
+          ],
+          true
+        ]
+      ],
+      "VCVTTSS2SIrr": [
+        [
+          [
+            0,
+            0,
+            32
+          ],
+          [
+            [
+              1,
+              0,
+              32
+            ]
+          ],
+          false
+        ]
+      ],
+      "VCVTTSS2SIrr_Int": [
+        [
+          [
+            0,
+            0,
+            32
+          ],
+          [
+            [
+              1,
+              0,
+              32
+            ]
+          ],
+          false
+        ]
+      ],
+      "VMULSSrr": [
+        [
+          [
+            0,
+            0,
+            32
+          ],
+          [
+            [
+              1,
+              0,
+              32
+            ],
+            [
+              2,
+              0,
+              32
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            0,
+            32,
+            128
+          ],
+          [
+            [
+              1,
+              32,
+              128
+            ]
+          ],
+          true
+        ]
+      ],
+      "VMULSSrr_Int": [
+        [
+          [
+            0,
+            0,
+            32
+          ],
+          [
+            [
+              1,
+              0,
+              32
+            ],
+            [
+              2,
+              0,
+              32
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            0,
+            32,
+            128
+          ],
+          [
+            [
+              1,
+              32,
+              128
+            ]
+          ],
+          true
+        ]
+      ]
+    },
+    "result_sha256": "16aa33f5794510d8047f2fa664231716c37d4269c3dfbabfeb007dd953fe04eb"
+  }
+}

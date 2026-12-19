@@ -1,0 +1,254 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "visit_neighbors_and_mark_immovable_objects": {
+      "start_rva": 3716992,
+      "end_rva": 3719471,
+      "sha256": "68901650b2d22e8990aa0442e780927192a64eaba327f42f03d90f80def1288c",
+      "instructions": 611
+    },
+    "iterate_mutable_data_for_section": {
+      "start_rva": 3707552,
+      "end_rva": 3708084,
+      "sha256": "35a10d537068ed2b93b5ca2d59e1674fba797611f3d29b06216de6da1b1988b0",
+      "instructions": 148
+    },
+    "retreat_filtered_iterator": {
+      "start_rva": 3726336,
+      "end_rva": 3726512,
+      "sha256": "0bd0804b6a555a646a5cf27ffd1ba0288e7a661d96e6c1e50407bd95b13db516",
+      "instructions": 57
+    },
+    "retreat_address_iterator": {
+      "start_rva": 2690544,
+      "end_rva": 2690676,
+      "sha256": "14de44e5a264f22600c6eef9c3b98ad391bdadb1416ea6c10f7072aef0b503aa",
+      "instructions": 42
+    },
+    "materialize_private_symbol_comparison": {
+      "start_rva": 2893792,
+      "end_rva": 2894481,
+      "sha256": "754aacac960e221b706f8ce062b227e00794286fd8aa572a05d94ccb7e0c6837",
+      "instructions": 171
+    }
+  },
+  "fixtures": [
+    "ordered source objects with independent section descriptors",
+    "assembler prefix strings and a zeroed native stack frame",
+    "runtime allocation and byte movement"
+  ],
+  "comparison": {
+    "cases": 104,
+    "cleared_moveable_flags": 80,
+    "witnesses": [
+      {
+        "layout": 2,
+        "assembler_prefix": ".L",
+        "found_immovable": true,
+        "flags": {
+          "overlap_a": false,
+          "overlap_b": false
+        },
+        "comparisons": []
+      },
+      {
+        "layout": 2,
+        "assembler_prefix": "PG.L",
+        "found_immovable": true,
+        "flags": {
+          "overlap_a": false,
+          "overlap_b": false
+        },
+        "comparisons": []
+      },
+      {
+        "layout": 3,
+        "assembler_prefix": ".L",
+        "found_immovable": false,
+        "flags": {
+          "cover_a": true,
+          "cover_b": true
+        },
+        "comparisons": []
+      },
+      {
+        "layout": 3,
+        "assembler_prefix": "PG.L",
+        "found_immovable": false,
+        "flags": {
+          "cover_a": true,
+          "cover_b": true
+        },
+        "comparisons": []
+      },
+      {
+        "layout": 7,
+        "assembler_prefix": ".L",
+        "found_immovable": true,
+        "flags": {
+          "cross_a": false,
+          "other": true,
+          "cross_b": false
+        },
+        "comparisons": []
+      },
+      {
+        "layout": 7,
+        "assembler_prefix": "PG.L",
+        "found_immovable": true,
+        "flags": {
+          "cross_a": false,
+          "other": true,
+          "cross_b": false
+        },
+        "comparisons": []
+      },
+      {
+        "layout": 8,
+        "assembler_prefix": ".L",
+        "found_immovable": false,
+        "flags": {
+          "PG.Lone": true,
+          "PG.Ltwo": true
+        },
+        "comparisons": [
+          [
+            "next",
+            ".L"
+          ],
+          [
+            "current",
+            ".L"
+          ],
+          [
+            "previous",
+            ".L.L"
+          ],
+          [
+            "current",
+            ".L.L.L"
+          ]
+        ]
+      },
+      {
+        "layout": 8,
+        "assembler_prefix": "PG.L",
+        "found_immovable": true,
+        "flags": {
+          "PG.Lone": false,
+          "PG.Ltwo": true
+        },
+        "comparisons": [
+          [
+            "next",
+            "PG.L"
+          ],
+          [
+            "current",
+            "PG.L"
+          ],
+          [
+            "previous",
+            "PG.LPG.L"
+          ],
+          [
+            "current",
+            "PG.LPG.LPG.L"
+          ]
+        ]
+      },
+      {
+        "layout": 9,
+        "assembler_prefix": ".L",
+        "found_immovable": false,
+        "flags": {
+          "PG.Lone": true,
+          "PG.LPG.LPG.Ltwo": true
+        },
+        "comparisons": [
+          [
+            "next",
+            ".L"
+          ],
+          [
+            "current",
+            ".L"
+          ],
+          [
+            "previous",
+            ".L.L"
+          ],
+          [
+            "current",
+            ".L.L.L"
+          ]
+        ]
+      },
+      {
+        "layout": 9,
+        "assembler_prefix": "PG.L",
+        "found_immovable": true,
+        "flags": {
+          "PG.Lone": false,
+          "PG.LPG.LPG.Ltwo": true
+        },
+        "comparisons": [
+          [
+            "next",
+            "PG.L"
+          ],
+          [
+            "current",
+            "PG.L"
+          ],
+          [
+            "previous",
+            "PG.LPG.L"
+          ],
+          [
+            "current",
+            "PG.LPG.LPG.L"
+          ]
+        ]
+      },
+      {
+        "layout": 10,
+        "assembler_prefix": ".L",
+        "found_immovable": false,
+        "flags": {
+          "PG.Xone": true,
+          "regular": true
+        },
+        "comparisons": [
+          [
+            "next",
+            ".L"
+          ],
+          [
+            "current",
+            ".L"
+          ]
+        ]
+      },
+      {
+        "layout": 10,
+        "assembler_prefix": "PG.L",
+        "found_immovable": false,
+        "flags": {
+          "PG.Xone": true,
+          "regular": true
+        },
+        "comparisons": [
+          [
+            "next",
+            "PG.L"
+          ],
+          [
+            "current",
+            "PG.L"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1390 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "collect_automatic_candidates": {
+      "start_rva": 3406032,
+      "end_rva": 3408138,
+      "sha256": "216fe7e606149b134a38a286c6dfaabe39172889026a16bc259a34f8ed577cd9",
+      "instructions": 547
+    },
+    "check_external_uses_before_carried_values": {
+      "start_rva": 3439315,
+      "end_rva": 3439345,
+      "sha256": "4f3bf0a420489085bc2eab596e358d10dc7b282c1022e6b7269546867d6c4d6a",
+      "instructions": 9
+    },
+    "initialize_memory_analysis_storage": {
+      "start_rva": 8634101,
+      "end_rva": 8634124,
+      "sha256": "45254c5f53a77662b3e0e01e2589810da47af759e6b018f9e1a80bcb114767d1",
+      "instructions": 6
+    },
+    "check_selected_store_stream": {
+      "start_rva": 8641817,
+      "end_rva": 8641827,
+      "sha256": "ed67f7efe106cb33423a70b9cde68bd0b37d48b89a70738512aba49c543d855c",
+      "instructions": 2
+    }
+  },
+  "support": {
+    "0x53e000": "dc28db69b5c29d91899347a44193c97d861899782f4d1b118a87d181ec392aae",
+    "0x839000": "c591e50f952c0bc4f1774e71cca9653f56eb28077a3636dea4ab6e833e038b37"
+  },
+  "fixtures": [
+    "original candidate collector on each intact source graph, then one preselected loop in a fresh replay",
+    "original filter, worker, branch repair and encoder",
+    "pointer to input or fill buffer in RCX, positive count in RDX, separate output word at R9",
+    "source graphs constructed and encoded independently of the filtered graphs"
+  ],
+  "decisions": {
+    "packed load with scalar exit": 8,
+    "retained scalar loop": 8,
+    "packed body with zero-byte store placeholder": 8
+  },
+  "pairs": [
+    {
+      "output": "exit_count",
+      "bound": "R8",
+      "taken_exit": false,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed load with scalar exit",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2498901c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          50,
+          58,
+          65,
+          72,
+          79,
+          133
+        ],
+        "code": "4831c04889cb4989d04981f8080000007636eb3b909090909090909090909090c5fa1004834883c0014c39c075f2498901c34889f04939c8750741595e5a59ebed41595e5a59ebd85152564151ebf251525641515052ba000000004c89c048b9080000000000000048f7f14889d65a584c89c14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca7497ebe8",
+        "packed_load_offsets": [
+          133
+        ],
+        "final_packed_body": [
+          "vmovdqu",
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "exit_count",
+      "bound": "R8",
+      "taken_exit": true,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed load with scalar exit",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2498901c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          50,
+          58,
+          65,
+          72,
+          79,
+          133
+        ],
+        "code": "4831c04889cb4989d04981f8080000007636eb3b909090909090909090909090c5fa1004834883c0014c39c075f2498901c34889f04939c8750741595e5a59ebed41595e5a59ebd85152564151ebf251525641515052ba000000004c89c048b9080000000000000048f7f14889d65a584c89c14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca7497ebe8",
+        "packed_load_offsets": [
+          133
+        ],
+        "final_packed_body": [
+          "vmovdqu",
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "exit_count",
+      "bound": "R10",
+      "taken_exit": false,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed load with scalar exit",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2498901c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          50,
+          58,
+          65,
+          72,
+          79,
+          133
+        ],
+        "code": "4831c04889cb4989d24981fa080000007636eb3b909090909090909090909090c5fa1004834883c0014c39d075f2498901c34889f04939ca750741595e5a59ebed41595e5a59ebd85152564151ebf251525641515052ba000000004c89d048b9080000000000000048f7f14889d65a584c89d14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca7497ebe8",
+        "packed_load_offsets": [
+          133
+        ],
+        "final_packed_body": [
+          "vmovdqu",
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "exit_count",
+      "bound": "R10",
+      "taken_exit": true,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed load with scalar exit",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2498901c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          50,
+          58,
+          65,
+          72,
+          79,
+          133
+        ],
+        "code": "4831c04889cb4989d24981fa080000007636eb3b909090909090909090909090c5fa1004834883c0014c39d075f2498901c34889f04939ca750741595e5a59ebed41595e5a59ebd85152564151ebf251525641515052ba000000004c89d048b9080000000000000048f7f14889d65a584c89d14829f14869f101000000ba000000004889c0c5fe6f048381c2080000004881c00800000039ca7497ebe8",
+        "packed_load_offsets": [
+          133
+        ],
+        "final_packed_body": [
+          "vmovdqu",
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "reload_last_word",
+      "bound": "R8",
+      "taken_exit": false,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed load with scalar exit",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2448b5c81fc458919c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          55,
+          63,
+          71,
+          79,
+          87,
+          142
+        ],
+        "code": "4831c04889cb4989d04981f808000000763deb43909090909090909090909090c5fa1004834883c0014c39c075f2448b5c81fc458919c34889f84939d0750841595e5a5f59ebe741595e5a5f59ebd1515752564151ebf05157525641515052ba000000004c89c048be080000000000000048f7f64889d65a584c89c24829f24869fa01000000be000000004889c0c5fe6f048381c6080000004881c00800000039d67493ebe8",
+        "packed_load_offsets": [
+          142
+        ],
+        "final_packed_body": [
+          "vmovdqu",
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "reload_last_word",
+      "bound": "R8",
+      "taken_exit": true,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed load with scalar exit",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2448b5c81fc458919c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          55,
+          63,
+          71,
+          79,
+          87,
+          142
+        ],
+        "code": "4831c04889cb4989d04981f808000000763deb43909090909090909090909090c5fa1004834883c0014c39c075f2448b5c81fc458919c34889f84939d0750841595e5a5f59ebe741595e5a5f59ebd1515752564151ebf05157525641515052ba000000004c89c048be080000000000000048f7f64889d65a584c89c24829f24869fa01000000be000000004889c0c5fe6f048381c6080000004881c00800000039d67493ebe8",
+        "packed_load_offsets": [
+          142
+        ],
+        "final_packed_body": [
+          "vmovdqu",
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "reload_last_word",
+      "bound": "R10",
+      "taken_exit": false,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed load with scalar exit",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2448b5c81fc458919c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          55,
+          63,
+          71,
+          79,
+          87,
+          142
+        ],
+        "code": "4831c04889cb4989d24981fa08000000763deb43909090909090909090909090c5fa1004834883c0014c39d075f2448b5c81fc458919c34889f84939d2750841595e5a5f59ebe741595e5a5f59ebd1515752564151ebf05157525641515052ba000000004c89d048be080000000000000048f7f64889d65a584c89d24829f24869fa01000000be000000004889c0c5fe6f048381c6080000004881c00800000039d67493ebe8",
+        "packed_load_offsets": [
+          142
+        ],
+        "final_packed_body": [
+          "vmovdqu",
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "reload_last_word",
+      "bound": "R10",
+      "taken_exit": true,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed load with scalar exit",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2448b5c81fc458919c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          37,
+          46,
+          55,
+          63,
+          71,
+          79,
+          87,
+          142
+        ],
+        "code": "4831c04889cb4989d24981fa08000000763deb43909090909090909090909090c5fa1004834883c0014c39d075f2448b5c81fc458919c34889f84939d2750841595e5a5f59ebe741595e5a5f59ebd1515752564151ebf05157525641515052ba000000004c89d048be080000000000000048f7f64889d65a584c89d24829f24869fa01000000be000000004889c0c5fe6f048381c6080000004881c00800000039d67493ebe8",
+        "packed_load_offsets": [
+          142
+        ],
+        "final_packed_body": [
+          "vmovdqu",
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "store_loaded_word",
+      "bound": "R8",
+      "taken_exit": false,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "retained scalar loop",
+      "stop_rva": 3439565,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "worker_results": [],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2c4c17a1101c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2c4c17a1101c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      }
+    },
+    {
+      "output": "store_loaded_word",
+      "bound": "R8",
+      "taken_exit": true,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "retained scalar loop",
+      "stop_rva": 3439565,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "worker_results": [],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2c4c17a1101c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2c4c17a1101c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      }
+    },
+    {
+      "output": "store_loaded_word",
+      "bound": "R10",
+      "taken_exit": false,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "retained scalar loop",
+      "stop_rva": 3439565,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "worker_results": [],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2c4c17a1101c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2c4c17a1101c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      }
+    },
+    {
+      "output": "store_loaded_word",
+      "bound": "R10",
+      "taken_exit": true,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "retained scalar loop",
+      "stop_rva": 3439565,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "worker_results": [],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2c4c17a1101c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2c4c17a1101c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      }
+    },
+    {
+      "output": "return_loaded_word",
+      "bound": "R8",
+      "taken_exit": false,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "retained scalar loop",
+      "stop_rva": 3439565,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "worker_results": [],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2c5f97ec0c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2c5f97ec0c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      }
+    },
+    {
+      "output": "return_loaded_word",
+      "bound": "R8",
+      "taken_exit": true,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "retained scalar loop",
+      "stop_rva": 3439565,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "worker_results": [],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2c5f97ec0c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d090909090909090c5fa1004834883c0014c39c075f2c5f97ec0c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      }
+    },
+    {
+      "output": "return_loaded_word",
+      "bound": "R10",
+      "taken_exit": false,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "retained scalar loop",
+      "stop_rva": 3439565,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "worker_results": [],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2c5f97ec0c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2c5f97ec0c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      }
+    },
+    {
+      "output": "return_loaded_word",
+      "bound": "R10",
+      "taken_exit": true,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "retained scalar loop",
+      "stop_rva": 3439565,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "worker_results": [],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2c5f97ec0c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          21,
+          30
+        ],
+        "code": "4831c04889cb4989d290909090909090c5fa1004834883c0014c39d075f2c5f97ec0c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      }
+    },
+    {
+      "output": "fill_bytes",
+      "bound": "R8",
+      "taken_exit": false,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed body with zero-byte store placeholder",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          20,
+          29
+        ],
+        "code": "4831c04889cb4989d041bb5a0000009044881c034883c0014c39c075f3c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          36,
+          45,
+          46,
+          54,
+          62,
+          70,
+          78,
+          133
+        ],
+        "code": "4831c04889cb4989d041bb5a0000004981f808000000762eeb3490909090909044881c034883c0014c39c075f3c34889f04939c87508415b5e5a595bebef415b5e5a595bebda535152564153ebf05351525641535052ba000000004c89c048b9080000000000000048f7f14889d65a584c89c14829f14869f101000000ba000000004889c081c2080000004881c00800000039ca7498ebed",
+        "packed_load_offsets": [],
+        "final_packed_body": [
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "fill_bytes",
+      "bound": "R8",
+      "taken_exit": true,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed body with zero-byte store placeholder",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          20,
+          29
+        ],
+        "code": "4831c04889cb4989d041bb5a0000009044881c034883c0014c39c075f3c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          36,
+          45,
+          46,
+          54,
+          62,
+          70,
+          78,
+          133
+        ],
+        "code": "4831c04889cb4989d041bb5a0000004981f808000000762eeb3490909090909044881c034883c0014c39c075f3c34889f04939c87508415b5e5a595bebef415b5e5a595bebda535152564153ebf05351525641535052ba000000004c89c048b9080000000000000048f7f14889d65a584c89c14829f14869f101000000ba000000004889c081c2080000004881c00800000039ca7498ebed",
+        "packed_load_offsets": [],
+        "final_packed_body": [
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "fill_bytes",
+      "bound": "R10",
+      "taken_exit": false,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed body with zero-byte store placeholder",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          20,
+          29
+        ],
+        "code": "4831c04889cb4989d241bb5a0000009044881c034883c0014c39d075f3c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          36,
+          45,
+          46,
+          54,
+          62,
+          70,
+          78,
+          133
+        ],
+        "code": "4831c04889cb4989d241bb5a0000004981fa08000000762eeb3490909090909044881c034883c0014c39d075f3c34889f04939ca7508415b5e5a595bebef415b5e5a595bebda535152564153ebf05351525641535052ba000000004c89d048b9080000000000000048f7f14889d65a584c89d14829f14869f101000000ba000000004889c081c2080000004881c00800000039ca7498ebed",
+        "packed_load_offsets": [],
+        "final_packed_body": [
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "fill_bytes",
+      "bound": "R10",
+      "taken_exit": true,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed body with zero-byte store placeholder",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          20,
+          29
+        ],
+        "code": "4831c04889cb4989d241bb5a0000009044881c034883c0014c39d075f3c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          36,
+          45,
+          46,
+          54,
+          62,
+          70,
+          78,
+          133
+        ],
+        "code": "4831c04889cb4989d241bb5a0000004981fa08000000762eeb3490909090909044881c034883c0014c39d075f3c34889f04939ca7508415b5e5a595bebef415b5e5a595bebda535152564153ebf05351525641535052ba000000004c89d048b9080000000000000048f7f14889d65a584c89d14829f14869f101000000ba000000004889c081c2080000004881c00800000039ca7498ebed",
+        "packed_load_offsets": [],
+        "final_packed_body": [
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "fill_dwords",
+      "bound": "R8",
+      "taken_exit": false,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed body with zero-byte store placeholder",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          20,
+          29
+        ],
+        "code": "4831c04889cb4989d041bb5a0000009044891c834883c0014c39c075f3c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          36,
+          45,
+          46,
+          54,
+          62,
+          70,
+          78,
+          133
+        ],
+        "code": "4831c04889cb4989d041bb5a0000004981f808000000762eeb3490909090909044891c834883c0014c39c075f3c34889f04939c87508415b5e5a595bebef415b5e5a595bebda535152564153ebf05351525641535052ba000000004c89c048b9080000000000000048f7f14889d65a584c89c14829f14869f101000000ba000000004889c081c2080000004881c00800000039ca7498ebed",
+        "packed_load_offsets": [],
+        "final_packed_body": [
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "fill_dwords",
+      "bound": "R8",
+      "taken_exit": true,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed body with zero-byte store placeholder",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          20,
+          29
+        ],
+        "code": "4831c04889cb4989d041bb5a0000009044891c834883c0014c39c075f3c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          36,
+          45,
+          46,
+          54,
+          62,
+          70,
+          78,
+          133
+        ],
+        "code": "4831c04889cb4989d041bb5a0000004981f808000000762eeb3490909090909044891c834883c0014c39c075f3c34889f04939c87508415b5e5a595bebef415b5e5a595bebda535152564153ebf05351525641535052ba000000004c89c048b9080000000000000048f7f14889d65a584c89c14829f14869f101000000ba000000004889c081c2080000004881c00800000039ca7498ebed",
+        "packed_load_offsets": [],
+        "final_packed_body": [
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "fill_dwords",
+      "bound": "R10",
+      "taken_exit": false,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed body with zero-byte store placeholder",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          20,
+          29
+        ],
+        "code": "4831c04889cb4989d241bb5a0000009044891c834883c0014c39d075f3c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          36,
+          45,
+          46,
+          54,
+          62,
+          70,
+          78,
+          133
+        ],
+        "code": "4831c04889cb4989d241bb5a0000004981fa08000000762eeb3490909090909044891c834883c0014c39d075f3c34889f04939ca7508415b5e5a595bebef415b5e5a595bebda535152564153ebf05351525641535052ba000000004c89d048b9080000000000000048f7f14889d65a584c89d14829f14869f101000000ba000000004889c081c2080000004881c00800000039ca7498ebed",
+        "packed_load_offsets": [],
+        "final_packed_body": [
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    },
+    {
+      "output": "fill_dwords",
+      "bound": "R10",
+      "taken_exit": true,
+      "automatic_selection": {
+        "blocks": 5,
+        "predecessor_comparisons": 5,
+        "self_predecessors": 0,
+        "signature_checks": 0,
+        "callee_checks": 0,
+        "selected_heads": 0
+      },
+      "decision": "packed body with zero-byte store placeholder",
+      "stop_rva": 3440103,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "worker_results": [
+        1
+      ],
+      "source": {
+        "block_offsets": [
+          0,
+          0,
+          16,
+          20,
+          29
+        ],
+        "code": "4831c04889cb4989d241bb5a0000009044891c834883c0014c39d075f3c3",
+        "packed_load_offsets": [],
+        "final_packed_body": []
+      },
+      "after_driver": {
+        "block_offsets": [
+          0,
+          0,
+          32,
+          36,
+          45,
+          46,
+          54,
+          62,
+          70,
+          78,
+          133
+        ],
+        "code": "4831c04889cb4989d241bb5a0000004981fa08000000762eeb3490909090909044891c834883c0014c39d075f3c34889f04939ca7508415b5e5a595bebef415b5e5a595bebda535152564153ebf05351525641535052ba000000004c89d048b9080000000000000048f7f14889d65a584c89d14829f14869f101000000ba000000004889c081c2080000004881c00800000039ca7498ebed",
+        "packed_load_offsets": [],
+        "final_packed_body": [
+          "add",
+          "add",
+          "cmp",
+          "je",
+          "jmp"
+        ]
+      }
+    }
+  ]
+}

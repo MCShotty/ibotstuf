@@ -1,0 +1,203 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "read_fixed_file_chunks_and_finalize_the_fingerprint": {
+      "start_rva": 349777,
+      "end_rva": 350344,
+      "sha256": "681e047d0dd99e6e895d90745fe53abbe4e7f7f70800111c1d1a64aadc0c053f",
+      "instructions": 149
+    },
+    "allocate_the_32_kib_stream_buffer": {
+      "start_rva": 353696,
+      "end_rva": 353813,
+      "sha256": "8a2074f41402a569ad2e39e23c9c625b35c5f8c0303d448e6aba0cbea38219a5",
+      "instructions": 31
+    },
+    "store_the_digest_in_the_output_vector": {
+      "start_rva": 353872,
+      "end_rva": 354227,
+      "sha256": "6002f9f11ce9e3f6ab7ea678619793ec8073a32b76ec4451974efcdf1fea26cc",
+      "instructions": 102
+    },
+    "release_the_stream_buffer": {
+      "start_rva": 213696,
+      "end_rva": 213802,
+      "sha256": "1a6ab0ba58984f920f3be8849120277c4b2ca36215cf2faeec1f35b727ac1d4a",
+      "instructions": 31
+    },
+    "state_length": {
+      "start_rva": 37142544,
+      "end_rva": 37142569,
+      "sha256": "45cdaa88d3b7d5ec09eda4ba62f862432898e749a847cc1da724acc4eca81c9c",
+      "instructions": 5
+    },
+    "initialize_state": {
+      "start_rva": 37142592,
+      "end_rva": 37142617,
+      "sha256": "06712f5c059847e2d5cae34ca10d1837e5624cedadb96238c389c283b0c21ffe",
+      "instructions": 5
+    },
+    "initialize_scalar_method": {
+      "start_rva": 37142640,
+      "end_rva": 37142665,
+      "sha256": "a7d2c483a78297bae5cd283a1c5a80b42bfe97c0948dd02775e34581c471daf0",
+      "instructions": 5
+    },
+    "update_state": {
+      "start_rva": 37142688,
+      "end_rva": 37142713,
+      "sha256": "0aa773607f8b4641f230489dfc3856601baaab7301ad5345dcf25fbd2fd40ba8",
+      "instructions": 5
+    },
+    "finalize_state": {
+      "start_rva": 37142736,
+      "end_rva": 37142761,
+      "sha256": "224d88e6590263afe8145617a9b86e7ec8738f0ae8975d54553e897cc8afeab7",
+      "instructions": 5
+    },
+    "hash_state_size_and_initialization": {
+      "start_rva": 30560,
+      "end_rva": 30732,
+      "sha256": "24db342e375eb4ff3b99fe3f0eb2f0c6d9f294f5613889b2d7eff6afe11ef3d5",
+      "instructions": 48
+    },
+    "bind_scalar_sha512_callbacks": {
+      "start_rva": 30976,
+      "end_rva": 31332,
+      "sha256": "309cdeca36012d472c3a9236685d14e97f3d6f339e66764ba23995f03699f24c",
+      "instructions": 98
+    },
+    "stream_into_the_hash_state": {
+      "start_rva": 31984,
+      "end_rva": 32586,
+      "sha256": "cb124a645862792fd5b25be19b2678f4ae6b410993fe39827ec1fdcc2513b8b1",
+      "instructions": 181
+    },
+    "finalize_and_reset_the_hash_state": {
+      "start_rva": 33280,
+      "end_rva": 33434,
+      "sha256": "ba3b0f4d10644d6ceb4eb371c4ef1c0e11e8296d2c465bd3e70a6b8799604c3a",
+      "instructions": 44
+    },
+    "pad_the_final_hash_blocks": {
+      "start_rva": 201152,
+      "end_rva": 201378,
+      "sha256": "e6cb908ca71c8e0ffb7dcfc1df46f3128ead44deb1f423b25bcd163c557c38f8",
+      "instructions": 68
+    },
+    "fill_the_padding_bytes": {
+      "start_rva": 24301056,
+      "end_rva": 24301960,
+      "sha256": "3ce78a947950adf9408a8e34449f880f2662681f98f4c53b1ca865b0ca437b97",
+      "instructions": 176
+    },
+    "compress_sha512_blocks": {
+      "start_rva": 155744,
+      "end_rva": 169756,
+      "sha256": "4678d49912d172987009b9a6ef794cbaa5d4fbb385b9ebee0a52e21a1c6b76c3",
+      "instructions": 4012
+    }
+  },
+  "round_constants_sha256": "125cf2084d7eec18dc9795be4baa221655c0eabab89e90a74fb0370378a60293",
+  "cases": [
+    {
+      "bytes": 0,
+      "read_sizes": [
+        0
+      ],
+      "sha512": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
+    },
+    {
+      "bytes": 1,
+      "read_sizes": [
+        1
+      ],
+      "sha512": "365d11a1dfe610b60efa996136d37ab8afd2715b8c6bc2850dc5e6005b702bb9f59b0f306ecb2c43ee44c429967d45843524eb2f7c16aab9bde142ee268b51c6"
+    },
+    {
+      "bytes": 111,
+      "read_sizes": [
+        111
+      ],
+      "sha512": "2a3b05d0e6597f3cb714094cfd8ded82b3e77864568171a7090c9b49e6ef35f4519bb3c46731b8c947942b4a5ceb728f4bcea50ca5c4f76e7f5d263f66758697"
+    },
+    {
+      "bytes": 112,
+      "read_sizes": [
+        112
+      ],
+      "sha512": "382268f9f315d28c6cb6257c1d5748d7c2386e37aa3a5e29ba4d354bfec0cfc1aa8b583030b0b10cfa090cfa61ca78066d31210eb2f0a68397bce50226325231"
+    },
+    {
+      "bytes": 127,
+      "read_sizes": [
+        127
+      ],
+      "sha512": "f6fd0437a86c279a35179715a0727a579305fb1de4b51ef3b362422aeeee33e5a212c0d8919f993700454acf0da7a5d200da4e5103ab2d8ddd7edc800f1723b0"
+    },
+    {
+      "bytes": 128,
+      "read_sizes": [
+        128
+      ],
+      "sha512": "db3e1a596143db9de52269bf5ecf4bf7af07c9d99b9c0bd9a47b6e84d02a3b89160363b0ab9e4cc9cff98359cae9dd2290d2549a654955f9997c3ae12c191a52"
+    },
+    {
+      "bytes": 129,
+      "read_sizes": [
+        129
+      ],
+      "sha512": "e4e251393f52221d544fe989941de1af56b7cad9931d5f5447ed9ce82747120cf2784fd3523a7f493277028a96764a2bcc42852eeb7c89f8fbd66e2613be8a0c"
+    },
+    {
+      "bytes": 32767,
+      "read_sizes": [
+        32767
+      ],
+      "sha512": "325f73b2c290c2f25ffe10266cc10a677b384fbe12803ee7be00dd106fa89cd79781fe24d25ba4925dac1d3bdc7ff88dd3951e56d61d14abffbf163bd8dd5db0"
+    },
+    {
+      "bytes": 32768,
+      "read_sizes": [
+        32768,
+        0
+      ],
+      "sha512": "1fa7b5bd670d8a6b3d6f8c9965d9ff788e09426270cee358b4d56fd23657a121e44c016b161ba747140050b77c12b1af9be4d27560864e23b60030ef9d12965b"
+    },
+    {
+      "bytes": 32769,
+      "read_sizes": [
+        32768,
+        1
+      ],
+      "sha512": "8b03a670efa5569a03b4248e7d07472531df7fd414ffc5d18095ae08e2469bff9b43a995f35f571fe9976da65a9e78812f725f13a30c81e9b0a4e9d8dda8c86e"
+    },
+    {
+      "bytes": 65536,
+      "read_sizes": [
+        32768,
+        32768,
+        0
+      ],
+      "sha512": "a1e84e824330f92e7bb21ebef8fc2b84865659f1525a120d22e7ea5c53a402fea75f81b3abb591afaff58074169a0a304882cf43d345ab755bf4a2c1491c56a3"
+    },
+    {
+      "bytes": 65585,
+      "read_sizes": [
+        32768,
+        32768,
+        49
+      ],
+      "sha512": "f1300b3546944de5f3e98bf202d24411aa5e5e3aafd11375ecac1b21efd4d291773973e7e39459c7811c7f8ee3d48098f7b0822f231a4e2815ddf28ab752d63b"
+    }
+  ],
+  "comparison": {
+    "files": 12,
+    "bytes": 230033,
+    "reads": 18
+  },
+  "fixtures": [
+    "controlled private file bytes and simulated input stream",
+    "original scalar hash path"
+  ]
+}

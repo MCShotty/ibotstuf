@@ -1,0 +1,385 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "enumerate_function_names_and_group_lto_variants": {
+      "start_rva": 3681647,
+      "end_rva": 3682461,
+      "sha256": "eada3cdc0f72f3b12885d123342b8da0366ce0b879652f089e23b49a3fe045b0",
+      "instructions": 190
+    },
+    "load_explicit_order_and_handle_file_error": {
+      "start_rva": 3682461,
+      "end_rva": 3682868,
+      "sha256": "5bf5cd01f2a414a4ffec22ce98d0498297ebdcb62dfb0ea6a2d311fd3ebac5e3",
+      "instructions": 98
+    },
+    "resolve_exact_names_numbered_aliases_and_lto_groups": {
+      "start_rva": 3682868,
+      "end_rva": 3684441,
+      "sha256": "249c42c26b0ebdda3e63bfd9e31e8bac83425ff7f1ae78f058e3dc2d62dccc1c",
+      "instructions": 345
+    },
+    "assign_user_order_and_report_invalid_entries": {
+      "start_rva": 3684441,
+      "end_rva": 3685661,
+      "sha256": "c02f62118f2168bec84a9842cd11cb9ac8a9b459e47a4c0300529c15e477a946",
+      "instructions": 261
+    },
+    "extract_lto_common_name": {
+      "start_rva": 5739408,
+      "end_rva": 5739648,
+      "sha256": "a37012b36198a360ff155dc713f9f82b0f4b5ca8eaa484ba0e1e28e857b5fa0b",
+      "instructions": 64
+    },
+    "retrieve_function_symbol_names": {
+      "start_rva": 2789184,
+      "end_rva": 2789894,
+      "sha256": "aff45f0dc50df80d4d2da9c28b9b9d3f3f85fcfb03450a818ddf5b02370dc275",
+      "instructions": 193
+    },
+    "resolve_symbol_to_function": {
+      "start_rva": 3144704,
+      "end_rva": 3145000,
+      "sha256": "fdfc6eb5ae10a67492fcf3f029c71bfbaa5c06d805aa0decf877dbecebef6a6b",
+      "instructions": 76
+    },
+    "open_function_order_file": {
+      "start_rva": 3688288,
+      "end_rva": 3688620,
+      "sha256": "edcf2e5741a17fa796543481d172c1d5451fdc4ffc6b649f14c767dca7b3c34e",
+      "instructions": 64
+    }
+  },
+  "lto_markers": [
+    ".__uniq.",
+    ".lto_priv.",
+    ".constprop.",
+    ".llvm."
+  ],
+  "support_sha256": {
+    "0x5240": "56f9d4f007a6464149a76e5626d658db1f2b9183dbf84497214abf5854774243",
+    "0x34b40": "098d625481d98634ae97060323adb64e138cb5db767162b8fb3062ab00d8dda7",
+    "0x9f220": "0d95659408bac29a46effc395b6a32141a6d5e16ec4b4bc5df4ce4a11bcc81f3",
+    "0x273c50": "e85440be4360f946bf87caff88f6953fec4c7a08710c30ebdd4b3eeddde25f69",
+    "0x275a50": "447042f7b43706373b063810c65f08437a8e85c36524897db632a609080dd4c7",
+    "0x281ad0": "5709c6c93f01c111952f92776705ed3b6d46a29da18eb6106a0107d10fb9dbd4",
+    "0x28f580": "7be94f1ca27284673abd9a2f9419c7953dcbf727be8bd30e928f5946d302518d",
+    "0x28fb00": "9c7fa12ffbb6e8de18313b25a7e6296712f77063e0708c05f7b544198d2a7133",
+    "0x292330": "fda7e9b40a2a3e20dee46a42ea61430e36288d4c4ffe33abc67616fd7b1657e8",
+    "0x2be370": "95c089250fa102d80341252f474d3daeb5473b5bff0fd325e2c70ebed6d0adbc",
+    "0x2c0590": "f811b9c4b3f027e4288b2adab6ad0566c493f51da8e0985cf7c4e06f4b98c0a9",
+    "0x2c1100": "97209b5cb3296bda409b7d87031aab972c77ceb816dc913e6877ae64a0919b6a",
+    "0x2ef630": "f643fb1da20dac75ad7668f87f0f4e029148c8ef7c1a6a053bb4bfc4e624935e",
+    "0x2ef9a0": "8ce364e96c905061bd014a0382a814e539510a5e6024996047137bb89c23915d",
+    "0x32e850": "5a5d9441abf750152d88c0d948abc0018f8509916fa621582dfff49e81583b85",
+    "0x32eae0": "9d99f9be5657f32a0e841fb44546d1187f2bf63d99d4743a0511d701ef0ed8b5",
+    "0x32ed20": "e99aa36f9fa8012b7fe7e2f234ccdebce0848d49e7ddaaaf92a17794c3124956",
+    "0x34ab30": "a34f0d2ffd7c1e46e3b0f7cb83916f532e136e3fa5fb9f353f90c40694bf8e5c",
+    "0x384a70": "3aa0624de21d354900dc66518ffd05b273e4c50f578326b1988aac3fa9087eca",
+    "0x384ca0": "15e60aee0bf52cd9bbb704141bd119e55650e95955953ffd27408ab1642b4ff8",
+    "0x3bab10": "95daa3808728ed13163a8a5a044dff4472916c65275f2b7c1e720b6a2eff2d3f",
+    "0x56f4d0": "2fb72d4512ced590016af56ef42149a2fa26a707bcb13ffc5fdf68d983966d89",
+    "0x172c660": "bb25b7df06bab2dbc8b2d54fb1df15e7b5cb1e9edcb553b06a82dde63998f27d",
+    "0x1bf79b0": "159f0c2d7898941e3eba2804195e1f9ea55c3e29f9fefbe204191545b2eb0a9f",
+    "0x1ee2b6c": "ade0274f84b828b0980112609bb51775d0a4e39bf4728f21dcdd04a627abb92a",
+    "0x1fa62b8": "983bc33e8ae8886d2157344920b6e582a3e2cc508c999b86428823cf729893f6",
+    "0x1fa54f8": "d590b845e340848a4c4c738b6d242670ca4fe64863cc77f35863581e31df1a3c",
+    "0x1fa55e0": "146ceb0a12f713151e489501a95fc67b3ef814d8e9de118e38bb5aba04ad61de",
+    "0x1faa3e8": "9bab3420df36ef6fa7e6a5e0a1fb6e3e7f4fe7fc656421a48b934398f3931524",
+    "0x1ee3060": "21f4c696f93fb96f5f71545f752d435f4a46341ea57dc4558b6c2795bd97604d",
+    "0x1ee34f8": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "0x1f9b6c8": "a5df23ba5a7847f212465c737bf82641af0da9a6e18aafa8118a536d4a497c39",
+    "0x1f9a118": "90b669bc5218d8795106a42f396cd45928d0312b4f5304b5b8fddb185d6646cf",
+    "0x1f9b770": "f32d6e5dd455bd092f70d365f7d1a6db066a726177e283cbf99da6b60e58c1ed",
+    "0x1ee2b98": "a1685961d8a57db37bd6ac1a6030637681960b58e7c5c194e096771ace25a905"
+  },
+  "components": [
+    "function-order-options.json",
+    "hfsort-placement.json",
+    "function-emission-order.json"
+  ],
+  "synthetic_inputs": [
+    "decoded function names, BinaryData records and symbol map",
+    "lines from the function order file",
+    "runtime allocation, byte copying, symbol map locks and warning number formatting",
+    "verbosity reset before the shared placement statistics"
+  ],
+  "comparison": {
+    "totals": {
+      "runs": 24,
+      "file_lines": 328,
+      "candidate_addresses": 388,
+      "user_assignments": 178,
+      "duplicate_symbols": 186,
+      "invalid_entries": 48,
+      "fallback_indices": 26,
+      "writer_records": 254,
+      "duplicate_writer_indices": 106,
+      "file_error_returns": 6
+    },
+    "result_sha256": "811ad64c4cae0a08605c01ba57ce2b4da833ca5723a74f330519061807c0527e",
+    "examples": [
+      {
+        "lines": [
+          "merged.llvm.z",
+          "exact",
+          "mixed.llvm.4",
+          "mixed.llvm.z",
+          "local",
+          "gap",
+          "chain",
+          "longer_function_name",
+          "preferred.lto_priv.X.llvm.1",
+          "priority.llvm.2.__uniq.A",
+          "has_data_only",
+          "secondary_entry",
+          "",
+          "unknown",
+          "local/4",
+          "UNRELATED",
+          "exact ",
+          "unrelated"
+        ],
+        "candidates": [
+          [
+            5368726912,
+            5368725632,
+            5368725760,
+            5368725760,
+            5368726272
+          ],
+          [
+            5368725504
+          ],
+          [
+            5368725504
+          ],
+          [
+            5368725504,
+            5368726272
+          ],
+          [
+            5368725632,
+            5368725760
+          ],
+          [
+            5368726016
+          ],
+          [
+            5368726528,
+            5368730192,
+            5368726656
+          ],
+          [
+            5368725504
+          ],
+          [
+            5368726272,
+            5368726400
+          ],
+          [
+            5368726400
+          ],
+          [
+            5368730192
+          ],
+          [
+            5368730200
+          ],
+          [],
+          [],
+          [
+            5368725888
+          ],
+          [
+            5368726912
+          ],
+          [],
+          []
+        ],
+        "assignments": [
+          [
+            5368726912,
+            0
+          ],
+          [
+            5368725632,
+            1
+          ],
+          [
+            5368725760,
+            2
+          ],
+          [
+            5368726272,
+            3
+          ],
+          [
+            5368725504,
+            4
+          ],
+          [
+            5368726016,
+            5
+          ],
+          [
+            5368726528,
+            6
+          ],
+          [
+            5368726400,
+            7
+          ],
+          [
+            5368725888,
+            8
+          ]
+        ],
+        "warnings": "BOLT-WARNING: Duplicate reorder entry for merged.llvm.z\nBOLT-WARNING: Duplicate reorder entry for mixed.llvm.4\nBOLT-WARNING: Duplicate reorder entry for mixed.llvm.z\nBOLT-WARNING: Duplicate reorder entry for mixed.llvm.z\nBOLT-WARNING: Duplicate reorder entry for local\nBOLT-WARNING: Duplicate reorder entry for local\nBOLT-WARNING: Reorder functions: can't find function for chain\nBOLT-WARNING: Duplicate reorder entry for longer_function_name\nBOLT-WARNING: Duplicate reorder entry for preferred.lto_priv.X.llvm.1\nBOLT-WARNING: Duplicate reorder entry for priority.llvm.2.__uniq.A\nBOLT-WARNING: Reorder functions: can't find function for has_data_only\nBOLT-WARNING: Duplicate reorder entry for secondary_entry\nBOLT-WARNING: Reorder functions: can't find function for \nBOLT-WARNING: Reorder functions: can't find function for unknown\nBOLT-WARNING: Duplicate reorder entry for UNRELATED\nBOLT-WARNING: Reorder functions: can't find function for exact \nBOLT-WARNING: Reorder functions: can't find function for unrelated\nBOLT-WARNING: Reorder functions: can't find functions for 6 entries in -function-order list\n",
+        "writer_order": [
+          5368726912,
+          5368725632,
+          5368725760,
+          5368726272,
+          5368725504,
+          5368726016,
+          5368726528,
+          5368726400,
+          5368725888,
+          5368726656,
+          5368726784
+        ]
+      },
+      {
+        "lines": [
+          "unrelated",
+          "exact ",
+          "UNRELATED",
+          "local/4",
+          "unknown",
+          "",
+          "secondary_entry",
+          "has_data_only",
+          "priority.llvm.2.__uniq.A",
+          "preferred.lto_priv.X.llvm.1",
+          "longer_function_name",
+          "chain",
+          "gap",
+          "local",
+          "mixed.llvm.z",
+          "mixed.llvm.4",
+          "exact",
+          "merged.llvm.z"
+        ],
+        "candidates": [
+          [],
+          [],
+          [
+            5368726912
+          ],
+          [
+            5368725888
+          ],
+          [],
+          [],
+          [
+            5368730200
+          ],
+          [
+            5368730192
+          ],
+          [
+            5368726400
+          ],
+          [
+            5368726272,
+            5368726400
+          ],
+          [
+            5368725504
+          ],
+          [
+            5368726528,
+            5368730192,
+            5368726656
+          ],
+          [
+            5368726016
+          ],
+          [
+            5368725632,
+            5368725760
+          ],
+          [
+            5368725504,
+            5368726272
+          ],
+          [
+            5368725504
+          ],
+          [
+            5368725504
+          ],
+          [
+            5368726912,
+            5368725632,
+            5368725760,
+            5368725760,
+            5368726272
+          ]
+        ],
+        "assignments": [
+          [
+            5368726912,
+            0
+          ],
+          [
+            5368725888,
+            1
+          ],
+          [
+            5368725760,
+            2
+          ],
+          [
+            5368726400,
+            3
+          ],
+          [
+            5368726272,
+            4
+          ],
+          [
+            5368725504,
+            5
+          ],
+          [
+            5368726528,
+            6
+          ],
+          [
+            5368726016,
+            7
+          ],
+          [
+            5368725632,
+            8
+          ]
+        ],
+        "warnings": "BOLT-WARNING: Reorder functions: can't find function for unrelated\nBOLT-WARNING: Reorder functions: can't find function for exact \nBOLT-WARNING: Reorder functions: can't find function for unknown\nBOLT-WARNING: Reorder functions: can't find function for \nBOLT-WARNING: Reorder functions: can't find function for has_data_only\nBOLT-WARNING: Duplicate reorder entry for preferred.lto_priv.X.llvm.1\nBOLT-WARNING: Reorder functions: can't find function for chain\nBOLT-WARNING: Duplicate reorder entry for local\nBOLT-WARNING: Duplicate reorder entry for mixed.llvm.z\nBOLT-WARNING: Duplicate reorder entry for mixed.llvm.z\nBOLT-WARNING: Duplicate reorder entry for mixed.llvm.4\nBOLT-WARNING: Duplicate reorder entry for exact\nBOLT-WARNING: Duplicate reorder entry for merged.llvm.z\nBOLT-WARNING: Duplicate reorder entry for merged.llvm.z\nBOLT-WARNING: Duplicate reorder entry for merged.llvm.z\nBOLT-WARNING: Duplicate reorder entry for merged.llvm.z\nBOLT-WARNING: Duplicate reorder entry for merged.llvm.z\nBOLT-WARNING: Reorder functions: can't find functions for 6 entries in -function-order list\n",
+        "writer_order": [
+          5368726912,
+          5368726784,
+          5368725760,
+          5368726400,
+          5368726272,
+          5368725504,
+          5368726528,
+          5368726016,
+          5368725632,
+          5368726144
+        ]
+      }
+    ]
+  }
+}

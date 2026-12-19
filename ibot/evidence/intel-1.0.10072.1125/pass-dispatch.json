@@ -1,0 +1,287 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "image_base": 6442450944,
+  "exports": [
+    {
+      "ordinal": 2,
+      "name": "?findme@@YAXPEBX@Z",
+      "rva": 2108064
+    },
+    {
+      "ordinal": 3,
+      "name": "IbtInit",
+      "rva": 2057744
+    },
+    {
+      "ordinal": 4,
+      "name": "SetIbtConfig",
+      "rva": 2108096
+    },
+    {
+      "ordinal": 5,
+      "name": "SetIbtConfigProxy",
+      "rva": 2112000
+    },
+    {
+      "ordinal": 1,
+      "name": null,
+      "rva": 2531936
+    }
+  ],
+  "dispatcher": {
+    "start_rva": 1531632,
+    "end_rva": 1537002,
+    "sha256": "a24ccd80c5bc2b5873175ad0911377a531f058910c17595e4b3773af8b1fe7c0",
+    "independently_decoded_instructions": 1309
+  },
+  "pass_sites": [
+    {
+      "rtti": ".?AVIBTDebugDumpPass@bolt@llvm@@",
+      "vtable_rva": 32274584,
+      "run_method_rva": 3355616,
+      "construction_rva": 1532690,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1532715
+      ]
+    },
+    {
+      "rtti": ".?AVRemoveNops@bolt@llvm@@",
+      "vtable_rva": 32274792,
+      "run_method_rva": 3347808,
+      "construction_rva": 1532804,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1532836
+      ]
+    },
+    {
+      "rtti": ".?AVAngelFireRemovePrefetch@bolt@llvm@@",
+      "vtable_rva": 32274936,
+      "run_method_rva": 3370160,
+      "construction_rva": 1532925,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1532958
+      ]
+    },
+    {
+      "rtti": ".?AVAngelFireNtStoreOptimizer@bolt@llvm@@",
+      "vtable_rva": 32275080,
+      "run_method_rva": 3373232,
+      "construction_rva": 1533051,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1533109
+      ]
+    },
+    {
+      "rtti": ".?AVAngelFireVect@bolt@llvm@@",
+      "vtable_rva": 32275224,
+      "run_method_rva": 3436352,
+      "construction_rva": 1533202,
+      "invocation_kind": "vtable_slot_4",
+      "invocation_rvas": [
+        1533338
+      ]
+    },
+    {
+      "rtti": ".?AVNormalizeCFG@bolt@llvm@@",
+      "vtable_rva": 32275368,
+      "run_method_rva": 3342416,
+      "construction_rva": 1533425,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1533457
+      ]
+    },
+    {
+      "rtti": ".?AVIBTPeekCmpxchg@bolt@llvm@@",
+      "vtable_rva": 32275512,
+      "run_method_rva": 3461296,
+      "construction_rva": 1533546,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1533571
+      ]
+    },
+    {
+      "rtti": ".?AVIndirectCallPromotion@bolt@llvm@@",
+      "vtable_rva": 32275656,
+      "run_method_rva": 3513184,
+      "construction_rva": 1533707,
+      "invocation_kind": "vtable_slot_4",
+      "invocation_rvas": [
+        1534056
+      ]
+    },
+    {
+      "rtti": ".?AVAngelFireInliner@bolt@llvm@@",
+      "vtable_rva": 32275800,
+      "run_method_rva": 3561408,
+      "construction_rva": 1534143,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1534168
+      ]
+    },
+    {
+      "rtti": ".?AVIBTMispredictOpt@mispopt@bolt@llvm@@",
+      "vtable_rva": 32275944,
+      "run_method_rva": 3577632,
+      "construction_rva": 1534257,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1534282
+      ]
+    },
+    {
+      "rtti": ".?AVReorderBasicBlocks@bolt@llvm@@",
+      "vtable_rva": 32276088,
+      "run_method_rva": 3344320,
+      "construction_rva": 1534371,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1534396
+      ]
+    },
+    {
+      "rtti": ".?AVAngelFireFalseDepBreaker@bolt@llvm@@",
+      "vtable_rva": 32276232,
+      "run_method_rva": 3582096,
+      "construction_rva": 1534485,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1534510
+      ]
+    },
+    {
+      "rtti": ".?AVSplitFunctions@bolt@llvm@@",
+      "vtable_rva": 32276376,
+      "run_method_rva": 3651376,
+      "construction_rva": 1534603,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1534635
+      ]
+    },
+    {
+      "rtti": ".?AVReorderFunctions@bolt@llvm@@",
+      "vtable_rva": 32276520,
+      "run_method_rva": 3679408,
+      "construction_rva": 1534749,
+      "invocation_kind": "vtable_slot_4",
+      "invocation_rvas": [
+        1535400
+      ]
+    },
+    {
+      "rtti": ".?AVFixupBranches@bolt@llvm@@",
+      "vtable_rva": 32276664,
+      "run_method_rva": 3347584,
+      "construction_rva": 1535488,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1535513
+      ]
+    },
+    {
+      "rtti": ".?AVNormalizeCFG@bolt@llvm@@",
+      "vtable_rva": 32275368,
+      "run_method_rva": 3342416,
+      "construction_rva": 1535587,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1535619
+      ]
+    },
+    {
+      "rtti": ".?AVAngelFireMAPAdder@bolt@llvm@@",
+      "vtable_rva": 32276808,
+      "run_method_rva": 3705728,
+      "construction_rva": 1535712,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1535744
+      ]
+    },
+    {
+      "rtti": ".?AVReorderData@bolt@llvm@@",
+      "vtable_rva": 32276952,
+      "run_method_rva": 3719472,
+      "construction_rva": 1535798,
+      "invocation_kind": "vtable_slot_4",
+      "invocation_rvas": [
+        1536090
+      ]
+    },
+    {
+      "rtti": ".?AVAngelFireDeVector@bolt@llvm@@",
+      "vtable_rva": 32277096,
+      "run_method_rva": 3746224,
+      "construction_rva": 1536196,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1536279
+      ]
+    },
+    {
+      "rtti": ".?AVAngelFireReVectorizer@bolt@llvm@@",
+      "vtable_rva": 32277240,
+      "run_method_rva": 3757056,
+      "construction_rva": 1536368,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1536404
+      ]
+    },
+    {
+      "rtti": ".?AVAngelFireTPause@bolt@llvm@@",
+      "vtable_rva": 32277384,
+      "run_method_rva": 3765696,
+      "construction_rva": 1536493,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1536525
+      ]
+    },
+    {
+      "rtti": ".?AVAngelFireSerialize@bolt@llvm@@",
+      "vtable_rva": 32277528,
+      "run_method_rva": 3766576,
+      "construction_rva": 1536614,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1536646
+      ]
+    },
+    {
+      "rtti": ".?AVAlignerPass@bolt@llvm@@",
+      "vtable_rva": 32277672,
+      "run_method_rva": 3770256,
+      "construction_rva": 1536739,
+      "invocation_kind": "direct",
+      "invocation_rvas": [
+        1536798
+      ]
+    }
+  ],
+  "normalization_gates": [
+    {
+      "rva": 1533377,
+      "settings_pointer_rva": 35979952,
+      "entry_offset": 504,
+      "value_offset": 48,
+      "value_bits": 32,
+      "skip_target_rva": 1533505
+    },
+    {
+      "rva": 1535539,
+      "settings_pointer_rva": 35979952,
+      "entry_offset": 504,
+      "value_offset": 48,
+      "value_bits": 32,
+      "skip_target_rva": 1535667
+    }
+  ]
+}

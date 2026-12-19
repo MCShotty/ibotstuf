@@ -1,0 +1,340 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "group_blocks_by_postorder": {
+      "start_rva": 3400912,
+      "end_rva": 3404877,
+      "sha256": "4444b8f07ec8e324306b1dd2bb17e18df4d65203a6bc33576fbd327b61a89809",
+      "instructions": 995
+    },
+    "initialize_block_index": {
+      "start_rva": 3447152,
+      "end_rva": 3447209,
+      "sha256": "506eda0ca26ea8567e2c46c61554061c56b11910145946317d9ce7fe71dc28a3",
+      "instructions": 17
+    },
+    "lookup_or_insert_block_flag": {
+      "start_rva": 3447216,
+      "end_rva": 3447432,
+      "sha256": "13c33f60a84338deb43e69cee9d8a29d6b0e3ded7e90407949fd6be5a5e815a5",
+      "instructions": 58
+    },
+    "end_of_owned_blocks": {
+      "start_rva": 3375984,
+      "end_rva": 3376009,
+      "sha256": "900b97d608eb4204a723571c4d9dfcf344a78e1dcf6dcd7c6db70fff8edf37b8",
+      "instructions": 6
+    },
+    "is_function_entry": {
+      "start_rva": 2904592,
+      "end_rva": 2904731,
+      "sha256": "39f4e5f7d60a33d58a58ccb87d56ad9e0b1016ca26545c73b6d29a7e51ef9dcb",
+      "instructions": 44
+    },
+    "lookup_or_insert_postorder_block": {
+      "start_rva": 2691936,
+      "end_rva": 2692169,
+      "sha256": "da33246c21cd3ae6b5ec26b53469a70631e6ecbfeecdef5439228488360b2dbf",
+      "instructions": 61
+    },
+    "lookup_or_insert_block_postorder": {
+      "start_rva": 1315088,
+      "end_rva": 1315905,
+      "sha256": "3c89ef613e70352ea93db5c5faea9a8b54d4da2704710f729cb3d2043773be25",
+      "instructions": 257
+    }
+  },
+  "fixtures": [
+    "decoded adjacency and owned order",
+    "alternate-entry map and destination vector",
+    "runtime allocation and copy services"
+  ],
+  "totals": {
+    "cases": 8272,
+    "groups": 13348,
+    "members": 24356,
+    "ungrouped": 708,
+    "extra_entries": 4128,
+    "appended_to_existing": 4136,
+    "multi_block_groups": 6768
+  },
+  "witnesses": [
+    {
+      "successors": [
+        [],
+        [
+          0
+        ]
+      ],
+      "owned_order": [
+        0,
+        1
+      ],
+      "extra_entry": [],
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "successors": [
+        [],
+        [
+          0
+        ]
+      ],
+      "owned_order": [
+        0,
+        1
+      ],
+      "extra_entry": [
+        1
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "successors": [
+        [],
+        [
+          0
+        ]
+      ],
+      "owned_order": [
+        1,
+        0
+      ],
+      "extra_entry": [],
+      "groups": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "successors": [
+        [],
+        [
+          0
+        ]
+      ],
+      "owned_order": [
+        1,
+        0
+      ],
+      "extra_entry": [
+        0
+      ],
+      "groups": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "successors": [
+        [
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [],
+        [
+          5
+        ]
+      ],
+      "owned_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "extra_entry": [],
+      "groups": [
+        [
+          0
+        ],
+        [
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "successors": [
+        [
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [],
+        [
+          5
+        ]
+      ],
+      "owned_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "extra_entry": [
+        5
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "successors": [
+        [
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [],
+        [
+          5
+        ]
+      ],
+      "owned_order": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "extra_entry": [],
+      "groups": [
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "successors": [
+        [
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [],
+        [
+          5
+        ]
+      ],
+      "owned_order": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "extra_entry": [
+        0
+      ],
+      "groups": [
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4
+        ]
+      ]
+    }
+  ]
+}

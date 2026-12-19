@@ -1,0 +1,86 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "bind_callsite_inputs_and_image_bases": {
+      "start_rva": 1695216,
+      "end_rva": 1695338,
+      "sha256": "46a9ede2ea8e00483f7c2abb7d9a63beaf2cd163c9790c4c66758cf716569921",
+      "instructions": 32
+    },
+    "form_original_callsite_relocations": {
+      "start_rva": 1695456,
+      "end_rva": 1697229,
+      "sha256": "aa2a0ab9dd47ecaa9fc3aae309d9d8ad6fc1c41051a8a45cd1caebd4b1c91565",
+      "instructions": 453
+    }
+  },
+  "support": {
+    "collect_grouped_callsites": {
+      "start_rva": 2047440,
+      "end_rva": 2049020,
+      "sha256": "2ee7e9399a53b56cf2e00e9af6dea7c31142986e34b15e75c0110cd40f505ae3"
+    },
+    "insert_target_membership": {
+      "start_rva": 1497008,
+      "end_rva": 1497303,
+      "sha256": "a288081f80c9e9b24d21e8cbf3236a1bf2f0a0755c23f728a00fb58ce309cfa3"
+    },
+    "release_grouped_callsites": {
+      "start_rva": 1498688,
+      "end_rva": 1498885,
+      "sha256": "3754bf7c4d3d850b2d8ceb104798b35c376f9fb8d2028446bd2cc01f988c0f86"
+    },
+    "destroy_membership_and_callsite_storage": {
+      "start_rva": 1501216,
+      "end_rva": 1501776,
+      "sha256": "eee21948400861f20f70bd9696e558b0c05b39f4fcfb3688fc248f523be8090b"
+    },
+    "rebalance_target_membership": {
+      "start_rva": 1503584,
+      "end_rva": 1504114,
+      "sha256": "3f14b785049a7cf893ef8bbec0ff94c6d33ab957db4b1d6a1e875b1ddc2c3f89"
+    },
+    "allocate_group_index": {
+      "start_rva": 485008,
+      "end_rva": 485547,
+      "sha256": "9c2217321e5df5d64e6d8842ee83e8f9e07b95740b80f4e1767569654e4e6193"
+    },
+    "redistribute_group_index": {
+      "start_rva": 1530688,
+      "end_rva": 1531567,
+      "sha256": "8d6f286c3d8f24122123c8290221253f718404d2fdd1f1eeb6cad8a597b90b8e"
+    },
+    "replace_group_index_storage": {
+      "start_rva": 980448,
+      "end_rva": 980912,
+      "sha256": "b20bdda2ca8d1f398b572939b39d2c8b6d2919b5e2ebea6ef34cd2e677f7b1fa"
+    },
+    "ceil_group_load_factor": {
+      "start_rva": 24145568,
+      "end_rva": 24145716,
+      "sha256": "e363d530423f175c70ab7920cbd76b56092047be18206723f883ffa94e05cda8"
+    }
+  },
+  "constants": {
+    "0x1753ef8": "3a30d5143e09ea5c849238ae86f98b90f5dfa229f8873b0d68bf326476488af0",
+    "0x1ecd750": "014d0df1cbcb668ce8558f3e32895b74238c89f2902c8caa9b4c2ea29c22fb89"
+  },
+  "synthetic_inputs": [
+    "original and translated function address maps",
+    "decoded bytes, callsite associations and eligible metadata flags",
+    "runtime allocation and memory copying"
+  ],
+  "comparison": {
+    "cases": 62,
+    "decoded_candidates": 688,
+    "recorded_candidates": 687,
+    "matched_decoded_calls": 479,
+    "admitted_recorded_calls": 203,
+    "emitted_relocations": 682,
+    "native_rows_in_final_buffers": 698,
+    "mixed_buffers": 16,
+    "span_checks": 51,
+    "span_rejections": 21,
+    "serialized_payload_sha256": "4f2a39543a4d7c0c9df52427cba524f7b60888d736eb2d7922ae191bb7f0e1af"
+  }
+}

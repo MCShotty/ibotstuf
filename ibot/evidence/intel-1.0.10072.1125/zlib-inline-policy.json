@@ -1,0 +1,1285 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module": "zlib1.dll",
+  "module_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+  "profile_sha256": "24e4a23d51f24362c9d1b5c77a5f8ce75e02d10d413f49a86b593df00ad381f2",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "cases": {
+    "stock": {
+      "settings": {
+        "top_down": false,
+        "cascade": true,
+        "inline_non_leaf": false,
+        "ignore_trampolines": true,
+        "allow_stack_at_tail": true
+      },
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "inliner": {
+        "functions": 23,
+        "caller_visits": 23,
+        "initial_candidates": 22,
+        "initially_tail_only": 10,
+        "final_candidates": 22,
+        "candidate_changes": 6,
+        "inlined_calls": 13,
+        "changed_callers": 7,
+        "distinct_callees": 7,
+        "charged_block_executions": 3607,
+        "profiled_call_executions": 3643,
+        "estimated_code_growth": 6920,
+        "cascade_registrations": 252,
+        "newly_allocated_blocks": 239,
+        "output": {
+          "symbolic_operands": 1595,
+          "blocks": 1734,
+          "instructions": 10375,
+          "edges": 2777
+        },
+        "clone_sites": [
+          [
+            14496,
+            40,
+            8,
+            76048
+          ],
+          [
+            16000,
+            57,
+            8,
+            76048
+          ],
+          [
+            76528,
+            2,
+            10,
+            69088
+          ],
+          [
+            76528,
+            92,
+            3,
+            69088
+          ],
+          [
+            76528,
+            35,
+            2,
+            69472
+          ],
+          [
+            76528,
+            138,
+            3,
+            69472
+          ],
+          [
+            76528,
+            179,
+            3,
+            71040
+          ],
+          [
+            11200,
+            36,
+            3,
+            6592
+          ],
+          [
+            53696,
+            473,
+            0,
+            6592
+          ],
+          [
+            53696,
+            496,
+            8,
+            6592
+          ],
+          [
+            6592,
+            0,
+            1,
+            4992
+          ],
+          [
+            72288,
+            35,
+            7,
+            72032
+          ],
+          [
+            72288,
+            121,
+            29,
+            72032
+          ]
+        ],
+        "visit_order": [
+          7296,
+          14496,
+          16000,
+          76528,
+          76048,
+          11200,
+          10640,
+          53696,
+          6592,
+          4992,
+          46848,
+          104848,
+          65552,
+          69088,
+          69472,
+          71040,
+          72288,
+          72032,
+          75360,
+          79216,
+          104832,
+          79232,
+          104808
+        ],
+        "before": {
+          "4992": [
+            1582,
+            true
+          ],
+          "6592": [
+            8,
+            false
+          ],
+          "7296": [
+            2613,
+            true
+          ],
+          "10640": [
+            531,
+            true
+          ],
+          "11200": [
+            1420,
+            true
+          ],
+          "14496": [
+            1440,
+            true
+          ],
+          "16000": [
+            1878,
+            true
+          ],
+          "46848": [
+            4599,
+            true
+          ],
+          "65552": [
+            3289,
+            true
+          ],
+          "69088": [
+            357,
+            false
+          ],
+          "69472": [
+            1491,
+            false
+          ],
+          "71040": [
+            957,
+            false
+          ],
+          "72032": [
+            227,
+            false
+          ],
+          "72288": [
+            2889,
+            true
+          ],
+          "75360": [
+            311,
+            false
+          ],
+          "76048": [
+            136,
+            false
+          ],
+          "76528": [
+            1967,
+            true
+          ],
+          "79216": [
+            11,
+            false
+          ],
+          "79232": [
+            8,
+            false
+          ],
+          "104808": [
+            6,
+            false
+          ],
+          "104832": [
+            6,
+            false
+          ],
+          "104848": [
+            6,
+            false
+          ]
+        },
+        "after": {
+          "4992": [
+            1582,
+            true
+          ],
+          "6592": [
+            1585,
+            true
+          ],
+          "7296": [
+            2613,
+            true
+          ],
+          "10640": [
+            531,
+            true
+          ],
+          "11200": [
+            1423,
+            true
+          ],
+          "14496": [
+            1569,
+            true
+          ],
+          "16000": [
+            2007,
+            true
+          ],
+          "46848": [
+            4599,
+            true
+          ],
+          "65552": [
+            3289,
+            true
+          ],
+          "69088": [
+            357,
+            false
+          ],
+          "69472": [
+            1491,
+            false
+          ],
+          "71040": [
+            957,
+            false
+          ],
+          "72032": [
+            227,
+            false
+          ],
+          "72288": [
+            3331,
+            true
+          ],
+          "75360": [
+            311,
+            false
+          ],
+          "76048": [
+            136,
+            false
+          ],
+          "76528": [
+            6590,
+            true
+          ],
+          "79216": [
+            11,
+            false
+          ],
+          "79232": [
+            8,
+            false
+          ],
+          "104808": [
+            6,
+            false
+          ],
+          "104832": [
+            6,
+            false
+          ],
+          "104848": [
+            6,
+            false
+          ]
+        }
+      },
+      "cloned_sites": 13,
+      "function_order": [
+        79232,
+        104808,
+        79216,
+        104832,
+        76048,
+        16000,
+        10640,
+        11200,
+        104848,
+        76528,
+        72288,
+        75360,
+        6592,
+        53696,
+        4992,
+        65552,
+        46848,
+        14496,
+        7296,
+        69088,
+        69472,
+        71040,
+        72032
+      ],
+      "functions_compared": 23,
+      "symbolic_program_sha256": "f5752057cbc1b628513c21e1ea5fc0816876bc85b404a2b5a87135a0c46d0e68",
+      "linked_sha256": "8319c99d668282971f45f18dfcad2e757aa7e93847cba6895768c9cd6dcfb1c4",
+      "linked_bytes": 43788,
+      "layout_relocations": 1580,
+      "source_relocations": 94,
+      "entry_visits": {
+        "79232": 0,
+        "104808": 0,
+        "79216": 0,
+        "104832": 0,
+        "76048": 0,
+        "16000": 0,
+        "10640": 0,
+        "11200": 0,
+        "104848": 6,
+        "76528": 0,
+        "72288": 0,
+        "75360": 0,
+        "6592": 69,
+        "53696": 12,
+        "4992": 93,
+        "65552": 18,
+        "46848": 6,
+        "14496": 0,
+        "7296": 69,
+        "69088": 0,
+        "69472": 0,
+        "71040": 0,
+        "72032": 0
+      },
+      "execution": {
+        "cases": {
+          "adler32": 69,
+          "adler32_z": 69,
+          "crc32_z": 69,
+          "inflate": 12
+        },
+        "distinct_instruction_addresses": 3183,
+        "instruction_visits": {
+          "cold": 3066,
+          "hot": 1651115
+        }
+      }
+    },
+    "cascade_disabled": {
+      "settings": {
+        "top_down": false,
+        "cascade": false,
+        "inline_non_leaf": false,
+        "ignore_trampolines": true,
+        "allow_stack_at_tail": true
+      },
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "inliner": {
+        "functions": 23,
+        "caller_visits": 23,
+        "initial_candidates": 22,
+        "initially_tail_only": 10,
+        "final_candidates": 22,
+        "candidate_changes": 6,
+        "inlined_calls": 13,
+        "changed_callers": 7,
+        "distinct_callees": 7,
+        "charged_block_executions": 3607,
+        "profiled_call_executions": 3643,
+        "estimated_code_growth": 6920,
+        "cascade_registrations": 252,
+        "newly_allocated_blocks": 239,
+        "output": {
+          "symbolic_operands": 1595,
+          "blocks": 1734,
+          "instructions": 10375,
+          "edges": 2777
+        },
+        "clone_sites": [
+          [
+            14496,
+            40,
+            8,
+            76048
+          ],
+          [
+            16000,
+            57,
+            8,
+            76048
+          ],
+          [
+            76528,
+            2,
+            10,
+            69088
+          ],
+          [
+            76528,
+            92,
+            3,
+            69088
+          ],
+          [
+            76528,
+            35,
+            2,
+            69472
+          ],
+          [
+            76528,
+            138,
+            3,
+            69472
+          ],
+          [
+            76528,
+            179,
+            3,
+            71040
+          ],
+          [
+            11200,
+            36,
+            3,
+            6592
+          ],
+          [
+            53696,
+            473,
+            0,
+            6592
+          ],
+          [
+            53696,
+            496,
+            8,
+            6592
+          ],
+          [
+            6592,
+            0,
+            1,
+            4992
+          ],
+          [
+            72288,
+            35,
+            7,
+            72032
+          ],
+          [
+            72288,
+            121,
+            29,
+            72032
+          ]
+        ],
+        "visit_order": [
+          7296,
+          14496,
+          16000,
+          76528,
+          76048,
+          11200,
+          10640,
+          53696,
+          6592,
+          4992,
+          46848,
+          104848,
+          65552,
+          69088,
+          69472,
+          71040,
+          72288,
+          72032,
+          75360,
+          79216,
+          104832,
+          79232,
+          104808
+        ],
+        "before": {
+          "4992": [
+            1582,
+            true
+          ],
+          "6592": [
+            8,
+            false
+          ],
+          "7296": [
+            2613,
+            true
+          ],
+          "10640": [
+            531,
+            true
+          ],
+          "11200": [
+            1420,
+            true
+          ],
+          "14496": [
+            1440,
+            true
+          ],
+          "16000": [
+            1878,
+            true
+          ],
+          "46848": [
+            4599,
+            true
+          ],
+          "65552": [
+            3289,
+            true
+          ],
+          "69088": [
+            357,
+            false
+          ],
+          "69472": [
+            1491,
+            false
+          ],
+          "71040": [
+            957,
+            false
+          ],
+          "72032": [
+            227,
+            false
+          ],
+          "72288": [
+            2889,
+            true
+          ],
+          "75360": [
+            311,
+            false
+          ],
+          "76048": [
+            136,
+            false
+          ],
+          "76528": [
+            1967,
+            true
+          ],
+          "79216": [
+            11,
+            false
+          ],
+          "79232": [
+            8,
+            false
+          ],
+          "104808": [
+            6,
+            false
+          ],
+          "104832": [
+            6,
+            false
+          ],
+          "104848": [
+            6,
+            false
+          ]
+        },
+        "after": {
+          "4992": [
+            1582,
+            true
+          ],
+          "6592": [
+            1585,
+            true
+          ],
+          "7296": [
+            2613,
+            true
+          ],
+          "10640": [
+            531,
+            true
+          ],
+          "11200": [
+            1423,
+            true
+          ],
+          "14496": [
+            1569,
+            true
+          ],
+          "16000": [
+            2007,
+            true
+          ],
+          "46848": [
+            4599,
+            true
+          ],
+          "65552": [
+            3289,
+            true
+          ],
+          "69088": [
+            357,
+            false
+          ],
+          "69472": [
+            1491,
+            false
+          ],
+          "71040": [
+            957,
+            false
+          ],
+          "72032": [
+            227,
+            false
+          ],
+          "72288": [
+            3331,
+            true
+          ],
+          "75360": [
+            311,
+            false
+          ],
+          "76048": [
+            136,
+            false
+          ],
+          "76528": [
+            6590,
+            true
+          ],
+          "79216": [
+            11,
+            false
+          ],
+          "79232": [
+            8,
+            false
+          ],
+          "104808": [
+            6,
+            false
+          ],
+          "104832": [
+            6,
+            false
+          ],
+          "104848": [
+            6,
+            false
+          ]
+        }
+      },
+      "cloned_sites": 13,
+      "function_order": [
+        79232,
+        104808,
+        79216,
+        104832,
+        76048,
+        16000,
+        10640,
+        11200,
+        104848,
+        76528,
+        72288,
+        75360,
+        6592,
+        53696,
+        4992,
+        65552,
+        46848,
+        14496,
+        7296,
+        69088,
+        69472,
+        71040,
+        72032
+      ],
+      "functions_compared": 23,
+      "symbolic_program_sha256": "f5752057cbc1b628513c21e1ea5fc0816876bc85b404a2b5a87135a0c46d0e68",
+      "linked_sha256": "8319c99d668282971f45f18dfcad2e757aa7e93847cba6895768c9cd6dcfb1c4",
+      "linked_bytes": 43788,
+      "layout_relocations": 1580,
+      "source_relocations": 94,
+      "entry_visits": {
+        "79232": 0,
+        "104808": 0,
+        "79216": 0,
+        "104832": 0,
+        "76048": 0,
+        "16000": 0,
+        "10640": 0,
+        "11200": 0,
+        "104848": 6,
+        "76528": 0,
+        "72288": 0,
+        "75360": 0,
+        "6592": 69,
+        "53696": 12,
+        "4992": 93,
+        "65552": 18,
+        "46848": 6,
+        "14496": 0,
+        "7296": 69,
+        "69088": 0,
+        "69472": 0,
+        "71040": 0,
+        "72032": 0
+      },
+      "execution": {
+        "cases": {
+          "adler32": 69,
+          "adler32_z": 69,
+          "crc32_z": 69,
+          "inflate": 12
+        },
+        "distinct_instruction_addresses": 3183,
+        "instruction_visits": {
+          "cold": 3066,
+          "hot": 1651115
+        }
+      }
+    },
+    "reversed": {
+      "settings": {
+        "top_down": true,
+        "cascade": true,
+        "inline_non_leaf": false,
+        "ignore_trampolines": true,
+        "allow_stack_at_tail": true
+      },
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "inliner": {
+        "functions": 23,
+        "caller_visits": 23,
+        "initial_candidates": 22,
+        "initially_tail_only": 10,
+        "final_candidates": 22,
+        "candidate_changes": 5,
+        "inlined_calls": 10,
+        "changed_callers": 5,
+        "distinct_callees": 6,
+        "charged_block_executions": 3610,
+        "profiled_call_executions": 3610,
+        "estimated_code_growth": 6911,
+        "cascade_registrations": 249,
+        "newly_allocated_blocks": 239,
+        "output": {
+          "symbolic_operands": 1595,
+          "blocks": 1734,
+          "instructions": 10372,
+          "edges": 2777
+        },
+        "clone_sites": [
+          [
+            72288,
+            35,
+            7,
+            72032
+          ],
+          [
+            72288,
+            121,
+            29,
+            72032
+          ],
+          [
+            6592,
+            0,
+            1,
+            4992
+          ],
+          [
+            76528,
+            2,
+            10,
+            69088
+          ],
+          [
+            76528,
+            92,
+            3,
+            69088
+          ],
+          [
+            76528,
+            35,
+            2,
+            69472
+          ],
+          [
+            76528,
+            138,
+            3,
+            69472
+          ],
+          [
+            76528,
+            179,
+            3,
+            71040
+          ],
+          [
+            16000,
+            57,
+            8,
+            76048
+          ],
+          [
+            14496,
+            40,
+            8,
+            76048
+          ]
+        ],
+        "visit_order": [
+          104808,
+          79232,
+          104832,
+          79216,
+          75360,
+          72032,
+          72288,
+          71040,
+          69472,
+          69088,
+          65552,
+          104848,
+          46848,
+          4992,
+          6592,
+          53696,
+          10640,
+          11200,
+          76048,
+          76528,
+          16000,
+          14496,
+          7296
+        ],
+        "before": {
+          "4992": [
+            1582,
+            true
+          ],
+          "6592": [
+            8,
+            false
+          ],
+          "7296": [
+            2613,
+            true
+          ],
+          "10640": [
+            531,
+            true
+          ],
+          "11200": [
+            1420,
+            true
+          ],
+          "14496": [
+            1440,
+            true
+          ],
+          "16000": [
+            1878,
+            true
+          ],
+          "46848": [
+            4599,
+            true
+          ],
+          "65552": [
+            3289,
+            true
+          ],
+          "69088": [
+            357,
+            false
+          ],
+          "69472": [
+            1491,
+            false
+          ],
+          "71040": [
+            957,
+            false
+          ],
+          "72032": [
+            227,
+            false
+          ],
+          "72288": [
+            2889,
+            true
+          ],
+          "75360": [
+            311,
+            false
+          ],
+          "76048": [
+            136,
+            false
+          ],
+          "76528": [
+            1967,
+            true
+          ],
+          "79216": [
+            11,
+            false
+          ],
+          "79232": [
+            8,
+            false
+          ],
+          "104808": [
+            6,
+            false
+          ],
+          "104832": [
+            6,
+            false
+          ],
+          "104848": [
+            6,
+            false
+          ]
+        },
+        "after": {
+          "4992": [
+            1582,
+            true
+          ],
+          "6592": [
+            1585,
+            true
+          ],
+          "7296": [
+            2613,
+            true
+          ],
+          "10640": [
+            531,
+            true
+          ],
+          "11200": [
+            1420,
+            true
+          ],
+          "14496": [
+            1569,
+            true
+          ],
+          "16000": [
+            2007,
+            true
+          ],
+          "46848": [
+            4599,
+            true
+          ],
+          "65552": [
+            3289,
+            true
+          ],
+          "69088": [
+            357,
+            false
+          ],
+          "69472": [
+            1491,
+            false
+          ],
+          "71040": [
+            957,
+            false
+          ],
+          "72032": [
+            227,
+            false
+          ],
+          "72288": [
+            3331,
+            true
+          ],
+          "75360": [
+            311,
+            false
+          ],
+          "76048": [
+            136,
+            false
+          ],
+          "76528": [
+            6590,
+            true
+          ],
+          "79216": [
+            11,
+            false
+          ],
+          "79232": [
+            8,
+            false
+          ],
+          "104808": [
+            6,
+            false
+          ],
+          "104832": [
+            6,
+            false
+          ],
+          "104848": [
+            6,
+            false
+          ]
+        }
+      },
+      "cloned_sites": 10,
+      "function_order": [
+        79232,
+        104808,
+        79216,
+        104832,
+        76048,
+        16000,
+        10640,
+        11200,
+        104848,
+        76528,
+        72288,
+        75360,
+        53696,
+        6592,
+        65552,
+        46848,
+        14496,
+        7296,
+        4992,
+        69088,
+        69472,
+        71040,
+        72032
+      ],
+      "functions_compared": 23,
+      "symbolic_program_sha256": "19f62be421a9544a01f2ba2b87f420e76d064d894ad312b2f0531ba7102f2b5f",
+      "linked_sha256": "ccf6cf2e4b18a9d7daa8011d9fc8d9d2b2f6e772b23289ab081d0a4dd74a09d9",
+      "linked_bytes": 43740,
+      "layout_relocations": 1579,
+      "source_relocations": 94,
+      "entry_visits": {
+        "79232": 0,
+        "104808": 0,
+        "79216": 0,
+        "104832": 0,
+        "76048": 0,
+        "16000": 0,
+        "10640": 0,
+        "11200": 0,
+        "104848": 6,
+        "76528": 0,
+        "72288": 0,
+        "75360": 0,
+        "53696": 12,
+        "6592": 93,
+        "65552": 18,
+        "46848": 6,
+        "14496": 0,
+        "7296": 69,
+        "4992": 69,
+        "69088": 0,
+        "69472": 0,
+        "71040": 0,
+        "72032": 0
+      },
+      "execution": {
+        "cases": {
+          "adler32": 69,
+          "adler32_z": 69,
+          "crc32_z": 69,
+          "inflate": 12
+        },
+        "distinct_instruction_addresses": 3177,
+        "instruction_visits": {
+          "cold": 2181,
+          "hot": 1651913
+        }
+      }
+    },
+    "inlining_disabled": {
+      "settings": null,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "inliner": {},
+      "cloned_sites": 0,
+      "function_order": [
+        79232,
+        104808,
+        79216,
+        104832,
+        16000,
+        10640,
+        11200,
+        104848,
+        76048,
+        76528,
+        69088,
+        72288,
+        72032,
+        69472,
+        71040,
+        75360,
+        53696,
+        6592,
+        4992,
+        65552,
+        46848,
+        14496,
+        7296
+      ],
+      "functions_compared": 23,
+      "symbolic_program_sha256": "6c2e02d0fc122ef0a75e8e1f84ab1c0471f673c11d6e025ae896fa7a6a6fa6cc",
+      "linked_sha256": "54d89b54f8d75851eb03a4d152020b754b1d8ae57363a11d6825755c8cd3a724",
+      "linked_bytes": 36684,
+      "layout_relocations": 1378,
+      "source_relocations": 87,
+      "entry_visits": {
+        "79232": 0,
+        "104808": 0,
+        "79216": 0,
+        "104832": 0,
+        "16000": 0,
+        "10640": 0,
+        "11200": 0,
+        "104848": 6,
+        "76048": 0,
+        "76528": 0,
+        "69088": 0,
+        "72288": 0,
+        "72032": 0,
+        "69472": 0,
+        "71040": 0,
+        "75360": 0,
+        "53696": 12,
+        "6592": 93,
+        "4992": 162,
+        "65552": 18,
+        "46848": 6,
+        "14496": 0,
+        "7296": 69
+      },
+      "execution": {
+        "cases": {
+          "adler32": 69,
+          "adler32_z": 69,
+          "crc32_z": 69,
+          "inflate": 12
+        },
+        "distinct_instruction_addresses": 2849,
+        "instruction_visits": {
+          "cold": 3066,
+          "hot": 1651193
+        }
+      }
+    }
+  }
+}

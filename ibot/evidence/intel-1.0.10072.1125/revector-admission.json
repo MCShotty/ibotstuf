@@ -1,0 +1,562 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "select_and_rewrite_loop_pair": {
+      "start_rva": 3754784,
+      "end_rva": 3757033,
+      "sha256": "e827601389951f4f1ab129bec57017790beff9fdedc7c71d4c6c990d17459a43",
+      "instructions": 537
+    },
+    "allocate_dominator_tree": {
+      "start_rva": 2728576,
+      "end_rva": 2728772,
+      "sha256": "dfe9e4db00e2f70a1d8d2edbeb5095fd47531ffd4542788b21e6e5d104d06ede",
+      "instructions": 51
+    },
+    "look_up_dominator_node": {
+      "start_rva": 2695296,
+      "end_rva": 2695428,
+      "sha256": "ad48a8383236f430d726ab62c9ed43d070c28163e39d7b4432e84f76934c574a",
+      "instructions": 43
+    },
+    "store_or_push_predicate": {
+      "start_rva": 3794016,
+      "end_rva": 3794127,
+      "sha256": "18dbff9c0bf446b7ce8dab1b6fd9af57ca48152ae40bc47273416c8d8d7c0c54",
+      "instructions": 37
+    },
+    "push_opcode": {
+      "start_rva": 3793600,
+      "end_rva": 3793623,
+      "sha256": "6ea2f79df19976c0b4ffb9363f1a783638592c3faeec28fd732b66e6df3cf96e",
+      "instructions": 7
+    },
+    "push_size": {
+      "start_rva": 3793632,
+      "end_rva": 3793692,
+      "sha256": "323edd31848e9076c199dbb08a719404bf8b596f4b9a9411e26abf889c8fcc53",
+      "instructions": 17
+    },
+    "remove_redundant_register_copies": {
+      "start_rva": 3759344,
+      "end_rva": 3760159,
+      "sha256": "c580e911340fff00ddc45271ad6f4c2c2e186b3a97d08e7329a7ebc7a607d203",
+      "instructions": 202
+    },
+    "read_copy_registers": {
+      "start_rva": 3832192,
+      "end_rva": 3832267,
+      "sha256": "a269cbc156efe85071171e092edf81b6c4f1f9701b19aebc50e5f54dc4b5fe11",
+      "instructions": 21
+    },
+    "rewrite_compare_in_common_dominator": {
+      "start_rva": 3761360,
+      "end_rva": 3761905,
+      "sha256": "3d3fc03f622cdbae9cc2d580092705c7133ff767c379612bb9c6d7b832555b87",
+      "instructions": 145
+    },
+    "diagnostic_stream_entry": {
+      "start_rva": 2571168,
+      "end_rva": 2571173,
+      "sha256": "47f9bf7ed869d22001f339e2dc2028ddcbdf867199fb31c244a98f5845647238",
+      "instructions": 1
+    },
+    "diagnostic_block_dump_entry": {
+      "start_rva": 2905792,
+      "end_rva": 2905838,
+      "sha256": "12160a329787ffab46082694b9f5554985bf612fb1a4d75ecd47d3b30250b6b2",
+      "instructions": 11
+    }
+  },
+  "builder_methods": [
+    [
+      1096,
+      3794016
+    ],
+    [
+      1016,
+      3793600
+    ],
+    [
+      1024,
+      3793632
+    ],
+    [
+      832,
+      3832192
+    ]
+  ],
+  "tables": {
+    "0x39e31c": "73019cedd603b8c8179745a8b0512d8040e44aaae7ffac060bd9d3468d84417c",
+    "0x3a79cc": "e2f17e4ada4d1eaba86fcf43e8ef2fb83efa63780f309d488290ea612b2fc090"
+  },
+  "fixtures": [
+    "decoded sibling loops and block counts",
+    "dominator tree construction",
+    "diagnostic output sinks and runtime allocation"
+  ],
+  "successful_path_stops_before": 3756945,
+  "totals": {
+    "loop_cases": 480,
+    "reached_pairing": 480,
+    "block_rewrite_calls": 180,
+    "late_stage": 72,
+    "diagnostic_dumps": 72,
+    "vector_block_changed": 144,
+    "compare_rejection": 36
+  },
+  "samples": {
+    "load_only_one_compare": {
+      "stages": [
+        "0x395259"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrm",
+        "ADD64ri8"
+      ],
+      "compare_immediates": [
+        64
+      ]
+    },
+    "load_only_two_compares": {
+      "stages": [
+        "0x395259"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrm",
+        "ADD64ri8"
+      ],
+      "compare_immediates": [
+        64,
+        63
+      ]
+    },
+    "load_only_test_then_compare": {
+      "stages": [
+        "0x395259"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrm",
+        "ADD64ri8"
+      ],
+      "compare_immediates": [
+        9,
+        64
+      ]
+    },
+    "arithmetic_only_one_compare": {
+      "stages": [
+        "0x395259"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrr",
+        "ADD64ri8"
+      ],
+      "compare_immediates": [
+        64
+      ]
+    },
+    "arithmetic_only_two_compares": {
+      "stages": [
+        "0x395259"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrr",
+        "ADD64ri8"
+      ],
+      "compare_immediates": [
+        64,
+        63
+      ]
+    },
+    "arithmetic_only_test_then_compare": {
+      "stages": [
+        "0x395259"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrr",
+        "ADD64ri8"
+      ],
+      "compare_immediates": [
+        9,
+        64
+      ]
+    },
+    "scalar_store_one_compare": {
+      "stages": [
+        "0x395259"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrr",
+        "ADD64ri8",
+        "MOV64mr"
+      ],
+      "compare_immediates": [
+        64
+      ]
+    },
+    "scalar_store_two_compares": {
+      "stages": [
+        "0x395259"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrr",
+        "ADD64ri8",
+        "MOV64mr"
+      ],
+      "compare_immediates": [
+        64,
+        63
+      ]
+    },
+    "scalar_store_test_then_compare": {
+      "stages": [
+        "0x395259"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrr",
+        "ADD64ri8",
+        "MOV64mr"
+      ],
+      "compare_immediates": [
+        9,
+        64
+      ]
+    },
+    "vector_store_one_compare": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x395379",
+        "0x395384",
+        "0x395391"
+      ],
+      "common_dominator": 1,
+      "vector_opcodes": [
+        "VADDPSZrm",
+        "ADD64ri8",
+        "VMOVUPSZmr"
+      ],
+      "compare_immediates": [
+        128
+      ]
+    },
+    "vector_store_two_compares": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x395379",
+        "0x395384"
+      ],
+      "common_dominator": 1,
+      "vector_opcodes": [
+        "VADDPSZrm",
+        "ADD64ri8",
+        "VMOVUPSZmr"
+      ],
+      "compare_immediates": [
+        128,
+        63
+      ]
+    },
+    "vector_store_test_then_compare": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x395379",
+        "0x395384"
+      ],
+      "common_dominator": 1,
+      "vector_opcodes": [
+        "VADDPSZrm",
+        "ADD64ri8",
+        "VMOVUPSZmr"
+      ],
+      "compare_immediates": [
+        9,
+        64
+      ]
+    },
+    "store_before_arithmetic_one_compare": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x395379",
+        "0x395384",
+        "0x395391"
+      ],
+      "common_dominator": 1,
+      "vector_opcodes": [
+        "VMOVUPSZmr",
+        "VADDPSZrr",
+        "ADD64ri8"
+      ],
+      "compare_immediates": [
+        128
+      ]
+    },
+    "store_before_arithmetic_two_compares": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x395379",
+        "0x395384"
+      ],
+      "common_dominator": 1,
+      "vector_opcodes": [
+        "VMOVUPSZmr",
+        "VADDPSZrr",
+        "ADD64ri8"
+      ],
+      "compare_immediates": [
+        128,
+        63
+      ]
+    },
+    "store_before_arithmetic_test_then_compare": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x395379",
+        "0x395384"
+      ],
+      "common_dominator": 1,
+      "vector_opcodes": [
+        "VMOVUPSZmr",
+        "VADDPSZrr",
+        "ADD64ri8"
+      ],
+      "compare_immediates": [
+        9,
+        64
+      ]
+    },
+    "immediate_wrap_one_compare": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x395379",
+        "0x395384",
+        "0x395391"
+      ],
+      "common_dominator": 1,
+      "vector_opcodes": [
+        "VADDPSYrm",
+        "VADDPSZ256rm",
+        "VINSERTI32x8Zrr",
+        "ADD64ri8",
+        "CMP32ri8",
+        "VMOVUPSZmr"
+      ],
+      "compare_immediates": [
+        128
+      ],
+      "emitted": [
+        [
+          "vaddps",
+          "ymm0, ymm1, ymmword ptr [rax + rcx - 0x90]",
+          "c5f458840870ffffff"
+        ],
+        [
+          "vaddps",
+          "ymm16, ymm1, ymmword ptr [rax + rcx - 0x50]",
+          "62e17428588408b0ffffff"
+        ],
+        [
+          "vinserti32x8",
+          "zmm0, zmm0, ymm16, 1",
+          "62b37d483ac001"
+        ],
+        [
+          "add",
+          "rax, -0x80",
+          "4883c080"
+        ],
+        [
+          "cmp",
+          "eax, -0x80",
+          "83f880"
+        ],
+        [
+          "vmovups",
+          "zmmword ptr [rax + rcx + 0x30], zmm2",
+          "62f17c4811940830000000"
+        ],
+        [
+          "cmp",
+          "eax, -0x80",
+          "83f880"
+        ]
+      ]
+    },
+    "immediate_wrap_two_compares": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x395379",
+        "0x395384"
+      ],
+      "common_dominator": 1,
+      "vector_opcodes": [
+        "VADDPSYrm",
+        "VADDPSZ256rm",
+        "VINSERTI32x8Zrr",
+        "ADD64ri8",
+        "CMP32ri8",
+        "VMOVUPSZmr"
+      ],
+      "compare_immediates": [
+        128,
+        63
+      ]
+    },
+    "immediate_wrap_test_then_compare": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x395379",
+        "0x395384"
+      ],
+      "common_dominator": 1,
+      "vector_opcodes": [
+        "VADDPSYrm",
+        "VADDPSZ256rm",
+        "VINSERTI32x8Zrr",
+        "ADD64ri8",
+        "CMP32ri8",
+        "VMOVUPSZmr"
+      ],
+      "compare_immediates": [
+        9,
+        64
+      ]
+    },
+    "no_stride_one_compare": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x39535e",
+        "0x273ba0",
+        "0x2c56c0"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrm",
+        "VMOVUPSYmr"
+      ],
+      "compare_immediates": [
+        64
+      ]
+    },
+    "no_stride_two_compares": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x39535e",
+        "0x273ba0",
+        "0x2c56c0"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrm",
+        "VMOVUPSYmr"
+      ],
+      "compare_immediates": [
+        64,
+        63
+      ]
+    },
+    "no_stride_test_then_compare": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x39535e",
+        "0x273ba0",
+        "0x2c56c0"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrm",
+        "VMOVUPSYmr"
+      ],
+      "compare_immediates": [
+        9,
+        64
+      ]
+    },
+    "prefix_retained_one_compare": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x39535e",
+        "0x273ba0",
+        "0x2c56c0"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrm",
+        "VADDPSZ256rm",
+        "VINSERTI32x8Zrr",
+        "ADD64ri8",
+        "NOOP",
+        "VMOVUPSYmr"
+      ],
+      "compare_immediates": [
+        64
+      ]
+    },
+    "prefix_retained_two_compares": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x39535e",
+        "0x273ba0",
+        "0x2c56c0"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrm",
+        "VADDPSZ256rm",
+        "VINSERTI32x8Zrr",
+        "ADD64ri8",
+        "NOOP",
+        "VMOVUPSYmr"
+      ],
+      "compare_immediates": [
+        64,
+        63
+      ]
+    },
+    "prefix_retained_test_then_compare": {
+      "stages": [
+        "0x395259",
+        "0x395352",
+        "0x39535e",
+        "0x273ba0",
+        "0x2c56c0"
+      ],
+      "common_dominator": null,
+      "vector_opcodes": [
+        "VADDPSYrm",
+        "VADDPSZ256rm",
+        "VINSERTI32x8Zrr",
+        "ADD64ri8",
+        "NOOP",
+        "VMOVUPSYmr"
+      ],
+      "compare_immediates": [
+        9,
+        64
+      ]
+    }
+  }
+}

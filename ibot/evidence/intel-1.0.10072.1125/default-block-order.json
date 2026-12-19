@@ -1,0 +1,217 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "construct_default_ext_tsp_strategy": {
+      "start_rva": 3343685,
+      "end_rva": 3343880,
+      "sha256": "77ab402842844b71ec67cc0e8175502f214f9bf46fffabfecbbcaeb41775e6bb",
+      "instructions": 49
+    },
+    "allocate_and_initialize_reorder_context": {
+      "start_rva": 3348736,
+      "end_rva": 3348997,
+      "sha256": "bc849c429c853b0c10ac50f5d64a1bc6fa22f96de0cd0d238a915b47fccf833d",
+      "instructions": 62
+    },
+    "destroy_reorder_context": {
+      "start_rva": 3349152,
+      "end_rva": 3349204,
+      "sha256": "c939afa03b4385e6c178e5f7f3ec459e400ce35554e05ba66b003cb3589f9ae8",
+      "instructions": 16
+    },
+    "call_strategy_install_layout_and_release": {
+      "start_rva": 3344061,
+      "end_rva": 3344150,
+      "sha256": "9c5426866a31b4ca5fbe46887fb577bf8507c10d97f3624699bc293fa452a4b3",
+      "instructions": 22
+    }
+  },
+  "components": [
+    "layout-modes.json",
+    "inline-profile-layout.json",
+    "ext-tsp-pipeline.json",
+    "inline-late-cfg.json"
+  ],
+  "synthetic_inputs": [
+    "conditional two-arm functions with decoded x86 instructions and supplied profiles",
+    "local assembler state and simulated memory services"
+  ],
+  "comparison": {
+    "totals": {
+      "cases": 32,
+      "changed_layouts": 16,
+      "forwarded_blocks": 8,
+      "verified_targets": 168,
+      "small_solver": 8,
+      "large_solver": 8,
+      "declined": 16
+    },
+    "result_sha256": "4cfe22912d7691efde0cbbd9163b6662d7d0ae5817a3388c7fcab6ab0cc813f9",
+    "witnesses": [
+      {
+        "blocks": 10,
+        "right_arm_hot": false,
+        "strategy": "Precise TSP",
+        "first_order": [
+          0,
+          1,
+          3,
+          5,
+          7,
+          9,
+          2,
+          4,
+          6,
+          8
+        ],
+        "final_order": [
+          0,
+          1,
+          3,
+          7,
+          9,
+          2,
+          4,
+          6,
+          8
+        ],
+        "final_branches": [
+          [
+            3,
+            15,
+            "je"
+          ],
+          [
+            27,
+            14,
+            "jmp"
+          ]
+        ]
+      },
+      {
+        "blocks": 10,
+        "right_arm_hot": true,
+        "strategy": "Precise TSP",
+        "first_order": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9,
+          1,
+          3,
+          5,
+          7
+        ],
+        "final_order": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9,
+          1,
+          3,
+          7
+        ],
+        "final_branches": [
+          [
+            3,
+            18,
+            "jne"
+          ],
+          [
+            27,
+            17,
+            "jmp"
+          ]
+        ]
+      },
+      {
+        "blocks": 11,
+        "right_arm_hot": false,
+        "strategy": "ExtTSP",
+        "first_order": [
+          0,
+          1,
+          3,
+          5,
+          7,
+          9,
+          10,
+          2,
+          4,
+          6,
+          8
+        ],
+        "final_order": [
+          0,
+          1,
+          3,
+          7,
+          9,
+          10,
+          2,
+          4,
+          6,
+          8
+        ],
+        "final_branches": [
+          [
+            3,
+            18,
+            "je"
+          ],
+          [
+            30,
+            17,
+            "jmp"
+          ]
+        ]
+      },
+      {
+        "blocks": 11,
+        "right_arm_hot": true,
+        "strategy": "ExtTSP",
+        "first_order": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "final_order": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          1,
+          3,
+          7,
+          9
+        ],
+        "final_branches": [
+          [
+            3,
+            18,
+            "jne"
+          ],
+          [
+            30,
+            17,
+            "jmp"
+          ]
+        ]
+      }
+    ]
+  }
+}

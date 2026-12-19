@@ -1,0 +1,1470 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "adjust_shuffle_selectors": {
+      "start_rva": 3834351,
+      "end_rva": 3834427,
+      "sha256": "a0cd92075ae7792cd617bd3ce3732720027d97151907eddb78c9f341cb1a5525",
+      "instructions": 14
+    },
+    "double_displacement_and_select_memory_recipe": {
+      "start_rva": 3836674,
+      "end_rva": 3836897,
+      "sha256": "98a66e3f40aebf5b489cb7ad3da453acf3b4b356fe572f526c0eac8afb95adcf",
+      "instructions": 56
+    },
+    "make_split_memory_recipe": {
+      "start_rva": 3836897,
+      "end_rva": 3837367,
+      "sha256": "674f337c4bd71eb94c315c9c8db17120715b2341f0e9b88eeca1911bb0fa72cd",
+      "instructions": 111
+    },
+    "adjust_two_compare_immediates": {
+      "start_rva": 3837566,
+      "end_rva": 3837614,
+      "sha256": "8a2113307b5e0fa80ff79b28c60916fe54c74f9234551e837a02d99016bc9e07",
+      "instructions": 13
+    },
+    "copy_instruction_and_append": {
+      "start_rva": 3481312,
+      "end_rva": 3481394,
+      "sha256": "4ad829f56641974a00796e603956112c177a5e47d94f07b14f4491a7105c8084",
+      "instructions": 25
+    },
+    "copy_instruction_and_erase_vector_entry": {
+      "start_rva": 3772896,
+      "end_rva": 3773281,
+      "sha256": "1799593ea194504e54c2107b94887f5eeecb0c4e98ea86d0b99918ab5b6541e5",
+      "instructions": 144
+    },
+    "first_explicit_def": {
+      "start_rva": 3813072,
+      "end_rva": 3813133,
+      "sha256": "2c515f5144637f9728c8c630c08a62a41ff7c0d0280ae23616bd027a73f89ece",
+      "instructions": 21
+    },
+    "append_operand": {
+      "start_rva": 3282816,
+      "end_rva": 3282896,
+      "sha256": "77683f90e32256af692a23012592636d13f9f726cc151d9b1128de2aa7a0b54b",
+      "instructions": 24
+    }
+  },
+  "split_table": {
+    "start": 28768752,
+    "end": 28769988,
+    "sha256": "d7e37d61a54001b2e4b278eaa780be540ac391504bab73626332ae8d2f2df29c",
+    "pairs": [
+      [
+        "VADDPDZ256rm",
+        "VADDPDZrm"
+      ],
+      [
+        "VADDPDZ256rr",
+        "VADDPDZrr"
+      ],
+      [
+        "VADDPSZ256rm",
+        "VADDPSZrm"
+      ],
+      [
+        "VADDPSZ256rr",
+        "VADDPSZrr"
+      ],
+      [
+        "VAESDECLASTZ256rm",
+        "VAESDECLASTZrm"
+      ],
+      [
+        "VAESDECLASTZ256rr",
+        "VAESDECLASTZrr"
+      ],
+      [
+        "VAESDECZ256rm",
+        "VAESDECZrm"
+      ],
+      [
+        "VAESDECZ256rr",
+        "VAESDECZrr"
+      ],
+      [
+        "VAESENCLASTZ256rm",
+        "VAESENCLASTZrm"
+      ],
+      [
+        "VAESENCLASTZ256rr",
+        "VAESENCLASTZrr"
+      ],
+      [
+        "VAESENCZ256rm",
+        "VAESENCZrm"
+      ],
+      [
+        "VAESENCZ256rr",
+        "VAESENCZrr"
+      ],
+      [
+        "VANDNPDZ256rm",
+        "VANDNPDZrm"
+      ],
+      [
+        "VANDNPDZ256rr",
+        "VANDNPDZrr"
+      ],
+      [
+        "VANDNPSZ256rm",
+        "VANDNPSZrm"
+      ],
+      [
+        "VANDNPSZ256rr",
+        "VANDNPSZrr"
+      ],
+      [
+        "VANDPDZ256rm",
+        "VANDPDZrm"
+      ],
+      [
+        "VANDPDZ256rr",
+        "VANDPDZrr"
+      ],
+      [
+        "VANDPSZ256rm",
+        "VANDPSZrm"
+      ],
+      [
+        "VANDPSZ256rr",
+        "VANDPSZrr"
+      ],
+      [
+        "VCMPPDZ256rmi",
+        "VCMPPDZrmi"
+      ],
+      [
+        "VCMPPDZ256rri",
+        "VCMPPDZrri"
+      ],
+      [
+        "VCMPPSZ256rmi",
+        "VCMPPSZrmi"
+      ],
+      [
+        "VCMPPSZ256rri",
+        "VCMPPSZrri"
+      ],
+      [
+        "VCVTDQ2PDZ256rm",
+        "VCVTDQ2PDZrm"
+      ],
+      [
+        "VCVTDQ2PDZ256rr",
+        "VCVTDQ2PDZrr"
+      ],
+      [
+        "VCVTDQ2PSZ256rm",
+        "VCVTDQ2PSZrm"
+      ],
+      [
+        "VCVTDQ2PSZ256rr",
+        "VCVTDQ2PSZrr"
+      ],
+      [
+        "VCVTPD2DQZ256rm",
+        "VCVTPD2DQZrm"
+      ],
+      [
+        "VCVTPD2DQZ256rr",
+        "VCVTPD2DQZrr"
+      ],
+      [
+        "VCVTPD2PSZ256rm",
+        "VCVTPD2PSZrm"
+      ],
+      [
+        "VCVTPD2PSZ256rr",
+        "VCVTPD2PSZrr"
+      ],
+      [
+        "VCVTPS2DQZ256rm",
+        "VCVTPS2DQZrm"
+      ],
+      [
+        "VCVTPS2DQZ256rr",
+        "VCVTPS2DQZrr"
+      ],
+      [
+        "VCVTPS2PDZ256rm",
+        "VCVTPS2PDZrm"
+      ],
+      [
+        "VCVTPS2PDZ256rr",
+        "VCVTPS2PDZrr"
+      ],
+      [
+        "VCVTTPD2DQZ256rm",
+        "VCVTTPD2DQZrm"
+      ],
+      [
+        "VCVTTPD2DQZ256rr",
+        "VCVTTPD2DQZrr"
+      ],
+      [
+        "VCVTTPS2DQZ256rm",
+        "VCVTTPS2DQZrm"
+      ],
+      [
+        "VCVTTPS2DQZ256rr",
+        "VCVTTPS2DQZrr"
+      ],
+      [
+        "VDIVPDZ256rm",
+        "VDIVPDZrm"
+      ],
+      [
+        "VDIVPDZ256rr",
+        "VDIVPDZrr"
+      ],
+      [
+        "VDIVPSZ256rm",
+        "VDIVPSZrm"
+      ],
+      [
+        "VDIVPSZ256rr",
+        "VDIVPSZrr"
+      ],
+      [
+        "VGF2P8AFFINEINVQBZ256rmi",
+        "VGF2P8AFFINEINVQBZrmi"
+      ],
+      [
+        "VGF2P8AFFINEINVQBZ256rri",
+        "VGF2P8AFFINEINVQBZrri"
+      ],
+      [
+        "VGF2P8AFFINEQBZ256rmi",
+        "VGF2P8AFFINEQBZrmi"
+      ],
+      [
+        "VGF2P8AFFINEQBZ256rri",
+        "VGF2P8AFFINEQBZrri"
+      ],
+      [
+        "VGF2P8MULBZ256rm",
+        "VGF2P8MULBZrm"
+      ],
+      [
+        "VGF2P8MULBZ256rr",
+        "VGF2P8MULBZrr"
+      ],
+      [
+        "VMAXCPDZ256rm",
+        "VMAXCPDZrm"
+      ],
+      [
+        "VMAXCPDZ256rr",
+        "VMAXCPDZrr"
+      ],
+      [
+        "VMAXCPSZ256rm",
+        "VMAXCPSZrm"
+      ],
+      [
+        "VMAXCPSZ256rr",
+        "VMAXCPSZrr"
+      ],
+      [
+        "VMAXPDZ256rm",
+        "VMAXPDZrm"
+      ],
+      [
+        "VMAXPDZ256rr",
+        "VMAXPDZrr"
+      ],
+      [
+        "VMAXPSZ256rm",
+        "VMAXPSZrm"
+      ],
+      [
+        "VMAXPSZ256rr",
+        "VMAXPSZrr"
+      ],
+      [
+        "VMINCPDZ256rm",
+        "VMINCPDZrm"
+      ],
+      [
+        "VMINCPDZ256rr",
+        "VMINCPDZrr"
+      ],
+      [
+        "VMINCPSZ256rm",
+        "VMINCPSZrm"
+      ],
+      [
+        "VMINCPSZ256rr",
+        "VMINCPSZrr"
+      ],
+      [
+        "VMINPDZ256rm",
+        "VMINPDZrm"
+      ],
+      [
+        "VMINPDZ256rr",
+        "VMINPDZrr"
+      ],
+      [
+        "VMINPSZ256rm",
+        "VMINPSZrm"
+      ],
+      [
+        "VMINPSZ256rr",
+        "VMINPSZrr"
+      ],
+      [
+        "VMOVAPDZ256mr",
+        "VMOVAPDZmr"
+      ],
+      [
+        "VMOVAPDZ256rm",
+        "VMOVAPDZrm"
+      ],
+      [
+        "VMOVAPDZ256rr",
+        "VMOVAPDZrr"
+      ],
+      [
+        "VMOVAPSZ256mr",
+        "VMOVAPSZmr"
+      ],
+      [
+        "VMOVAPSZ256rm",
+        "VMOVAPSZrm"
+      ],
+      [
+        "VMOVAPSZ256rr",
+        "VMOVAPSZrr"
+      ],
+      [
+        "VMOVDDUPZ256rm",
+        "VMOVDDUPZrm"
+      ],
+      [
+        "VMOVDDUPZ256rr",
+        "VMOVDDUPZrr"
+      ],
+      [
+        "VMOVNTDQAZ256rm",
+        "VMOVNTDQAZrm"
+      ],
+      [
+        "VMOVNTDQZ256mr",
+        "VMOVNTDQZmr"
+      ],
+      [
+        "VMOVNTPDZ256mr",
+        "VMOVNTPDZmr"
+      ],
+      [
+        "VMOVNTPSZ256mr",
+        "VMOVNTPSZmr"
+      ],
+      [
+        "VMOVSHDUPZ256rm",
+        "VMOVSHDUPZrm"
+      ],
+      [
+        "VMOVSHDUPZ256rr",
+        "VMOVSHDUPZrr"
+      ],
+      [
+        "VMOVSLDUPZ256rm",
+        "VMOVSLDUPZrm"
+      ],
+      [
+        "VMOVSLDUPZ256rr",
+        "VMOVSLDUPZrr"
+      ],
+      [
+        "VMOVUPDZ256mr",
+        "VMOVUPDZmr"
+      ],
+      [
+        "VMOVUPDZ256rm",
+        "VMOVUPDZrm"
+      ],
+      [
+        "VMOVUPDZ256rr",
+        "VMOVUPDZrr"
+      ],
+      [
+        "VMOVUPSZ256mr",
+        "VMOVUPSZmr"
+      ],
+      [
+        "VMOVUPSZ256rm",
+        "VMOVUPSZrm"
+      ],
+      [
+        "VMOVUPSZ256rr",
+        "VMOVUPSZrr"
+      ],
+      [
+        "VMULPDZ256rm",
+        "VMULPDZrm"
+      ],
+      [
+        "VMULPDZ256rr",
+        "VMULPDZrr"
+      ],
+      [
+        "VMULPSZ256rm",
+        "VMULPSZrm"
+      ],
+      [
+        "VMULPSZ256rr",
+        "VMULPSZrr"
+      ],
+      [
+        "VORPDZ256rm",
+        "VORPDZrm"
+      ],
+      [
+        "VORPDZ256rr",
+        "VORPDZrr"
+      ],
+      [
+        "VORPSZ256rm",
+        "VORPSZrm"
+      ],
+      [
+        "VORPSZ256rr",
+        "VORPSZrr"
+      ],
+      [
+        "VPABSBZ256rm",
+        "VPABSBZrm"
+      ],
+      [
+        "VPABSBZ256rr",
+        "VPABSBZrr"
+      ],
+      [
+        "VPABSDZ256rm",
+        "VPABSDZrm"
+      ],
+      [
+        "VPABSDZ256rr",
+        "VPABSDZrr"
+      ],
+      [
+        "VPABSWZ256rm",
+        "VPABSWZrm"
+      ],
+      [
+        "VPABSWZ256rr",
+        "VPABSWZrr"
+      ],
+      [
+        "VPACKSSDWZ256rm",
+        "VPACKSSDWZrm"
+      ],
+      [
+        "VPACKSSDWZ256rr",
+        "VPACKSSDWZrr"
+      ],
+      [
+        "VPACKSSWBZ256rm",
+        "VPACKSSWBZrm"
+      ],
+      [
+        "VPACKSSWBZ256rr",
+        "VPACKSSWBZrr"
+      ],
+      [
+        "VPACKUSDWZ256rm",
+        "VPACKUSDWZrm"
+      ],
+      [
+        "VPACKUSDWZ256rr",
+        "VPACKUSDWZrr"
+      ],
+      [
+        "VPACKUSWBZ256rm",
+        "VPACKUSWBZrm"
+      ],
+      [
+        "VPACKUSWBZ256rr",
+        "VPACKUSWBZrr"
+      ],
+      [
+        "VPADDBZ256rm",
+        "VPADDBZrm"
+      ],
+      [
+        "VPADDBZ256rr",
+        "VPADDBZrr"
+      ],
+      [
+        "VPADDDZ256rm",
+        "VPADDDZrm"
+      ],
+      [
+        "VPADDDZ256rr",
+        "VPADDDZrr"
+      ],
+      [
+        "VPADDQZ256rm",
+        "VPADDQZrm"
+      ],
+      [
+        "VPADDQZ256rr",
+        "VPADDQZrr"
+      ],
+      [
+        "VPADDSBZ256rm",
+        "VPADDSBZrm"
+      ],
+      [
+        "VPADDSBZ256rr",
+        "VPADDSBZrr"
+      ],
+      [
+        "VPADDSWZ256rm",
+        "VPADDSWZrm"
+      ],
+      [
+        "VPADDSWZ256rr",
+        "VPADDSWZrr"
+      ],
+      [
+        "VPADDUSBZ256rm",
+        "VPADDUSBZrm"
+      ],
+      [
+        "VPADDUSBZ256rr",
+        "VPADDUSBZrr"
+      ],
+      [
+        "VPADDUSWZ256rm",
+        "VPADDUSWZrm"
+      ],
+      [
+        "VPADDUSWZ256rr",
+        "VPADDUSWZrr"
+      ],
+      [
+        "VPADDWZ256rm",
+        "VPADDWZrm"
+      ],
+      [
+        "VPADDWZ256rr",
+        "VPADDWZrr"
+      ],
+      [
+        "VPALIGNRZ256rmi",
+        "VPALIGNRZrmi"
+      ],
+      [
+        "VPALIGNRZ256rri",
+        "VPALIGNRZrri"
+      ],
+      [
+        "VPAVGBZ256rm",
+        "VPAVGBZrm"
+      ],
+      [
+        "VPAVGBZ256rr",
+        "VPAVGBZrr"
+      ],
+      [
+        "VPAVGWZ256rm",
+        "VPAVGWZrm"
+      ],
+      [
+        "VPAVGWZ256rr",
+        "VPAVGWZrr"
+      ],
+      [
+        "VPCLMULQDQZ256rmi",
+        "VPCLMULQDQZrmi"
+      ],
+      [
+        "VPCLMULQDQZ256rri",
+        "VPCLMULQDQZrri"
+      ],
+      [
+        "VPCMPEQBZ256rm",
+        "VPCMPEQBZrm"
+      ],
+      [
+        "VPCMPEQBZ256rr",
+        "VPCMPEQBZrr"
+      ],
+      [
+        "VPCMPEQDZ256rm",
+        "VPCMPEQDZrm"
+      ],
+      [
+        "VPCMPEQDZ256rr",
+        "VPCMPEQDZrr"
+      ],
+      [
+        "VPCMPEQQZ256rm",
+        "VPCMPEQQZrm"
+      ],
+      [
+        "VPCMPEQQZ256rr",
+        "VPCMPEQQZrr"
+      ],
+      [
+        "VPCMPEQWZ256rm",
+        "VPCMPEQWZrm"
+      ],
+      [
+        "VPCMPEQWZ256rr",
+        "VPCMPEQWZrr"
+      ],
+      [
+        "VPCMPGTBZ256rm",
+        "VPCMPGTBZrm"
+      ],
+      [
+        "VPCMPGTBZ256rr",
+        "VPCMPGTBZrr"
+      ],
+      [
+        "VPCMPGTDZ256rm",
+        "VPCMPGTDZrm"
+      ],
+      [
+        "VPCMPGTDZ256rr",
+        "VPCMPGTDZrr"
+      ],
+      [
+        "VPCMPGTQZ256rm",
+        "VPCMPGTQZrm"
+      ],
+      [
+        "VPCMPGTQZ256rr",
+        "VPCMPGTQZrr"
+      ],
+      [
+        "VPCMPGTWZ256rm",
+        "VPCMPGTWZrm"
+      ],
+      [
+        "VPCMPGTWZ256rr",
+        "VPCMPGTWZrr"
+      ],
+      [
+        "VPERMDZ256rm",
+        "VPERMDZrm"
+      ],
+      [
+        "VPMADDUBSWZ256rm",
+        "VPMADDUBSWZrm"
+      ],
+      [
+        "VPMADDUBSWZ256rr",
+        "VPMADDUBSWZrr"
+      ],
+      [
+        "VPMADDWDZ256rm",
+        "VPMADDWDZrm"
+      ],
+      [
+        "VPMADDWDZ256rr",
+        "VPMADDWDZrr"
+      ],
+      [
+        "VPMAXSBZ256rm",
+        "VPMAXSBZrm"
+      ],
+      [
+        "VPMAXSBZ256rr",
+        "VPMAXSBZrr"
+      ],
+      [
+        "VPMAXSDZ256rm",
+        "VPMAXSDZrm"
+      ],
+      [
+        "VPMAXSDZ256rr",
+        "VPMAXSDZrr"
+      ],
+      [
+        "VPMAXSWZ256rm",
+        "VPMAXSWZrm"
+      ],
+      [
+        "VPMAXSWZ256rr",
+        "VPMAXSWZrr"
+      ],
+      [
+        "VPMAXUBZ256rm",
+        "VPMAXUBZrm"
+      ],
+      [
+        "VPMAXUBZ256rr",
+        "VPMAXUBZrr"
+      ],
+      [
+        "VPMAXUDZ256rm",
+        "VPMAXUDZrm"
+      ],
+      [
+        "VPMAXUDZ256rr",
+        "VPMAXUDZrr"
+      ],
+      [
+        "VPMAXUWZ256rm",
+        "VPMAXUWZrm"
+      ],
+      [
+        "VPMAXUWZ256rr",
+        "VPMAXUWZrr"
+      ],
+      [
+        "VPMINSBZ256rm",
+        "VPMINSBZrm"
+      ],
+      [
+        "VPMINSBZ256rr",
+        "VPMINSBZrr"
+      ],
+      [
+        "VPMINSDZ256rm",
+        "VPMINSDZrm"
+      ],
+      [
+        "VPMINSDZ256rr",
+        "VPMINSDZrr"
+      ],
+      [
+        "VPMINSWZ256rm",
+        "VPMINSWZrm"
+      ],
+      [
+        "VPMINSWZ256rr",
+        "VPMINSWZrr"
+      ],
+      [
+        "VPMINUBZ256rm",
+        "VPMINUBZrm"
+      ],
+      [
+        "VPMINUBZ256rr",
+        "VPMINUBZrr"
+      ],
+      [
+        "VPMINUDZ256rm",
+        "VPMINUDZrm"
+      ],
+      [
+        "VPMINUDZ256rr",
+        "VPMINUDZrr"
+      ],
+      [
+        "VPMINUWZ256rm",
+        "VPMINUWZrm"
+      ],
+      [
+        "VPMINUWZ256rr",
+        "VPMINUWZrr"
+      ],
+      [
+        "VPMOVSXBDZ256rm",
+        "VPMOVSXBDZrm"
+      ],
+      [
+        "VPMOVSXBDZ256rr",
+        "VPMOVSXBDZrr"
+      ],
+      [
+        "VPMOVSXBQZ256rm",
+        "VPMOVSXBQZrm"
+      ],
+      [
+        "VPMOVSXBQZ256rr",
+        "VPMOVSXBQZrr"
+      ],
+      [
+        "VPMOVSXBWZ256rm",
+        "VPMOVSXBWZrm"
+      ],
+      [
+        "VPMOVSXBWZ256rr",
+        "VPMOVSXBWZrr"
+      ],
+      [
+        "VPMOVSXDQZ256rm",
+        "VPMOVSXDQZrm"
+      ],
+      [
+        "VPMOVSXDQZ256rr",
+        "VPMOVSXDQZrr"
+      ],
+      [
+        "VPMOVSXWDZ256rm",
+        "VPMOVSXWDZrm"
+      ],
+      [
+        "VPMOVSXWDZ256rr",
+        "VPMOVSXWDZrr"
+      ],
+      [
+        "VPMOVSXWQZ256rm",
+        "VPMOVSXWQZrm"
+      ],
+      [
+        "VPMOVSXWQZ256rr",
+        "VPMOVSXWQZrr"
+      ],
+      [
+        "VPMOVZXBDZ256rm",
+        "VPMOVZXBDZrm"
+      ],
+      [
+        "VPMOVZXBDZ256rr",
+        "VPMOVZXBDZrr"
+      ],
+      [
+        "VPMOVZXBQZ256rm",
+        "VPMOVZXBQZrm"
+      ],
+      [
+        "VPMOVZXBQZ256rr",
+        "VPMOVZXBQZrr"
+      ],
+      [
+        "VPMOVZXBWZ256rm",
+        "VPMOVZXBWZrm"
+      ],
+      [
+        "VPMOVZXBWZ256rr",
+        "VPMOVZXBWZrr"
+      ],
+      [
+        "VPMOVZXDQZ256rm",
+        "VPMOVZXDQZrm"
+      ],
+      [
+        "VPMOVZXDQZ256rr",
+        "VPMOVZXDQZrr"
+      ],
+      [
+        "VPMOVZXWDZ256rm",
+        "VPMOVZXWDZrm"
+      ],
+      [
+        "VPMOVZXWDZ256rr",
+        "VPMOVZXWDZrr"
+      ],
+      [
+        "VPMOVZXWQZ256rm",
+        "VPMOVZXWQZrm"
+      ],
+      [
+        "VPMOVZXWQZ256rr",
+        "VPMOVZXWQZrr"
+      ],
+      [
+        "VPMULDQZ256rm",
+        "VPMULDQZrm"
+      ],
+      [
+        "VPMULDQZ256rr",
+        "VPMULDQZrr"
+      ],
+      [
+        "VPMULHRSWZ256rm",
+        "VPMULHRSWZrm"
+      ],
+      [
+        "VPMULHRSWZ256rr",
+        "VPMULHRSWZrr"
+      ],
+      [
+        "VPMULHUWZ256rm",
+        "VPMULHUWZrm"
+      ],
+      [
+        "VPMULHUWZ256rr",
+        "VPMULHUWZrr"
+      ],
+      [
+        "VPMULHWZ256rm",
+        "VPMULHWZrm"
+      ],
+      [
+        "VPMULHWZ256rr",
+        "VPMULHWZrr"
+      ],
+      [
+        "VPMULLDZ256rm",
+        "VPMULLDZrm"
+      ],
+      [
+        "VPMULLDZ256rr",
+        "VPMULLDZrr"
+      ],
+      [
+        "VPMULLWZ256rm",
+        "VPMULLWZrm"
+      ],
+      [
+        "VPMULLWZ256rr",
+        "VPMULLWZrr"
+      ],
+      [
+        "VPMULUDQZ256rm",
+        "VPMULUDQZrm"
+      ],
+      [
+        "VPMULUDQZ256rr",
+        "VPMULUDQZrr"
+      ],
+      [
+        "VPSADBWZ256rm",
+        "VPSADBWZrm"
+      ],
+      [
+        "VPSADBWZ256rr",
+        "VPSADBWZrr"
+      ],
+      [
+        "VPSHUFBZ256rm",
+        "VPSHUFBZrm"
+      ],
+      [
+        "VPSHUFBZ256rr",
+        "VPSHUFBZrr"
+      ],
+      [
+        "VPSHUFDZ256mi",
+        "VPSHUFDZmi"
+      ],
+      [
+        "VPSHUFDZ256ri",
+        "VPSHUFDZri"
+      ],
+      [
+        "VPSHUFHWZ256mi",
+        "VPSHUFHWZmi"
+      ],
+      [
+        "VPSHUFHWZ256ri",
+        "VPSHUFHWZri"
+      ],
+      [
+        "VPSHUFLWZ256mi",
+        "VPSHUFLWZmi"
+      ],
+      [
+        "VPSHUFLWZ256ri",
+        "VPSHUFLWZri"
+      ],
+      [
+        "VPSLLDQZ256ri",
+        "VPSLLDQZri"
+      ],
+      [
+        "VPSLLDZ256ri",
+        "VPSLLDZri"
+      ],
+      [
+        "VPSLLDZ256rm",
+        "VPSLLDZrm"
+      ],
+      [
+        "VPSLLDZ256rr",
+        "VPSLLDZrr"
+      ],
+      [
+        "VPSLLQZ256ri",
+        "VPSLLQZri"
+      ],
+      [
+        "VPSLLQZ256rm",
+        "VPSLLQZrm"
+      ],
+      [
+        "VPSLLQZ256rr",
+        "VPSLLQZrr"
+      ],
+      [
+        "VPSLLWZ256ri",
+        "VPSLLWZri"
+      ],
+      [
+        "VPSLLWZ256rm",
+        "VPSLLWZrm"
+      ],
+      [
+        "VPSLLWZ256rr",
+        "VPSLLWZrr"
+      ],
+      [
+        "VPSRADZ256ri",
+        "VPSRADZri"
+      ],
+      [
+        "VPSRADZ256rm",
+        "VPSRADZrm"
+      ],
+      [
+        "VPSRADZ256rr",
+        "VPSRADZrr"
+      ],
+      [
+        "VPSRAWZ256ri",
+        "VPSRAWZri"
+      ],
+      [
+        "VPSRAWZ256rm",
+        "VPSRAWZrm"
+      ],
+      [
+        "VPSRAWZ256rr",
+        "VPSRAWZrr"
+      ],
+      [
+        "VPSRLDQZ256ri",
+        "VPSRLDQZri"
+      ],
+      [
+        "VPSRLDZ256ri",
+        "VPSRLDZri"
+      ],
+      [
+        "VPSRLDZ256rm",
+        "VPSRLDZrm"
+      ],
+      [
+        "VPSRLDZ256rr",
+        "VPSRLDZrr"
+      ],
+      [
+        "VPSRLQZ256ri",
+        "VPSRLQZri"
+      ],
+      [
+        "VPSRLQZ256rm",
+        "VPSRLQZrm"
+      ],
+      [
+        "VPSRLQZ256rr",
+        "VPSRLQZrr"
+      ],
+      [
+        "VPSRLWZ256ri",
+        "VPSRLWZri"
+      ],
+      [
+        "VPSRLWZ256rm",
+        "VPSRLWZrm"
+      ],
+      [
+        "VPSRLWZ256rr",
+        "VPSRLWZrr"
+      ],
+      [
+        "VPSUBBZ256rm",
+        "VPSUBBZrm"
+      ],
+      [
+        "VPSUBBZ256rr",
+        "VPSUBBZrr"
+      ],
+      [
+        "VPSUBDZ256rm",
+        "VPSUBDZrm"
+      ],
+      [
+        "VPSUBDZ256rr",
+        "VPSUBDZrr"
+      ],
+      [
+        "VPSUBQZ256rm",
+        "VPSUBQZrm"
+      ],
+      [
+        "VPSUBQZ256rr",
+        "VPSUBQZrr"
+      ],
+      [
+        "VPSUBSBZ256rm",
+        "VPSUBSBZrm"
+      ],
+      [
+        "VPSUBSBZ256rr",
+        "VPSUBSBZrr"
+      ],
+      [
+        "VPSUBSWZ256rm",
+        "VPSUBSWZrm"
+      ],
+      [
+        "VPSUBSWZ256rr",
+        "VPSUBSWZrr"
+      ],
+      [
+        "VPSUBUSBZ256rm",
+        "VPSUBUSBZrm"
+      ],
+      [
+        "VPSUBUSBZ256rr",
+        "VPSUBUSBZrr"
+      ],
+      [
+        "VPSUBUSWZ256rm",
+        "VPSUBUSWZrm"
+      ],
+      [
+        "VPSUBUSWZ256rr",
+        "VPSUBUSWZrr"
+      ],
+      [
+        "VPSUBWZ256rm",
+        "VPSUBWZrm"
+      ],
+      [
+        "VPSUBWZ256rr",
+        "VPSUBWZrr"
+      ],
+      [
+        "VPUNPCKHBWZ256rm",
+        "VPUNPCKHBWZrm"
+      ],
+      [
+        "VPUNPCKHBWZ256rr",
+        "VPUNPCKHBWZrr"
+      ],
+      [
+        "VPUNPCKHDQZ256rm",
+        "VPUNPCKHDQZrm"
+      ],
+      [
+        "VPUNPCKHDQZ256rr",
+        "VPUNPCKHDQZrr"
+      ],
+      [
+        "VPUNPCKHQDQZ256rm",
+        "VPUNPCKHQDQZrm"
+      ],
+      [
+        "VPUNPCKHQDQZ256rr",
+        "VPUNPCKHQDQZrr"
+      ],
+      [
+        "VPUNPCKHWDZ256rm",
+        "VPUNPCKHWDZrm"
+      ],
+      [
+        "VPUNPCKHWDZ256rr",
+        "VPUNPCKHWDZrr"
+      ],
+      [
+        "VPUNPCKLBWZ256rm",
+        "VPUNPCKLBWZrm"
+      ],
+      [
+        "VPUNPCKLBWZ256rr",
+        "VPUNPCKLBWZrr"
+      ],
+      [
+        "VPUNPCKLDQZ256rm",
+        "VPUNPCKLDQZrm"
+      ],
+      [
+        "VPUNPCKLDQZ256rr",
+        "VPUNPCKLDQZrr"
+      ],
+      [
+        "VPUNPCKLQDQZ256rm",
+        "VPUNPCKLQDQZrm"
+      ],
+      [
+        "VPUNPCKLQDQZ256rr",
+        "VPUNPCKLQDQZrr"
+      ],
+      [
+        "VPUNPCKLWDZ256rm",
+        "VPUNPCKLWDZrm"
+      ],
+      [
+        "VPUNPCKLWDZ256rr",
+        "VPUNPCKLWDZrr"
+      ],
+      [
+        "VSHUFPDZ256rmi",
+        "VSHUFPDZrmi"
+      ],
+      [
+        "VSHUFPDZ256rri",
+        "VSHUFPDZrri"
+      ],
+      [
+        "VSHUFPSZ256rmi",
+        "VSHUFPSZrmi"
+      ],
+      [
+        "VSHUFPSZ256rri",
+        "VSHUFPSZrri"
+      ],
+      [
+        "VSQRTPDZ256m",
+        "VSQRTPDZm"
+      ],
+      [
+        "VSQRTPDZ256r",
+        "VSQRTPDZr"
+      ],
+      [
+        "VSQRTPSZ256m",
+        "VSQRTPSZm"
+      ],
+      [
+        "VSQRTPSZ256r",
+        "VSQRTPSZr"
+      ],
+      [
+        "VSUBPDZ256rm",
+        "VSUBPDZrm"
+      ],
+      [
+        "VSUBPDZ256rr",
+        "VSUBPDZrr"
+      ],
+      [
+        "VSUBPSZ256rm",
+        "VSUBPSZrm"
+      ],
+      [
+        "VSUBPSZ256rr",
+        "VSUBPSZrr"
+      ],
+      [
+        "VUNPCKHPDZ256rm",
+        "VUNPCKHPDZrm"
+      ],
+      [
+        "VUNPCKHPDZ256rr",
+        "VUNPCKHPDZrr"
+      ],
+      [
+        "VUNPCKHPSZ256rm",
+        "VUNPCKHPSZrm"
+      ],
+      [
+        "VUNPCKHPSZ256rr",
+        "VUNPCKHPSZrr"
+      ],
+      [
+        "VUNPCKLPDZ256rm",
+        "VUNPCKLPDZrm"
+      ],
+      [
+        "VUNPCKLPDZ256rr",
+        "VUNPCKLPDZrr"
+      ],
+      [
+        "VUNPCKLPSZ256rm",
+        "VUNPCKLPSZrm"
+      ],
+      [
+        "VUNPCKLPSZ256rr",
+        "VUNPCKLPSZrr"
+      ],
+      [
+        "VXORPDZ256rm",
+        "VXORPDZrm"
+      ],
+      [
+        "VXORPDZ256rr",
+        "VXORPDZrr"
+      ],
+      [
+        "VXORPSZ256rm",
+        "VXORPSZrm"
+      ],
+      [
+        "VXORPSZ256rr",
+        "VXORPSZrr"
+      ]
+    ]
+  },
+  "fixtures": [
+    "decoded x86 instructions, including an opaque symbol reference",
+    "register widths and native instruction allocation",
+    "x86 encoder and disassembler"
+  ],
+  "memory_recipes": {
+    "totals": {
+      "cases": 585,
+      "emitted": 807,
+      "zero_stride": 72,
+      "missing_split_opcode": 63,
+      "wide": 261,
+      "split": 180,
+      "symbol_preserved": 3,
+      "displacement_boundary": 6,
+      "wrapped_displacements": 4
+    },
+    "indexed_memory_examples": {
+      "stride_0": {
+        "result": "zero_stride",
+        "mutated_opcode": "VADDPSZrm",
+        "emitted": []
+      },
+      "stride_8": {
+        "result": "split",
+        "mutated_opcode": "VADDPSYrm",
+        "emitted": [
+          [
+            "vaddps",
+            "ymm0, ymm1, ymmword ptr [rax + rcx*2 - 0x90]",
+            "c5f458844870ffffff"
+          ],
+          [
+            "vaddps",
+            "ymm16, ymm1, ymmword ptr [rax + rcx*2 - 0x88]",
+            "62e1742858844878ffffff"
+          ],
+          [
+            "vinserti32x8",
+            "zmm0, zmm0, ymm16, 1",
+            "62b37d483ac001"
+          ]
+        ]
+      },
+      "stride_16": {
+        "result": "wide",
+        "mutated_opcode": "VADDPSZrm",
+        "emitted": [
+          [
+            "vaddps",
+            "zmm0, zmm1, zmmword ptr [rax + rcx*2 - 0x90]",
+            "62f1744858844870ffffff"
+          ]
+        ]
+      },
+      "stride_32": {
+        "result": "wide",
+        "mutated_opcode": "VADDPSZrm",
+        "emitted": [
+          [
+            "vaddps",
+            "zmm0, zmm1, zmmword ptr [rax + rcx*2 - 0x90]",
+            "62f1744858844870ffffff"
+          ]
+        ]
+      }
+    },
+    "displacement_boundaries": [
+      {
+        "source": -2147483648,
+        "rewritten": -4294967296,
+        "decoded": 0,
+        "bytes": "62f1744858440800"
+      },
+      {
+        "source": -1073741825,
+        "rewritten": -2147483650,
+        "decoded": 2147483646,
+        "bytes": "62f17448588408feffff7f"
+      },
+      {
+        "source": -1073741824,
+        "rewritten": -2147483648,
+        "decoded": -2147483648,
+        "bytes": "62f1744858840800000080"
+      },
+      {
+        "source": 1073741823,
+        "rewritten": 2147483646,
+        "decoded": 2147483646,
+        "bytes": "62f17448588408feffff7f"
+      },
+      {
+        "source": 1073741824,
+        "rewritten": 2147483648,
+        "decoded": -2147483648,
+        "bytes": "62f1744858840800000080"
+      },
+      {
+        "source": 2147483647,
+        "rewritten": 4294967294,
+        "decoded": -2,
+        "bytes": "62f17448588408feffffff"
+      }
+    ]
+  },
+  "other_recipes": {
+    "totals": {
+      "register_cases": 12,
+      "emitted": 1050,
+      "shuffle_cases": 512,
+      "changed_selectors": 2,
+      "compare_and_test_cases": 526,
+      "wrapped_immediates": 256,
+      "symbolic_branches_preserved": 1,
+      "absent_opcodes_preserved": 2
+    },
+    "shuffle_examples": [
+      {
+        "source": "VINSERTI128rr",
+        "selector": 0,
+        "rewritten": 0,
+        "bytes": "62f3754843c200"
+      },
+      {
+        "source": "VINSERTI128rr",
+        "selector": 1,
+        "rewritten": 136,
+        "bytes": "62f3754843c288"
+      },
+      {
+        "source": "VPERM2I128rr",
+        "selector": 0,
+        "rewritten": 0,
+        "bytes": "62f3754843c200"
+      },
+      {
+        "source": "VPERM2I128rr",
+        "selector": 49,
+        "rewritten": 221,
+        "bytes": "62f3754843c2dd"
+      }
+    ],
+    "compare_examples": [
+      {
+        "source": "CMP32ri8",
+        "immediate": 63,
+        "rewritten": 126,
+        "decoded": 126,
+        "bytes": "83f87e"
+      },
+      {
+        "source": "CMP32ri8",
+        "immediate": 64,
+        "rewritten": 128,
+        "decoded": -128,
+        "bytes": "83f880"
+      },
+      {
+        "source": "CMP32mi8",
+        "immediate": 63,
+        "rewritten": 126,
+        "decoded": 126,
+        "bytes": "837c88b87e"
+      },
+      {
+        "source": "CMP32mi8",
+        "immediate": 64,
+        "rewritten": 128,
+        "decoded": -128,
+        "bytes": "837c88b880"
+      }
+    ]
+  }
+}

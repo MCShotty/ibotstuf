@@ -1,0 +1,34 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "collect_incoming_calls_for_cut": {
+      "start_rva": 3659664,
+      "end_rva": 3662785,
+      "sha256": "3639a9095d881e68c4c0f170421bc502e2182e970faf29314e7d3baf01379627",
+      "instructions": 851
+    },
+    "lookup_profile_split_cache": {
+      "start_rva": 2617392,
+      "end_rva": 2617632,
+      "sha256": "8c616d698272839318d8b10eae9d65b9e24585fcaa421913921d4e96f3ecaae5",
+      "instructions": 82
+    }
+  },
+  "synthetic_inputs": [
+    "binary context function list and block profile fields",
+    "incoming call lists and cached orders, addresses and lengths",
+    "runtime allocation and byte copy"
+  ],
+  "comparison": {
+    "cases": 280,
+    "selected_calls": 576,
+    "zero_counts": 392,
+    "target_entry_calls": 224,
+    "profile_rejections": 120,
+    "same_function_calls": 160,
+    "wide_distances": 148,
+    "duplicate_rows": 56,
+    "disabled_weight": 140,
+    "result_sha256": "9c69d5a7bd6ae59b608fb51c086ee2420f7bf87f134bd0edb810447ea139de3c"
+  }
+}

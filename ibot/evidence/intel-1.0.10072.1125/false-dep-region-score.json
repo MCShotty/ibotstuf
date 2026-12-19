@@ -1,0 +1,69 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "evaluate_region_dependency_cycles": {
+      "start_rva": 3628864,
+      "end_rva": 3630264,
+      "sha256": "bff1511920ac8f60ce199d21392ec396b4f3f3b5050a27ae674c97547cb4485f",
+      "instructions": 325
+    },
+    "initial_resource_map_iterator": {
+      "start_rva": 3622928,
+      "end_rva": 3623029,
+      "sha256": "9ab3e2a5d2096e951b8ead4993d5fc1f38993446428260c147f01c4a5d225de1",
+      "instructions": 35
+    },
+    "advance_cut_iterator": {
+      "start_rva": 3628672,
+      "end_rva": 3628864,
+      "sha256": "d06bd7d3696efc222c84bc1419cc107a54b28375170d3850a6df6e78d579ed58",
+      "instructions": 69
+    },
+    "destroy_components": {
+      "start_rva": 3628560,
+      "end_rva": 3628660,
+      "sha256": "f1d078ce7c76cd1ba1354f4520387e2a71677b1fe4c5ba72e8b3539074325502",
+      "instructions": 29
+    },
+    "init_reverse_edges": {
+      "start_rva": 3624176,
+      "end_rva": 3624238,
+      "sha256": "664954213fea5a6e498b0adbdcf9845068702c40bb6bf0d4daab151d851829de",
+      "instructions": 21
+    },
+    "init_cut_edges": {
+      "start_rva": 3441360,
+      "end_rva": 3441422,
+      "sha256": "b490e6d7b6ca8686c05bfa26ab73304aa5b4831c8cdd29cbb6c1943662be9f5b",
+      "instructions": 21
+    },
+    "destroy_reverse_edges": {
+      "start_rva": 3624016,
+      "end_rva": 3624171,
+      "sha256": "67429b6bb6b73073520a724d0ce41252e3d2f2458ac419dece5dad0833ba834e",
+      "instructions": 43
+    },
+    "destroy_score_state": {
+      "start_rva": 3631216,
+      "end_rva": 3631313,
+      "sha256": "3225d82de995d54066169d2752038b720992976f9d06276c98b0a2a49cf2b010",
+      "instructions": 24
+    }
+  },
+  "synthetic_inputs": [
+    "decoded profiled graph and incoming definitions",
+    "selected resource keys and reader positions",
+    "stack references and edge cuts",
+    "runtime allocation and byte copy"
+  ],
+  "comparison": {
+    "cases": 576,
+    "completed": 486,
+    "with_path": 161,
+    "cut_cases": 432,
+    "nonempty_partial": 27,
+    "maximum_length": 11,
+    "visits": 670,
+    "result_sha256": "64d621ba51a3377fc0813bf021ec903b9f26925fa32e75a76244b5c5f69b8100"
+  }
+}

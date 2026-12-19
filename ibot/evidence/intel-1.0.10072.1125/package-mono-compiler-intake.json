@@ -1,0 +1,385 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module_sha256": "9fa3acd4d3a7e99f3c9123b98f47cae1449e82018171ed3557a1ef7c65fb96ed",
+  "shipped_profile": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a",
+  "shipped_sha256": "9b9ef6268c46bdf51565d52904abae3e1464d35723ac4173d4225851859589a8",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "instructions": {
+    "construct_real_settings": {
+      "start_rva": 2092310,
+      "end_rva": 2092355,
+      "sha256": "3e5cf5cc1a6450aa64d6a5fd26e3aca220c5a230dd90befb7fe238613e5424fc",
+      "instructions": 9
+    },
+    "construct_exception_tracker": {
+      "start_rva": 1576949,
+      "end_rva": 1577014,
+      "sha256": "34835487dcc2dedc187ed086d08f35402c5a3c220586126a54ab3a8e1c101850",
+      "instructions": 13
+    },
+    "read_amd64_exception_directory": {
+      "start_rva": 1002779,
+      "end_rva": 1002846,
+      "sha256": "dc70b9b037fc078675f0f25bc24defd5e69bf7e3c434a8dc30b568e1a70a8229",
+      "instructions": 21
+    },
+    "invoke_retained_reader": {
+      "start_rva": 1605250,
+      "end_rva": 1605294,
+      "sha256": "91006d0be89a9b990f9ae327083e4c914c7764a08cf9deb0efd4dbb6ccaa1a1b",
+      "instructions": 7
+    },
+    "read_module_and_native_pe_options": {
+      "start_rva": 666834,
+      "end_rva": 666907,
+      "sha256": "e7940163a74b64a017a1816817020bb7ffd089277b62fe4cf782bd8089b0ca57",
+      "instructions": 13
+    },
+    "create_named_import_callback": {
+      "start_rva": 671917,
+      "end_rva": 672014,
+      "sha256": "2f177a32de6a31fed3e31de2b6e5fe5e069a8fe0c849b748ffa8abfa266169ce",
+      "instructions": 17
+    },
+    "register_named_import_in_compiler": {
+      "start_rva": 1616736,
+      "end_rva": 1616784,
+      "sha256": "d83c1a9433549ee99dda2969c807607c8f7715fc5aeaa201079aab0510992d6d",
+      "instructions": 9
+    },
+    "pass_section_and_target_to_compiler": {
+      "start_rva": 1616450,
+      "end_rva": 1616532,
+      "sha256": "94eb60626c1c235ed1bd66431f28b5b46271109bfdabab268037e49120c0abd7",
+      "instructions": 15
+    },
+    "lift_and_invoke_optimizations": {
+      "start_rva": 1616812,
+      "end_rva": 1616897,
+      "sha256": "9bbe65664da536164f5ed451165f4c6ba39be415477c37403ec0a020581624ac",
+      "instructions": 15
+    }
+  },
+  "result": {
+    "unwind": {
+      "directory_rows": 19004,
+      "unwind_address_index": {
+        "count": 19004,
+        "sha256": "7d32dd306f1b60fc7a5b693ce1d4572e3ce35a578a86c4c3861560681557e073"
+      },
+      "reader_order": [
+        2,
+        1,
+        4,
+        3
+      ],
+      "indexed_roots": {
+        "count": 533,
+        "sha256": "5c62c2b7fdbd62794cb25cf629be03fa3125eb044c3fe43b5cbec274f3cff0fd"
+      },
+      "retained_without_exception_extent": [
+        366576,
+        366592,
+        366640,
+        366704,
+        371296,
+        671520,
+        749744,
+        749856,
+        761328,
+        794848,
+        797712,
+        1339824,
+        1339840,
+        1374496,
+        1374512,
+        1591008,
+        1591056,
+        1592192,
+        1592352,
+        1599280,
+        1634128,
+        1648224,
+        1648304,
+        1648816,
+        2043168,
+        2237840,
+        2268592,
+        2268624,
+        2453552,
+        2510944,
+        2616112,
+        2650256,
+        2654640,
+        2654656,
+        2682560,
+        2682576,
+        2682624,
+        2682640,
+        2682704,
+        2682800,
+        2683072,
+        2702720,
+        2773472,
+        3164656,
+        3337200,
+        3751152,
+        4168768,
+        4349392,
+        4349952,
+        4389056,
+        5049152,
+        5053360,
+        5053696,
+        5095088,
+        5095168,
+        5104784,
+        5108416,
+        5108432,
+        5117104,
+        5142688,
+        5143568,
+        5165196,
+        5165496,
+        5323020,
+        5323040,
+        5326096,
+        5326104,
+        5505632
+      ],
+      "records_sha256": "b7750aed8bb88b4a30775b10eb182f4049eda727a9f41d0773984de05ccac4e4",
+      "kinds": [
+        [
+          0,
+          0,
+          479
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          53
+        ]
+      ],
+      "child_records": 675,
+      "trials": [
+        [
+          1,
+          false,
+          54
+        ],
+        [
+          2,
+          false,
+          54
+        ],
+        [
+          4,
+          true,
+          54
+        ]
+      ],
+      "rejection_reasons": {
+        "FUNC_MAGICNUM(*funcInfo) == EH_MAGIC_NUMBER3": 54,
+        "eh_table->unwind_info_addresses.count(reinterpret_cast<uint64_t>(data)) == 0": 1,
+        "table->Entries[i].LabelStart.ToPtr(image_base_address) >= reinterpret_cast<uint64_t*>(eh_info->begin)": 53
+      }
+    },
+    "compiler": {
+      "output_rva": 10813440,
+      "module_preferred_base": 6442450944,
+      "source_section": [
+        4096,
+        5713200,
+        1610612768
+      ],
+      "table_jumps": {
+        "count": 115,
+        "sha256": "74d4ba7522fdb0a35f613b2183c44c5d8192184b8bea100fce1adc7e68d3cea8"
+      },
+      "named_import_slots": {
+        "count": 278,
+        "sha256": "0200998610c39c8f9d855a369f7656e925313a20720ba3b09ffeefe68b1bef6b"
+      },
+      "ordinal_import_slots": {
+        "count": 38,
+        "sha256": "47a6d06f1dc9e6071757bc484bda19ad0dd91627c723300e2b27a26731dfb307"
+      },
+      "stages": [
+        {
+          "at": 1282917,
+          "source_functions": {
+            "count": 601,
+            "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+          },
+          "compiler_functions": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "at": 1287708,
+          "source_functions": {
+            "count": 601,
+            "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+          },
+          "compiler_functions": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "at": 1616532,
+          "source_functions": {
+            "count": 601,
+            "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+          },
+          "compiler_functions": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "at": 1616826,
+          "source_functions": {
+            "count": 515,
+            "sha256": "e7b9b2d142855ee70151c2e4ba0ae8a1c2829aa79f41c5fe0ca7d46b1973260e"
+          },
+          "compiler_functions": {
+            "count": 515,
+            "sha256": "e7b9b2d142855ee70151c2e4ba0ae8a1c2829aa79f41c5fe0ca7d46b1973260e"
+          }
+        },
+        {
+          "at": 1616859,
+          "source_functions": {
+            "count": 515,
+            "sha256": "e7b9b2d142855ee70151c2e4ba0ae8a1c2829aa79f41c5fe0ca7d46b1973260e"
+          },
+          "compiler_functions": {
+            "count": 515,
+            "sha256": "e7b9b2d142855ee70151c2e4ba0ae8a1c2829aa79f41c5fe0ca7d46b1973260e"
+          }
+        },
+        {
+          "at": 1531632,
+          "source_functions": {
+            "count": 515,
+            "sha256": "e7b9b2d142855ee70151c2e4ba0ae8a1c2829aa79f41c5fe0ca7d46b1973260e"
+          },
+          "compiler_functions": {
+            "count": 515,
+            "sha256": "e7b9b2d142855ee70151c2e4ba0ae8a1c2829aa79f41c5fe0ca7d46b1973260e"
+          }
+        }
+      ],
+      "table_jumps_with_owner_at_dispatch": [],
+      "omitted_source_rvas": [
+        467664,
+        746880,
+        749856,
+        750144,
+        761984,
+        762832,
+        786592,
+        796512,
+        797120,
+        806272,
+        814160,
+        847472,
+        848592,
+        848976,
+        849360,
+        1032464,
+        1591328,
+        1600400,
+        1607456,
+        1608816,
+        1611840,
+        1620080,
+        1621312,
+        1623760,
+        1628096,
+        1630576,
+        1633408,
+        1761856,
+        1764272,
+        1850112,
+        1872752,
+        2287072,
+        2570928,
+        2571488,
+        2581008,
+        2628368,
+        2645904,
+        2683536,
+        2685664,
+        2690144,
+        2690656,
+        2693616,
+        2694800,
+        2700896,
+        2702096,
+        2759472,
+        2762416,
+        2782016,
+        2782336,
+        3164656,
+        3166672,
+        3168272,
+        3190096,
+        3197712,
+        3236000,
+        3289552,
+        3291248,
+        3294896,
+        3600384,
+        3610960,
+        3612080,
+        3613920,
+        3680144,
+        3694928,
+        3695296,
+        3730288,
+        3743856,
+        3799472,
+        3800832,
+        4013840,
+        4057488,
+        4058768,
+        4062656,
+        4092448,
+        4113216,
+        4350704,
+        4353584,
+        4361952,
+        4365200,
+        4372672,
+        4381392,
+        4386656,
+        4389072,
+        4992912,
+        5112800,
+        5166880
+      ],
+      "dispatch_input": {
+        "functions": 515,
+        "blocks": 16274,
+        "mc_instructions": 68797,
+        "layout_and_opcodes_sha256": "e6462b32e67dfcf58f08b93d92fd83602b6ad5d00728a367406f077e1f648ef5"
+      }
+    }
+  },
+  "scope": [
+    "Intel constructs its settings and exception tracker, decodes the whole source section and uses the normal compiler construction and lifting calls. No function or switch descriptors are supplied.",
+    "The emulator provides the source file view, a quiet diagnostic stream, single-threaded synchronization and Windows module queries. Native validation throws resume through the previously identified catch continuation.",
+    "The output placement is a controlled input. The embedded compiler library static constructors are outside this replay. Observation ends on entry to the pass dispatcher."
+  ]
+}

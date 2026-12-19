@@ -1,0 +1,926 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "infer_fall_through_edge_counts": {
+      "start_rva": 5734160,
+      "end_rva": 5734773,
+      "sha256": "61c37448914c98f37828e807fa71fc3aa6ba959459a63b6af06a54a1b1f87b69",
+      "instructions": 148
+    },
+    "find_last_non_pseudo_instruction": {
+      "start_rva": 2901328,
+      "end_rva": 2901463,
+      "sha256": "5ad0df41260733e0eb44ad85e80eb237df4d2629e881ca4d09925775886e132d",
+      "instructions": 39
+    },
+    "exclude_unconditional_jump_except_tail": {
+      "start_rva": 3776656,
+      "end_rva": 3776727,
+      "sha256": "f0e9d06291c64190cce6e6603f33ab29d8c77a43c5e1d6eda936f4566073e408",
+      "instructions": 25
+    },
+    "exclude_indirect_jump": {
+      "start_rva": 3776736,
+      "end_rva": 3776747,
+      "sha256": "e8c3f08fd9cee5940b3174477bbf412ec575c08a8581fb456930773a83464037",
+      "instructions": 3
+    },
+    "read_x86_unconditional_branch_descriptor": {
+      "start_rva": 2995808,
+      "end_rva": 2995843,
+      "sha256": "f4cd762bc81ba6353b27d72090b5a2e28fedc7574a9a055944ce5f764ec88303",
+      "instructions": 10
+    },
+    "read_x86_indirect_branch_descriptor": {
+      "start_rva": 2995856,
+      "end_rva": 2995883,
+      "sha256": "9cca182bae70ac7422293f2d0b41343ce9c1516b15c61731b3f48dfe59c3adb7",
+      "instructions": 9
+    },
+    "read_tail_call_annotation": {
+      "start_rva": 3204208,
+      "end_rva": 3204407,
+      "sha256": "346feb70e06c9ac2397bdc83ac85b40b395f31ae3959fd98366f06b8943dcc7a",
+      "instructions": 68
+    },
+    "read_conditional_tail_marker": {
+      "start_rva": 3205520,
+      "end_rva": 3205666,
+      "sha256": "f7b6571a3a999f975ecd3bef962e87d6409cdc1d32846bf063032f178b2c2e4d",
+      "instructions": 45
+    },
+    "get_registered_annotation_name": {
+      "start_rva": 1497504,
+      "end_rva": 1497580,
+      "sha256": "63a6616fd8f09609e890db1e14f9e9a8211ad4ab0a4dae98d443d4b3bb089581",
+      "instructions": 23
+    },
+    "return_registered_annotation_name": {
+      "start_rva": 1498149,
+      "end_rva": 1498169,
+      "sha256": "f23b065088a4608b4caace23d06c79f72bc3b8d85244e688e81a0a6c4b6e11c5",
+      "instructions": 10
+    },
+    "lookup_annotation_name_with_lock": {
+      "start_rva": 1320176,
+      "end_rva": 1320340,
+      "sha256": "77fdc517ffc2268d5e630a868734340d79672c69b333129627926e387f91a6e5",
+      "instructions": 56
+    },
+    "read_scalar_annotation_payload": {
+      "start_rva": 2807328,
+      "end_rva": 2807457,
+      "sha256": "a134d338ca4ff4a9fa21eb61fcc900022b6d0ac1c8b3e9920d18570b6ed7d0f8",
+      "instructions": 43
+    }
+  },
+  "comparison": {
+    "cases": 1368,
+    "written_edges": 540,
+    "nonzero_edges": 301,
+    "edge_slots": 2280,
+    "output_sha256": "1098dab249596db4c76aff832e1f566ab78346840b281c668e880131cd4f47d8",
+    "ordered_propagation": [
+      {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "counts": [
+          23,
+          30,
+          33
+        ]
+      },
+      {
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "counts": [
+          23,
+          30,
+          10
+        ]
+      }
+    ],
+    "witnesses": [
+      {
+        "form": "empty",
+        "landing_pads": [],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            19,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              20,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "empty",
+        "landing_pads": [
+          4,
+          5
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            10,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              11,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "empty",
+        "landing_pads": [
+          4,
+          4
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            11,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              12,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "move",
+        "landing_pads": [],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            19,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              20,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "move",
+        "landing_pads": [
+          4,
+          5
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            10,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              11,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "move",
+        "landing_pads": [
+          4,
+          4
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            11,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              12,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional",
+        "landing_pads": [],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            19,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              20,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional",
+        "landing_pads": [
+          4,
+          5
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            10,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              11,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional",
+        "landing_pads": [
+          4,
+          4
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            11,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              12,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "jump",
+        "landing_pads": [],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            18446744073709551615,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "jump",
+        "landing_pads": [
+          4,
+          5
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            18446744073709551615,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "jump",
+        "landing_pads": [
+          4,
+          4
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            18446744073709551615,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "indirect",
+        "landing_pads": [],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            18446744073709551615,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "indirect",
+        "landing_pads": [
+          4,
+          5
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            18446744073709551615,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "indirect",
+        "landing_pads": [
+          4,
+          4
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            18446744073709551615,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "tail",
+        "landing_pads": [],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            19,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              20,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "tail",
+        "landing_pads": [
+          4,
+          5
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            10,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              11,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "tail",
+        "landing_pads": [
+          4,
+          4
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            11,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              12,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional_tail",
+        "landing_pads": [],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            19,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              20,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional_tail",
+        "landing_pads": [],
+        "taken": 0,
+        "result": [
+          [
+            25,
+            0,
+            19,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              20,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional_tail",
+        "landing_pads": [],
+        "taken": 6,
+        "result": [
+          [
+            25,
+            0,
+            13,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              14,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional_tail",
+        "landing_pads": [],
+        "taken": 18446744073709551615,
+        "result": [
+          [
+            25,
+            0,
+            20,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              21,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional_tail",
+        "landing_pads": [
+          4,
+          5
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            10,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              11,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional_tail",
+        "landing_pads": [
+          4,
+          5
+        ],
+        "taken": 0,
+        "result": [
+          [
+            25,
+            0,
+            10,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              11,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional_tail",
+        "landing_pads": [
+          4,
+          5
+        ],
+        "taken": 6,
+        "result": [
+          [
+            25,
+            0,
+            4,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              5,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional_tail",
+        "landing_pads": [
+          4,
+          5
+        ],
+        "taken": 18446744073709551615,
+        "result": [
+          [
+            25,
+            0,
+            11,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              12,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional_tail",
+        "landing_pads": [
+          4,
+          4
+        ],
+        "taken": null,
+        "result": [
+          [
+            25,
+            0,
+            11,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              12,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional_tail",
+        "landing_pads": [
+          4,
+          4
+        ],
+        "taken": 0,
+        "result": [
+          [
+            25,
+            0,
+            11,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              12,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional_tail",
+        "landing_pads": [
+          4,
+          4
+        ],
+        "taken": 6,
+        "result": [
+          [
+            25,
+            0,
+            5,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              6,
+              18446744073709551615
+            ]
+          ]
+        ]
+      },
+      {
+        "form": "conditional_tail",
+        "landing_pads": [
+          4,
+          4
+        ],
+        "taken": 18446744073709551615,
+        "result": [
+          [
+            25,
+            0,
+            12,
+            0,
+            4,
+            5
+          ],
+          [
+            [
+              5,
+              17
+            ],
+            [
+              13,
+              18446744073709551615
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "fixtures": [
+    "decoded CFG, successor counters and landing-pad counts",
+    "name table and lock services"
+  ]
+}

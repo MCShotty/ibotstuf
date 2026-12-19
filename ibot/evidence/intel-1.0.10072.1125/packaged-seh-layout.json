@@ -1,0 +1,2938 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "runtime_function_records": 92,
+  "source_scope_rows": 111,
+  "source_instructions": 5377,
+  "source_bytes": 19694,
+  "totals": {
+    "layouts": 6294,
+    "emitted_layouts": 6288,
+    "identical_source_records": 92,
+    "layouts_with_changed_row_order_or_multiplicity": 78,
+    "changed_intervals": 120,
+    "native_target_pairs": 5616,
+    "native_filter_pairs": 120,
+    "source_filter_calls": 120,
+    "output_filter_calls": 156,
+    "repeated_filter_pairs": 36,
+    "layouts_with_repeated_filter": 36,
+    "layouts_with_observed_dispatch_difference": 36,
+    "layouts_at_nesting_assertion": 6,
+    "target_pairs_with_changed_cleanup": 0
+  },
+  "original_filter_thread_writes": 276,
+  "windows_test_services": {
+    "GetLastError": 276,
+    "LoadLibraryExW": 1,
+    "GetProcAddress": 1,
+    "FlsGetValue": 276,
+    "SetLastError": 276
+  },
+  "cases": [
+    {
+      "begin": 2557664,
+      "end": 2557902,
+      "unwind": 33341128,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          2557703,
+          2557891,
+          24303184,
+          2557891
+        ]
+      ],
+      "partitions": [
+        2557664,
+        2557703,
+        2557891
+      ],
+      "instructions": 58,
+      "layouts_sha256": "d2068858c5167511a1902b77d1f815f14b27df0e8ff22c78ab0670febbe5126f",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 2565344,
+      "end": 2565623,
+      "unwind": 33341360,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          2565372,
+          2565604,
+          24303248,
+          2565604
+        ]
+      ],
+      "partitions": [
+        2565344,
+        2565372,
+        2565604
+      ],
+      "instructions": 72,
+      "layouts_sha256": "6d5f4ceb90b434ccacdab0a9289f4e79e6f061d35e1aa03d9c734bab285b0a86",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 2565632,
+      "end": 2565910,
+      "unwind": 33341400,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          2565775,
+          2565890,
+          24303309,
+          2565890
+        ]
+      ],
+      "partitions": [
+        2565632,
+        2565775,
+        2565890
+      ],
+      "instructions": 67,
+      "layouts_sha256": "c33220eadf5e5d7f76609995a460d2ec79bb75c07b14e50fc0a86decb0699b64",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 2565920,
+      "end": 2566406,
+      "unwind": 33341440,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          2565959,
+          2566387,
+          24303370,
+          2566387
+        ]
+      ],
+      "partitions": [
+        2565920,
+        2565959,
+        2566387
+      ],
+      "instructions": 119,
+      "layouts_sha256": "810eb9e7fed404e7f9f37953ce6bfd54958f39c3161203aa3ccdd124ddf615e3",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 2566416,
+      "end": 2566599,
+      "unwind": 33341480,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          2566455,
+          2566580,
+          24303431,
+          2566580
+        ]
+      ],
+      "partitions": [
+        2566416,
+        2566455,
+        2566580
+      ],
+      "instructions": 49,
+      "layouts_sha256": "9324c631dc8610ceefefe7a895c5deaff0f7e5a367db811205959d75dd9fdf7e",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 2566608,
+      "end": 2567331,
+      "unwind": 33341520,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          2566694,
+          2567309,
+          24303492,
+          2567309
+        ]
+      ],
+      "partitions": [
+        2566608,
+        2566694,
+        2567309
+      ],
+      "instructions": 162,
+      "layouts_sha256": "377be9db62d03e1e62435d3e91f913cb90fac3f97da8ba14b4cabf489bbc6b34",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 2567456,
+      "end": 2568220,
+      "unwind": 33341568,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          2567519,
+          2568198,
+          24303559,
+          2568198
+        ]
+      ],
+      "partitions": [
+        2567456,
+        2567519,
+        2568198
+      ],
+      "instructions": 171,
+      "layouts_sha256": "28138da8ff79e687f5c97965ed5d2350bdaaaa70ca50dc2a06f26ce961294da1",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 2568240,
+      "end": 2568597,
+      "unwind": 33341608,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          2568326,
+          2568578,
+          24303620,
+          2568578
+        ]
+      ],
+      "partitions": [
+        2568240,
+        2568326,
+        2568578
+      ],
+      "instructions": 84,
+      "layouts_sha256": "9ec8ea59e448cebe7f437ec82b25f4d3bf68ddf02cef470eb89fa61cc94e9e83",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 2568720,
+      "end": 2568843,
+      "unwind": 33341656,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          2568756,
+          2568824,
+          24303681,
+          2568824
+        ]
+      ],
+      "partitions": [
+        2568720,
+        2568756,
+        2568824
+      ],
+      "instructions": 33,
+      "layouts_sha256": "7c175007cd87f148e6f3b2e1100c09da227f5a7b0a313132e594aafb1c825277",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 2570448,
+      "end": 2570907,
+      "unwind": 33341736,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          2570493,
+          2570888,
+          24303742,
+          2570888
+        ]
+      ],
+      "partitions": [
+        2570448,
+        2570493,
+        2570888
+      ],
+      "instructions": 113,
+      "layouts_sha256": "ffb7b7a43039f5500327c9de795dacc3b572f5199745c336b459f2627fd97b50",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 3909604,
+      "end": 3909756,
+      "unwind": 33422192,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          3909611,
+          3909749,
+          24305118,
+          3909749
+        ]
+      ],
+      "partitions": [
+        3909604,
+        3909611,
+        3909749
+      ],
+      "instructions": 48,
+      "layouts_sha256": "62cd354cedd3b72ec1b775b07af9f60df1e38b11f4529501ab23fad9399f0cbf",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 8458992,
+      "end": 8459052,
+      "unwind": 33645492,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          8459021,
+          8459047,
+          1,
+          8459047
+        ]
+      ],
+      "partitions": [
+        8458992,
+        8459021,
+        8459047
+      ],
+      "instructions": 13,
+      "layouts_sha256": "e768923967e51bc8f941fd7caeeb7552e8949a71e52b6eac6ffcfa21bc55ea34",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24038028,
+      "end": 24038306,
+      "unwind": 34358168,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24038084,
+          24038195,
+          24305142,
+          0
+        ],
+        [
+          24038294,
+          24038305,
+          24305142,
+          0
+        ]
+      ],
+      "partitions": [
+        24038028,
+        24038084,
+        24038195,
+        24038294,
+        24038305
+      ],
+      "instructions": 69,
+      "layouts_sha256": "88c2afafe5ccee5991b4365f4620171526cdd53ec835312ca87ab8268bf3c86d",
+      "totals": {
+        "layouts": 24,
+        "emitted_layouts": 24,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24038308,
+      "end": 24038439,
+      "unwind": 34358228,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24038363,
+          24038397,
+          24305165,
+          0
+        ],
+        [
+          24038352,
+          24038417,
+          24305190,
+          0
+        ],
+        [
+          24038426,
+          24038437,
+          24305165,
+          0
+        ],
+        [
+          24038426,
+          24038438,
+          24305190,
+          0
+        ]
+      ],
+      "partitions": [
+        24038308,
+        24038352,
+        24038363,
+        24038397,
+        24038417,
+        24038426,
+        24038437,
+        24038438
+      ],
+      "instructions": 37,
+      "layouts_sha256": "11a59b0ae98443ce80552a5fa0d86006e4f623102aaec5cdc5ca59ca871a2838",
+      "totals": {
+        "layouts": 5040,
+        "emitted_layouts": 5040,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24038520,
+      "end": 24038816,
+      "unwind": 34358312,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24038573,
+          24038794,
+          24305210,
+          24038794
+        ]
+      ],
+      "partitions": [
+        24038520,
+        24038573,
+        24038794
+      ],
+      "instructions": 96,
+      "layouts_sha256": "27ac234f337e860370d9f9cd08e11dfa45d006cbc1956aad5c226e7cf960cee7",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24039408,
+      "end": 24039524,
+      "unwind": 34358364,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24039472,
+          24039487,
+          24305264,
+          24039487
+        ]
+      ],
+      "partitions": [
+        24039408,
+        24039472,
+        24039487
+      ],
+      "instructions": 36,
+      "layouts_sha256": "50058289b141c1d7df21262a7b1008f1166ae92b05f4ac721586d00d758583df",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24043456,
+      "end": 24043540,
+      "unwind": 34358468,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24043498,
+          24043530,
+          24305577,
+          24043530
+        ]
+      ],
+      "partitions": [
+        24043456,
+        24043498,
+        24043530
+      ],
+      "instructions": 22,
+      "layouts_sha256": "c0ea6bdc060cef28d0a9e45954b73a75336ef7e32525d3181fdc1e0133809ddb",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24043540,
+      "end": 24043624,
+      "unwind": 34358500,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24043582,
+          24043614,
+          24305410,
+          24043614
+        ]
+      ],
+      "partitions": [
+        24043540,
+        24043582,
+        24043614
+      ],
+      "instructions": 22,
+      "layouts_sha256": "e1490bfc3983680c46f9c79924d5007730523d5401696022753dd4ba4ad5e595",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24043624,
+      "end": 24043981,
+      "unwind": 34358532,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24043694,
+          24043910,
+          24305758,
+          24043910
+        ],
+        [
+          24043945,
+          24043980,
+          24305758,
+          24043910
+        ]
+      ],
+      "partitions": [
+        24043624,
+        24043694,
+        24043910,
+        24043945,
+        24043980
+      ],
+      "instructions": 104,
+      "layouts_sha256": "3a547d3c1cd85186aa0f3ea8b30a6d88473293904616ad63ba4735fd43142eb6",
+      "totals": {
+        "layouts": 24,
+        "emitted_layouts": 24,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24079140,
+      "end": 24079201,
+      "unwind": 34359304,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24079170,
+          24079180,
+          24305790,
+          0
+        ]
+      ],
+      "partitions": [
+        24079140,
+        24079170,
+        24079180
+      ],
+      "instructions": 19,
+      "layouts_sha256": "48d7692847dfba665bde9d0074be93df8584949e77a690f184ddff7237423420",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24079204,
+      "end": 24079265,
+      "unwind": 34359340,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24079234,
+          24079244,
+          24305790,
+          0
+        ]
+      ],
+      "partitions": [
+        24079204,
+        24079234,
+        24079244
+      ],
+      "instructions": 19,
+      "layouts_sha256": "c2a8f97944d0e7f0827d69ab6f6b000ef259f29a26b40a398b5e246d0e1437de",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24114164,
+      "end": 24114265,
+      "unwind": 34360044,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24114231,
+          24114251,
+          24305817,
+          24114251
+        ]
+      ],
+      "partitions": [
+        24114164,
+        24114231,
+        24114251
+      ],
+      "instructions": 31,
+      "layouts_sha256": "92b5360fba61c32a3642e8a57426861b405f896eeeb17b3a4e404ae01caa7ef1",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24114448,
+      "end": 24114503,
+      "unwind": 34360088,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24114462,
+          24114487,
+          24305856,
+          0
+        ]
+      ],
+      "partitions": [
+        24114448,
+        24114462,
+        24114487
+      ],
+      "instructions": 17,
+      "layouts_sha256": "7a103c88193ef2aa25a4773bcdd4770f8e7b7d1804b143b342dd7e1ff2ab8664",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24114512,
+      "end": 24114601,
+      "unwind": 34360128,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24114533,
+          24114580,
+          24305878,
+          0
+        ]
+      ],
+      "partitions": [
+        24114512,
+        24114533,
+        24114580
+      ],
+      "instructions": 26,
+      "layouts_sha256": "7574a8548bdae777045d0787232ba0c889079080f23fcaf55a2c4b758f5275c4",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24115052,
+      "end": 24115244,
+      "unwind": 34360232,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24115085,
+          24115163,
+          24305926,
+          24115238
+        ]
+      ],
+      "partitions": [
+        24115052,
+        24115085,
+        24115163,
+        24115238
+      ],
+      "instructions": 50,
+      "layouts_sha256": "38c0dc286ef8d4a31b0c5392d92415903cb2e49936cb272b4b1ec03411f6a181",
+      "totals": {
+        "layouts": 6,
+        "emitted_layouts": 6,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24115244,
+      "end": 24115300,
+      "unwind": 34360264,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24115273,
+          24115282,
+          24305900,
+          0
+        ]
+      ],
+      "partitions": [
+        24115244,
+        24115273,
+        24115282
+      ],
+      "instructions": 18,
+      "layouts_sha256": "61e4d69f638d321355186c539881264da7a67b7ab5271e7e229dc1c803ec51bc",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24116560,
+      "end": 24116679,
+      "unwind": 34360336,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24116589,
+          24116659,
+          24305971,
+          0
+        ]
+      ],
+      "partitions": [
+        24116560,
+        24116589,
+        24116659
+      ],
+      "instructions": 34,
+      "layouts_sha256": "5fa5a8b5d05e11674df7eec92b82974e94ff04d77ec13b12dfa97dca462026cc",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24118516,
+      "end": 24118575,
+      "unwind": 34360424,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24118545,
+          24118555,
+          24305900,
+          0
+        ]
+      ],
+      "partitions": [
+        24118516,
+        24118545,
+        24118555
+      ],
+      "instructions": 19,
+      "layouts_sha256": "27b01384c8ab0e9de2a7a15e1d897c07d0df26a4aa0b40139b9c1ebab195c5da",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24118576,
+      "end": 24118635,
+      "unwind": 34360460,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24118605,
+          24118615,
+          24305900,
+          0
+        ]
+      ],
+      "partitions": [
+        24118576,
+        24118605,
+        24118615
+      ],
+      "instructions": 19,
+      "layouts_sha256": "1ffe3b8ab0bbb477c5f5446a5de80a93990aae4d20fcb654aa4d7d09d270cf6a",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24120024,
+      "end": 24120179,
+      "unwind": 34360496,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24120148,
+          24120167,
+          24305997,
+          0
+        ]
+      ],
+      "partitions": [
+        24120024,
+        24120148,
+        24120167
+      ],
+      "instructions": 46,
+      "layouts_sha256": "64ef328dba6cb4722fef35015f5129cf2772eb0590d45962b9018d10727e5a22",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24120276,
+      "end": 24120461,
+      "unwind": 34360540,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24120406,
+          24120428,
+          24306021,
+          0
+        ]
+      ],
+      "partitions": [
+        24120276,
+        24120406,
+        24120428
+      ],
+      "instructions": 50,
+      "layouts_sha256": "8311cf7e6868402927d7d0a70b28b15fc56cf9ba73d73bf25674a4866805cec8",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24120584,
+      "end": 24120840,
+      "unwind": 34360580,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24120753,
+          24120826,
+          24306089,
+          0
+        ]
+      ],
+      "partitions": [
+        24120584,
+        24120753,
+        24120826
+      ],
+      "instructions": 74,
+      "layouts_sha256": "fe3c85eccd5cbf90c3fd5fe9d5ae1511c6fac9e97eb837f274cbe498445cbc5b",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24120840,
+      "end": 24121158,
+      "unwind": 34360620,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24120879,
+          24121119,
+          24306064,
+          0
+        ]
+      ],
+      "partitions": [
+        24120840,
+        24120879,
+        24121119
+      ],
+      "instructions": 83,
+      "layouts_sha256": "63a18d237319135eb6ca0e9b47adae3cc385702a3f6aef293b4618f04a1e5cb4",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24121788,
+      "end": 24121956,
+      "unwind": 34360668,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24121871,
+          24121942,
+          24306064,
+          0
+        ]
+      ],
+      "partitions": [
+        24121788,
+        24121871,
+        24121942
+      ],
+      "instructions": 47,
+      "layouts_sha256": "f750424ab892fbe976e1eb4a77d2c26f56da15c9cc56c9e9917ee5412d77cba8",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24122928,
+      "end": 24122996,
+      "unwind": 34360728,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24122932,
+          24122986,
+          24306176,
+          24122986
+        ]
+      ],
+      "partitions": [
+        24122928,
+        24122932,
+        24122986
+      ],
+      "instructions": 18,
+      "layouts_sha256": "59d2f2832a38dd894384bba71754300f995e6093520bf4369d079ddf6e26b342",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24127420,
+      "end": 24127703,
+      "unwind": 34360828,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24127628,
+          24127688,
+          24306208,
+          0
+        ]
+      ],
+      "partitions": [
+        24127420,
+        24127628,
+        24127688
+      ],
+      "instructions": 79,
+      "layouts_sha256": "d2aef29fc95323a4ec2fc4f23f20bf8ae725e8da3cfc89504eb2a05210f91b4c",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24127704,
+      "end": 24127990,
+      "unwind": 34360872,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24127914,
+          24127975,
+          24306208,
+          0
+        ]
+      ],
+      "partitions": [
+        24127704,
+        24127914,
+        24127975
+      ],
+      "instructions": 79,
+      "layouts_sha256": "e86f2794d7f49297c2c097b9427bb9d051f309de8c6bd59ecdfe36e654140480",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24128308,
+      "end": 24128594,
+      "unwind": 34360916,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24128525,
+          24128580,
+          24306231,
+          0
+        ]
+      ],
+      "partitions": [
+        24128308,
+        24128525,
+        24128580
+      ],
+      "instructions": 79,
+      "layouts_sha256": "678e256cdaddfb600a519858f82645a310500ff24779768370752156b8e518dd",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24131612,
+      "end": 24131895,
+      "unwind": 34360964,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24131845,
+          24131881,
+          24306231,
+          0
+        ]
+      ],
+      "partitions": [
+        24131612,
+        24131845,
+        24131881
+      ],
+      "instructions": 81,
+      "layouts_sha256": "6632340775f8878dff638a4e32cbd385d14755a6d04746b79545e1d2074f75bf",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24135576,
+      "end": 24135861,
+      "unwind": 34361168,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24135785,
+          24135846,
+          24306208,
+          0
+        ]
+      ],
+      "partitions": [
+        24135576,
+        24135785,
+        24135846
+      ],
+      "instructions": 79,
+      "layouts_sha256": "065cb9a32b05410950e51c4c86919f21003a4286d19bd842453a8034ee8bd310",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24149512,
+      "end": 24149634,
+      "unwind": 34361688,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24149609,
+          24149622,
+          24305997,
+          0
+        ]
+      ],
+      "partitions": [
+        24149512,
+        24149609,
+        24149622
+      ],
+      "instructions": 39,
+      "layouts_sha256": "761e1b29b526875837f2311d0182d2e890065684423ab1f955288ca20f1c47ba",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24150340,
+      "end": 24150496,
+      "unwind": 34361768,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24150370,
+          24150477,
+          24305790,
+          0
+        ]
+      ],
+      "partitions": [
+        24150340,
+        24150370,
+        24150477
+      ],
+      "instructions": 56,
+      "layouts_sha256": "8954415d265d976d3fe653e63b43dab01fd298e596d0c21afda2e4f11e2e011e",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24150496,
+      "end": 24150721,
+      "unwind": 34361804,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24150528,
+          24150697,
+          24306254,
+          0
+        ]
+      ],
+      "partitions": [
+        24150496,
+        24150528,
+        24150697
+      ],
+      "instructions": 64,
+      "layouts_sha256": "9b74e1b24ecc4f3c26dfc7fda46364c71cc075a4f12b1f48291d580a58a89ac2",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24150724,
+      "end": 24150788,
+      "unwind": 34361844,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24150754,
+          24150767,
+          24305790,
+          0
+        ]
+      ],
+      "partitions": [
+        24150724,
+        24150754,
+        24150767
+      ],
+      "instructions": 20,
+      "layouts_sha256": "3e09c1b1313503cd2804b6b0dc2cba738384af3d064ff3e02ee715c51ff4f5c3",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24150788,
+      "end": 24151063,
+      "unwind": 34361880,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24150852,
+          24151030,
+          24306283,
+          0
+        ],
+        [
+          24151038,
+          24151048,
+          24306283,
+          0
+        ]
+      ],
+      "partitions": [
+        24150788,
+        24150852,
+        24151030,
+        24151038,
+        24151048
+      ],
+      "instructions": 76,
+      "layouts_sha256": "06eda3539fff727b62519e3053d2f9c2a849cf5410edadc14f653fa88625950c",
+      "totals": {
+        "layouts": 24,
+        "emitted_layouts": 24,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24151224,
+      "end": 24151438,
+      "unwind": 34361932,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24151337,
+          24151422,
+          24306309,
+          0
+        ]
+      ],
+      "partitions": [
+        24151224,
+        24151337,
+        24151422
+      ],
+      "instructions": 72,
+      "layouts_sha256": "428370ce38eb67d97add64bbf3a9d89d9a3818522fc7db1dc3262ec443d9b7b8",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24151808,
+      "end": 24152164,
+      "unwind": 34361976,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24151908,
+          24152105,
+          24306333,
+          0
+        ],
+        [
+          24152113,
+          24152149,
+          24306333,
+          0
+        ]
+      ],
+      "partitions": [
+        24151808,
+        24151908,
+        24152105,
+        24152113,
+        24152149
+      ],
+      "instructions": 102,
+      "layouts_sha256": "004ae6f144675892bcc13a25a5626c45639b836445d1c881e29b3168f8183616",
+      "totals": {
+        "layouts": 24,
+        "emitted_layouts": 24,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24152164,
+      "end": 24152329,
+      "unwind": 34362032,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24152291,
+          24152316,
+          24306359,
+          0
+        ]
+      ],
+      "partitions": [
+        24152164,
+        24152291,
+        24152316
+      ],
+      "instructions": 48,
+      "layouts_sha256": "ad63d06839d167ef2b50cad767ee57b35a61e42cb62bbd704c156eac0fdfe65f",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24154756,
+      "end": 24154819,
+      "unwind": 34362100,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24154786,
+          24154797,
+          24305790,
+          0
+        ]
+      ],
+      "partitions": [
+        24154756,
+        24154786,
+        24154797
+      ],
+      "instructions": 19,
+      "layouts_sha256": "887ec510c978e30d770ce46d660f7c154a66967a87ff2c0037f5084a47d23c0f",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24154868,
+      "end": 24154961,
+      "unwind": 34362136,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24154935,
+          24154946,
+          24306408,
+          0
+        ]
+      ],
+      "partitions": [
+        24154868,
+        24154935,
+        24154946
+      ],
+      "instructions": 26,
+      "layouts_sha256": "0489ac98f7fd01390bc2cde6375a41200d1b3da05679b51f9666256cba6d0fff",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24154964,
+      "end": 24155211,
+      "unwind": 34362168,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24155012,
+          24155150,
+          24306383,
+          0
+        ],
+        [
+          24155189,
+          24155210,
+          24306383,
+          0
+        ]
+      ],
+      "partitions": [
+        24154964,
+        24155012,
+        24155150,
+        24155189,
+        24155210
+      ],
+      "instructions": 79,
+      "layouts_sha256": "f2b18eb840c2de77dc59419f0962507783c3a78573cfbba6fb98839fa66dfb9a",
+      "totals": {
+        "layouts": 24,
+        "emitted_layouts": 24,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24155212,
+      "end": 24155454,
+      "unwind": 34362232,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24155257,
+          24155393,
+          24306383,
+          0
+        ],
+        [
+          24155432,
+          24155453,
+          24306383,
+          0
+        ]
+      ],
+      "partitions": [
+        24155212,
+        24155257,
+        24155393,
+        24155432,
+        24155453
+      ],
+      "instructions": 74,
+      "layouts_sha256": "78080ef617d263245e779567873b691ba58e8bb1579167fb2d7ec8f83feb3acf",
+      "totals": {
+        "layouts": 24,
+        "emitted_layouts": 24,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24165200,
+      "end": 24165261,
+      "unwind": 34362664,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24165229,
+          24165240,
+          24305900,
+          0
+        ]
+      ],
+      "partitions": [
+        24165200,
+        24165229,
+        24165240
+      ],
+      "instructions": 19,
+      "layouts_sha256": "05a15649efe81d66ba793fddd3b64e44752001d949a6e70dd37c8cd60784c6a7",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24165808,
+      "end": 24165869,
+      "unwind": 34362700,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24165838,
+          24165848,
+          24305790,
+          0
+        ]
+      ],
+      "partitions": [
+        24165808,
+        24165838,
+        24165848
+      ],
+      "instructions": 19,
+      "layouts_sha256": "1ed9ef30bc4243a6b22f7eb1bcdadd4076d6cd56f131ec7549b90ee3713cae6f",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24165952,
+      "end": 24166402,
+      "unwind": 34362744,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24166040,
+          24166183,
+          24306433,
+          0
+        ]
+      ],
+      "partitions": [
+        24165952,
+        24166040,
+        24166183
+      ],
+      "instructions": 126,
+      "layouts_sha256": "f9ed9b183005573afb62092191b442e1bf660583b16187339533092a62e1c313",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24166404,
+      "end": 24167008,
+      "unwind": 34362788,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24166705,
+          24166886,
+          24306458,
+          0
+        ],
+        [
+          24166983,
+          24167007,
+          24306458,
+          0
+        ]
+      ],
+      "partitions": [
+        24166404,
+        24166705,
+        24166886,
+        24166983,
+        24167007
+      ],
+      "instructions": 175,
+      "layouts_sha256": "78e82300a5fb5ffa3a06b664e33ede921a03665a605e12b7ec510b4131004936",
+      "totals": {
+        "layouts": 24,
+        "emitted_layouts": 24,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24167120,
+      "end": 24167265,
+      "unwind": 34362852,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24167143,
+          24167214,
+          24306433,
+          0
+        ]
+      ],
+      "partitions": [
+        24167120,
+        24167143,
+        24167214
+      ],
+      "instructions": 40,
+      "layouts_sha256": "12564bea6d9ea50262b8e1de3c8b07394f502553eade630495b12323fe4e6ccf",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24167268,
+      "end": 24167340,
+      "unwind": 34362888,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24167294,
+          24167319,
+          24305900,
+          0
+        ]
+      ],
+      "partitions": [
+        24167268,
+        24167294,
+        24167319
+      ],
+      "instructions": 21,
+      "layouts_sha256": "d4fef6a1256223b084ffb25c769c664b03dd0282cc298cb6061689af082151df",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24179828,
+      "end": 24179859,
+      "unwind": 34363308,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24179846,
+          24179853,
+          1,
+          24179853
+        ]
+      ],
+      "partitions": [
+        24179828,
+        24179846,
+        24179853
+      ],
+      "instructions": 9,
+      "layouts_sha256": "6f371df8f8ff0197769223f6365a3343fbcd9ce71bc60ba1985780507e00dcbf",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24180564,
+      "end": 24180652,
+      "unwind": 34363356,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24180628,
+          24180640,
+          24306491,
+          0
+        ]
+      ],
+      "partitions": [
+        24180564,
+        24180628,
+        24180640
+      ],
+      "instructions": 27,
+      "layouts_sha256": "270dd335f54ff1243317f37bce548a170466416640d28c1fa7c6a920818b9c2c",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24181664,
+      "end": 24181738,
+      "unwind": 34363392,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24181677,
+          24181725,
+          24306528,
+          24181725
+        ]
+      ],
+      "partitions": [
+        24181664,
+        24181677,
+        24181725
+      ],
+      "instructions": 24,
+      "layouts_sha256": "5ba4d074a27679803644e159539969b1e20e240523ea1816ff83a2c20c75230d",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24183320,
+      "end": 24183713,
+      "unwind": 34363432,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24183461,
+          24183603,
+          24306940,
+          24183603
+        ],
+        [
+          24183399,
+          24183642,
+          24306962,
+          0
+        ],
+        [
+          24183701,
+          24183707,
+          24306962,
+          0
+        ]
+      ],
+      "partitions": [
+        24183320,
+        24183399,
+        24183461,
+        24183603,
+        24183642,
+        24183701,
+        24183707
+      ],
+      "instructions": 112,
+      "layouts_sha256": "180fe41b15483f28663c2e91a5dedb1f0a755a5ac6816309ef49e9b356ada7f6",
+      "totals": {
+        "layouts": 720,
+        "emitted_layouts": 720,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24183868,
+      "end": 24184360,
+      "unwind": 34363508,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24184086,
+          24184123,
+          24306588,
+          24184123
+        ],
+        [
+          24184086,
+          24184233,
+          24306621,
+          0
+        ]
+      ],
+      "partitions": [
+        24183868,
+        24184086,
+        24184123,
+        24184233
+      ],
+      "instructions": 117,
+      "layouts_sha256": "95e1099885753ce125bf526d0bbbb9a31f4a264674c3bb5c75c2c0133f685d45",
+      "totals": {
+        "layouts": 6,
+        "emitted_layouts": 6,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24184360,
+      "end": 24185140,
+      "unwind": 34363568,
+      "personality": 24260392,
+      "source_rows": [
+        [
+          24184945,
+          24185040,
+          24306997,
+          24185040
+        ],
+        [
+          24184710,
+          24185072,
+          24307019,
+          0
+        ]
+      ],
+      "partitions": [
+        24184360,
+        24184710,
+        24184945,
+        24185040,
+        24185072
+      ],
+      "instructions": 182,
+      "layouts_sha256": "cc03287587a31a671053658c17261e46ee221facc6c6b7324ecb855550f76dbd",
+      "totals": {
+        "layouts": 24,
+        "emitted_layouts": 24,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24185140,
+      "end": 24185714,
+      "unwind": 34363640,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24185376,
+          24185454,
+          24306755,
+          24185454
+        ],
+        [
+          24185376,
+          24185576,
+          24306795,
+          0
+        ],
+        [
+          24185707,
+          24185713,
+          24306755,
+          24185454
+        ],
+        [
+          24185707,
+          24185713,
+          24306795,
+          0
+        ]
+      ],
+      "partitions": [
+        24185140,
+        24185376,
+        24185454,
+        24185576,
+        24185707,
+        24185713
+      ],
+      "instructions": 138,
+      "layouts_sha256": "19ee33bde2c4cbedb4a1cb10fa766c6df8ff0f9a526f77af3f3a30e1992a95eb",
+      "totals": {
+        "layouts": 120,
+        "emitted_layouts": 114,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 78,
+        "changed_intervals": 120,
+        "native_target_pairs": 5616,
+        "native_filter_pairs": 120,
+        "source_filter_calls": 120,
+        "output_filter_calls": 156,
+        "repeated_filter_pairs": 36,
+        "layouts_with_repeated_filter": 36,
+        "layouts_with_changed_target_cleanup": 0,
+        "layouts_with_observed_dispatch_difference": 36,
+        "layouts_at_nesting_assertion": 6
+      },
+      "examples": {
+        "repeated_filter": {
+          "source_pc": 24185376,
+          "placed_pc": 24185376,
+          "order": [
+            24185140,
+            24185376,
+            24185576,
+            24185454,
+            24185707,
+            24185713
+          ],
+          "source_calls": 1,
+          "output_calls": 2,
+          "output_rows": [
+            [
+              24185376,
+              24185454,
+              24306755,
+              24185585
+            ],
+            [
+              24185376,
+              24185454,
+              24306795,
+              0
+            ],
+            [
+              24185376,
+              24185454,
+              24306755,
+              24185585
+            ],
+            [
+              24185585,
+              24185707,
+              24306795,
+              0
+            ],
+            [
+              24185707,
+              24185713,
+              24306755,
+              24185585
+            ],
+            [
+              24185707,
+              24185713,
+              24306795,
+              0
+            ]
+          ]
+        },
+        "partial_overlap": {
+          "order": [
+            24185140,
+            24185576,
+            24185707,
+            24185376,
+            24185454,
+            24185713
+          ],
+          "previous": [
+            24185507,
+            24185591
+          ],
+          "current": [
+            24185513,
+            24185713
+          ],
+          "bytes_at_observation": 0
+        }
+      }
+    },
+    {
+      "begin": 24186292,
+      "end": 24186367,
+      "unwind": 34363732,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24186298,
+          24186347,
+          24306560,
+          0
+        ]
+      ],
+      "partitions": [
+        24186292,
+        24186298,
+        24186347
+      ],
+      "instructions": 18,
+      "layouts_sha256": "eb5661ca32472656bf803196f735dfff2bb1b07b8067aa28d8c239c8e1c18618",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24186976,
+      "end": 24187474,
+      "unwind": 34363764,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24187107,
+          24187410,
+          1,
+          24187468
+        ],
+        [
+          24187442,
+          24187468,
+          1,
+          24187468
+        ]
+      ],
+      "partitions": [
+        24186976,
+        24187107,
+        24187410,
+        24187442,
+        24187468
+      ],
+      "instructions": 144,
+      "layouts_sha256": "59b20005a07dc041f9fe3c99a625ee1ea2bec85ac9164d355c76799822cc6739",
+      "totals": {
+        "layouts": 24,
+        "emitted_layouts": 24,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24187476,
+      "end": 24187977,
+      "unwind": 34363828,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24187608,
+          24187913,
+          1,
+          24187971
+        ],
+        [
+          24187945,
+          24187971,
+          1,
+          24187971
+        ]
+      ],
+      "partitions": [
+        24187476,
+        24187608,
+        24187913,
+        24187945,
+        24187971
+      ],
+      "instructions": 144,
+      "layouts_sha256": "8677cc618e1e8783033bcbfce4410cc156db87f8313458c0ffc89178617c86e5",
+      "totals": {
+        "layouts": 24,
+        "emitted_layouts": 24,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24187980,
+      "end": 24188172,
+      "unwind": 34363892,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24188026,
+          24188144,
+          1,
+          24188166
+        ]
+      ],
+      "partitions": [
+        24187980,
+        24188026,
+        24188144,
+        24188166
+      ],
+      "instructions": 56,
+      "layouts_sha256": "1667bd732f8afe3ca88ac4e441c4438e36421ff08de3fb0db619160a67353db2",
+      "totals": {
+        "layouts": 6,
+        "emitted_layouts": 6,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24188172,
+      "end": 24188365,
+      "unwind": 34363936,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24188219,
+          24188337,
+          1,
+          24188359
+        ]
+      ],
+      "partitions": [
+        24188172,
+        24188219,
+        24188337,
+        24188359
+      ],
+      "instructions": 56,
+      "layouts_sha256": "0e163810e00a28dce39bb01a97dc7cf99459d688633e63a8e4f8bcb7a9877d19",
+      "totals": {
+        "layouts": 6,
+        "emitted_layouts": 6,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24196140,
+      "end": 24196203,
+      "unwind": 34364160,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24196169,
+          24196185,
+          24305900,
+          0
+        ]
+      ],
+      "partitions": [
+        24196140,
+        24196169,
+        24196185
+      ],
+      "instructions": 19,
+      "layouts_sha256": "0cf963def79848caa4e0a1d04fc7af6e4e77d2851692af9bdf59bc9586f378b3",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24196204,
+      "end": 24196273,
+      "unwind": 34364196,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24196233,
+          24196255,
+          24305900,
+          0
+        ]
+      ],
+      "partitions": [
+        24196204,
+        24196233,
+        24196255
+      ],
+      "instructions": 22,
+      "layouts_sha256": "221cd4101a2a42b04b5c450472171e13aca3cc995138da359c86f650e6edf6d2",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24196276,
+      "end": 24196371,
+      "unwind": 34364232,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24196305,
+          24196353,
+          24305900,
+          0
+        ]
+      ],
+      "partitions": [
+        24196276,
+        24196305,
+        24196353
+      ],
+      "instructions": 29,
+      "layouts_sha256": "6b0706e280153ec771bf8e0f1cd95315ec60ca3fc7413ad5c74fdd28d1bd92ea",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24196372,
+      "end": 24196433,
+      "unwind": 34364268,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24196401,
+          24196415,
+          24305900,
+          0
+        ]
+      ],
+      "partitions": [
+        24196372,
+        24196401,
+        24196415
+      ],
+      "instructions": 20,
+      "layouts_sha256": "16c3d15b5f96c2415c4fbf7d2774bef788a75081ff8e315dd278707b516fc05a",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24202488,
+      "end": 24202598,
+      "unwind": 34364400,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24202519,
+          24202575,
+          24307054,
+          0
+        ]
+      ],
+      "partitions": [
+        24202488,
+        24202519,
+        24202575
+      ],
+      "instructions": 30,
+      "layouts_sha256": "9fdd28a751cbd3191994ca21c3e9e479e60f14d5ae35f161d359c07725bce97f",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24202600,
+      "end": 24202914,
+      "unwind": 34364440,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24202629,
+          24202896,
+          24305900,
+          0
+        ]
+      ],
+      "partitions": [
+        24202600,
+        24202629,
+        24202896
+      ],
+      "instructions": 82,
+      "layouts_sha256": "e9250b622e797af479d530dc0ea183024850aeac3385b345184e526addb37878",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24202916,
+      "end": 24202957,
+      "unwind": 34364476,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24202929,
+          24202938,
+          24307080,
+          0
+        ]
+      ],
+      "partitions": [
+        24202916,
+        24202929,
+        24202938
+      ],
+      "instructions": 13,
+      "layouts_sha256": "9daef9e6a6b3c5b0cb3448c3b4485f02c253e9e5f4d01b64cdf170cb01de538d",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24207868,
+      "end": 24207958,
+      "unwind": 34364600,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24207897,
+          24207938,
+          24305900,
+          0
+        ]
+      ],
+      "partitions": [
+        24207868,
+        24207897,
+        24207938
+      ],
+      "instructions": 24,
+      "layouts_sha256": "6257b8ca6448319837594c457d34a99ca9f9547f20a71d9bd4fea623ea873790",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24208224,
+      "end": 24208272,
+      "unwind": 34364636,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24208244,
+          24208254,
+          24307113,
+          0
+        ]
+      ],
+      "partitions": [
+        24208224,
+        24208244,
+        24208254
+      ],
+      "instructions": 15,
+      "layouts_sha256": "62b7a611acb636fd830fb39d2c0d2a0f2237bea35eeddd728a595b8ac6cac827",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24208272,
+      "end": 24208338,
+      "unwind": 34364668,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24208296,
+          24208319,
+          24307113,
+          0
+        ]
+      ],
+      "partitions": [
+        24208272,
+        24208296,
+        24208319
+      ],
+      "instructions": 19,
+      "layouts_sha256": "656a0f358acb6ccde6e3be086a0899a1f03688748f54d834c6beaba7dbc7815d",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24213720,
+      "end": 24213779,
+      "unwind": 34364960,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24213738,
+          24213761,
+          24306064,
+          0
+        ]
+      ],
+      "partitions": [
+        24213720,
+        24213738,
+        24213761
+      ],
+      "instructions": 18,
+      "layouts_sha256": "77739f4495c1d39e30d88ea13a1ec9ba01597f4f6a61cf9db5cd2a1e230ae9d5",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24215520,
+      "end": 24215704,
+      "unwind": 34365052,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24215585,
+          24215664,
+          24307164,
+          0
+        ]
+      ],
+      "partitions": [
+        24215520,
+        24215585,
+        24215664
+      ],
+      "instructions": 48,
+      "layouts_sha256": "b3446d345b12939976b7d8e52a0a0f627ecffab3a215d428c3ce72b18c0e9fae",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24216832,
+      "end": 24217294,
+      "unwind": 34365144,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24216861,
+          24217276,
+          24307138,
+          0
+        ]
+      ],
+      "partitions": [
+        24216832,
+        24216861,
+        24217276
+      ],
+      "instructions": 122,
+      "layouts_sha256": "f2fa56857358cfa3ff79e8a7e42043b015a4df77e9b1c164bc0bfe7f375c5149",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24217924,
+      "end": 24218102,
+      "unwind": 34365180,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24217950,
+          24218077,
+          24307189,
+          0
+        ]
+      ],
+      "partitions": [
+        24217924,
+        24217950,
+        24218077
+      ],
+      "instructions": 46,
+      "layouts_sha256": "c04afc3b421b5bd0076f7125f710faa2fe31acfaa8551ae690428f225cb55dd5",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24230804,
+      "end": 24230911,
+      "unwind": 34365612,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24230884,
+          24230898,
+          24305997,
+          0
+        ]
+      ],
+      "partitions": [
+        24230804,
+        24230884,
+        24230898
+      ],
+      "instructions": 32,
+      "layouts_sha256": "6f19884eb2004fae6d804ad70406adab806f38370ef2973246ebdf41ddfa5a8f",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24230912,
+      "end": 24230998,
+      "unwind": 34365648,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24230936,
+          24230979,
+          24307189,
+          0
+        ]
+      ],
+      "partitions": [
+        24230912,
+        24230936,
+        24230979
+      ],
+      "instructions": 24,
+      "layouts_sha256": "5e1496f12a550aa02aa9669206d30746095092cd9ade32e6611b7e96afba00a2",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24238080,
+      "end": 24238200,
+      "unwind": 34365760,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24238131,
+          24238142,
+          24307216,
+          24238142
+        ]
+      ],
+      "partitions": [
+        24238080,
+        24238131,
+        24238142
+      ],
+      "instructions": 34,
+      "layouts_sha256": "454641dfc6c7c4ab242d55d3916624a5e3b69c29781e1486a6b9f284aa117113",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24244752,
+      "end": 24244891,
+      "unwind": 34366096,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24244781,
+          24244871,
+          24305971,
+          0
+        ]
+      ],
+      "partitions": [
+        24244752,
+        24244781,
+        24244871
+      ],
+      "instructions": 40,
+      "layouts_sha256": "37e3df7b78b1a487e55dadf6d885179d1c0079230e26cb90de923e1d5f30c881",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24256948,
+      "end": 24257009,
+      "unwind": 34366836,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24256977,
+          24256988,
+          24305900,
+          0
+        ]
+      ],
+      "partitions": [
+        24256948,
+        24256977,
+        24256988
+      ],
+      "instructions": 19,
+      "layouts_sha256": "848d9e6787c3ed692ad11bb8ecc80b3576eaf40e92854a689d2edb8f67006d71",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24264928,
+      "end": 24265038,
+      "unwind": 34367000,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24264985,
+          24265003,
+          24307261,
+          0
+        ]
+      ],
+      "partitions": [
+        24264928,
+        24264985,
+        24265003
+      ],
+      "instructions": 30,
+      "layouts_sha256": "80ea5efbbff1348a3b341e03f29d3c1c7399c02390565b148f5df5b05772b1c8",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24284888,
+      "end": 24285083,
+      "unwind": 34367500,
+      "personality": 24225572,
+      "source_rows": [
+        [
+          24284979,
+          24285018,
+          24307286,
+          0
+        ]
+      ],
+      "partitions": [
+        24284888,
+        24284979,
+        24285018
+      ],
+      "instructions": 54,
+      "layouts_sha256": "da2e64d4ce02c702f05614356aa9adce12fd6d8c9412e252cf27b6c6cbfe4f45",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    },
+    {
+      "begin": 24291328,
+      "end": 24291985,
+      "unwind": 34367712,
+      "personality": 24039744,
+      "source_rows": [
+        [
+          24291749,
+          24291758,
+          24307408,
+          24291758
+        ]
+      ],
+      "partitions": [
+        24291328,
+        24291749,
+        24291758
+      ],
+      "instructions": 193,
+      "layouts_sha256": "a16e2c56cbc183e07549fd0fe957f5246ab00785eae202c226ec15cc8542a0db",
+      "totals": {
+        "layouts": 2,
+        "emitted_layouts": 2,
+        "identical_source_records": 1,
+        "layouts_with_changed_row_order_or_multiplicity": 0,
+        "changed_intervals": 0
+      },
+      "examples": {}
+    }
+  ],
+  "scope": [
+    "C scope rows for the direct C personality and two verified delegates in the pinned DLL",
+    "every entry-preserving order of the ranges bounded by scope endpoints and landing targets",
+    "original C handler and declining packaged filter on the affected layouts with modeled Windows thread services",
+    "target unwinds observed at the first cleanup call or normal return"
+  ]
+}

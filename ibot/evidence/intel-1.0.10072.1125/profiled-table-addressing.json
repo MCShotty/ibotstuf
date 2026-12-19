@@ -1,0 +1,1508 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "llvm_version": "19.1.7",
+  "compiler": "x86_64-w64-mingw32-gcc-posix (GCC) 14-posix",
+  "scope": "Stock offline Intel compiler with modeled Windows services. Source and linked paths checked on x86-64 hardware with the Windows calling convention and in emulation.",
+  "cases": {
+    "signed_relative": {
+      "pe_sha256": "b71376704ffc4ba6db5461967b966edbf240e603cfec49b91676b58a6e44bb6e",
+      "profile_sha256": "b10cc0a705da87fda137c83e35015559368cff778579d16ec535df7371a2361a",
+      "pe_relocations": [
+        [
+          10,
+          8192
+        ]
+      ],
+      "runs": [
+        {
+          "load_address": 25165824,
+          "source_paths_sha256": "e66f41219e74ef2bf809d2ed1eb4bf505e37ae5badb5d70f0d14f177222795d4",
+          "linked_paths_sha256": "9d8c9f34faa3e9c3047edfc2585d7b18c2204da18784db656d308aa9da10633a",
+          "native_functions": 2,
+          "dispatch_rva": 4149,
+          "dispatch_opcode": "JMP64r",
+          "tail_call": false,
+          "complete_cfg": true,
+          "case_edges": 8,
+          "sampled_case_visits": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "copied_table_slots": 8,
+          "inlined_calls": 0,
+          "caller_size_before": 27,
+          "caller_size_after": 27,
+          "inliner_blocks_allocated": 0,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "functions_in_output": [
+            4128,
+            4096
+          ],
+          "local_relocations": [
+            [
+              3,
+              1,
+              1,
+              8,
+              3,
+              4,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              96,
+              10,
+              13,
+              4
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              77,
+              78,
+              4
+            ],
+            [
+              6,
+              1,
+              1,
+              26,
+              96,
+              96,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              100,
+              100,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              34,
+              104,
+              104,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              38,
+              108,
+              108,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              112,
+              112,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              46,
+              116,
+              116,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              50,
+              120,
+              120,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              124,
+              124,
+              96
+            ]
+          ],
+          "source_relocations": [],
+          "linked_bytes": 164,
+          "linked_sha256": "612afaa417c37fc0113fdd1bf01bc16ebe4fe1ad31e83a7d867cee600d970c7c",
+          "source_case_rvas": [
+            4151,
+            4155,
+            4159,
+            4163,
+            4167,
+            4171,
+            4175,
+            4179
+          ],
+          "executed_case_rvas": [
+            65562,
+            65566,
+            65570,
+            65574,
+            65578,
+            65582,
+            65586,
+            65590
+          ],
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "checked_calls": 304,
+          "source_steps": {
+            "source": 4408
+          },
+          "optimized_steps": {
+            "linked": 4408
+          },
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "load_address": 41943040,
+          "source_paths_sha256": "e66f41219e74ef2bf809d2ed1eb4bf505e37ae5badb5d70f0d14f177222795d4",
+          "linked_paths_sha256": "9d8c9f34faa3e9c3047edfc2585d7b18c2204da18784db656d308aa9da10633a",
+          "native_functions": 2,
+          "dispatch_rva": 4149,
+          "dispatch_opcode": "JMP64r",
+          "tail_call": false,
+          "complete_cfg": true,
+          "case_edges": 8,
+          "sampled_case_visits": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "copied_table_slots": 8,
+          "inlined_calls": 0,
+          "caller_size_before": 27,
+          "caller_size_after": 27,
+          "inliner_blocks_allocated": 0,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "functions_in_output": [
+            4128,
+            4096
+          ],
+          "local_relocations": [
+            [
+              3,
+              1,
+              1,
+              8,
+              3,
+              4,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              96,
+              10,
+              13,
+              4
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              77,
+              78,
+              4
+            ],
+            [
+              6,
+              1,
+              1,
+              26,
+              96,
+              96,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              30,
+              100,
+              100,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              34,
+              104,
+              104,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              38,
+              108,
+              108,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              42,
+              112,
+              112,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              46,
+              116,
+              116,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              50,
+              120,
+              120,
+              96
+            ],
+            [
+              6,
+              1,
+              1,
+              54,
+              124,
+              124,
+              96
+            ]
+          ],
+          "source_relocations": [],
+          "linked_bytes": 164,
+          "linked_sha256": "612afaa417c37fc0113fdd1bf01bc16ebe4fe1ad31e83a7d867cee600d970c7c",
+          "source_case_rvas": [
+            4151,
+            4155,
+            4159,
+            4163,
+            4167,
+            4171,
+            4175,
+            4179
+          ],
+          "executed_case_rvas": [
+            65562,
+            65566,
+            65570,
+            65574,
+            65578,
+            65582,
+            65586,
+            65590
+          ],
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "checked_calls": 304,
+          "source_steps": {
+            "source": 4408
+          },
+          "optimized_steps": {
+            "linked": 4408
+          },
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ]
+    },
+    "absolute_displacement": {
+      "pe_sha256": "3fea5e6296932f993bad867256c358f13ef3c8ff6ca62762aa680a50656003f9",
+      "profile_sha256": "3fb256ce0599cbcb48b7913cc4251b96c49d142a3944bbfa42a9e1c220cb8b8a",
+      "pe_relocations": [
+        [
+          3,
+          4138
+        ],
+        [
+          10,
+          8192
+        ],
+        [
+          10,
+          12288
+        ],
+        [
+          10,
+          12296
+        ],
+        [
+          10,
+          12304
+        ],
+        [
+          10,
+          12312
+        ],
+        [
+          10,
+          12320
+        ],
+        [
+          10,
+          12328
+        ],
+        [
+          10,
+          12336
+        ],
+        [
+          10,
+          12344
+        ]
+      ],
+      "runs": [
+        {
+          "load_address": 25165824,
+          "source_paths_sha256": "2589f79fbfc186098b98b3405d0afb8f6a6ba4a6e607c61daa1e09d19722a3da",
+          "linked_paths_sha256": "54697422ec826893e4ad1ee3cc8979f9f74d6c5829432a0d067b18662b4a5b3e",
+          "native_functions": 2,
+          "dispatch_rva": 4135,
+          "dispatch_opcode": "JMP32m",
+          "tail_call": true,
+          "complete_cfg": true,
+          "case_edges": 0,
+          "sampled_case_visits": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "copied_table_slots": 0,
+          "inlined_calls": 1,
+          "caller_size_before": 27,
+          "caller_size_after": 39,
+          "inliner_blocks_allocated": 3,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "functions_in_output": [
+            4096,
+            4128
+          ],
+          "local_relocations": [
+            [
+              3,
+              1,
+              1,
+              48,
+              16,
+              17,
+              1
+            ],
+            [
+              3,
+              1,
+              1,
+              27,
+              50,
+              51,
+              1
+            ],
+            [
+              3,
+              1,
+              1,
+              113,
+              67,
+              68,
+              1
+            ]
+          ],
+          "source_relocations": [],
+          "linked_bytes": 152,
+          "linked_sha256": "3ef0a6bb770b463a1b9c75ba8bd137af9c872d07e1147bdbfd11e30503fe8bd7",
+          "source_case_rvas": [
+            4142,
+            4146,
+            4150,
+            4154,
+            4158,
+            4162,
+            4166,
+            4170
+          ],
+          "executed_case_rvas": [
+            4142,
+            4146,
+            4150,
+            4154,
+            4158,
+            4162,
+            4166,
+            4170
+          ],
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "checked_calls": 304,
+          "source_steps": {
+            "source": 3952
+          },
+          "optimized_steps": {
+            "linked": 3344,
+            "source": 304
+          },
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "load_address": 41943040,
+          "source_paths_sha256": "2589f79fbfc186098b98b3405d0afb8f6a6ba4a6e607c61daa1e09d19722a3da",
+          "linked_paths_sha256": "54697422ec826893e4ad1ee3cc8979f9f74d6c5829432a0d067b18662b4a5b3e",
+          "native_functions": 2,
+          "dispatch_rva": 4135,
+          "dispatch_opcode": "JMP32m",
+          "tail_call": true,
+          "complete_cfg": true,
+          "case_edges": 0,
+          "sampled_case_visits": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "copied_table_slots": 0,
+          "inlined_calls": 1,
+          "caller_size_before": 27,
+          "caller_size_after": 39,
+          "inliner_blocks_allocated": 3,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "functions_in_output": [
+            4096,
+            4128
+          ],
+          "local_relocations": [
+            [
+              3,
+              1,
+              1,
+              48,
+              16,
+              17,
+              1
+            ],
+            [
+              3,
+              1,
+              1,
+              27,
+              50,
+              51,
+              1
+            ],
+            [
+              3,
+              1,
+              1,
+              113,
+              67,
+              68,
+              1
+            ]
+          ],
+          "source_relocations": [],
+          "linked_bytes": 152,
+          "linked_sha256": "650902ef0157341781a4d925a03db89ea8d3b71019daa68efa91bf01ee4d8672",
+          "source_case_rvas": [
+            4142,
+            4146,
+            4150,
+            4154,
+            4158,
+            4162,
+            4166,
+            4170
+          ],
+          "executed_case_rvas": [
+            4142,
+            4146,
+            4150,
+            4154,
+            4158,
+            4162,
+            4166,
+            4170
+          ],
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "checked_calls": 304,
+          "source_steps": {
+            "source": 3952
+          },
+          "optimized_steps": {
+            "linked": 3344,
+            "source": 304
+          },
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ]
+    },
+    "absolute_register_base": {
+      "pe_sha256": "a4d1f239333302ac8ffe8b74b4f5778eff5c5a7c620e9f47dea593d70e95207e",
+      "profile_sha256": "ba271533208882e6f2145904d86806289e07d2bc0e3a8662d3beb3d115cd21e9",
+      "pe_relocations": [
+        [
+          10,
+          8192
+        ],
+        [
+          10,
+          12288
+        ],
+        [
+          10,
+          12296
+        ],
+        [
+          10,
+          12304
+        ],
+        [
+          10,
+          12312
+        ],
+        [
+          10,
+          12320
+        ],
+        [
+          10,
+          12328
+        ],
+        [
+          10,
+          12336
+        ],
+        [
+          10,
+          12344
+        ]
+      ],
+      "runs": [
+        {
+          "load_address": 25165824,
+          "source_paths_sha256": "7d1774bc1c50bbcc93e590a730c99ae6593b9f9c5f7df31d5bd34c9dc11ed007",
+          "linked_paths_sha256": "e2692e89cdd482ec02077fb082ff6179fc2d2a19fb1ff9630a619dd618510724",
+          "native_functions": 2,
+          "dispatch_rva": 4142,
+          "dispatch_opcode": "JMP64m",
+          "tail_call": false,
+          "complete_cfg": false,
+          "case_edges": 0,
+          "sampled_case_visits": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "copied_table_slots": 0,
+          "inlined_calls": 0,
+          "caller_size_before": 27,
+          "caller_size_after": 27,
+          "inliner_blocks_allocated": 0,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "functions_in_output": [
+            4128,
+            4096
+          ],
+          "local_relocations": [
+            [
+              3,
+              1,
+              1,
+              53,
+              3,
+              4,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              77,
+              78,
+              4
+            ]
+          ],
+          "source_relocations": [
+            [
+              1,
+              0,
+              1,
+              12288,
+              7,
+              10,
+              4
+            ]
+          ],
+          "linked_bytes": 128,
+          "linked_sha256": "cdb90570d5b5ffc94336500832a159de98f23f27f243647fde1378d519899e9b",
+          "source_case_rvas": [
+            4146,
+            4150,
+            4154,
+            4158,
+            4162,
+            4166,
+            4170,
+            4174
+          ],
+          "executed_case_rvas": [
+            4146,
+            4150,
+            4154,
+            4158,
+            4162,
+            4166,
+            4170,
+            4174
+          ],
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "checked_calls": 304,
+          "source_steps": {
+            "source": 4104
+          },
+          "optimized_steps": {
+            "linked": 3800,
+            "source": 304
+          },
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "load_address": 41943040,
+          "source_paths_sha256": "7d1774bc1c50bbcc93e590a730c99ae6593b9f9c5f7df31d5bd34c9dc11ed007",
+          "linked_paths_sha256": "e2692e89cdd482ec02077fb082ff6179fc2d2a19fb1ff9630a619dd618510724",
+          "native_functions": 2,
+          "dispatch_rva": 4142,
+          "dispatch_opcode": "JMP64m",
+          "tail_call": false,
+          "complete_cfg": false,
+          "case_edges": 0,
+          "sampled_case_visits": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "copied_table_slots": 0,
+          "inlined_calls": 0,
+          "caller_size_before": 27,
+          "caller_size_after": 27,
+          "inliner_blocks_allocated": 0,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "functions_in_output": [
+            4128,
+            4096
+          ],
+          "local_relocations": [
+            [
+              3,
+              1,
+              1,
+              53,
+              3,
+              4,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              77,
+              78,
+              4
+            ]
+          ],
+          "source_relocations": [
+            [
+              1,
+              0,
+              1,
+              12288,
+              7,
+              10,
+              4
+            ]
+          ],
+          "linked_bytes": 128,
+          "linked_sha256": "cdb90570d5b5ffc94336500832a159de98f23f27f243647fde1378d519899e9b",
+          "source_case_rvas": [
+            4146,
+            4150,
+            4154,
+            4158,
+            4162,
+            4166,
+            4170,
+            4174
+          ],
+          "executed_case_rvas": [
+            4146,
+            4150,
+            4154,
+            4158,
+            4162,
+            4166,
+            4170,
+            4174
+          ],
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "checked_calls": 304,
+          "source_steps": {
+            "source": 4104
+          },
+          "optimized_steps": {
+            "linked": 3800,
+            "source": 304
+          },
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ]
+    },
+    "absolute_biased_register_base": {
+      "pe_sha256": "115a9ce51a3649f06e9eb5c5b033a85bbf7f01c1a52b3235111962ee62504b93",
+      "profile_sha256": "8430dac40300a5c0bda0051c1dbd13ddee473f3a0eec8d6776ee8022b5c7a1c8",
+      "pe_relocations": [
+        [
+          10,
+          8192
+        ],
+        [
+          10,
+          12288
+        ],
+        [
+          10,
+          12296
+        ],
+        [
+          10,
+          12304
+        ],
+        [
+          10,
+          12312
+        ],
+        [
+          10,
+          12320
+        ],
+        [
+          10,
+          12328
+        ],
+        [
+          10,
+          12336
+        ],
+        [
+          10,
+          12344
+        ]
+      ],
+      "runs": [
+        {
+          "load_address": 25165824,
+          "source_paths_sha256": "2043f86aadf86e95175779a8567116cf642180ec6af0c77918d1a24f6dcfe6c2",
+          "linked_paths_sha256": "d660ef062a776c4ce861e15fadc4437472d0016dc4fd4fd494b752a397db87a6",
+          "native_functions": 2,
+          "dispatch_rva": 4142,
+          "dispatch_opcode": "JMP64m",
+          "tail_call": false,
+          "complete_cfg": false,
+          "case_edges": 0,
+          "sampled_case_visits": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "copied_table_slots": 0,
+          "inlined_calls": 0,
+          "caller_size_before": 27,
+          "caller_size_after": 27,
+          "inliner_blocks_allocated": 0,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "functions_in_output": [
+            4128,
+            4096
+          ],
+          "local_relocations": [
+            [
+              3,
+              1,
+              1,
+              54,
+              3,
+              4,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              77,
+              78,
+              4
+            ]
+          ],
+          "source_relocations": [
+            [
+              1,
+              0,
+              1,
+              12272,
+              7,
+              10,
+              4
+            ]
+          ],
+          "linked_bytes": 128,
+          "linked_sha256": "7c93dc125c1b57aa341d713efad19e87251f8072523f232f4042714b6cadce12",
+          "source_case_rvas": [
+            4147,
+            4151,
+            4155,
+            4159,
+            4163,
+            4167,
+            4171,
+            4175
+          ],
+          "executed_case_rvas": [
+            4147,
+            4151,
+            4155,
+            4159,
+            4163,
+            4167,
+            4171,
+            4175
+          ],
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "checked_calls": 304,
+          "source_steps": {
+            "source": 4104
+          },
+          "optimized_steps": {
+            "linked": 3800,
+            "source": 304
+          },
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "load_address": 41943040,
+          "source_paths_sha256": "2043f86aadf86e95175779a8567116cf642180ec6af0c77918d1a24f6dcfe6c2",
+          "linked_paths_sha256": "d660ef062a776c4ce861e15fadc4437472d0016dc4fd4fd494b752a397db87a6",
+          "native_functions": 2,
+          "dispatch_rva": 4142,
+          "dispatch_opcode": "JMP64m",
+          "tail_call": false,
+          "complete_cfg": false,
+          "case_edges": 0,
+          "sampled_case_visits": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "copied_table_slots": 0,
+          "inlined_calls": 0,
+          "caller_size_before": 27,
+          "caller_size_after": 27,
+          "inliner_blocks_allocated": 0,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "functions_in_output": [
+            4128,
+            4096
+          ],
+          "local_relocations": [
+            [
+              3,
+              1,
+              1,
+              54,
+              3,
+              4,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              77,
+              78,
+              4
+            ]
+          ],
+          "source_relocations": [
+            [
+              1,
+              0,
+              1,
+              12272,
+              7,
+              10,
+              4
+            ]
+          ],
+          "linked_bytes": 128,
+          "linked_sha256": "7c93dc125c1b57aa341d713efad19e87251f8072523f232f4042714b6cadce12",
+          "source_case_rvas": [
+            4147,
+            4151,
+            4155,
+            4159,
+            4163,
+            4167,
+            4171,
+            4175
+          ],
+          "executed_case_rvas": [
+            4147,
+            4151,
+            4155,
+            4159,
+            4163,
+            4167,
+            4171,
+            4175
+          ],
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "checked_calls": 304,
+          "source_steps": {
+            "source": 4104
+          },
+          "optimized_steps": {
+            "linked": 3800,
+            "source": 304
+          },
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ]
+    },
+    "absolute_load_then_jump": {
+      "pe_sha256": "15c847d426531dae4f63bd651edfff614a309b3f0d3358c746430ba3e3a7cfe3",
+      "profile_sha256": "6d44434f65a76a38f274b8a67117388ac733c5aaeaba6f937099deb39c1d20a4",
+      "pe_relocations": [
+        [
+          10,
+          8192
+        ],
+        [
+          10,
+          12288
+        ],
+        [
+          10,
+          12296
+        ],
+        [
+          10,
+          12304
+        ],
+        [
+          10,
+          12312
+        ],
+        [
+          10,
+          12320
+        ],
+        [
+          10,
+          12328
+        ],
+        [
+          10,
+          12336
+        ],
+        [
+          10,
+          12344
+        ]
+      ],
+      "runs": [
+        {
+          "load_address": 25165824,
+          "source_paths_sha256": "620f0c6e62d182b8dea16f5b3cd550650df270271f614f4f6688eda8d84cdd15",
+          "linked_paths_sha256": "d427b3d94215a4493bcf3b5d4a8e3b433a892abb4fd0151fa60321ebe5a5132e",
+          "native_functions": 2,
+          "dispatch_rva": 4146,
+          "dispatch_opcode": "JMP64r",
+          "tail_call": false,
+          "complete_cfg": false,
+          "case_edges": 0,
+          "sampled_case_visits": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "copied_table_slots": 0,
+          "inlined_calls": 0,
+          "caller_size_before": 27,
+          "caller_size_after": 27,
+          "inliner_blocks_allocated": 0,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "functions_in_output": [
+            4128,
+            4096
+          ],
+          "local_relocations": [
+            [
+              3,
+              1,
+              1,
+              55,
+              3,
+              4,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              77,
+              78,
+              4
+            ]
+          ],
+          "source_relocations": [
+            [
+              1,
+              0,
+              1,
+              12288,
+              7,
+              10,
+              4
+            ]
+          ],
+          "linked_bytes": 128,
+          "linked_sha256": "e42f38f13e7e5419068b7990bb3a1ecb7c96e00bbefcd0aadf4eaed444ce0df8",
+          "source_case_rvas": [
+            4148,
+            4152,
+            4156,
+            4160,
+            4164,
+            4168,
+            4172,
+            4176
+          ],
+          "executed_case_rvas": [
+            4148,
+            4152,
+            4156,
+            4160,
+            4164,
+            4168,
+            4172,
+            4176
+          ],
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "checked_calls": 304,
+          "source_steps": {
+            "source": 4256
+          },
+          "optimized_steps": {
+            "linked": 3952,
+            "source": 304
+          },
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "load_address": 41943040,
+          "source_paths_sha256": "620f0c6e62d182b8dea16f5b3cd550650df270271f614f4f6688eda8d84cdd15",
+          "linked_paths_sha256": "d427b3d94215a4493bcf3b5d4a8e3b433a892abb4fd0151fa60321ebe5a5132e",
+          "native_functions": 2,
+          "dispatch_rva": 4146,
+          "dispatch_opcode": "JMP64r",
+          "tail_call": false,
+          "complete_cfg": false,
+          "case_edges": 0,
+          "sampled_case_visits": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "copied_table_slots": 0,
+          "inlined_calls": 0,
+          "caller_size_before": 27,
+          "caller_size_after": 27,
+          "inliner_blocks_allocated": 0,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "functions_in_output": [
+            4128,
+            4096
+          ],
+          "local_relocations": [
+            [
+              3,
+              1,
+              1,
+              55,
+              3,
+              4,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              77,
+              78,
+              4
+            ]
+          ],
+          "source_relocations": [
+            [
+              1,
+              0,
+              1,
+              12288,
+              7,
+              10,
+              4
+            ]
+          ],
+          "linked_bytes": 128,
+          "linked_sha256": "e42f38f13e7e5419068b7990bb3a1ecb7c96e00bbefcd0aadf4eaed444ce0df8",
+          "source_case_rvas": [
+            4148,
+            4152,
+            4156,
+            4160,
+            4164,
+            4168,
+            4172,
+            4176
+          ],
+          "executed_case_rvas": [
+            4148,
+            4152,
+            4156,
+            4160,
+            4164,
+            4168,
+            4172,
+            4176
+          ],
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "checked_calls": 304,
+          "source_steps": {
+            "source": 4256
+          },
+          "optimized_steps": {
+            "linked": 3952,
+            "source": 304
+          },
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ]
+    }
+  }
+}

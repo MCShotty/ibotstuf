@@ -1,0 +1,5108 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "load_addresses": [
+    25165824,
+    41943040
+  ],
+  "results": [
+    {
+      "also_direct": false,
+      "odd_calls": 12,
+      "module_sha256": "05dcc982b63c75cba23b5bd28d008dab13269528e4aba10ab7aca22c2e87d376",
+      "profile_sha256": "6f025b4c993fe9a52280dd39f80c4ec0c583e709721392391064da09f845802d",
+      "constants": [
+        4192,
+        4196,
+        4200
+      ],
+      "same_linked_image": true,
+      "skip_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            4
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4114,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4144,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4154,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4184,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4190,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4199,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4209,
+            "add",
+            "source",
+            8200
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                84
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                84
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              2
+            ],
+            []
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            84
+          ],
+          [
+            4196,
+            84
+          ]
+        ],
+        "moved_rvas": [
+          4192,
+          4196
+        ],
+        "section_bytes": "29000000070000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 2,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 25,
+          "llvm_forms_with_width_alternatives": 15,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 11,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              6
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "4b634b8b182f6edcaf3129da90eda05b36bd94265b9e4119d178fefc0e92dc6f",
+          "image_bytes": 4256,
+          "unlinked_sha256": "11c19e0995cd4c95af5b09e7caf14de75b54b0a0551a24470d445ffd01fe641e",
+          "initial_descriptors_sha256": "24f8bb64e933cfa2d31a58604bba86399c8d15a411cc34c07e857da1dfc1de9c",
+          "initial_aligned_blocks": 3,
+          "layout_relocations": 7,
+          "source_relocations": 4,
+          "layout_relocations_sha256": "b3b132a951163ed5cb16aa4058947d3470260cb8fc015d4c9e37e922c1a7f097",
+          "source_relocations_sha256": "1769169dd39f04b9cb605c1feabf75ed2abe91f52e67bd47f25729794c80fc80",
+          "unwind_alignment_padding": 2
+        },
+        "linked_sha256": "de844877c886e326617a9863a20a024f6eefa93b5d370cfcc12c85ab5412de6d",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              179,
+              179
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              140,
+              140
+            ]
+          }
+        }
+      },
+      "include_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            0
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            0
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4114,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4144,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4154,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4184,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4190,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4199,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4209,
+            "add",
+            "source",
+            8200
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                84
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                84
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              0
+            ],
+            [
+              [
+                4200,
+                0,
+                4200,
+                12
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              2
+            ],
+            []
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              0
+            ],
+            [
+              [
+                4200,
+                0,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            84
+          ],
+          [
+            4196,
+            84
+          ],
+          [
+            4200,
+            12
+          ]
+        ],
+        "moved_rvas": [
+          4200,
+          4192,
+          4196
+        ],
+        "section_bytes": "29000000070000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 2,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 25,
+          "llvm_forms_with_width_alternatives": 15,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 11,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              6
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "4b634b8b182f6edcaf3129da90eda05b36bd94265b9e4119d178fefc0e92dc6f",
+          "image_bytes": 4256,
+          "unlinked_sha256": "11c19e0995cd4c95af5b09e7caf14de75b54b0a0551a24470d445ffd01fe641e",
+          "initial_descriptors_sha256": "24f8bb64e933cfa2d31a58604bba86399c8d15a411cc34c07e857da1dfc1de9c",
+          "initial_aligned_blocks": 3,
+          "layout_relocations": 7,
+          "source_relocations": 4,
+          "layout_relocations_sha256": "b3b132a951163ed5cb16aa4058947d3470260cb8fc015d4c9e37e922c1a7f097",
+          "source_relocations_sha256": "1769169dd39f04b9cb605c1feabf75ed2abe91f52e67bd47f25729794c80fc80",
+          "unwind_alignment_padding": 2
+        },
+        "linked_sha256": "de844877c886e326617a9863a20a024f6eefa93b5d370cfcc12c85ab5412de6d",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              179,
+              179
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              140,
+              140
+            ]
+          }
+        }
+      }
+    },
+    {
+      "also_direct": false,
+      "odd_calls": 40,
+      "module_sha256": "05dcc982b63c75cba23b5bd28d008dab13269528e4aba10ab7aca22c2e87d376",
+      "profile_sha256": "be0eb7cd0cd51445f203be42f5394b4d04dda33f46638f17e05dfc81c509c48b",
+      "constants": [
+        4192,
+        4196,
+        4200
+      ],
+      "same_linked_image": true,
+      "skip_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            4
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4114,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4144,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4154,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4184,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4190,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4199,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4209,
+            "add",
+            "source",
+            8200
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                56
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                56
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              2
+            ],
+            []
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            56
+          ],
+          [
+            4196,
+            56
+          ]
+        ],
+        "moved_rvas": [
+          4192,
+          4196
+        ],
+        "section_bytes": "29000000070000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 2,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 25,
+          "llvm_forms_with_width_alternatives": 15,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 11,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              6
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "4b634b8b182f6edcaf3129da90eda05b36bd94265b9e4119d178fefc0e92dc6f",
+          "image_bytes": 4256,
+          "unlinked_sha256": "11c19e0995cd4c95af5b09e7caf14de75b54b0a0551a24470d445ffd01fe641e",
+          "initial_descriptors_sha256": "24f8bb64e933cfa2d31a58604bba86399c8d15a411cc34c07e857da1dfc1de9c",
+          "initial_aligned_blocks": 3,
+          "layout_relocations": 7,
+          "source_relocations": 4,
+          "layout_relocations_sha256": "b3b132a951163ed5cb16aa4058947d3470260cb8fc015d4c9e37e922c1a7f097",
+          "source_relocations_sha256": "1769169dd39f04b9cb605c1feabf75ed2abe91f52e67bd47f25729794c80fc80",
+          "unwind_alignment_padding": 2
+        },
+        "linked_sha256": "de844877c886e326617a9863a20a024f6eefa93b5d370cfcc12c85ab5412de6d",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              179,
+              179
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              140,
+              140
+            ]
+          }
+        }
+      },
+      "include_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            0
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            0
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4114,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4144,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4154,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4184,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4190,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4199,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4209,
+            "add",
+            "source",
+            8200
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                56
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                56
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              0
+            ],
+            [
+              [
+                4200,
+                0,
+                4200,
+                40
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              2
+            ],
+            []
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              0
+            ],
+            [
+              [
+                4200,
+                0,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            56
+          ],
+          [
+            4196,
+            56
+          ],
+          [
+            4200,
+            40
+          ]
+        ],
+        "moved_rvas": [
+          4200,
+          4192,
+          4196
+        ],
+        "section_bytes": "29000000070000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 2,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 25,
+          "llvm_forms_with_width_alternatives": 15,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 11,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              6
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "4b634b8b182f6edcaf3129da90eda05b36bd94265b9e4119d178fefc0e92dc6f",
+          "image_bytes": 4256,
+          "unlinked_sha256": "11c19e0995cd4c95af5b09e7caf14de75b54b0a0551a24470d445ffd01fe641e",
+          "initial_descriptors_sha256": "24f8bb64e933cfa2d31a58604bba86399c8d15a411cc34c07e857da1dfc1de9c",
+          "initial_aligned_blocks": 3,
+          "layout_relocations": 7,
+          "source_relocations": 4,
+          "layout_relocations_sha256": "b3b132a951163ed5cb16aa4058947d3470260cb8fc015d4c9e37e922c1a7f097",
+          "source_relocations_sha256": "1769169dd39f04b9cb605c1feabf75ed2abe91f52e67bd47f25729794c80fc80",
+          "unwind_alignment_padding": 2
+        },
+        "linked_sha256": "de844877c886e326617a9863a20a024f6eefa93b5d370cfcc12c85ab5412de6d",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              179,
+              179
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              140,
+              140
+            ]
+          }
+        }
+      }
+    },
+    {
+      "also_direct": false,
+      "odd_calls": 84,
+      "module_sha256": "05dcc982b63c75cba23b5bd28d008dab13269528e4aba10ab7aca22c2e87d376",
+      "profile_sha256": "c80e5ad28dc861d8b3735ef34ab479a9882eacaf8c703dc38e5672d2d18d4e8c",
+      "constants": [
+        4192,
+        4196,
+        4200
+      ],
+      "same_linked_image": true,
+      "skip_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            4
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4118,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4144,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4150,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4168,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4174,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4183,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4193,
+            "add",
+            "source",
+            8200
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              2
+            ],
+            []
+          ],
+          [
+            [
+              4096,
+              3,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                12
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                12
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            12
+          ],
+          [
+            4196,
+            12
+          ]
+        ],
+        "moved_rvas": [
+          4192,
+          4196
+        ],
+        "section_bytes": "29000000070000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 2,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 25,
+          "llvm_forms_with_width_alternatives": 17,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 11,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              6
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "13b18c0034b87ab7e8e9aec84422ec0d0183e499197a3d97f0a5cb9045292c0e",
+          "image_bytes": 4240,
+          "unlinked_sha256": "360d924df0f07e747459e310f84193bda9d0414b841a6524531526b3158337e8",
+          "initial_descriptors_sha256": "49cdc9893acac7750eabfb6d64fbb30ec9dba25dd1bf2a8605132576f79e49f2",
+          "initial_aligned_blocks": 3,
+          "layout_relocations": 7,
+          "source_relocations": 4,
+          "layout_relocations_sha256": "384ad32ffaaf8f04f32df4492cfc3ae841874b59b4d548f8cf4f250e641956d3",
+          "source_relocations_sha256": "bf8f5dc450d5b4c5004d267afee3305833dd9fe8dc37c769779fc07f317da0de",
+          "unwind_alignment_padding": 2
+        },
+        "linked_sha256": "0936a76b05d3c4516d7bd1c0e9d292ae7f98b96f9dd9b87e8c902215f7808b6b",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              179,
+              179
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              140,
+              140
+            ]
+          }
+        }
+      },
+      "include_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            0
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            0
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4118,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4144,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4150,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4168,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4174,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4183,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4193,
+            "add",
+            "source",
+            8200
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              0
+            ],
+            [
+              [
+                4200,
+                0,
+                4200,
+                84
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              2
+            ],
+            []
+          ],
+          [
+            [
+              4096,
+              3,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                12
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                12
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              0
+            ],
+            [
+              [
+                4200,
+                0,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            12
+          ],
+          [
+            4196,
+            12
+          ],
+          [
+            4200,
+            84
+          ]
+        ],
+        "moved_rvas": [
+          4200,
+          4192,
+          4196
+        ],
+        "section_bytes": "29000000070000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 2,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 25,
+          "llvm_forms_with_width_alternatives": 17,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 11,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              6
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "13b18c0034b87ab7e8e9aec84422ec0d0183e499197a3d97f0a5cb9045292c0e",
+          "image_bytes": 4240,
+          "unlinked_sha256": "360d924df0f07e747459e310f84193bda9d0414b841a6524531526b3158337e8",
+          "initial_descriptors_sha256": "49cdc9893acac7750eabfb6d64fbb30ec9dba25dd1bf2a8605132576f79e49f2",
+          "initial_aligned_blocks": 3,
+          "layout_relocations": 7,
+          "source_relocations": 4,
+          "layout_relocations_sha256": "384ad32ffaaf8f04f32df4492cfc3ae841874b59b4d548f8cf4f250e641956d3",
+          "source_relocations_sha256": "bf8f5dc450d5b4c5004d267afee3305833dd9fe8dc37c769779fc07f317da0de",
+          "unwind_alignment_padding": 2
+        },
+        "linked_sha256": "0936a76b05d3c4516d7bd1c0e9d292ae7f98b96f9dd9b87e8c902215f7808b6b",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              179,
+              179
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              140,
+              140
+            ]
+          }
+        }
+      }
+    },
+    {
+      "also_direct": false,
+      "odd_calls": 96,
+      "module_sha256": "05dcc982b63c75cba23b5bd28d008dab13269528e4aba10ab7aca22c2e87d376",
+      "profile_sha256": "6b5fdd9c3eae8357f907ea0bc7d3d0c602efe3988745647fcfb76cce6d885770",
+      "constants": [
+        4192,
+        4196,
+        4200
+      ],
+      "same_linked_image": true,
+      "skip_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ]
+        ],
+        "packed_offsets": [],
+        "linked_data_references": [
+          [
+            4108,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4118,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4152,
+            "mov",
+            "source",
+            4192
+          ],
+          [
+            4158,
+            "add",
+            "source",
+            4196
+          ],
+          [
+            4167,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4177,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4186,
+            "mov",
+            "source",
+            4192
+          ],
+          [
+            4192,
+            "add",
+            "source",
+            4196
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              2
+            ],
+            []
+          ],
+          [
+            [
+              4096,
+              3,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            0
+          ]
+        ],
+        "moved_rvas": [],
+        "section_bytes": "0000000000000000",
+        "code_start": 4096,
+        "address_forms": 0,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 25,
+          "llvm_forms_with_width_alternatives": 17,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 11,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              6
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "852a7caab9e2fe4a4744dde29f33181c63f778070ab2a519a07107b939c3531d",
+          "image_bytes": 4256,
+          "unlinked_sha256": "d1238b51d075266545a3cbcf5fedf3feb7eebb73f49e4a3d235f599df497a417",
+          "initial_descriptors_sha256": "eb20baa114a4c325c8cb7fa139a890cfbf80e956331511b4e9879bbd46b415d9",
+          "initial_aligned_blocks": 2,
+          "layout_relocations": 3,
+          "source_relocations": 8,
+          "layout_relocations_sha256": "728c2be14b82a04dab61474f19afa4f153567d506e378602e747aa5aa22eaaa0",
+          "source_relocations_sha256": "3253bcd56975361152bc1d2257403fadad9d71b09f1dac2a5adbb1f8eadf6fcb",
+          "unwind_alignment_padding": 2
+        },
+        "linked_sha256": "ce8f2817d30529b8f22306963b86d78b99233870c1017fa2d02a904b4295933b",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              179,
+              179
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              140,
+              140
+            ]
+          }
+        }
+      },
+      "include_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            0
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4200,
+            0
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4118,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4152,
+            "mov",
+            "source",
+            4192
+          ],
+          [
+            4158,
+            "add",
+            "source",
+            4196
+          ],
+          [
+            4167,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4177,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4186,
+            "mov",
+            "source",
+            4192
+          ],
+          [
+            4192,
+            "add",
+            "source",
+            4196
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              0
+            ],
+            [
+              [
+                4200,
+                0,
+                4200,
+                96
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              2
+            ],
+            []
+          ],
+          [
+            [
+              4096,
+              3,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              0
+            ],
+            [
+              [
+                4200,
+                0,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            0
+          ],
+          [
+            4200,
+            96
+          ]
+        ],
+        "moved_rvas": [
+          4200
+        ],
+        "section_bytes": "0000000000000000",
+        "code_start": 4096,
+        "address_forms": 0,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 25,
+          "llvm_forms_with_width_alternatives": 17,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 11,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              6
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "852a7caab9e2fe4a4744dde29f33181c63f778070ab2a519a07107b939c3531d",
+          "image_bytes": 4256,
+          "unlinked_sha256": "d1238b51d075266545a3cbcf5fedf3feb7eebb73f49e4a3d235f599df497a417",
+          "initial_descriptors_sha256": "eb20baa114a4c325c8cb7fa139a890cfbf80e956331511b4e9879bbd46b415d9",
+          "initial_aligned_blocks": 2,
+          "layout_relocations": 3,
+          "source_relocations": 8,
+          "layout_relocations_sha256": "728c2be14b82a04dab61474f19afa4f153567d506e378602e747aa5aa22eaaa0",
+          "source_relocations_sha256": "3253bcd56975361152bc1d2257403fadad9d71b09f1dac2a5adbb1f8eadf6fcb",
+          "unwind_alignment_padding": 2
+        },
+        "linked_sha256": "ce8f2817d30529b8f22306963b86d78b99233870c1017fa2d02a904b4295933b",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              179,
+              179
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              96,
+              96
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              140,
+              140
+            ]
+          }
+        }
+      }
+    },
+    {
+      "also_direct": true,
+      "odd_calls": 12,
+      "module_sha256": "65c3cfd519e23b0b26e88038b3bbc516482cd4123173c42a20c9430d0fa0bdf3",
+      "profile_sha256": "ec7c77495138a6fee96281233089e6d207f2d1dbe728fe84af7f1f815fabbdae",
+      "constants": [
+        4192,
+        4196,
+        4200
+      ],
+      "same_linked_image": true,
+      "skip_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            4
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            8
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4114,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4144,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4154,
+            "add",
+            "packed",
+            8
+          ],
+          [
+            4160,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4184,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4190,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4199,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4209,
+            "add",
+            "packed",
+            8
+          ],
+          [
+            4215,
+            "add",
+            "source",
+            8200
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                84
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                84
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                12
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              3
+            ],
+            []
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              3
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            84
+          ],
+          [
+            4196,
+            84
+          ],
+          [
+            4200,
+            12
+          ]
+        ],
+        "moved_rvas": [
+          4192,
+          4196,
+          4200
+        ],
+        "section_bytes": "2900000007000000510000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 3,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 27,
+          "llvm_forms_with_width_alternatives": 15,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 13,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              8
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "4b634b8b182f6edcaf3129da90eda05b36bd94265b9e4119d178fefc0e92dc6f",
+          "image_bytes": 4260,
+          "unlinked_sha256": "78dde6fd6eeb32e5195882f77b41de84c163e861300266a8446410f4c0ae6992",
+          "initial_descriptors_sha256": "7808070cc0bb8a1b9069393b513bbee5c6787200044b251e5370d76214d5defb",
+          "initial_aligned_blocks": 3,
+          "layout_relocations": 9,
+          "source_relocations": 4,
+          "layout_relocations_sha256": "5b39228f7f70dcf5a530ae0c01dcb1457e0cca9dea43adb7ec0a2b7a98e88848",
+          "source_relocations_sha256": "9a0511b49bf310052185460de43ca29f40019fe8a603b887fa2acd4a24600ed0"
+        },
+        "linked_sha256": "520fef3518ac5c62d709f336125ddee90f70c798f8c88f4e187047667c7bc334",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              145,
+              145
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 22,
+            "input_one": [
+              319,
+              236
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 22,
+            "input_one": [
+              145,
+              236
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              317,
+              317
+            ]
+          }
+        }
+      },
+      "include_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            4
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            8
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4114,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4144,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4154,
+            "add",
+            "packed",
+            8
+          ],
+          [
+            4160,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4184,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4190,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4199,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4209,
+            "add",
+            "packed",
+            8
+          ],
+          [
+            4215,
+            "add",
+            "source",
+            8200
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                84
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                84
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              0
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                12
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                12
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              3
+            ],
+            []
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              0
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              3
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            84
+          ],
+          [
+            4196,
+            84
+          ],
+          [
+            4200,
+            24
+          ]
+        ],
+        "moved_rvas": [
+          4192,
+          4196,
+          4200
+        ],
+        "section_bytes": "2900000007000000510000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 3,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 27,
+          "llvm_forms_with_width_alternatives": 15,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 13,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              8
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "4b634b8b182f6edcaf3129da90eda05b36bd94265b9e4119d178fefc0e92dc6f",
+          "image_bytes": 4260,
+          "unlinked_sha256": "78dde6fd6eeb32e5195882f77b41de84c163e861300266a8446410f4c0ae6992",
+          "initial_descriptors_sha256": "7808070cc0bb8a1b9069393b513bbee5c6787200044b251e5370d76214d5defb",
+          "initial_aligned_blocks": 3,
+          "layout_relocations": 9,
+          "source_relocations": 4,
+          "layout_relocations_sha256": "5b39228f7f70dcf5a530ae0c01dcb1457e0cca9dea43adb7ec0a2b7a98e88848",
+          "source_relocations_sha256": "9a0511b49bf310052185460de43ca29f40019fe8a603b887fa2acd4a24600ed0"
+        },
+        "linked_sha256": "520fef3518ac5c62d709f336125ddee90f70c798f8c88f4e187047667c7bc334",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              145,
+              145
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 22,
+            "input_one": [
+              319,
+              236
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 22,
+            "input_one": [
+              145,
+              236
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              317,
+              317
+            ]
+          }
+        }
+      }
+    },
+    {
+      "also_direct": true,
+      "odd_calls": 40,
+      "module_sha256": "65c3cfd519e23b0b26e88038b3bbc516482cd4123173c42a20c9430d0fa0bdf3",
+      "profile_sha256": "ad127d66724e0cb22e608cc84b3ce261dc76a957ffe9e981cd1b1a9227f51af7",
+      "constants": [
+        4192,
+        4196,
+        4200
+      ],
+      "same_linked_image": false,
+      "skip_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            4
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            8
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4114,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4144,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4154,
+            "add",
+            "packed",
+            8
+          ],
+          [
+            4160,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4184,
+            "mov",
+            "packed",
+            0
+          ],
+          [
+            4190,
+            "add",
+            "packed",
+            4
+          ],
+          [
+            4199,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4209,
+            "add",
+            "packed",
+            8
+          ],
+          [
+            4215,
+            "add",
+            "source",
+            8200
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                56
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                56
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                40
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              3
+            ],
+            []
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              3
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            56
+          ],
+          [
+            4196,
+            56
+          ],
+          [
+            4200,
+            40
+          ]
+        ],
+        "moved_rvas": [
+          4192,
+          4196,
+          4200
+        ],
+        "section_bytes": "2900000007000000510000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 3,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 27,
+          "llvm_forms_with_width_alternatives": 15,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 13,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              8
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "4b634b8b182f6edcaf3129da90eda05b36bd94265b9e4119d178fefc0e92dc6f",
+          "image_bytes": 4260,
+          "unlinked_sha256": "78dde6fd6eeb32e5195882f77b41de84c163e861300266a8446410f4c0ae6992",
+          "initial_descriptors_sha256": "7808070cc0bb8a1b9069393b513bbee5c6787200044b251e5370d76214d5defb",
+          "initial_aligned_blocks": 3,
+          "layout_relocations": 9,
+          "source_relocations": 4,
+          "layout_relocations_sha256": "5b39228f7f70dcf5a530ae0c01dcb1457e0cca9dea43adb7ec0a2b7a98e88848",
+          "source_relocations_sha256": "9a0511b49bf310052185460de43ca29f40019fe8a603b887fa2acd4a24600ed0"
+        },
+        "linked_sha256": "520fef3518ac5c62d709f336125ddee90f70c798f8c88f4e187047667c7bc334",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              145,
+              145
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 22,
+            "input_one": [
+              319,
+              236
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 22,
+            "input_one": [
+              145,
+              236
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              317,
+              317
+            ]
+          }
+        }
+      },
+      "include_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            4
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            8
+          ],
+          [
+            4200,
+            0
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "mov",
+            "packed",
+            4
+          ],
+          [
+            4114,
+            "add",
+            "packed",
+            8
+          ],
+          [
+            4144,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4154,
+            "add",
+            "packed",
+            0
+          ],
+          [
+            4160,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4184,
+            "mov",
+            "packed",
+            4
+          ],
+          [
+            4190,
+            "add",
+            "packed",
+            8
+          ],
+          [
+            4199,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4209,
+            "add",
+            "packed",
+            0
+          ],
+          [
+            4215,
+            "add",
+            "source",
+            8200
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                56
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                56
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              0
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                40
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                40
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              3
+            ],
+            []
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              0
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              3
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            56
+          ],
+          [
+            4196,
+            56
+          ],
+          [
+            4200,
+            80
+          ]
+        ],
+        "moved_rvas": [
+          4200,
+          4192,
+          4196
+        ],
+        "section_bytes": "5100000029000000070000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 3,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 27,
+          "llvm_forms_with_width_alternatives": 15,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 13,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              8
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "4b634b8b182f6edcaf3129da90eda05b36bd94265b9e4119d178fefc0e92dc6f",
+          "image_bytes": 4260,
+          "unlinked_sha256": "57681e057381fa1eb9d86f1618f137921ee7268fbed6b54c29487fd6ffefdd8b",
+          "initial_descriptors_sha256": "7808070cc0bb8a1b9069393b513bbee5c6787200044b251e5370d76214d5defb",
+          "initial_aligned_blocks": 3,
+          "layout_relocations": 9,
+          "source_relocations": 4,
+          "layout_relocations_sha256": "b3cff606385e7dd161d06402012d5994d521e3220b578aedf4ba1eb0ffac9a49",
+          "source_relocations_sha256": "9a0511b49bf310052185460de43ca29f40019fe8a603b887fa2acd4a24600ed0"
+        },
+        "linked_sha256": "8e9411356094978b15af69f6874f09e9f76e719f3e70063146aca70fccc1fd15",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              145,
+              145
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 22,
+            "input_one": [
+              319,
+              236
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 22,
+            "input_one": [
+              145,
+              236
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              317,
+              317
+            ]
+          }
+        }
+      }
+    },
+    {
+      "also_direct": true,
+      "odd_calls": 84,
+      "module_sha256": "65c3cfd519e23b0b26e88038b3bbc516482cd4123173c42a20c9430d0fa0bdf3",
+      "profile_sha256": "4a1065cee66e6765c4b6613156bab9ffb6cb332945b296cfa61f3e709e1732c7",
+      "constants": [
+        4192,
+        4196,
+        4200
+      ],
+      "same_linked_image": true,
+      "skip_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            4
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            8
+          ],
+          [
+            4200,
+            0
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4118,
+            "add",
+            "packed",
+            0
+          ],
+          [
+            4124,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4144,
+            "mov",
+            "packed",
+            4
+          ],
+          [
+            4150,
+            "add",
+            "packed",
+            8
+          ],
+          [
+            4168,
+            "mov",
+            "packed",
+            4
+          ],
+          [
+            4174,
+            "add",
+            "packed",
+            8
+          ],
+          [
+            4183,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4193,
+            "add",
+            "packed",
+            0
+          ],
+          [
+            4199,
+            "add",
+            "source",
+            8200
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                84
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              3
+            ],
+            []
+          ],
+          [
+            [
+              4096,
+              3,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                12
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                12
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              3
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            12
+          ],
+          [
+            4196,
+            12
+          ],
+          [
+            4200,
+            84
+          ]
+        ],
+        "moved_rvas": [
+          4200,
+          4192,
+          4196
+        ],
+        "section_bytes": "5100000029000000070000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 3,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 27,
+          "llvm_forms_with_width_alternatives": 17,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 13,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              8
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "e387ab439efbb84f637488733aa190350d9c102e006fdef78166e1026daeba9c",
+          "image_bytes": 4244,
+          "unlinked_sha256": "51be2e181b12d727cee5cac7bcc96e2579669508ecac364776a3ca33f3abb6fd",
+          "initial_descriptors_sha256": "39be0183f6bdaba6d2267f7786070bda833f4644bdf6593d751c8d12d498ec62",
+          "initial_aligned_blocks": 3,
+          "layout_relocations": 9,
+          "source_relocations": 4,
+          "layout_relocations_sha256": "b4221df1773b12c691aaaa253530b2a4b394202a36305c45ee5c41dc59d8f5bb",
+          "source_relocations_sha256": "156af4561c153cca8c0783cf82dbfa83863f567a472c2efa60535200261aa4e0"
+        },
+        "linked_sha256": "fde24b05ffe055a148792b2762b37ef77602125477bbf4dbf4ff7c1b7731e53f",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              145,
+              145
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 22,
+            "input_one": [
+              319,
+              236
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 22,
+            "input_one": [
+              145,
+              236
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              317,
+              317
+            ]
+          }
+        }
+      },
+      "include_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            4
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            8
+          ],
+          [
+            4200,
+            0
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4118,
+            "add",
+            "packed",
+            0
+          ],
+          [
+            4124,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4144,
+            "mov",
+            "packed",
+            4
+          ],
+          [
+            4150,
+            "add",
+            "packed",
+            8
+          ],
+          [
+            4168,
+            "mov",
+            "packed",
+            4
+          ],
+          [
+            4174,
+            "add",
+            "packed",
+            8
+          ],
+          [
+            4183,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4193,
+            "add",
+            "packed",
+            0
+          ],
+          [
+            4199,
+            "add",
+            "source",
+            8200
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              0
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                84
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                84
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              3
+            ],
+            []
+          ],
+          [
+            [
+              4096,
+              3,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                12
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                12
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              0
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              3
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            12
+          ],
+          [
+            4196,
+            12
+          ],
+          [
+            4200,
+            168
+          ]
+        ],
+        "moved_rvas": [
+          4200,
+          4192,
+          4196
+        ],
+        "section_bytes": "5100000029000000070000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 3,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 27,
+          "llvm_forms_with_width_alternatives": 17,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 13,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              8
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "e387ab439efbb84f637488733aa190350d9c102e006fdef78166e1026daeba9c",
+          "image_bytes": 4244,
+          "unlinked_sha256": "51be2e181b12d727cee5cac7bcc96e2579669508ecac364776a3ca33f3abb6fd",
+          "initial_descriptors_sha256": "39be0183f6bdaba6d2267f7786070bda833f4644bdf6593d751c8d12d498ec62",
+          "initial_aligned_blocks": 3,
+          "layout_relocations": 9,
+          "source_relocations": 4,
+          "layout_relocations_sha256": "b4221df1773b12c691aaaa253530b2a4b394202a36305c45ee5c41dc59d8f5bb",
+          "source_relocations_sha256": "156af4561c153cca8c0783cf82dbfa83863f567a472c2efa60535200261aa4e0"
+        },
+        "linked_sha256": "fde24b05ffe055a148792b2762b37ef77602125477bbf4dbf4ff7c1b7731e53f",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              145,
+              145
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 22,
+            "input_one": [
+              319,
+              236
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 22,
+            "input_one": [
+              145,
+              236
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              317,
+              317
+            ]
+          }
+        }
+      }
+    },
+    {
+      "also_direct": true,
+      "odd_calls": 96,
+      "module_sha256": "65c3cfd519e23b0b26e88038b3bbc516482cd4123173c42a20c9430d0fa0bdf3",
+      "profile_sha256": "304afa5345f02ba03014dbac5a6d35e3ef9aa6c66e78b13833ec7d7972f8d5b0",
+      "constants": [
+        4192,
+        4196,
+        4200
+      ],
+      "same_linked_image": true,
+      "skip_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            4
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4200,
+            0
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4118,
+            "add",
+            "packed",
+            0
+          ],
+          [
+            4124,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4152,
+            "mov",
+            "source",
+            4192
+          ],
+          [
+            4158,
+            "add",
+            "source",
+            4196
+          ],
+          [
+            4167,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4177,
+            "add",
+            "packed",
+            0
+          ],
+          [
+            4183,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4192,
+            "mov",
+            "source",
+            4192
+          ],
+          [
+            4198,
+            "add",
+            "source",
+            4196
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                96
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              3
+            ],
+            []
+          ],
+          [
+            [
+              4096,
+              3,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              3
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            0
+          ],
+          [
+            4200,
+            96
+          ]
+        ],
+        "moved_rvas": [
+          4200
+        ],
+        "section_bytes": "510000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 1,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 27,
+          "llvm_forms_with_width_alternatives": 17,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 13,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              8
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "6363968a5edf009b42f9c1bc2e0631b158702ac7910792ac9260deff0b9b7159",
+          "image_bytes": 4260,
+          "unlinked_sha256": "f23d25530a8c32dd258d2f0ed7e804a5b20dea709c1a8938b1733a80799b2d43",
+          "initial_descriptors_sha256": "e2e94547166dbfa819303178c2b714179e6873bb110a031dc761a3dbd1a99b74",
+          "initial_aligned_blocks": 2,
+          "layout_relocations": 5,
+          "source_relocations": 8,
+          "layout_relocations_sha256": "1cf6f4b9ab11660d0589bb25ad2644cdfa1a80ac8c83e22ebc1e1ec6b00d4831",
+          "source_relocations_sha256": "640579d725e09a80f150e2618e4b488f64d8aa2961aa721b55dc9a65cb1f8590"
+        },
+        "linked_sha256": "990d355b6153908309362e73ac14832d4b6c10315de50dcbcc1bb434b1949bce",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              145,
+              145
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              319,
+              236
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              145,
+              236
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              317,
+              317
+            ]
+          }
+        }
+      },
+      "include_lea": {
+        "object_sizes": [
+          [
+            4192,
+            4
+          ],
+          [
+            4196,
+            4
+          ],
+          [
+            4200,
+            4
+          ]
+        ],
+        "packed_offsets": [
+          [
+            4200,
+            0
+          ]
+        ],
+        "linked_data_references": [
+          [
+            4108,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4118,
+            "add",
+            "packed",
+            0
+          ],
+          [
+            4124,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4152,
+            "mov",
+            "source",
+            4192
+          ],
+          [
+            4158,
+            "add",
+            "source",
+            4196
+          ],
+          [
+            4167,
+            "lea",
+            "source",
+            4200
+          ],
+          [
+            4177,
+            "add",
+            "packed",
+            0
+          ],
+          [
+            4183,
+            "add",
+            "source",
+            8200
+          ],
+          [
+            4192,
+            "mov",
+            "source",
+            4192
+          ],
+          [
+            4198,
+            "add",
+            "source",
+            4196
+          ]
+        ],
+        "registered": [
+          [
+            ".rdata",
+            4096,
+            128
+          ],
+          [
+            ".rdata.hot",
+            4096,
+            128
+          ],
+          [
+            "<absolute>",
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          [
+            [
+              4096,
+              1,
+              0
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                96
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                96
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              1,
+              3
+            ],
+            []
+          ],
+          [
+            [
+              4096,
+              3,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4096,
+              3,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              0
+            ],
+            [
+              [
+                4192,
+                4,
+                4192,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              1,
+              1
+            ],
+            [
+              [
+                4196,
+                4,
+                4196,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              0
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              2
+            ],
+            [
+              [
+                4200,
+                4,
+                4200,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              4128,
+              2,
+              3
+            ],
+            []
+          ]
+        ],
+        "counts": [
+          [
+            4192,
+            0
+          ],
+          [
+            4196,
+            0
+          ],
+          [
+            4200,
+            192
+          ]
+        ],
+        "moved_rvas": [
+          4200
+        ],
+        "section_bytes": "510000000000000000000000",
+        "code_start": 4096,
+        "address_forms": 1,
+        "system_page_queries": 2,
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 27,
+          "llvm_forms_with_width_alternatives": 17,
+          "branches": 3,
+          "branch_targets": {
+            "block": 3
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              2
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 13,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              3
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              8
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "6363968a5edf009b42f9c1bc2e0631b158702ac7910792ac9260deff0b9b7159",
+          "image_bytes": 4260,
+          "unlinked_sha256": "f23d25530a8c32dd258d2f0ed7e804a5b20dea709c1a8938b1733a80799b2d43",
+          "initial_descriptors_sha256": "e2e94547166dbfa819303178c2b714179e6873bb110a031dc761a3dbd1a99b74",
+          "initial_aligned_blocks": 2,
+          "layout_relocations": 5,
+          "source_relocations": 8,
+          "layout_relocations_sha256": "1cf6f4b9ab11660d0589bb25ad2644cdfa1a80ac8c83e22ebc1e1ec6b00d4831",
+          "source_relocations_sha256": "640579d725e09a80f150e2618e4b488f64d8aa2961aa721b55dc9a65cb1f8590"
+        },
+        "linked_sha256": "990d355b6153908309362e73ac14832d4b6c10315de50dcbcc1bb434b1949bce",
+        "hardware_views": {
+          "original": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              145,
+              145
+            ]
+          },
+          "source_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              319,
+              236
+            ]
+          },
+          "packed_constants_changed": {
+            "pairs": 22,
+            "different_results": 11,
+            "input_one": [
+              145,
+              236
+            ]
+          },
+          "writable_value_changed": {
+            "pairs": 22,
+            "different_results": 0,
+            "input_one": [
+              317,
+              317
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Two controlled PEs take the address of a scalar in the selected .rdata section. One also reads the same scalar directly. The Intel compiler runs with modeled Windows services. Each linked arithmetic image and its source execute on x86-64 hardware with independent data copies."
+}

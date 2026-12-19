@@ -1,0 +1,50 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "expand_nested_region_and_resume_at_its_exit": {
+      "start_rva": 8765982,
+      "end_rva": 8766832,
+      "sha256": "4628472a12b5d1a87cd457db99f1f0a34feae829f2a7e6730f47f7ad10c0e14c",
+      "instructions": 221
+    },
+    "iterate_nested_region_members": {
+      "start_rva": 3585120,
+      "end_rva": 3585220,
+      "sha256": "8823dbbaf1382618838f99cd3811ff5be89a91a7f7d4668cc886dff29e2c62e7",
+      "instructions": 30
+    },
+    "rewire_nested_region_links": {
+      "start_rva": 8771248,
+      "end_rva": 8771467,
+      "sha256": "29a98cea365003ccf7f304ba50eefb03fb009709bd399ba2600fdf52a7565c9b",
+      "instructions": 63
+    },
+    "allocate_and_rebuild_member_set": {
+      "start_rva": 2616144,
+      "end_rva": 2616589,
+      "sha256": "a69576e8b134aff7507c966967537883832cfbd6bd421c6fbf5d6937adee3f70",
+      "instructions": 125
+    },
+    "member_set_allocator_boundary": {
+      "start_rva": 2626176,
+      "end_rva": 2626181,
+      "sha256": "a8665f96f7d606254012867788acfd898ca5b8207c6b4220578d97c6059c1ce5",
+      "instructions": 1
+    }
+  },
+  "synthetic_inputs": [
+    "decoded graph and postdominator records",
+    "instruction suitability and runtime allocation"
+  ],
+  "comparison": {
+    "graphs": 288,
+    "accepted": 84,
+    "region_entries": 484,
+    "nested_entries": 196,
+    "path_visits": 1008,
+    "original_conditions": 184,
+    "member_rows": 740,
+    "observed_links": 812,
+    "result_sha256": "2400036b19d04402a0ee6d13ddde11e3a4e6b89eb77083191a878e3b4e2a37a3"
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "scanned_rvas": [
+    8823696,
+    8836447
+  ],
+  "source_sha256": "d3647583c07afc23fb636acd711073dc9271a6090e92b9a6609e6f55c50c0978",
+  "call_to_caller": 8836387,
+  "jumps_to_child": [
+    8828786,
+    8828833
+  ],
+  "measured": [
+    {
+      "eighths": 0,
+      "distinct_pairs": 207,
+      "direct_transfers": 3867,
+      "records_sha256": "d26eaf1dffefe7763318fb81777992d89d4ecc08b853ba74c5e75b760f9c2859",
+      "caller_entries": 184,
+      "tail_counts": [
+        0,
+        18
+      ]
+    },
+    {
+      "eighths": 1,
+      "distinct_pairs": 215,
+      "direct_transfers": 6731,
+      "records_sha256": "b3446a2f4e7a1c6ce80d0df43bfebb99d2cff9a3841a900c64ccadf7727ce24a",
+      "caller_entries": 539,
+      "tail_counts": [
+        129,
+        55
+      ]
+    },
+    {
+      "eighths": 4,
+      "distinct_pairs": 215,
+      "direct_transfers": 7160,
+      "records_sha256": "8095100e64b7e988468d6ef1d7f79456f8abed5e4b4dc71a45f037976df56296",
+      "caller_entries": 639,
+      "tail_counts": [
+        178,
+        52
+      ]
+    },
+    {
+      "eighths": 7,
+      "distinct_pairs": 217,
+      "direct_transfers": 7569,
+      "records_sha256": "c83bffe3a6ae290987f79b672d897fb6e63556f16754b4c972ff7eb9fe830fd1",
+      "caller_entries": 704,
+      "tail_counts": [
+        144,
+        175
+      ]
+    },
+    {
+      "eighths": 8,
+      "distinct_pairs": 207,
+      "direct_transfers": 1652,
+      "records_sha256": "8d9c5fc3f1b060af58ece34d8696174e6800fd2a213bab4cc7417b29f2970ab1",
+      "caller_entries": 28,
+      "tail_counts": [
+        0,
+        5
+      ]
+    }
+  ],
+  "loaded": [
+    5368709120,
+    139637976727552
+  ],
+  "replays": 28,
+  "outcomes": [
+    {
+      "cases": [
+        "no_profile",
+        "empty_attached_profile",
+        "measured_0",
+        "measured_1",
+        "measured_4",
+        "measured_7",
+        "measured_8",
+        "two_source_owners_without_profile"
+      ],
+      "result": {
+        "call_seeds": [
+          8824096,
+          8825200,
+          8827376,
+          8828656,
+          8828848,
+          8829152,
+          8829536,
+          8830304,
+          8830592,
+          8830960,
+          8831200,
+          8834464,
+          8835200,
+          8836192
+        ],
+        "jump_promotions": [],
+        "final": [
+          8824096,
+          8825200,
+          8827376,
+          8828656,
+          8828848,
+          8829152,
+          8829536,
+          8830304,
+          8830592,
+          8830960,
+          8831200,
+          8834464,
+          8835200,
+          8836192
+        ],
+        "instructions": 3420,
+        "distinct_direct_targets": 366
+      }
+    },
+    {
+      "cases": [
+        "one_tail_replaced_by_call"
+      ],
+      "result": {
+        "call_seeds": [
+          8824096,
+          8825200,
+          8827376,
+          8828496,
+          8828656,
+          8828848,
+          8829152,
+          8829536,
+          8830304,
+          8830592,
+          8830960,
+          8831200,
+          8834464,
+          8835200,
+          8836192
+        ],
+        "jump_promotions": [],
+        "final": [
+          8824096,
+          8825200,
+          8827376,
+          8828496,
+          8828656,
+          8828848,
+          8829152,
+          8829536,
+          8830304,
+          8830592,
+          8830960,
+          8831200,
+          8834464,
+          8835200,
+          8836192
+        ],
+        "instructions": 3420,
+        "distinct_direct_targets": 366
+      }
+    },
+    {
+      "cases": [
+        "two_source_owners_with_profile"
+      ],
+      "result": {
+        "call_seeds": [
+          8824096,
+          8825200,
+          8827376,
+          8828656,
+          8828848,
+          8829152,
+          8829536,
+          8830304,
+          8830592,
+          8830960,
+          8831200,
+          8834464,
+          8835200,
+          8836192
+        ],
+        "jump_promotions": [
+          [
+            8828496
+          ]
+        ],
+        "final": [
+          8824096,
+          8825200,
+          8827376,
+          8828496,
+          8828656,
+          8828848,
+          8829152,
+          8829536,
+          8830304,
+          8830592,
+          8830960,
+          8831200,
+          8834464,
+          8835200,
+          8836192
+        ],
+        "instructions": 3420,
+        "distinct_direct_targets": 366
+      }
+    },
+    {
+      "cases": [
+        "strict_empty"
+      ],
+      "result": {
+        "call_seeds": [],
+        "jump_promotions": [],
+        "final": [],
+        "instructions": 3420,
+        "distinct_direct_targets": 366
+      }
+    },
+    {
+      "cases": [
+        "strict_source_key_at_caller"
+      ],
+      "result": {
+        "call_seeds": [
+          8828656
+        ],
+        "jump_promotions": [],
+        "final": [
+          8828656
+        ],
+        "instructions": 3420,
+        "distinct_direct_targets": 366
+      }
+    },
+    {
+      "cases": [
+        "cascade_absent"
+      ],
+      "result": {
+        "call_seeds": [
+          4144,
+          4192,
+          4240,
+          4288
+        ],
+        "jump_promotions": [],
+        "final": [
+          4144,
+          4192,
+          4240,
+          4288
+        ],
+        "instructions": 168,
+        "distinct_direct_targets": 7
+      }
+    },
+    {
+      "cases": [
+        "cascade_attached"
+      ],
+      "result": {
+        "call_seeds": [
+          4144,
+          4192,
+          4240,
+          4288
+        ],
+        "jump_promotions": [
+          [
+            4168
+          ],
+          [
+            4216
+          ]
+        ],
+        "final": [
+          4144,
+          4168,
+          4192,
+          4216,
+          4240,
+          4288
+        ],
+        "instructions": 168,
+        "distinct_direct_targets": 7
+      }
+    }
+  ],
+  "scope": [
+    "Contiguous original code with direct transfers only, scanned at two independently loaded addresses",
+    "Native StrictFuncDiscovery default is zero. Auxiliary candidate file is empty",
+    "Post-scan candidate set precedes profile filtering and recursive function decoding"
+  ],
+  "ranges": {
+    "strict_discovery_option": {
+      "start_rva": 418470,
+      "end_rva": 418615,
+      "sha256": "7b8b37352961dc8da37192fdcd74d2246a838526f320d5cd42a3b93cb8d7b3f2",
+      "instructions": 27
+    },
+    "direct_call_gate": {
+      "start_rva": 1706083,
+      "end_rva": 1706252,
+      "sha256": "ecbf8d013ff31e60a6c39e3de0415a43344e08121d27dc351f734d1f591d0362",
+      "instructions": 36
+    },
+    "record_call_destination": {
+      "start_rva": 1706369,
+      "end_rva": 1706426,
+      "sha256": "848e399afe39043a5ae1d954f96647c7ba0e6f1a1f7e41f6630552536c4fdec6",
+      "instructions": 13
+    },
+    "group_jump_sources_by_owner": {
+      "start_rva": 1708905,
+      "end_rva": 1709080,
+      "sha256": "2c9c769a517178244b43370de7d247d2ca72bdf23fcad3bab225470cbf410be7",
+      "instructions": 37
+    },
+    "promote_shared_jump_target": {
+      "start_rva": 1709120,
+      "end_rva": 1709164,
+      "sha256": "8ec0248d526a8ef6acbbc7d5d5b545232548cfc8905550b39465c940f3e14864",
+      "instructions": 8
+    },
+    "repeat_candidate_walk": {
+      "start_rva": 1709418,
+      "end_rva": 1709481,
+      "sha256": "c9fbd04dde6c9658d951932f4dd33d5c64300bd5439ea0ebdbc16db4f38fa1e1",
+      "instructions": 12
+    }
+  }
+}

@@ -1,0 +1,5793 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "traverse_raw_profile_functions_and_check_penultimate_branch": {
+      "start_rva": 1522240,
+      "end_rva": 1522832,
+      "sha256": "2a37835759a93e54bd01cd62341b9dd4eef3f4188d4e5cd888967790998f24b7",
+      "instructions": 132
+    },
+    "probe_colliding_symbol_buckets": {
+      "start_rva": 1523034,
+      "end_rva": 1523104,
+      "sha256": "5422d9816ee1bd729689fc513077a0807ed6554d4d2b1f3886fdb1065d4156c8",
+      "instructions": 15
+    },
+    "detect_tail_call_annotation": {
+      "start_rva": 3204208,
+      "end_rva": 3204407,
+      "sha256": "346feb70e06c9ac2397bdc83ac85b40b395f31ae3959fd98366f06b8943dcc7a",
+      "instructions": 68
+    }
+  },
+  "comparison": {
+    "cases": 240,
+    "successor_slots": 720,
+    "witnesses": [
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 0,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            125,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            125,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            113,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            113,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            122,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            122,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            136,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            136,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 1,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            125,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            125,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            113,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            113,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            122,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            122,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            136,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            136,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 6442450944,
+        "mode": 2,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 0,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            101,
+            71
+          ],
+          [
+            103,
+            73
+          ],
+          [
+            107,
+            79
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            125,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            125,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            113,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            113,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            122,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            122,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            136,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            136,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 1,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            125,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            125,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            113,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            113,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 64,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            122,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            122,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            136,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            136,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "branch",
+        "earlier": null,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 1,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "non_branch",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "tail_call",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 1,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "direct",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "collision",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "absent",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      },
+      {
+        "base": 13958643712,
+        "mode": 2,
+        "target": 80,
+        "flags": "single",
+        "earlier": 16,
+        "symbol_table": "empty",
+        "checked_branch": 0,
+        "read_symbol": 0,
+        "final": [
+          [
+            114,
+            6
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            134,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "fixtures": [
+    "decoded instructions, classification, and symbol lookup result",
+    "symbol-to-block map and raw native profile"
+  ]
+}

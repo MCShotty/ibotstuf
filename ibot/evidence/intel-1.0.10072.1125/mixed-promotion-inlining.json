@@ -1,0 +1,7266 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "compilations": 54,
+    "layouts": 108,
+    "inlined_bodies": 64,
+    "hardware_pairs": 980544,
+    "independent_helper_executions": 538200
+  },
+  "variants": [
+    {
+      "index_bits": 32,
+      "stack_helper": false,
+      "input_sha256": "2aa322510582a1f0933defc4ecf7d62d825f359a6f3df71d993d6bcfa2042146",
+      "helpers": {
+        "add3": {
+          "rva": 65664,
+          "code": "8d4203c3"
+        },
+        "times7": {
+          "rva": 65680,
+          "code": "8d04d50000000029d0c3"
+        },
+        "inverse": {
+          "rva": 65696,
+          "code": "89d0f7d0c3"
+        }
+      },
+      "cases": [
+        {
+          "workload": "even_switch_at_cutoff",
+          "helper_calls": [
+            100,
+            0,
+            0
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "switch",
+                    9900
+                  ],
+                  [
+                    "call",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "switch"
+                ],
+                "switch_cases": [],
+                "call_targets": [],
+                "call_targets_in_call_only_model": [
+                  0
+                ]
+              },
+              "accounting": {
+                "arm_counts": [],
+                "fallback_count": 100,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  2100,
+                  2000,
+                  2000
+                ],
+                "remaining_block_counts": [
+                  2100,
+                  2000,
+                  2000
+                ]
+              },
+              "observed_helper_entries": [
+                2100,
+                2000,
+                2000
+              ],
+              "paths": {
+                "table_reads": 9900,
+                "indirect_jumps": 9900,
+                "direct_calls": 0,
+                "indirect_calls": 100,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  100,
+                  0,
+                  0
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [],
+              "section_hashes": [
+                "625cd1c399c293d6a259ef8837aaf887999ea0e326cbf359350b025e19819ee0",
+                "625cd1c399c293d6a259ef8837aaf887999ea0e326cbf359350b025e19819ee0"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "switch",
+                    9900
+                  ],
+                  [
+                    "call",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "switch"
+                ],
+                "switch_cases": [],
+                "call_targets": [],
+                "call_targets_in_call_only_model": [
+                  0
+                ]
+              },
+              "accounting": {
+                "arm_counts": [],
+                "fallback_count": 100,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  2100,
+                  2000,
+                  2000
+                ],
+                "remaining_block_counts": [
+                  2100,
+                  2000,
+                  2000
+                ]
+              },
+              "observed_helper_entries": [
+                2100,
+                2000,
+                2000
+              ],
+              "paths": {
+                "table_reads": 9900,
+                "indirect_jumps": 9900,
+                "direct_calls": 0,
+                "indirect_calls": 100,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  100,
+                  0,
+                  0
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [],
+              "section_hashes": [
+                "625cd1c399c293d6a259ef8837aaf887999ea0e326cbf359350b025e19819ee0",
+                "625cd1c399c293d6a259ef8837aaf887999ea0e326cbf359350b025e19819ee0"
+              ],
+              "static_pe_sha256": "414c2e75e6f855e996ef27bba0dbb7698487fa48aeef5f7587336d86691f44d4",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            }
+          ]
+        },
+        {
+          "workload": "even_switch_one_visit_moved",
+          "helper_calls": [
+            101,
+            0,
+            0
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "switch",
+                    9899
+                  ],
+                  [
+                    "call",
+                    101
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [],
+                "call_targets": [
+                  0
+                ],
+                "call_targets_in_call_only_model": [
+                  0
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    101
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    101
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    2101
+                  ]
+                ],
+                "remaining_entries": [
+                  2000,
+                  2000,
+                  2000
+                ],
+                "remaining_block_counts": [
+                  2000,
+                  2000,
+                  2000
+                ]
+              },
+              "observed_helper_entries": [
+                2000,
+                2000,
+                2000
+              ],
+              "paths": {
+                "table_reads": 9899,
+                "indirect_jumps": 9899,
+                "direct_calls": 0,
+                "indirect_calls": 0,
+                "inlined_calls": 101,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  75,
+                  77,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "b00c9c92263958372f9f0ed1b336ba353d18a744aa8de4fa28c4cfce75eb7745",
+                "c6f4011ef760c2d40417f04e66a70ad195835565e1c16a6aeefb3b1cf2523bb8"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "switch",
+                    9899
+                  ],
+                  [
+                    "call",
+                    101
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [],
+                "call_targets": [
+                  0
+                ],
+                "call_targets_in_call_only_model": [
+                  0
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    101
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    101
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    2101
+                  ]
+                ],
+                "remaining_entries": [
+                  2000,
+                  2000,
+                  2000
+                ],
+                "remaining_block_counts": [
+                  2000,
+                  2000,
+                  2000
+                ]
+              },
+              "observed_helper_entries": [
+                2000,
+                2000,
+                2000
+              ],
+              "paths": {
+                "table_reads": 9899,
+                "indirect_jumps": 9899,
+                "direct_calls": 0,
+                "indirect_calls": 0,
+                "inlined_calls": 101,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  75,
+                  78,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "c47c80b15f32e3f05322275cf6e020cc42fe21812e00fc7f8abe9989f32dd418",
+                "c47c80b15f32e3f05322275cf6e020cc42fe21812e00fc7f8abe9989f32dd418"
+              ],
+              "static_pe_sha256": "fb30a06a62e51d4613bd83cfccce2aaba5fcaa8de8bf8cad7f5746a03f4ccf5f",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            }
+          ]
+        },
+        {
+          "workload": "even_call_at_cutoff",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "call",
+                    9900
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call"
+                ],
+                "switch_cases": [],
+                "call_targets": [],
+                "call_targets_in_call_only_model": []
+              },
+              "accounting": {
+                "arm_counts": [],
+                "fallback_count": 9900,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  5300,
+                  5300,
+                  5300
+                ],
+                "remaining_block_counts": [
+                  5300,
+                  5300,
+                  5300
+                ]
+              },
+              "observed_helper_entries": [
+                5300,
+                5300,
+                5300
+              ],
+              "paths": {
+                "table_reads": 100,
+                "indirect_jumps": 100,
+                "direct_calls": 0,
+                "indirect_calls": 9900,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  3300,
+                  3300,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [],
+              "section_hashes": [
+                "a12082ae09e2e8abd748876c9a29ef9b6f182b75259155df2f7676d6e37d52e8",
+                "a12082ae09e2e8abd748876c9a29ef9b6f182b75259155df2f7676d6e37d52e8"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "call",
+                    9900
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call"
+                ],
+                "switch_cases": [],
+                "call_targets": [],
+                "call_targets_in_call_only_model": []
+              },
+              "accounting": {
+                "arm_counts": [],
+                "fallback_count": 9900,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  5300,
+                  5300,
+                  5300
+                ],
+                "remaining_block_counts": [
+                  5300,
+                  5300,
+                  5300
+                ]
+              },
+              "observed_helper_entries": [
+                5300,
+                5300,
+                5300
+              ],
+              "paths": {
+                "table_reads": 100,
+                "indirect_jumps": 100,
+                "direct_calls": 0,
+                "indirect_calls": 9900,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  3300,
+                  3300,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [],
+              "section_hashes": [
+                "a12082ae09e2e8abd748876c9a29ef9b6f182b75259155df2f7676d6e37d52e8",
+                "a12082ae09e2e8abd748876c9a29ef9b6f182b75259155df2f7676d6e37d52e8"
+              ],
+              "static_pe_sha256": "259e51724124dfe3405f30b586115af41fd8cb0b041f4f32fbd4430c9d76a9c0",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            }
+          ]
+        },
+        {
+          "workload": "equal_site_weights_control",
+          "helper_calls": [
+            50,
+            30,
+            20
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 100,
+                "ranked": [
+                  [
+                    "call",
+                    100
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "fallback_count": 20,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    2050
+                  ],
+                  [
+                    1,
+                    2030
+                  ]
+                ],
+                "remaining_entries": [
+                  2000,
+                  2000,
+                  2020
+                ],
+                "remaining_block_counts": [
+                  2000,
+                  2000,
+                  2020
+                ]
+              },
+              "observed_helper_entries": [
+                2000,
+                2000,
+                2020
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 20,
+                "inlined_calls": 80,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  20
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  48,
+                  50,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65680,
+                  63,
+                  65,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "e833651f05d51a6332c6b16440a72d78f9dd105f813d5fa60da714d70b291198",
+                "b2baa09969e25fbfe5f9c1106b9f74873fdead5137b8eb1f0c2092f5c524892e"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 736,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 100,
+                "ranked": [
+                  [
+                    "call",
+                    100
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "fallback_count": 20,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    2050
+                  ],
+                  [
+                    1,
+                    2030
+                  ]
+                ],
+                "remaining_entries": [
+                  2000,
+                  2000,
+                  2020
+                ],
+                "remaining_block_counts": [
+                  2000,
+                  2000,
+                  2020
+                ]
+              },
+              "observed_helper_entries": [
+                2000,
+                2000,
+                2020
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 20,
+                "inlined_calls": 80,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  20
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  37,
+                  40,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65680,
+                  49,
+                  52,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "ebe050bab46742eb7c22ac6084d60587691bbd7af3867f369df27d4a76207898",
+                "ebe050bab46742eb7c22ac6084d60587691bbd7af3867f369df27d4a76207898"
+              ],
+              "static_pe_sha256": "379b472b40c3453119af76584043a740d532e3879b15732642afc4476f7d6d33",
+              "hardware_pairs": 736,
+              "independent_helper_executions": 12000
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            0,
+            0,
+            0
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    3300
+                  ],
+                  [
+                    1,
+                    3300
+                  ]
+                ],
+                "remaining_entries": [
+                  0,
+                  0,
+                  3300
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "observed_helper_entries": [
+                0,
+                0,
+                3300
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65680,
+                  24,
+                  26,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "b740be6f43db5a41daceb005a8c42a654e48fb266d998b5d8b28af5468278167",
+                "36956597e85070c95c3d92931dc041fa4a11904abf1294bf960dcb6520a05998"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 0
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    3300
+                  ],
+                  [
+                    1,
+                    3300
+                  ]
+                ],
+                "remaining_entries": [
+                  0,
+                  0,
+                  3300
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "observed_helper_entries": [
+                0,
+                0,
+                3300
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  12,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65680,
+                  21,
+                  24,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "d1924bc37f32dd656c84b6922aaf2dd61f5cca929b1a6f5eef83b358124a559b",
+                "d1924bc37f32dd656c84b6922aaf2dd61f5cca929b1a6f5eef83b358124a559b"
+              ],
+              "static_pe_sha256": "634a7d41bf313cc1cd2d066b9cdca8de8a357975bf05813f6447a6cdf8b54722",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 0
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            1649,
+            1649,
+            1649
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    4949
+                  ],
+                  [
+                    1,
+                    4949
+                  ]
+                ],
+                "remaining_entries": [
+                  0,
+                  0,
+                  4949
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  4949
+                ]
+              },
+              "observed_helper_entries": [
+                1649,
+                1649,
+                4949
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65680,
+                  24,
+                  26,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "b740be6f43db5a41daceb005a8c42a654e48fb266d998b5d8b28af5468278167",
+                "36956597e85070c95c3d92931dc041fa4a11904abf1294bf960dcb6520a05998"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9894
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    4949
+                  ],
+                  [
+                    1,
+                    4949
+                  ]
+                ],
+                "remaining_entries": [
+                  0,
+                  0,
+                  4949
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  4949
+                ]
+              },
+              "observed_helper_entries": [
+                1649,
+                1649,
+                4949
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  12,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65680,
+                  21,
+                  24,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "d1924bc37f32dd656c84b6922aaf2dd61f5cca929b1a6f5eef83b358124a559b",
+                "d1924bc37f32dd656c84b6922aaf2dd61f5cca929b1a6f5eef83b358124a559b"
+              ],
+              "static_pe_sha256": "634a7d41bf313cc1cd2d066b9cdca8de8a357975bf05813f6447a6cdf8b54722",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9894
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            1650,
+            1650,
+            1650
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "remaining_entries": [
+                  0,
+                  0,
+                  4950
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  4950
+                ]
+              },
+              "observed_helper_entries": [
+                1650,
+                1650,
+                4950
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65680,
+                  24,
+                  26,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "b740be6f43db5a41daceb005a8c42a654e48fb266d998b5d8b28af5468278167",
+                "36956597e85070c95c3d92931dc041fa4a11904abf1294bf960dcb6520a05998"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9900
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "remaining_entries": [
+                  0,
+                  0,
+                  4950
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  4950
+                ]
+              },
+              "observed_helper_entries": [
+                1650,
+                1650,
+                4950
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  12,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65680,
+                  21,
+                  24,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "d1924bc37f32dd656c84b6922aaf2dd61f5cca929b1a6f5eef83b358124a559b",
+                "d1924bc37f32dd656c84b6922aaf2dd61f5cca929b1a6f5eef83b358124a559b"
+              ],
+              "static_pe_sha256": "634a7d41bf313cc1cd2d066b9cdca8de8a357975bf05813f6447a6cdf8b54722",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9900
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            1651,
+            1651,
+            1651
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    4951
+                  ],
+                  [
+                    1,
+                    4951
+                  ]
+                ],
+                "remaining_entries": [
+                  1,
+                  1,
+                  4951
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  4951
+                ]
+              },
+              "observed_helper_entries": [
+                1651,
+                1651,
+                4951
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65680,
+                  24,
+                  26,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "b740be6f43db5a41daceb005a8c42a654e48fb266d998b5d8b28af5468278167",
+                "36956597e85070c95c3d92931dc041fa4a11904abf1294bf960dcb6520a05998"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9906
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    4951
+                  ],
+                  [
+                    1,
+                    4951
+                  ]
+                ],
+                "remaining_entries": [
+                  1,
+                  1,
+                  4951
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  4951
+                ]
+              },
+              "observed_helper_entries": [
+                1651,
+                1651,
+                4951
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  12,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65680,
+                  21,
+                  24,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "d1924bc37f32dd656c84b6922aaf2dd61f5cca929b1a6f5eef83b358124a559b",
+                "d1924bc37f32dd656c84b6922aaf2dd61f5cca929b1a6f5eef83b358124a559b"
+              ],
+              "static_pe_sha256": "634a7d41bf313cc1cd2d066b9cdca8de8a357975bf05813f6447a6cdf8b54722",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9906
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    5300
+                  ],
+                  [
+                    1,
+                    5300
+                  ]
+                ],
+                "remaining_entries": [
+                  350,
+                  350,
+                  5300
+                ],
+                "remaining_block_counts": [
+                  350,
+                  350,
+                  5300
+                ]
+              },
+              "observed_helper_entries": [
+                2000,
+                2000,
+                5300
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65680,
+                  24,
+                  26,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "b740be6f43db5a41daceb005a8c42a654e48fb266d998b5d8b28af5468278167",
+                "36956597e85070c95c3d92931dc041fa4a11904abf1294bf960dcb6520a05998"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    5300
+                  ],
+                  [
+                    1,
+                    5300
+                  ]
+                ],
+                "remaining_entries": [
+                  350,
+                  350,
+                  5300
+                ],
+                "remaining_block_counts": [
+                  350,
+                  350,
+                  5300
+                ]
+              },
+              "observed_helper_entries": [
+                2000,
+                2000,
+                5300
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  12,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65680,
+                  21,
+                  24,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "d1924bc37f32dd656c84b6922aaf2dd61f5cca929b1a6f5eef83b358124a559b",
+                "d1924bc37f32dd656c84b6922aaf2dd61f5cca929b1a6f5eef83b358124a559b"
+              ],
+              "static_pe_sha256": "634a7d41bf313cc1cd2d066b9cdca8de8a357975bf05813f6447a6cdf8b54722",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index_bits": 64,
+      "stack_helper": false,
+      "input_sha256": "709ea548fd9f04fdd5547f9f5b04278e8c8432b82e7b3b71bd723ed24c292d1b",
+      "helpers": {
+        "add3": {
+          "rva": 65664,
+          "code": "8d4203c3"
+        },
+        "times7": {
+          "rva": 65680,
+          "code": "8d04d50000000029d0c3"
+        },
+        "inverse": {
+          "rva": 65696,
+          "code": "89d0f7d0c3"
+        }
+      },
+      "cases": [
+        {
+          "workload": "even_switch_at_cutoff",
+          "helper_calls": [
+            100,
+            0,
+            0
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "switch",
+                    9900
+                  ],
+                  [
+                    "call",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "switch"
+                ],
+                "switch_cases": [],
+                "call_targets": [],
+                "call_targets_in_call_only_model": [
+                  0
+                ]
+              },
+              "accounting": {
+                "arm_counts": [],
+                "fallback_count": 100,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  2100,
+                  2000,
+                  2000
+                ],
+                "remaining_block_counts": [
+                  2100,
+                  2000,
+                  2000
+                ]
+              },
+              "observed_helper_entries": [
+                2100,
+                2000,
+                2000
+              ],
+              "paths": {
+                "table_reads": 9900,
+                "indirect_jumps": 9900,
+                "direct_calls": 0,
+                "indirect_calls": 100,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  100,
+                  0,
+                  0
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [],
+              "section_hashes": [
+                "08208e8af381f72f95f5dc98da8c84dc88071286ba455b66fac48f3da6b8f0f4",
+                "08208e8af381f72f95f5dc98da8c84dc88071286ba455b66fac48f3da6b8f0f4"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "switch",
+                    9900
+                  ],
+                  [
+                    "call",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "switch"
+                ],
+                "switch_cases": [],
+                "call_targets": [],
+                "call_targets_in_call_only_model": [
+                  0
+                ]
+              },
+              "accounting": {
+                "arm_counts": [],
+                "fallback_count": 100,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  2100,
+                  2000,
+                  2000
+                ],
+                "remaining_block_counts": [
+                  2100,
+                  2000,
+                  2000
+                ]
+              },
+              "observed_helper_entries": [
+                2100,
+                2000,
+                2000
+              ],
+              "paths": {
+                "table_reads": 9900,
+                "indirect_jumps": 9900,
+                "direct_calls": 0,
+                "indirect_calls": 100,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  100,
+                  0,
+                  0
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [],
+              "section_hashes": [
+                "08208e8af381f72f95f5dc98da8c84dc88071286ba455b66fac48f3da6b8f0f4",
+                "08208e8af381f72f95f5dc98da8c84dc88071286ba455b66fac48f3da6b8f0f4"
+              ],
+              "static_pe_sha256": "314f4def72a1757f452ab3ac4bde1a524b822cbb44259c64dabd98c0357b3075",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            }
+          ]
+        },
+        {
+          "workload": "even_switch_one_visit_moved",
+          "helper_calls": [
+            101,
+            0,
+            0
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "switch",
+                    9899
+                  ],
+                  [
+                    "call",
+                    101
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [],
+                "call_targets": [
+                  0
+                ],
+                "call_targets_in_call_only_model": [
+                  0
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    101
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    101
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    2101
+                  ]
+                ],
+                "remaining_entries": [
+                  2000,
+                  2000,
+                  2000
+                ],
+                "remaining_block_counts": [
+                  2000,
+                  2000,
+                  2000
+                ]
+              },
+              "observed_helper_entries": [
+                2000,
+                2000,
+                2000
+              ],
+              "paths": {
+                "table_reads": 9899,
+                "indirect_jumps": 9899,
+                "direct_calls": 0,
+                "indirect_calls": 0,
+                "inlined_calls": 101,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  74,
+                  76,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "b28e20622a03ef1ac2f2a074e5124b9e0f5b701a6e01841aafbbf001eb425593",
+                "a452d760f8fdf8fd46bdfdcb115a240818f4eb2ca187d3d13330f78c866503f6"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "switch",
+                    9899
+                  ],
+                  [
+                    "call",
+                    101
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [],
+                "call_targets": [
+                  0
+                ],
+                "call_targets_in_call_only_model": [
+                  0
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    101
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    101
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    2101
+                  ]
+                ],
+                "remaining_entries": [
+                  2000,
+                  2000,
+                  2000
+                ],
+                "remaining_block_counts": [
+                  2000,
+                  2000,
+                  2000
+                ]
+              },
+              "observed_helper_entries": [
+                2000,
+                2000,
+                2000
+              ],
+              "paths": {
+                "table_reads": 9899,
+                "indirect_jumps": 9899,
+                "direct_calls": 0,
+                "indirect_calls": 0,
+                "inlined_calls": 101,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  74,
+                  77,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "a577c09bac2eb676910382c62752d4ec1f65b9e883da6b436dd35b34a4a8139e",
+                "a577c09bac2eb676910382c62752d4ec1f65b9e883da6b436dd35b34a4a8139e"
+              ],
+              "static_pe_sha256": "825985f9c469edd29c56332bbc74c33e32f5f089635ebdc6e70333ed731e5b8d",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            }
+          ]
+        },
+        {
+          "workload": "even_call_at_cutoff",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "call",
+                    9900
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call"
+                ],
+                "switch_cases": [],
+                "call_targets": [],
+                "call_targets_in_call_only_model": []
+              },
+              "accounting": {
+                "arm_counts": [],
+                "fallback_count": 9900,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  5300,
+                  5300,
+                  5300
+                ],
+                "remaining_block_counts": [
+                  5300,
+                  5300,
+                  5300
+                ]
+              },
+              "observed_helper_entries": [
+                5300,
+                5300,
+                5300
+              ],
+              "paths": {
+                "table_reads": 100,
+                "indirect_jumps": 100,
+                "direct_calls": 0,
+                "indirect_calls": 9900,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  3300,
+                  3300,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [],
+              "section_hashes": [
+                "ce671202226753b49ee084965c79431400ee57f7ae605c4f8735f03b90db659d",
+                "ce671202226753b49ee084965c79431400ee57f7ae605c4f8735f03b90db659d"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "call",
+                    9900
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call"
+                ],
+                "switch_cases": [],
+                "call_targets": [],
+                "call_targets_in_call_only_model": []
+              },
+              "accounting": {
+                "arm_counts": [],
+                "fallback_count": 9900,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  5300,
+                  5300,
+                  5300
+                ],
+                "remaining_block_counts": [
+                  5300,
+                  5300,
+                  5300
+                ]
+              },
+              "observed_helper_entries": [
+                5300,
+                5300,
+                5300
+              ],
+              "paths": {
+                "table_reads": 100,
+                "indirect_jumps": 100,
+                "direct_calls": 0,
+                "indirect_calls": 9900,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  3300,
+                  3300,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [],
+              "section_hashes": [
+                "ce671202226753b49ee084965c79431400ee57f7ae605c4f8735f03b90db659d",
+                "ce671202226753b49ee084965c79431400ee57f7ae605c4f8735f03b90db659d"
+              ],
+              "static_pe_sha256": "4b0e83124227a87497eb14c75d5f9a238296c8d4819a151ec3a23696de0bed15",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            }
+          ]
+        },
+        {
+          "workload": "equal_site_weights_control",
+          "helper_calls": [
+            50,
+            30,
+            20
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 100,
+                "ranked": [
+                  [
+                    "call",
+                    100
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "fallback_count": 20,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    2050
+                  ],
+                  [
+                    1,
+                    2030
+                  ]
+                ],
+                "remaining_entries": [
+                  2000,
+                  2000,
+                  2020
+                ],
+                "remaining_block_counts": [
+                  2000,
+                  2000,
+                  2020
+                ]
+              },
+              "observed_helper_entries": [
+                2000,
+                2000,
+                2020
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 20,
+                "inlined_calls": 80,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  20
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  47,
+                  49,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65680,
+                  62,
+                  64,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "95a1ca3d05f258b37d8760f156486d62a8aa39b277256f0dd4508015093c037d",
+                "550621799ba79d6cd975f562c8136829477baa034c5ba731ccbb968824f59e18"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 736,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 100,
+                "ranked": [
+                  [
+                    "call",
+                    100
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "fallback_count": 20,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    2050
+                  ],
+                  [
+                    1,
+                    2030
+                  ]
+                ],
+                "remaining_entries": [
+                  2000,
+                  2000,
+                  2020
+                ],
+                "remaining_block_counts": [
+                  2000,
+                  2000,
+                  2020
+                ]
+              },
+              "observed_helper_entries": [
+                2000,
+                2000,
+                2020
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 20,
+                "inlined_calls": 80,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  20
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  36,
+                  39,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65680,
+                  48,
+                  51,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "61372d8145d9d9ad7d791c0b12ea95b3c611585e1b40e1b6d9db6b11eed2fb80",
+                "61372d8145d9d9ad7d791c0b12ea95b3c611585e1b40e1b6d9db6b11eed2fb80"
+              ],
+              "static_pe_sha256": "104490b98ab76ae154ec87482e96f7b16c492a2f73061001cf93786701d33eef",
+              "hardware_pairs": 736,
+              "independent_helper_executions": 12000
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            0,
+            0,
+            0
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    3300
+                  ],
+                  [
+                    1,
+                    3300
+                  ]
+                ],
+                "remaining_entries": [
+                  0,
+                  0,
+                  3300
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "observed_helper_entries": [
+                0,
+                0,
+                3300
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  10,
+                  12,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65680,
+                  25,
+                  27,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "2a971dcd6126becd36904248367ccc5dc904023d50c7846977bf9810ed363409",
+                "08fd6152f22fcf39e7318448f556715cc34466abbfd0c77957fb79087e0a24d1"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 0
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    3300
+                  ],
+                  [
+                    1,
+                    3300
+                  ]
+                ],
+                "remaining_entries": [
+                  0,
+                  0,
+                  3300
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "observed_helper_entries": [
+                0,
+                0,
+                3300
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  10,
+                  13,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65680,
+                  22,
+                  25,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "93b728586f1432366d3b249da6f914551a175951a0d9a864bc64316a27febe95",
+                "93b728586f1432366d3b249da6f914551a175951a0d9a864bc64316a27febe95"
+              ],
+              "static_pe_sha256": "6d1bec8691c7d8a39f44b4c4801e6571873681662b67588fba0e940d95a56592",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 0
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            1649,
+            1649,
+            1649
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    4949
+                  ],
+                  [
+                    1,
+                    4949
+                  ]
+                ],
+                "remaining_entries": [
+                  0,
+                  0,
+                  4949
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  4949
+                ]
+              },
+              "observed_helper_entries": [
+                1649,
+                1649,
+                4949
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  10,
+                  12,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65680,
+                  25,
+                  27,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "2a971dcd6126becd36904248367ccc5dc904023d50c7846977bf9810ed363409",
+                "08fd6152f22fcf39e7318448f556715cc34466abbfd0c77957fb79087e0a24d1"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9894
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    4949
+                  ],
+                  [
+                    1,
+                    4949
+                  ]
+                ],
+                "remaining_entries": [
+                  0,
+                  0,
+                  4949
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  4949
+                ]
+              },
+              "observed_helper_entries": [
+                1649,
+                1649,
+                4949
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  10,
+                  13,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65680,
+                  22,
+                  25,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "93b728586f1432366d3b249da6f914551a175951a0d9a864bc64316a27febe95",
+                "93b728586f1432366d3b249da6f914551a175951a0d9a864bc64316a27febe95"
+              ],
+              "static_pe_sha256": "6d1bec8691c7d8a39f44b4c4801e6571873681662b67588fba0e940d95a56592",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9894
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            1650,
+            1650,
+            1650
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "remaining_entries": [
+                  0,
+                  0,
+                  4950
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  4950
+                ]
+              },
+              "observed_helper_entries": [
+                1650,
+                1650,
+                4950
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  10,
+                  12,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65680,
+                  25,
+                  27,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "2a971dcd6126becd36904248367ccc5dc904023d50c7846977bf9810ed363409",
+                "08fd6152f22fcf39e7318448f556715cc34466abbfd0c77957fb79087e0a24d1"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9900
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "remaining_entries": [
+                  0,
+                  0,
+                  4950
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  4950
+                ]
+              },
+              "observed_helper_entries": [
+                1650,
+                1650,
+                4950
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  10,
+                  13,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65680,
+                  22,
+                  25,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "93b728586f1432366d3b249da6f914551a175951a0d9a864bc64316a27febe95",
+                "93b728586f1432366d3b249da6f914551a175951a0d9a864bc64316a27febe95"
+              ],
+              "static_pe_sha256": "6d1bec8691c7d8a39f44b4c4801e6571873681662b67588fba0e940d95a56592",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9900
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            1651,
+            1651,
+            1651
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    4951
+                  ],
+                  [
+                    1,
+                    4951
+                  ]
+                ],
+                "remaining_entries": [
+                  1,
+                  1,
+                  4951
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  4951
+                ]
+              },
+              "observed_helper_entries": [
+                1651,
+                1651,
+                4951
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  10,
+                  12,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65680,
+                  25,
+                  27,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "2a971dcd6126becd36904248367ccc5dc904023d50c7846977bf9810ed363409",
+                "08fd6152f22fcf39e7318448f556715cc34466abbfd0c77957fb79087e0a24d1"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9906
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    4951
+                  ],
+                  [
+                    1,
+                    4951
+                  ]
+                ],
+                "remaining_entries": [
+                  1,
+                  1,
+                  4951
+                ],
+                "remaining_block_counts": [
+                  0,
+                  0,
+                  4951
+                ]
+              },
+              "observed_helper_entries": [
+                1651,
+                1651,
+                4951
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  10,
+                  13,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65680,
+                  22,
+                  25,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "93b728586f1432366d3b249da6f914551a175951a0d9a864bc64316a27febe95",
+                "93b728586f1432366d3b249da6f914551a175951a0d9a864bc64316a27febe95"
+              ],
+              "static_pe_sha256": "6d1bec8691c7d8a39f44b4c4801e6571873681662b67588fba0e940d95a56592",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9906
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    5300
+                  ],
+                  [
+                    1,
+                    5300
+                  ]
+                ],
+                "remaining_entries": [
+                  350,
+                  350,
+                  5300
+                ],
+                "remaining_block_counts": [
+                  350,
+                  350,
+                  5300
+                ]
+              },
+              "observed_helper_entries": [
+                2000,
+                2000,
+                5300
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  10,
+                  12,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65680,
+                  25,
+                  27,
+                  0
+                ]
+              ],
+              "section_hashes": [
+                "2a971dcd6126becd36904248367ccc5dc904023d50c7846977bf9810ed363409",
+                "08fd6152f22fcf39e7318448f556715cc34466abbfd0c77957fb79087e0a24d1"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  0,
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    0,
+                    5300
+                  ],
+                  [
+                    1,
+                    5300
+                  ]
+                ],
+                "remaining_entries": [
+                  350,
+                  350,
+                  5300
+                ],
+                "remaining_block_counts": [
+                  350,
+                  350,
+                  5300
+                ]
+              },
+              "observed_helper_entries": [
+                2000,
+                2000,
+                5300
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 0,
+                "indirect_calls": 3300,
+                "inlined_calls": 6600,
+                "source_helper_visits": [
+                  0,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  10,
+                  13,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65680,
+                  22,
+                  25,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "93b728586f1432366d3b249da6f914551a175951a0d9a864bc64316a27febe95",
+                "93b728586f1432366d3b249da6f914551a175951a0d9a864bc64316a27febe95"
+              ],
+              "static_pe_sha256": "6d1bec8691c7d8a39f44b4c4801e6571873681662b67588fba0e940d95a56592",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index_bits": 32,
+      "stack_helper": true,
+      "input_sha256": "ef0b211cff9bd230bd2757e6df625625ecca7052b0e3c05418e77990ca5a5e02",
+      "helpers": {
+        "add3": {
+          "rva": 65664,
+          "code": "4883ec188954240c8b44240c4883c41883c003c3"
+        },
+        "times7": {
+          "rva": 65696,
+          "code": "8d04d50000000029d0c3"
+        },
+        "inverse": {
+          "rva": 65712,
+          "code": "89d0f7d0c3"
+        }
+      },
+      "cases": [
+        {
+          "workload": "even_switch_at_cutoff",
+          "helper_calls": [
+            100,
+            0,
+            0
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "switch",
+                    9900
+                  ],
+                  [
+                    "call",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "switch"
+                ],
+                "switch_cases": [],
+                "call_targets": [],
+                "call_targets_in_call_only_model": [
+                  0
+                ]
+              },
+              "accounting": {
+                "arm_counts": [],
+                "fallback_count": 100,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  2100,
+                  2000,
+                  2000
+                ],
+                "remaining_block_counts": [
+                  2100,
+                  2000,
+                  2000
+                ]
+              },
+              "observed_helper_entries": [
+                2100,
+                2000,
+                2000
+              ],
+              "paths": {
+                "table_reads": 9900,
+                "indirect_jumps": 9900,
+                "direct_calls": 0,
+                "indirect_calls": 100,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  100,
+                  0,
+                  0
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [],
+              "section_hashes": [
+                "625cd1c399c293d6a259ef8837aaf887999ea0e326cbf359350b025e19819ee0",
+                "625cd1c399c293d6a259ef8837aaf887999ea0e326cbf359350b025e19819ee0"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "switch",
+                    9900
+                  ],
+                  [
+                    "call",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "switch"
+                ],
+                "switch_cases": [],
+                "call_targets": [],
+                "call_targets_in_call_only_model": [
+                  0
+                ]
+              },
+              "accounting": {
+                "arm_counts": [],
+                "fallback_count": 100,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  2100,
+                  2000,
+                  2000
+                ],
+                "remaining_block_counts": [
+                  2100,
+                  2000,
+                  2000
+                ]
+              },
+              "observed_helper_entries": [
+                2100,
+                2000,
+                2000
+              ],
+              "paths": {
+                "table_reads": 9900,
+                "indirect_jumps": 9900,
+                "direct_calls": 0,
+                "indirect_calls": 100,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  100,
+                  0,
+                  0
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [],
+              "section_hashes": [
+                "625cd1c399c293d6a259ef8837aaf887999ea0e326cbf359350b025e19819ee0",
+                "625cd1c399c293d6a259ef8837aaf887999ea0e326cbf359350b025e19819ee0"
+              ],
+              "static_pe_sha256": "c4a647a81acc6fc294bf13b9338dee658044a02e50c4e007f4f8efe2fcaf6918",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            }
+          ]
+        },
+        {
+          "workload": "even_switch_one_visit_moved",
+          "helper_calls": [
+            101,
+            0,
+            0
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "switch",
+                    9899
+                  ],
+                  [
+                    "call",
+                    101
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [],
+                "call_targets": [
+                  0
+                ],
+                "call_targets_in_call_only_model": [
+                  0
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    101
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  2101,
+                  2000,
+                  2000
+                ],
+                "remaining_block_counts": [
+                  2101,
+                  2000,
+                  2000
+                ]
+              },
+              "observed_helper_entries": [
+                2101,
+                2000,
+                2000
+              ],
+              "paths": {
+                "table_reads": 9899,
+                "indirect_jumps": 9899,
+                "direct_calls": 101,
+                "indirect_calls": 0,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  101,
+                  0,
+                  0
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  75,
+                  77,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  90,
+                  91,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "e157a5f381ae0c4265633c6cc12f2ddcab63b95144766ec29950b2052faa9c22",
+                "0805920af5cf292e3b926168cb1c3b831b4b7cde7e0c60d2e63172133eac67e5"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "switch",
+                    9899
+                  ],
+                  [
+                    "call",
+                    101
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [],
+                "call_targets": [
+                  0
+                ],
+                "call_targets_in_call_only_model": [
+                  0
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    101
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  2101,
+                  2000,
+                  2000
+                ],
+                "remaining_block_counts": [
+                  2101,
+                  2000,
+                  2000
+                ]
+              },
+              "observed_helper_entries": [
+                2101,
+                2000,
+                2000
+              ],
+              "paths": {
+                "table_reads": 9899,
+                "indirect_jumps": 9899,
+                "direct_calls": 101,
+                "indirect_calls": 0,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  101,
+                  0,
+                  0
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  75,
+                  78,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  87,
+                  88,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "26e81ea6990439af1b09ae8dde4be0a92c1143bb15e48bdb94ae17f70540419f",
+                "26e81ea6990439af1b09ae8dde4be0a92c1143bb15e48bdb94ae17f70540419f"
+              ],
+              "static_pe_sha256": "a04379d248f09aa03a59d80b0c0f5bb82245ed5e11c3cb3081bad822cb2d9b2f",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            }
+          ]
+        },
+        {
+          "workload": "even_call_at_cutoff",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "call",
+                    9900
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call"
+                ],
+                "switch_cases": [],
+                "call_targets": [],
+                "call_targets_in_call_only_model": []
+              },
+              "accounting": {
+                "arm_counts": [],
+                "fallback_count": 9900,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  5300,
+                  5300,
+                  5300
+                ],
+                "remaining_block_counts": [
+                  5300,
+                  5300,
+                  5300
+                ]
+              },
+              "observed_helper_entries": [
+                5300,
+                5300,
+                5300
+              ],
+              "paths": {
+                "table_reads": 100,
+                "indirect_jumps": 100,
+                "direct_calls": 0,
+                "indirect_calls": 9900,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  3300,
+                  3300,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [],
+              "section_hashes": [
+                "a12082ae09e2e8abd748876c9a29ef9b6f182b75259155df2f7676d6e37d52e8",
+                "a12082ae09e2e8abd748876c9a29ef9b6f182b75259155df2f7676d6e37d52e8"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 9900,
+                "ranked": [
+                  [
+                    "call",
+                    9900
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call"
+                ],
+                "switch_cases": [],
+                "call_targets": [],
+                "call_targets_in_call_only_model": []
+              },
+              "accounting": {
+                "arm_counts": [],
+                "fallback_count": 9900,
+                "inlined": [],
+                "requested_charges": [],
+                "entries_before_charge": [],
+                "remaining_entries": [
+                  5300,
+                  5300,
+                  5300
+                ],
+                "remaining_block_counts": [
+                  5300,
+                  5300,
+                  5300
+                ]
+              },
+              "observed_helper_entries": [
+                5300,
+                5300,
+                5300
+              ],
+              "paths": {
+                "table_reads": 100,
+                "indirect_jumps": 100,
+                "direct_calls": 0,
+                "indirect_calls": 9900,
+                "inlined_calls": 0,
+                "source_helper_visits": [
+                  3300,
+                  3300,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [],
+              "section_hashes": [
+                "a12082ae09e2e8abd748876c9a29ef9b6f182b75259155df2f7676d6e37d52e8",
+                "a12082ae09e2e8abd748876c9a29ef9b6f182b75259155df2f7676d6e37d52e8"
+              ],
+              "static_pe_sha256": "aa27d0d4e8ab4469122f0b591735882c30b93e341cb5e3714d363f5855c0ead3",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            }
+          ]
+        },
+        {
+          "workload": "equal_site_weights_control",
+          "helper_calls": [
+            50,
+            30,
+            20
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 100,
+                "ranked": [
+                  [
+                    "call",
+                    100
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "fallback_count": 20,
+                "inlined": [
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    1,
+                    2030
+                  ]
+                ],
+                "remaining_entries": [
+                  2050,
+                  2000,
+                  2020
+                ],
+                "remaining_block_counts": [
+                  2050,
+                  2000,
+                  2020
+                ]
+              },
+              "observed_helper_entries": [
+                2050,
+                2000,
+                2020
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 50,
+                "indirect_calls": 20,
+                "inlined_calls": 30,
+                "source_helper_visits": [
+                  50,
+                  0,
+                  20
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  48,
+                  50,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65696,
+                  63,
+                  65,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  94,
+                  95,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "adbb989dd150eaca2f4b6fb06e09f18dc537d2cd1eadaba045fd53845554b140",
+                "428088173086ba99537f56008a4d2dce1736c478ab40d415be0f2c88de8f0a77"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 736,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 100,
+                "ranked": [
+                  [
+                    "call",
+                    100
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "fallback_count": 20,
+                "inlined": [
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    1,
+                    2030
+                  ]
+                ],
+                "remaining_entries": [
+                  2050,
+                  2000,
+                  2020
+                ],
+                "remaining_block_counts": [
+                  2050,
+                  2000,
+                  2020
+                ]
+              },
+              "observed_helper_entries": [
+                2050,
+                2000,
+                2020
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 50,
+                "indirect_calls": 20,
+                "inlined_calls": 30,
+                "source_helper_visits": [
+                  50,
+                  0,
+                  20
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ],
+                [
+                  "inverse",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  48,
+                  51,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65696,
+                  60,
+                  63,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  88,
+                  89,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "13f355a536307e9f71bfb00a8038d322a51225b6c0dccd8035a55a0e38552e55",
+                "13f355a536307e9f71bfb00a8038d322a51225b6c0dccd8035a55a0e38552e55"
+              ],
+              "static_pe_sha256": "b4e5177089d0e57e5349357a71a46484955ceb11269ac7fed80ac3a52426d97e",
+              "hardware_pairs": 736,
+              "independent_helper_executions": 12000
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            0,
+            0,
+            0
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    1,
+                    3300
+                  ]
+                ],
+                "remaining_entries": [
+                  3300,
+                  0,
+                  3300
+                ],
+                "remaining_block_counts": [
+                  3300,
+                  0,
+                  3300
+                ]
+              },
+              "observed_helper_entries": [
+                3300,
+                0,
+                3300
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 3300,
+                "indirect_calls": 3300,
+                "inlined_calls": 3300,
+                "source_helper_visits": [
+                  3300,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65696,
+                  24,
+                  26,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  50,
+                  51,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "58c6192ff3d42eedd2a379254c7409c1a0c9f192fe75babea7d520c9eac74b93",
+                "59e90fc48880d6608ccd2daf7e310c12117749b69005d02940123ec3648e7186"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 0
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    1,
+                    3300
+                  ]
+                ],
+                "remaining_entries": [
+                  3300,
+                  0,
+                  3300
+                ],
+                "remaining_block_counts": [
+                  3300,
+                  0,
+                  3300
+                ]
+              },
+              "observed_helper_entries": [
+                3300,
+                0,
+                3300
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 3300,
+                "indirect_calls": 3300,
+                "inlined_calls": 3300,
+                "source_helper_visits": [
+                  3300,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  12,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65696,
+                  21,
+                  24,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  44,
+                  45,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "8f1159a9f818d8010d0c99b9aaa11f2ce7294467cbd815a8324afa6e0a46258d",
+                "8f1159a9f818d8010d0c99b9aaa11f2ce7294467cbd815a8324afa6e0a46258d"
+              ],
+              "static_pe_sha256": "c8071766f435d8b6fe927d2dff1f9793f494ea9885c3967c4f9cdb17196b4223",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 0
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            1649,
+            1649,
+            1649
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    1,
+                    4949
+                  ]
+                ],
+                "remaining_entries": [
+                  4949,
+                  0,
+                  4949
+                ],
+                "remaining_block_counts": [
+                  4949,
+                  0,
+                  4949
+                ]
+              },
+              "observed_helper_entries": [
+                4949,
+                1649,
+                4949
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 3300,
+                "indirect_calls": 3300,
+                "inlined_calls": 3300,
+                "source_helper_visits": [
+                  3300,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65696,
+                  24,
+                  26,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  50,
+                  51,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "58c6192ff3d42eedd2a379254c7409c1a0c9f192fe75babea7d520c9eac74b93",
+                "59e90fc48880d6608ccd2daf7e310c12117749b69005d02940123ec3648e7186"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9894
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    1,
+                    4949
+                  ]
+                ],
+                "remaining_entries": [
+                  4949,
+                  0,
+                  4949
+                ],
+                "remaining_block_counts": [
+                  4949,
+                  0,
+                  4949
+                ]
+              },
+              "observed_helper_entries": [
+                4949,
+                1649,
+                4949
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 3300,
+                "indirect_calls": 3300,
+                "inlined_calls": 3300,
+                "source_helper_visits": [
+                  3300,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  12,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65696,
+                  21,
+                  24,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  44,
+                  45,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "8f1159a9f818d8010d0c99b9aaa11f2ce7294467cbd815a8324afa6e0a46258d",
+                "8f1159a9f818d8010d0c99b9aaa11f2ce7294467cbd815a8324afa6e0a46258d"
+              ],
+              "static_pe_sha256": "c8071766f435d8b6fe927d2dff1f9793f494ea9885c3967c4f9cdb17196b4223",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9894
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            1650,
+            1650,
+            1650
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "remaining_entries": [
+                  4950,
+                  0,
+                  4950
+                ],
+                "remaining_block_counts": [
+                  4950,
+                  0,
+                  4950
+                ]
+              },
+              "observed_helper_entries": [
+                4950,
+                1650,
+                4950
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 3300,
+                "indirect_calls": 3300,
+                "inlined_calls": 3300,
+                "source_helper_visits": [
+                  3300,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65696,
+                  24,
+                  26,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  50,
+                  51,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "58c6192ff3d42eedd2a379254c7409c1a0c9f192fe75babea7d520c9eac74b93",
+                "59e90fc48880d6608ccd2daf7e310c12117749b69005d02940123ec3648e7186"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9900
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "remaining_entries": [
+                  4950,
+                  0,
+                  4950
+                ],
+                "remaining_block_counts": [
+                  4950,
+                  0,
+                  4950
+                ]
+              },
+              "observed_helper_entries": [
+                4950,
+                1650,
+                4950
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 3300,
+                "indirect_calls": 3300,
+                "inlined_calls": 3300,
+                "source_helper_visits": [
+                  3300,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  12,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65696,
+                  21,
+                  24,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  44,
+                  45,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "8f1159a9f818d8010d0c99b9aaa11f2ce7294467cbd815a8324afa6e0a46258d",
+                "8f1159a9f818d8010d0c99b9aaa11f2ce7294467cbd815a8324afa6e0a46258d"
+              ],
+              "static_pe_sha256": "c8071766f435d8b6fe927d2dff1f9793f494ea9885c3967c4f9cdb17196b4223",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9900
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            1651,
+            1651,
+            1651
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    1,
+                    4951
+                  ]
+                ],
+                "remaining_entries": [
+                  4951,
+                  1,
+                  4951
+                ],
+                "remaining_block_counts": [
+                  4951,
+                  0,
+                  4951
+                ]
+              },
+              "observed_helper_entries": [
+                4951,
+                1651,
+                4951
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 3300,
+                "indirect_calls": 3300,
+                "inlined_calls": 3300,
+                "source_helper_visits": [
+                  3300,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65696,
+                  24,
+                  26,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  50,
+                  51,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "58c6192ff3d42eedd2a379254c7409c1a0c9f192fe75babea7d520c9eac74b93",
+                "59e90fc48880d6608ccd2daf7e310c12117749b69005d02940123ec3648e7186"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9906
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    1,
+                    4951
+                  ]
+                ],
+                "remaining_entries": [
+                  4951,
+                  1,
+                  4951
+                ],
+                "remaining_block_counts": [
+                  4951,
+                  0,
+                  4951
+                ]
+              },
+              "observed_helper_entries": [
+                4951,
+                1651,
+                4951
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 3300,
+                "indirect_calls": 3300,
+                "inlined_calls": 3300,
+                "source_helper_visits": [
+                  3300,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  12,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65696,
+                  21,
+                  24,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  44,
+                  45,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "8f1159a9f818d8010d0c99b9aaa11f2ce7294467cbd815a8324afa6e0a46258d",
+                "8f1159a9f818d8010d0c99b9aaa11f2ce7294467cbd815a8324afa6e0a46258d"
+              ],
+              "static_pe_sha256": "c8071766f435d8b6fe927d2dff1f9793f494ea9885c3967c4f9cdb17196b4223",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 9906
+            }
+          ]
+        },
+        {
+          "workload": "even_call_one_unresolved",
+          "helper_calls": [
+            3300,
+            3300,
+            3300
+          ],
+          "independent": [
+            2000,
+            2000,
+            2000
+          ],
+          "visible": [
+            0,
+            1
+          ],
+          "outputs": [
+            {
+              "mode": "runtime",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    1,
+                    5300
+                  ]
+                ],
+                "remaining_entries": [
+                  5300,
+                  350,
+                  5300
+                ],
+                "remaining_block_counts": [
+                  5300,
+                  350,
+                  5300
+                ]
+              },
+              "observed_helper_entries": [
+                5300,
+                2000,
+                5300
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 3300,
+                "indirect_calls": 3300,
+                "inlined_calls": 3300,
+                "source_helper_visits": [
+                  3300,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  0,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  65696,
+                  24,
+                  26,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  50,
+                  51,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "58c6192ff3d42eedd2a379254c7409c1a0c9f192fe75babea7d520c9eac74b93",
+                "59e90fc48880d6608ccd2daf7e310c12117749b69005d02940123ec3648e7186"
+              ],
+              "static_pe_sha256": null,
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            },
+            {
+              "mode": "static",
+              "decision": {
+                "budget": 6633,
+                "ranked": [
+                  [
+                    "call",
+                    6600
+                  ],
+                  [
+                    "switch",
+                    100
+                  ]
+                ],
+                "marked": [
+                  "call",
+                  "switch"
+                ],
+                "switch_cases": [
+                  0,
+                  1,
+                  2
+                ],
+                "call_targets": [
+                  0,
+                  1
+                ],
+                "call_targets_in_call_only_model": [
+                  0,
+                  1
+                ]
+              },
+              "accounting": {
+                "arm_counts": [
+                  [
+                    0,
+                    4950
+                  ],
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "fallback_count": 0,
+                "inlined": [
+                  1
+                ],
+                "requested_charges": [
+                  [
+                    1,
+                    4950
+                  ]
+                ],
+                "entries_before_charge": [
+                  [
+                    1,
+                    5300
+                  ]
+                ],
+                "remaining_entries": [
+                  5300,
+                  350,
+                  5300
+                ],
+                "remaining_block_counts": [
+                  5300,
+                  350,
+                  5300
+                ]
+              },
+              "observed_helper_entries": [
+                5300,
+                2000,
+                5300
+              ],
+              "paths": {
+                "table_reads": 8,
+                "indirect_jumps": 8,
+                "direct_calls": 3300,
+                "indirect_calls": 3300,
+                "inlined_calls": 3300,
+                "source_helper_visits": [
+                  3300,
+                  0,
+                  3300
+                ]
+              },
+              "block_solvers": [
+                [
+                  "caller",
+                  "ExtTSP"
+                ],
+                [
+                  "add3",
+                  "precise"
+                ],
+                [
+                  "times7",
+                  "precise"
+                ]
+              ],
+              "original_fixups": [
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  9,
+                  12,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65696,
+                  21,
+                  24,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  65664,
+                  44,
+                  45,
+                  4
+                ]
+              ],
+              "section_hashes": [
+                "8f1159a9f818d8010d0c99b9aaa11f2ce7294467cbd815a8324afa6e0a46258d",
+                "8f1159a9f818d8010d0c99b9aaa11f2ce7294467cbd815a8324afa6e0a46258d"
+              ],
+              "static_pe_sha256": "c8071766f435d8b6fe927d2dff1f9793f494ea9885c3967c4f9cdb17196b4223",
+              "hardware_pairs": 20336,
+              "independent_helper_executions": 12000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

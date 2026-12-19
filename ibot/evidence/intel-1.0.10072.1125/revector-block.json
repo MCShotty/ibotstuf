@@ -1,0 +1,629 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "collect_block_strides": {
+      "start_rva": 3757632,
+      "end_rva": 3758156,
+      "sha256": "a8229d9e942d43f7c43f76711e70cca3777d9d6aef9625c0d3399bbd51e46379",
+      "instructions": 143
+    },
+    "grow_stride_map": {
+      "start_rva": 3758160,
+      "end_rva": 3758642,
+      "sha256": "33be436d7d36963b6010ff9946bd71bf29eb31c6964debe0301485b968e79198",
+      "instructions": 141
+    },
+    "find_stride_slot": {
+      "start_rva": 3765104,
+      "end_rva": 3765313,
+      "sha256": "600311ffa754aada75f1d4e06493c69b57a18dfce3427162f8b5cca6813f4720",
+      "instructions": 61
+    },
+    "rewrite_block": {
+      "start_rva": 3758656,
+      "end_rva": 3759338,
+      "sha256": "8b71f159f772acd46b85075ce264f2f747eb8ad2bc9523a5fca8801a84dcf5d1",
+      "instructions": 184
+    },
+    "is_subtract": {
+      "start_rva": 3793760,
+      "end_rva": 3793767,
+      "sha256": "d12327c08aac13571508da66fffc43f8448a81ef8edd6e251e71cf3c7ee4b13e",
+      "instructions": 2
+    },
+    "skip_add_or_subtract": {
+      "start_rva": 3784032,
+      "end_rva": 3784077,
+      "sha256": "79199e4197ce702c7834e19d03a16a7188c152b69d7c7423af865ae6f3795ec7",
+      "instructions": 18
+    },
+    "add_predicate": {
+      "start_rva": 3182176,
+      "end_rva": 3182223,
+      "sha256": "adf5a39fbc9d0f6c8d63abc4adf2ebfbfc6dd36e7ae6d792cb12f42928eee839",
+      "instructions": 12
+    },
+    "subtract_predicate": {
+      "start_rva": 3176784,
+      "end_rva": 3176831,
+      "sha256": "bda6fae84a8b96a92e8334d89348e829bee71262d6b367fa0009b80f9fba4575",
+      "instructions": 12
+    },
+    "insert_instruction_range": {
+      "start_rva": 3351600,
+      "end_rva": 3352152,
+      "sha256": "b965d38bb6ac3f9db6009ac4caadc406babeb3958a6f963202be171b8a795a9f",
+      "instructions": 151
+    },
+    "replace_instruction_range_storage": {
+      "start_rva": 3352800,
+      "end_rva": 3352947,
+      "sha256": "e5a72b43e548b8dd0dbe13f1e73000fa91696ae129e876a403c24c0ad4b919fe",
+      "instructions": 42
+    },
+    "copy_into_opened_slots": {
+      "start_rva": 3351520,
+      "end_rva": 3351593,
+      "sha256": "0ab8fcd29f8061cec4a8b061bfe3a234ed5833ba8b18acdad935c77fc8231e37",
+      "instructions": 21
+    },
+    "move_range_to_new_slots": {
+      "start_rva": 2806464,
+      "end_rva": 2806701,
+      "sha256": "5db1e6526db558e1d84ff69235758a6143085f332124f1333336c46d8887933f",
+      "instructions": 68
+    },
+    "free_temporary_instructions": {
+      "start_rva": 2684384,
+      "end_rva": 2684562,
+      "sha256": "452f34aa7b64016322f81a302ce6f70445769d49a352b6839a02b80c7b7055ae",
+      "instructions": 52
+    },
+    "move_following_instructions": {
+      "start_rva": 2814496,
+      "end_rva": 2814723,
+      "sha256": "0f498809d7d2d287a27939c7e0bc117180a6d04ee0e2e9bf5bbf26beaa66a986",
+      "instructions": 65
+    }
+  },
+  "builder_methods": [
+    [
+      360,
+      3784032
+    ],
+    [
+      1032,
+      3793760
+    ]
+  ],
+  "fixtures": [
+    "decoded basic block and owning function",
+    "runtime allocation and byte copies"
+  ],
+  "totals": {
+    "cases": 570,
+    "successes": 338,
+    "prefix_modified_on_failure": 92,
+    "visited": 1034,
+    "expanded_rows": 540,
+    "grown_maps": 2
+  },
+  "cases": {
+    "empty": {
+      "succeeded": true,
+      "map_capacity": 0,
+      "stride_keys": 0,
+      "visits": [],
+      "output_opcodes": []
+    },
+    "register_only": {
+      "succeeded": true,
+      "map_capacity": 0,
+      "stride_keys": 0,
+      "visits": [
+        [
+          0,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSZrr"
+      ]
+    },
+    "no_stride": {
+      "succeeded": false,
+      "map_capacity": 0,
+      "stride_keys": 0,
+      "visits": [
+        [
+          0,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSYrm"
+      ]
+    },
+    "base_before_index": {
+      "succeeded": true,
+      "map_capacity": 64,
+      "stride_keys": 2,
+      "visits": [
+        [
+          0,
+          32
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSZrm",
+        "ADD64ri8",
+        "ADD64ri8"
+      ]
+    },
+    "index_without_base": {
+      "succeeded": true,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSZrm",
+        "ADD64ri8"
+      ]
+    },
+    "zero_base_precedes_index": {
+      "succeeded": false,
+      "map_capacity": 64,
+      "stride_keys": 2,
+      "visits": [
+        [
+          0,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSYrm",
+        "ADD64ri8",
+        "ADD64ri8"
+      ]
+    },
+    "distinct_def_and_use": {
+      "succeeded": true,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSZrm",
+        "ADD64ri8"
+      ]
+    },
+    "register_alias_ignored": {
+      "succeeded": false,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSYrm",
+        "ADD32ri8"
+      ]
+    },
+    "register_update_has_no_immediate": {
+      "succeeded": false,
+      "map_capacity": 0,
+      "stride_keys": 0,
+      "visits": [
+        [
+          0,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSYrm",
+        "ADD64rr"
+      ]
+    },
+    "memory_destination_defines_no_register": {
+      "succeeded": false,
+      "map_capacity": 0,
+      "stride_keys": 0,
+      "visits": [
+        [
+          0,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSYrm",
+        "ADD64mi8"
+      ]
+    },
+    "memory_source_scale_is_first_immediate": {
+      "succeeded": false,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSYrm",
+        "VADDPSZ256rm",
+        "VINSERTI32x8Zrr",
+        "ADD64rm"
+      ]
+    },
+    "positive_subtract_overwrites_stride": {
+      "succeeded": false,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          -16
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSYrm",
+        "VADDPSZ256rm",
+        "VINSERTI32x8Zrr",
+        "ADD64ri8",
+        "SUB64ri8"
+      ]
+    },
+    "negative_subtract_overwrites_stride": {
+      "succeeded": false,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSZrm",
+        "ADD64ri8",
+        "SUB64ri8"
+      ]
+    },
+    "add_overwrites_subtract": {
+      "succeeded": false,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          32
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSZrm",
+        "SUB64ri8",
+        "ADD64ri8"
+      ]
+    },
+    "partial_block_before_unsupported": {
+      "succeeded": false,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSZrr",
+        "ADD64ri8",
+        "NOOP",
+        "VADDPSYrm",
+        "CMP32mi8"
+      ]
+    },
+    "unsupported_first": {
+      "succeeded": false,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "NOOP",
+        "VADDPSYrr",
+        "ADD64ri8"
+      ]
+    },
+    "keeps_symbolic_branch": {
+      "succeeded": true,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          32
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          32
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSZrm",
+        "ADD64ri8",
+        "CMP32mi8",
+        "JCC_1"
+      ]
+    },
+    "wide_store_with_nonzero_stride": {
+      "succeeded": true,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          -8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VMOVUPSZmr",
+        "ADD64ri8"
+      ]
+    },
+    "stride_immediate_wrap": {
+      "succeeded": true,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          64
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          64
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSYrm",
+        "VADDPSZ256rm",
+        "VINSERTI32x8Zrr",
+        "ADD64ri8",
+        "CMP32mi8"
+      ],
+      "emitted": [
+        [
+          "vaddps",
+          "ymm0, ymm1, ymmword ptr [rax + rcx - 0x90]",
+          "c5f458840870ffffff"
+        ],
+        [
+          "vaddps",
+          "ymm16, ymm1, ymmword ptr [rax + rcx - 0x50]",
+          "62e17428588408b0ffffff"
+        ],
+        [
+          "vinserti32x8",
+          "zmm0, zmm0, ymm16, 1",
+          "62b37d483ac001"
+        ],
+        [
+          "add",
+          "rax, -0x80",
+          "4883c080"
+        ],
+        [
+          "cmp",
+          "dword ptr [rax + rcx - 0x48], -0x80",
+          "837c08b880"
+        ]
+      ]
+    },
+    "displacement_wrap": {
+      "succeeded": true,
+      "map_capacity": 64,
+      "stride_keys": 1,
+      "visits": [
+        [
+          0,
+          32
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          32
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSZrm",
+        "ADD64ri8",
+        "CMP32mi8"
+      ],
+      "emitted": [
+        [
+          "vaddps",
+          "zmm0, zmm1, zmmword ptr [rax + rcx - 0x80000000]",
+          "62f1744858840800000080"
+        ],
+        [
+          "add",
+          "rax, 0x40",
+          "4883c040"
+        ],
+        [
+          "cmp",
+          "dword ptr [rax + rcx - 0x48], -0x80",
+          "837c08b880"
+        ]
+      ]
+    },
+    "grow_stride_map": {
+      "succeeded": false,
+      "map_capacity": 128,
+      "stride_keys": 64,
+      "visits": [
+        [
+          0,
+          32
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "output_opcodes": [
+        "VADDPSZrm",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD8ri",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD16ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD32ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8",
+        "ADD64ri8"
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "score_outgoing_profile_calls": {
+      "start_rva": 3662832,
+      "end_rva": 3664866,
+      "sha256": "d459e983d90d20dc525165e975ef597de2a9ca7ea04d292d8a0e3fb6909568e5",
+      "instructions": 550
+    },
+    "find_last_block_order": {
+      "start_rva": 3653296,
+      "end_rva": 3653392,
+      "sha256": "bc039c95e04773aa712d488dc2d6fdf11436903babc59725f6453e8c786830ef",
+      "instructions": 29
+    },
+    "lookup_profile_split_cache": {
+      "start_rva": 2617392,
+      "end_rva": 2617632,
+      "sha256": "8c616d698272839318d8b10eae9d65b9e24585fcaa421913921d4e96f3ecaae5",
+      "instructions": 82
+    }
+  },
+  "synthetic_inputs": [
+    "trial block ranges and profile counts",
+    "outgoing callee-entry lists",
+    "cached layout orders and entry addresses",
+    "runtime power and allocations"
+  ],
+  "comparison": {
+    "cases": 288,
+    "emitted_contributions": 1152,
+    "shifted_callees": 320,
+    "equal_order_callees": 192,
+    "bypassed_callers": 768,
+    "wide_distances": 384,
+    "result_sha256": "43a3f3b2c50e6b8183b45e403521915512565e73f433f80f24de2038c6ecd893"
+  }
+}

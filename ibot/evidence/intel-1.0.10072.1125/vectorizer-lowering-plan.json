@@ -1,0 +1,444 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "prepare_loop_for_lowering": {
+      "start_rva": 8642176,
+      "end_rva": 8642295,
+      "sha256": "7b19719482792352741979d2bf283cb083aa136f67a8ec12fe58a2b88956e8df",
+      "instructions": 35
+    },
+    "look_up_or_construct_loop_plan": {
+      "start_rva": 8614960,
+      "end_rva": 8615315,
+      "sha256": "e563790afd2f5b68b107c43067ba0f470f03533023c6b2ae5c2eb5faaf548da0",
+      "instructions": 101
+    },
+    "initialize_loop_plan_and_check_loop_structure": {
+      "start_rva": 8630704,
+      "end_rva": 8631567,
+      "sha256": "251da8c2a911adf081645d199ecbfeec0ee8d0393e431a20e266a792d31f8f85",
+      "instructions": 193
+    },
+    "identify_exit_comparison_and_its_polarity": {
+      "start_rva": 8605008,
+      "end_rva": 8605699,
+      "sha256": "62b983bf0c50d22d03889f0bae74e53dd1814bba8150d32047892a52e5a12772",
+      "instructions": 172
+    },
+    "normalize_compare_operands_and_predicate": {
+      "start_rva": 8603136,
+      "end_rva": 8604454,
+      "sha256": "1b23ada55e7241671db4c9eda6396ac00c1211b025f1858cd18d55bf1cf2205a",
+      "instructions": 316
+    }
+  },
+  "support": {
+    "0x34000": "4462a019e617510d5baec3c8d75641518193a12d202b503f4b7d9f7fcd547d8b",
+    "0x37000": "e85e8b485adc73de60a8f1cb0f3a06b2b236fc33f326499e9c57ab392eea7d24",
+    "0x98000": "7b45c77e04de7588f1e4f4c2ab563a75b7b0054732b03796c9ccab7c7208492d",
+    "0x9f000": "cc5d903c289744e48e41a59a3ed23209ac7168f8b02021671c17353be46c4187",
+    "0x136000": "e067dde97a20a126bf6a655be69840aab2cb91bf1edaeca5f13ce4064f7c19d1",
+    "0x273000": "ace95f69b4425484a3d902277d26625f302e5b634b970ead4ac5b9658b9a9b8f",
+    "0x292000": "1b7861816a125bc0f68dc2a64a4ad749399fcd67c7ed8a55968c64652f0c458a",
+    "0x2a9000": "5401a7459b069295447c557137b40035b0fc882c3f6d1e1da65e98b507af44a6",
+    "0x2ae000": "9da7e2cb686c8afdd166fd8176f267a86b16ac5afbbf4c618445eab819665d0c",
+    "0x2b6000": "80013196eddc6f3afc465f4b44efa6037e439e205a4b545cd4184cec009a1ea9",
+    "0x2c5000": "18e641d4c541b876d795e11d7e75c043d3c3a412727517e014f842cad8ea1a4a",
+    "0x2db000": "1735ad3d815f340e1b4ce8418e887363a188943bbef0863b96add0c48f2ff239",
+    "0x307000": "d6288b98c7af78d48107cb9a3e3a5df6ca828ffa2fedf718b174225d4a2f6574",
+    "0x309000": "832aad33e2ab4100411fd8b2cd2b2aeec7c3b33a4b2f2b49e4db6eb09a1ba95d",
+    "0x30e000": "1059b6e31bef0b2aabf6a5dedca4b0d367cca14a2cc5e55c9e601f5d4e0dbad5",
+    "0x332000": "88e835b6ad075e64bac43b7106118f52c13f6b33347570d5b62edb2db2e4c077",
+    "0x361000": "870a8e41917400906ff434d345dc45d9d7633ee782d0cac652222ce7be1c5138",
+    "0x39a000": "f5b73b259be2a3c0e69697aab34341674184a2fe93b6827a3df9222f1cc520de",
+    "0x39d000": "d3e476294785326b23c6173565aba2a57ff97a9adcd6fea79e11c5c5e873d11e",
+    "0x3a1000": "cb669c4b0784f8cbc5a94e05da2b4403ead7062a357b95fc63faa7dd7e87c98d",
+    "0x454000": "313dd831e7d0a7148803e379df44a6893ec6a3d70f4fbcd4665f646b4b5f067b",
+    "0x45b000": "d20e6280855763467d5518122b4932da17f328baf4c5f5445badcd6393ca9cf7",
+    "0x4bb000": "417d451e7fa77c4497da6bda6f676edd0b31c3f3b480b70d2b406cf7c0cfb1a7",
+    "0x4ea000": "7d84dad701b51b0429eaf1842f5ef5f508da513475934e290106d5dfedfb38ad",
+    "0x4fa000": "2a7d3886aff395056208467f31cd6ab2de785a7a0a302a51f3a1cce332b53bb4",
+    "0x503000": "97921a8e34011722a7ec3c228f0d65ec9f3718a09cf87fd648b8d9996acb97f8",
+    "0x508000": "2ede9c506c6a3c41b483e5e26aad74102d0065590904003ca4a58fec523aff29",
+    "0x50e000": "c9e22fbf0f988f388f48cc59e85708c6000ad154d566996bc73cafd37b3eb176",
+    "0x51a000": "5ebe8285506a7ff097161e4a44522f09df89debc98742e26369fadeea466299e",
+    "0x521000": "f8938b85dc1bda99253d4b7089f014d332c6a6b4140698f7d15bc766e134fc19",
+    "0x525000": "16facbfdf732807031f553256502f88516933d262f73e344fe5d317458ada7e6",
+    "0x712000": "fc746f14f147fcd41847f096af10feef42456f2deb0463b361cced7e46d848a3",
+    "0x835000": "3b2faf3560a3332b1637504cffbae16c4a0fc11c626f0b61d1527ad421f420d4",
+    "0x837000": "06f43f048e92ded5f982e76b0df413d386bff6452ce595bae363147867863a24",
+    "0x83a000": "bbf682ed1d8d11f54238f6b865cefcdbdaf9c3c80dba3be87de285ab6185084d",
+    "0x849000": "1c3f211508db1b1b0994632a8ba972d6b5b8d048d77270e459867651cc9ef1df",
+    "0xac5000": "0210662d3a3e1a5c8f315023100dc10114227b1910d9437a1b189d18a7db8797",
+    "0xace000": "028e7346b5d08a18d20cfa5cd5d814bd31332c26d708da8590ae13fbaf509a8e",
+    "0xafb000": "581de4dd5b64cc471bec317770d07d09ff950895b1482494e3ffe4b9586c3292",
+    "0xb03000": "1d652ffc357565342d7b72b314235ce668dafa285659173b803261c005985541",
+    "0xb07000": "acbf915e06fc1e6066cffb6901421706ceb54804d93acc81d705d28468d6b070",
+    "0xb0a000": "346a939c68efe61adfaadfa87880f62600257aa060987982e72789a395b7d246",
+    "0xb0f000": "96e48e59a7d2abb77d50e4f29123d8c26bd67725889211ddec0a1ecf5baeb128",
+    "0x18ce000": "a476445babad39ac55c557b10af11ef24eeb1242f188c4da228e0a8516def810",
+    "0x18ef000": "db3cd514ce7349798e8bd62afa26958bc8953e4211d15a59ad0c551d22723a15"
+  },
+  "zero_initialized_data": [
+    [
+      35669408,
+      1
+    ],
+    [
+      35730960,
+      1
+    ],
+    [
+      35731184,
+      4
+    ],
+    [
+      35732536,
+      4
+    ],
+    [
+      35734104,
+      4
+    ]
+  ],
+  "runtime_terminal_trap": 1,
+  "builder_methods": {
+    "28987184": 3817216,
+    "28988120": 3805296,
+    "28989104": 3792528
+  },
+  "fixtures": [
+    "original lifts and natural loops with decoded compare and conditional branch variants",
+    "compiler and temporary storage and an initially empty plan cache",
+    "fresh loop expression state for each of two original eligibility calls",
+    "observe eligibility and plan reuse before native code generation"
+  ],
+  "totals": {
+    "cases": 77,
+    "plan_builds": 76,
+    "plan_reuses": 76,
+    "count_checks": 75,
+    "known_counts": 9,
+    "admitted": 9
+  },
+  "witnesses": [
+    {
+      "comparison": "same_value",
+      "condition": 4,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": 32,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "same_value",
+      "condition": 4,
+      "taken_exit": true,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": 33,
+      "cached": true,
+      "counts": [
+        0
+      ],
+      "admitted": true
+    },
+    {
+      "comparison": "same_value",
+      "condition": 5,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": 33,
+      "cached": true,
+      "counts": [
+        0
+      ],
+      "admitted": true
+    },
+    {
+      "comparison": "same_value",
+      "condition": 5,
+      "taken_exit": true,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": 32,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "same_value",
+      "condition": 12,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": 40,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "same_value",
+      "condition": 12,
+      "taken_exit": true,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": 39,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "literal",
+      "condition": 4,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": null,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "literal",
+      "condition": 4,
+      "taken_exit": true,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": null,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "literal",
+      "condition": 5,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": null,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "literal",
+      "condition": 5,
+      "taken_exit": true,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": null,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "literal",
+      "condition": 12,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": null,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "literal",
+      "condition": 12,
+      "taken_exit": true,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": null,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "invariant_load",
+      "condition": 4,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": 32,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "invariant_load",
+      "condition": 4,
+      "taken_exit": true,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": 33,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "invariant_load",
+      "condition": 5,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": 33,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "invariant_load",
+      "condition": 5,
+      "taken_exit": true,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": 32,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "invariant_load",
+      "condition": 12,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": 40,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "invariant_load",
+      "condition": 12,
+      "taken_exit": true,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": 39,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "same_value",
+      "condition": null,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": null,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "none",
+      "condition": 5,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "linear",
+      "predicate": null,
+      "cached": true,
+      "counts": [
+        null
+      ],
+      "admitted": false
+    },
+    {
+      "comparison": "same_value",
+      "condition": 5,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 0,
+      "shape": "linear",
+      "predicate": null,
+      "cached": false,
+      "counts": [],
+      "admitted": false
+    },
+    {
+      "comparison": "same_value",
+      "condition": 5,
+      "taken_exit": false,
+      "loop_blocks": 1,
+      "step": 1,
+      "shape": "two_preheaders",
+      "predicate": 33,
+      "cached": true,
+      "counts": [
+        0
+      ],
+      "admitted": true
+    },
+    {
+      "comparison": "same_value",
+      "condition": 5,
+      "taken_exit": false,
+      "loop_blocks": 3,
+      "step": 1,
+      "shape": "two_latches",
+      "predicate": null,
+      "cached": true,
+      "counts": [],
+      "admitted": false
+    }
+  ]
+}

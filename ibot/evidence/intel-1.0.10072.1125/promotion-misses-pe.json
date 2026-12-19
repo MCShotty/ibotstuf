@@ -1,0 +1,2858 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "llvm_version": "19.1.7",
+  "compiler": "x86_64-w64-mingw32-gcc-posix (GCC) 14-posix",
+  "original_options": {
+    "site_percentage": {
+      "name": "icp-top-callsites",
+      "variable_rva": 35683120,
+      "parser_rva": 3221600,
+      "default": 99
+    },
+    "minimum_block_count": {
+      "name": "execution-count-threshold-for-icp",
+      "variable_rva": 35684016,
+      "parser_rva": 3221600,
+      "default": 100
+    },
+    "general_limit": {
+      "name": "indirect-call-promotion-topn",
+      "variable_rva": 35684240,
+      "parser_rva": 3221600,
+      "default": 3
+    },
+    "call_limit": {
+      "name": "indirect-call-promotion-calls-topn",
+      "variable_rva": 35685632,
+      "parser_rva": 3221600,
+      "default": 0
+    },
+    "jump_table_limit": {
+      "name": "indirect-call-promotion-jump-tables-topn",
+      "variable_rva": 35682536,
+      "parser_rva": 3221600,
+      "default": 0
+    },
+    "call_total_percent": {
+      "name": "icp-calls-total-percent-threshold",
+      "variable_rva": 35686720,
+      "parser_rva": 3221600,
+      "default": 30
+    },
+    "call_remaining_percent": {
+      "name": "icp-calls-remaining-percent-threshold",
+      "variable_rva": 35685856,
+      "parser_rva": 3221600,
+      "default": 50
+    },
+    "jump_table_total_percent": {
+      "name": "icp-jt-total-percent-threshold",
+      "variable_rva": 35685408,
+      "parser_rva": 3221600,
+      "default": 5
+    },
+    "jump_table_remaining_percent": {
+      "name": "icp-jt-remaining-percent-threshold",
+      "variable_rva": 35684960,
+      "parser_rva": 3221600,
+      "default": 30
+    },
+    "minimum_miss_percent": {
+      "name": "indirect-call-promotion-mispredict-threshold",
+      "variable_rva": 35684600,
+      "parser_rva": 3221600,
+      "default": 0
+    },
+    "use_mispredicts": {
+      "name": "indirect-call-promotion-use-mispredicts",
+      "variable_rva": 35682088,
+      "parser_rva": 3221600,
+      "default": false
+    }
+  },
+  "training_calls": 532,
+  "callback_samples": [
+    200,
+    120,
+    44,
+    24,
+    12
+  ],
+  "switch_index_samples": [
+    50,
+    25,
+    12,
+    6,
+    3,
+    2,
+    1,
+    1
+  ],
+  "supplied_callback_misses": [
+    1,
+    2,
+    30,
+    15,
+    10
+  ],
+  "learned_callback_misses": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "checked_returns_per_image": 560,
+  "miss_source": "Branch counts and ranges were measured on the fixture. Branch-miss fields were assigned for the comparison.",
+  "workloads": {
+    "distinct_hot": {
+      "pe_sha256": "ee4118fa5cd5471d9003094d63cb06f658930cd49233b0b0df3ee3d68f38e081",
+      "profile_sha256": "35d921cebc75a7ad32f1cafbacb4f1fd6084fa68f5a3196ac49e61201dfd605c",
+      "case_target_rvas": [
+        4151,
+        4155,
+        4159,
+        4163,
+        4167,
+        4171,
+        4175,
+        4179
+      ],
+      "switch_edge_misses": [
+        1,
+        5,
+        12,
+        4,
+        3,
+        2,
+        1,
+        1
+      ],
+      "cases": {
+        "stock": {
+          "parsed_values": {},
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 2,
+                "added_blocks": 8
+              },
+              "inlined_calls": 7,
+              "guarded_callbacks": [
+                0,
+                1
+              ],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2
+              ],
+              "linked_bytes": 604,
+              "linked_sha256": "7908b81ddf6dcdd6b04aa92e89a6a76de54365db8f6ac3394117565680ac11cd",
+              "paths_sha256": "96133e2f101b839d49a1e925d55492f2124b36fbfc6266b6231309b9eadaed7d",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 2
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 2,
+                "added_blocks": 8
+              },
+              "inlined_calls": 7,
+              "guarded_callbacks": [
+                0,
+                1
+              ],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2
+              ],
+              "linked_bytes": 604,
+              "linked_sha256": "6e0bcfd5a0bd100a36af893bc8f13c08a8f23068713e2af2ef888252305e3a5d",
+              "paths_sha256": "96133e2f101b839d49a1e925d55492f2124b36fbfc6266b6231309b9eadaed7d",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 2
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            }
+          ]
+        },
+        "frequency_at_18": {
+          "parsed_values": {
+            "minimum_miss_percent": 18
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 3
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2
+              ],
+              "linked_bytes": 524,
+              "linked_sha256": "f101dd8dd8c77472469af5a2846f1d16a445c21aa8f55046f91e90105ea9e8ac",
+              "paths_sha256": "21cc535c1e05d3824c6b5f37bd2544649565fb2a33626f186de3ffd08b144eca",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 3
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2
+              ],
+              "linked_bytes": 524,
+              "linked_sha256": "f101dd8dd8c77472469af5a2846f1d16a445c21aa8f55046f91e90105ea9e8ac",
+              "paths_sha256": "21cc535c1e05d3824c6b5f37bd2544649565fb2a33626f186de3ffd08b144eca",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            }
+          ]
+        },
+        "frequency_at_19": {
+          "parsed_values": {
+            "minimum_miss_percent": 19
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 0,
+                "added_blocks": 0
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [],
+              "linked_bytes": 508,
+              "linked_sha256": "b394675d160f169ac734db7d4062305ddd228907a6c6ba3a74e7caf9f39ddea2",
+              "paths_sha256": "0dcdc99391fe19aff929a4d7d6009a71462b0b021cdf1c774cad79c81a8a5d31",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 0
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 0,
+                "added_blocks": 0
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [],
+              "linked_bytes": 508,
+              "linked_sha256": "b394675d160f169ac734db7d4062305ddd228907a6c6ba3a74e7caf9f39ddea2",
+              "paths_sha256": "0dcdc99391fe19aff929a4d7d6009a71462b0b021cdf1c774cad79c81a8a5d31",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 0
+                }
+              ]
+            }
+          ]
+        },
+        "miss_zero": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 0
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 0,
+                "added_blocks": 0
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [],
+              "linked_bytes": 508,
+              "linked_sha256": "b394675d160f169ac734db7d4062305ddd228907a6c6ba3a74e7caf9f39ddea2",
+              "paths_sha256": "0dcdc99391fe19aff929a4d7d6009a71462b0b021cdf1c774cad79c81a8a5d31",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 0,
+                "added_blocks": 0
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [],
+              "linked_bytes": 508,
+              "linked_sha256": "b394675d160f169ac734db7d4062305ddd228907a6c6ba3a74e7caf9f39ddea2",
+              "paths_sha256": "0dcdc99391fe19aff929a4d7d6009a71462b0b021cdf1c774cad79c81a8a5d31",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                }
+              ]
+            }
+          ]
+        },
+        "miss_one": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 1
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 1
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0
+              ],
+              "linked_bytes": 524,
+              "linked_sha256": "16da4e92363b71d5e628b12a6b5b7049b43cff678bbc66580e95b3d46475fc67",
+              "paths_sha256": "c6ab88c7c40add043912e77673035bd64be927b9a2d8e3d10dd4a0174aa5445a",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 1.0,
+                  "selected": 1
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 1
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0
+              ],
+              "linked_bytes": 524,
+              "linked_sha256": "16da4e92363b71d5e628b12a6b5b7049b43cff678bbc66580e95b3d46475fc67",
+              "paths_sha256": "c6ab88c7c40add043912e77673035bd64be927b9a2d8e3d10dd4a0174aa5445a",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 1.0,
+                  "selected": 1
+                }
+              ]
+            }
+          ]
+        },
+        "miss_six": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 6
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 2
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1
+              ],
+              "linked_bytes": 524,
+              "linked_sha256": "6f273f5df091a2b82d6873368a6d7a270df2b3492d75b99d9d22b022add8e9ed",
+              "paths_sha256": "462bf546ab524a1e420a49483a68d642c324c3b8ba182c1a66913a03d238e953",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 2
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 2
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1
+              ],
+              "linked_bytes": 524,
+              "linked_sha256": "6f273f5df091a2b82d6873368a6d7a270df2b3492d75b99d9d22b022add8e9ed",
+              "paths_sha256": "462bf546ab524a1e420a49483a68d642c324c3b8ba182c1a66913a03d238e953",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 2
+                }
+              ]
+            }
+          ]
+        },
+        "miss_seven": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 7
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 3
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2
+              ],
+              "linked_bytes": 524,
+              "linked_sha256": "243cdadf499045dd8c28f6c3ae3797a575dea0b60519b0061d1de134f4996313",
+              "paths_sha256": "7f0442ca03e6cd8d1e02d67cad55d0ff3d09c1a5932cc0cd61e53161d372da69",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 3
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2
+              ],
+              "linked_bytes": 524,
+              "linked_sha256": "243cdadf499045dd8c28f6c3ae3797a575dea0b60519b0061d1de134f4996313",
+              "paths_sha256": "7f0442ca03e6cd8d1e02d67cad55d0ff3d09c1a5932cc0cd61e53161d372da69",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            }
+          ]
+        },
+        "miss_eighteen": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 18
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 3
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2
+              ],
+              "linked_bytes": 524,
+              "linked_sha256": "243cdadf499045dd8c28f6c3ae3797a575dea0b60519b0061d1de134f4996313",
+              "paths_sha256": "7f0442ca03e6cd8d1e02d67cad55d0ff3d09c1a5932cc0cd61e53161d372da69",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 3
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2
+              ],
+              "linked_bytes": 524,
+              "linked_sha256": "243cdadf499045dd8c28f6c3ae3797a575dea0b60519b0061d1de134f4996313",
+              "paths_sha256": "7f0442ca03e6cd8d1e02d67cad55d0ff3d09c1a5932cc0cd61e53161d372da69",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            }
+          ]
+        },
+        "miss_nineteen": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 19
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 0,
+                "added_blocks": 0
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [],
+              "linked_bytes": 508,
+              "linked_sha256": "b394675d160f169ac734db7d4062305ddd228907a6c6ba3a74e7caf9f39ddea2",
+              "paths_sha256": "0dcdc99391fe19aff929a4d7d6009a71462b0b021cdf1c774cad79c81a8a5d31",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 0
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 0,
+                "added_blocks": 0
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [],
+              "linked_bytes": 508,
+              "linked_sha256": "b394675d160f169ac734db7d4062305ddd228907a6c6ba3a74e7caf9f39ddea2",
+              "paths_sha256": "0dcdc99391fe19aff929a4d7d6009a71462b0b021cdf1c774cad79c81a8a5d31",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 0
+                }
+              ]
+            }
+          ]
+        },
+        "miss_nineteen_four_trials": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 19,
+            "jump_table_limit": 4
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 4
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "linked_bytes": 540,
+              "linked_sha256": "4a6bead77d8ff47ffb920950444c32cc218fc33bdf5a90db57fb2665a92f11cc",
+              "paths_sha256": "71abc37078c473b39deb108862bb41fb9199dbf149c35074e2ef9aceaed941c3",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 22.0,
+                  "selected": 4
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 4
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "linked_bytes": 540,
+              "linked_sha256": "4a6bead77d8ff47ffb920950444c32cc218fc33bdf5a90db57fb2665a92f11cc",
+              "paths_sha256": "71abc37078c473b39deb108862bb41fb9199dbf149c35074e2ef9aceaed941c3",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 22.0,
+                  "selected": 4
+                }
+              ]
+            }
+          ]
+        },
+        "miss_six_strict_frequencies": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 6,
+            "jump_table_total_percent": 100,
+            "jump_table_remaining_percent": 100
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 2
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1
+              ],
+              "linked_bytes": 524,
+              "linked_sha256": "6f273f5df091a2b82d6873368a6d7a270df2b3492d75b99d9d22b022add8e9ed",
+              "paths_sha256": "462bf546ab524a1e420a49483a68d642c324c3b8ba182c1a66913a03d238e953",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 2
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 2
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1
+              ],
+              "linked_bytes": 524,
+              "linked_sha256": "6f273f5df091a2b82d6873368a6d7a270df2b3492d75b99d9d22b022add8e9ed",
+              "paths_sha256": "462bf546ab524a1e420a49483a68d642c324c3b8ba182c1a66913a03d238e953",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 2
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "distinct_cold": {
+      "pe_sha256": "ee4118fa5cd5471d9003094d63cb06f658930cd49233b0b0df3ee3d68f38e081",
+      "profile_sha256": "b3129c219bce64e1a52319950b84a7f9a0c5dd42152943963e4007c7e23765d5",
+      "case_target_rvas": [
+        4151,
+        4155,
+        4159,
+        4163,
+        4167,
+        4171,
+        4175,
+        4179
+      ],
+      "switch_edge_misses": [
+        0,
+        0,
+        0,
+        6,
+        3,
+        2,
+        1,
+        1
+      ],
+      "cases": {
+        "frequency_three_trials": {
+          "parsed_values": {
+            "minimum_miss_percent": 1
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 0,
+                "added_blocks": 0
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [],
+              "linked_bytes": 508,
+              "linked_sha256": "b394675d160f169ac734db7d4062305ddd228907a6c6ba3a74e7caf9f39ddea2",
+              "paths_sha256": "0dcdc99391fe19aff929a4d7d6009a71462b0b021cdf1c774cad79c81a8a5d31",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 0,
+                "added_blocks": 0
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [],
+              "linked_bytes": 508,
+              "linked_sha256": "b394675d160f169ac734db7d4062305ddd228907a6c6ba3a74e7caf9f39ddea2",
+              "paths_sha256": "0dcdc99391fe19aff929a4d7d6009a71462b0b021cdf1c774cad79c81a8a5d31",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                }
+              ]
+            }
+          ]
+        },
+        "frequency_four_trials": {
+          "parsed_values": {
+            "minimum_miss_percent": 6,
+            "general_limit": 4
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 4
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "linked_bytes": 540,
+              "linked_sha256": "1088940ba7aa3ce79d48c8309ca12ba5d50fac8fa9872f902cee68666b2c91a2",
+              "paths_sha256": "a5374fa11bed9f836938e91e32e972b4227cc317925f21abc97b44d188657f57",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 4
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 4
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "linked_bytes": 540,
+              "linked_sha256": "1088940ba7aa3ce79d48c8309ca12ba5d50fac8fa9872f902cee68666b2c91a2",
+              "paths_sha256": "a5374fa11bed9f836938e91e32e972b4227cc317925f21abc97b44d188657f57",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 4
+                }
+              ]
+            }
+          ]
+        },
+        "miss_three_trials": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 1
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 0,
+                "added_blocks": 0
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [],
+              "linked_bytes": 508,
+              "linked_sha256": "b394675d160f169ac734db7d4062305ddd228907a6c6ba3a74e7caf9f39ddea2",
+              "paths_sha256": "0dcdc99391fe19aff929a4d7d6009a71462b0b021cdf1c774cad79c81a8a5d31",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 0,
+                "added_blocks": 0
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [],
+              "linked_bytes": 508,
+              "linked_sha256": "b394675d160f169ac734db7d4062305ddd228907a6c6ba3a74e7caf9f39ddea2",
+              "paths_sha256": "0dcdc99391fe19aff929a4d7d6009a71462b0b021cdf1c774cad79c81a8a5d31",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                }
+              ]
+            }
+          ]
+        },
+        "miss_four_trials": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 1,
+            "general_limit": 4
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 4
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "linked_bytes": 540,
+              "linked_sha256": "4a6bead77d8ff47ffb920950444c32cc218fc33bdf5a90db57fb2665a92f11cc",
+              "paths_sha256": "71abc37078c473b39deb108862bb41fb9199dbf149c35074e2ef9aceaed941c3",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 4
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 4
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "linked_bytes": 540,
+              "linked_sha256": "4a6bead77d8ff47ffb920950444c32cc218fc33bdf5a90db57fb2665a92f11cc",
+              "paths_sha256": "71abc37078c473b39deb108862bb41fb9199dbf149c35074e2ef9aceaed941c3",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 4
+                }
+              ]
+            }
+          ]
+        },
+        "miss_seven_four_trials": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 7,
+            "general_limit": 4
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 0,
+                "added_blocks": 0
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [],
+              "linked_bytes": 508,
+              "linked_sha256": "b394675d160f169ac734db7d4062305ddd228907a6c6ba3a74e7caf9f39ddea2",
+              "paths_sha256": "0dcdc99391fe19aff929a4d7d6009a71462b0b021cdf1c774cad79c81a8a5d31",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 0
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 0,
+                "added_blocks": 0
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [],
+              "linked_bytes": 508,
+              "linked_sha256": "b394675d160f169ac734db7d4062305ddd228907a6c6ba3a74e7caf9f39ddea2",
+              "paths_sha256": "0dcdc99391fe19aff929a4d7d6009a71462b0b021cdf1c774cad79c81a8a5d31",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 0
+                }
+              ]
+            }
+          ]
+        },
+        "miss_nine_five_trials": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 9,
+            "general_limit": 5
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 5
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "linked_bytes": 540,
+              "linked_sha256": "638378b89fa3d31645b9daddf549596958df530e074f649b33b696b4be3ff603",
+              "paths_sha256": "f1017445c58dcb67ff8cc89d0338c10cb6248f7ead9b3e23f6da93a50f42268f",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 9.0,
+                  "selected": 5
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 5
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "linked_bytes": 540,
+              "linked_sha256": "638378b89fa3d31645b9daddf549596958df530e074f649b33b696b4be3ff603",
+              "paths_sha256": "f1017445c58dcb67ff8cc89d0338c10cb6248f7ead9b3e23f6da93a50f42268f",
+              "returns_sha256": "7af1a0058759da127fdaee11ac5d41c6c376fc62ab7cf931944caff5de65b083",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 9.0,
+                  "selected": 5
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "shared_first": {
+      "pe_sha256": "4e0c57870c657f2a080c9a0d564754782a7da9e1dbad5980651386a4a4b87520",
+      "profile_sha256": "1f537c3cf0a006099624853f9bda81042631ca15b7cf5a39eccabf8c32feba78",
+      "case_target_rvas": [
+        4151,
+        4155,
+        4159,
+        4163,
+        4167,
+        4171,
+        4175,
+        4151
+      ],
+      "switch_edge_misses": [
+        1,
+        5,
+        12,
+        4,
+        3,
+        2,
+        1
+      ],
+      "cases": {
+        "stock": {
+          "parsed_values": {},
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 5
+              },
+              "inlined_calls": 7,
+              "guarded_callbacks": [
+                0,
+                1
+              ],
+              "guarded_switch_indices": [],
+              "linked_bytes": 612,
+              "linked_sha256": "e0cc8d42f95c935de72e918d9bfc6be3d1f9ff3d571963b96227379934a9d97b",
+              "paths_sha256": "c0fe5295fad90a988e4093b10e40048ff3d7c828bddf5d880c93cdc497faade7",
+              "returns_sha256": "096fd706814423699f65d4d8609353355e2faa1907bb9ce8323a2a9dc287fc05",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 2
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 5
+              },
+              "inlined_calls": 7,
+              "guarded_callbacks": [
+                0,
+                1
+              ],
+              "guarded_switch_indices": [],
+              "linked_bytes": 612,
+              "linked_sha256": "67b25d773d9f85fc9b48e3323d0f031b18f075d53747fa9d0a6965f71496b925",
+              "paths_sha256": "c0fe5295fad90a988e4093b10e40048ff3d7c828bddf5d880c93cdc497faade7",
+              "returns_sha256": "096fd706814423699f65d4d8609353355e2faa1907bb9ce8323a2a9dc287fc05",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 2
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            }
+          ]
+        },
+        "miss_one": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 1
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 2
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                7
+              ],
+              "linked_bytes": 532,
+              "linked_sha256": "a9924704e060589015dc4003302bf95528e9a3e795a63802a916ff0df8ff11fd",
+              "paths_sha256": "82276ded0ad697971fa3472bf431d199879d0e70d2703391293e63c8a6f21ee9",
+              "returns_sha256": "096fd706814423699f65d4d8609353355e2faa1907bb9ce8323a2a9dc287fc05",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 1.0,
+                  "selected": 1
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 2
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                7
+              ],
+              "linked_bytes": 532,
+              "linked_sha256": "a9924704e060589015dc4003302bf95528e9a3e795a63802a916ff0df8ff11fd",
+              "paths_sha256": "82276ded0ad697971fa3472bf431d199879d0e70d2703391293e63c8a6f21ee9",
+              "returns_sha256": "096fd706814423699f65d4d8609353355e2faa1907bb9ce8323a2a9dc287fc05",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 1.0,
+                  "selected": 1
+                }
+              ]
+            }
+          ]
+        },
+        "miss_six": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 6
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 2
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                7
+              ],
+              "linked_bytes": 532,
+              "linked_sha256": "a9924704e060589015dc4003302bf95528e9a3e795a63802a916ff0df8ff11fd",
+              "paths_sha256": "82276ded0ad697971fa3472bf431d199879d0e70d2703391293e63c8a6f21ee9",
+              "returns_sha256": "096fd706814423699f65d4d8609353355e2faa1907bb9ce8323a2a9dc287fc05",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 2
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 2
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                7
+              ],
+              "linked_bytes": 532,
+              "linked_sha256": "a9924704e060589015dc4003302bf95528e9a3e795a63802a916ff0df8ff11fd",
+              "paths_sha256": "82276ded0ad697971fa3472bf431d199879d0e70d2703391293e63c8a6f21ee9",
+              "returns_sha256": "096fd706814423699f65d4d8609353355e2faa1907bb9ce8323a2a9dc287fc05",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 2
+                }
+              ]
+            }
+          ]
+        },
+        "miss_seven": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 7
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 3
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                7
+              ],
+              "linked_bytes": 548,
+              "linked_sha256": "48b6f8b4c15035bf7f4373d1e6dad5519c8af95ce2a9b9a79fe34b40caa94b59",
+              "paths_sha256": "f7ed026d0907592d6131000aa8bff4a72aeb67e0eb62534a5a8ffe166aa33265",
+              "returns_sha256": "096fd706814423699f65d4d8609353355e2faa1907bb9ce8323a2a9dc287fc05",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 3
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                7
+              ],
+              "linked_bytes": 548,
+              "linked_sha256": "48b6f8b4c15035bf7f4373d1e6dad5519c8af95ce2a9b9a79fe34b40caa94b59",
+              "paths_sha256": "f7ed026d0907592d6131000aa8bff4a72aeb67e0eb62534a5a8ffe166aa33265",
+              "returns_sha256": "096fd706814423699f65d4d8609353355e2faa1907bb9ce8323a2a9dc287fc05",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "shared_second": {
+      "pe_sha256": "9e15ce6a80fa0e2efccc4ae26449fb61a38e2cc7efdbd05494dcb8b333856e15",
+      "profile_sha256": "6742cd4eff16b3b383ca8e03f81946e81f356d40866876b5affc987fafb5111d",
+      "case_target_rvas": [
+        4151,
+        4155,
+        4159,
+        4163,
+        4167,
+        4171,
+        4175,
+        4155
+      ],
+      "switch_edge_misses": [
+        1,
+        5,
+        12,
+        4,
+        3,
+        2,
+        1
+      ],
+      "cases": {
+        "stock": {
+          "parsed_values": {},
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 5
+              },
+              "inlined_calls": 7,
+              "guarded_callbacks": [
+                0,
+                1
+              ],
+              "guarded_switch_indices": [],
+              "linked_bytes": 612,
+              "linked_sha256": "a2a6166a491dc9a17a93672145b2a2fdd582dae1bec16aa207c8d80f0c10e373",
+              "paths_sha256": "0198ebd4ce54d802b83207ddb2774aae289cec0d0b83a2b1df8011cc6e54ea1f",
+              "returns_sha256": "007b52afecedb9ce5f211724d372a220eff4616448d80b252bfa1998d08d9b25",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 2
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 5
+              },
+              "inlined_calls": 7,
+              "guarded_callbacks": [
+                0,
+                1
+              ],
+              "guarded_switch_indices": [],
+              "linked_bytes": 612,
+              "linked_sha256": "a16889b10d3d09de9f51a51039b7a1df0fd38d4601feefa8be51182bfa3a4b4c",
+              "paths_sha256": "0198ebd4ce54d802b83207ddb2774aae289cec0d0b83a2b1df8011cc6e54ea1f",
+              "returns_sha256": "007b52afecedb9ce5f211724d372a220eff4616448d80b252bfa1998d08d9b25",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 2
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "frequency",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            }
+          ]
+        },
+        "miss_one": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 1
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 1
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0
+              ],
+              "linked_bytes": 532,
+              "linked_sha256": "74a9a3e454e53b07a5e2f2d5de7f8eee26f86c615cae0a56d80fcf65ff981de0",
+              "paths_sha256": "7428623924c8b801780da509d28e89565a000774107ab7c0aaf1b1d1c221e06b",
+              "returns_sha256": "007b52afecedb9ce5f211724d372a220eff4616448d80b252bfa1998d08d9b25",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 1.0,
+                  "selected": 1
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 1
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0
+              ],
+              "linked_bytes": 532,
+              "linked_sha256": "74a9a3e454e53b07a5e2f2d5de7f8eee26f86c615cae0a56d80fcf65ff981de0",
+              "paths_sha256": "7428623924c8b801780da509d28e89565a000774107ab7c0aaf1b1d1c221e06b",
+              "returns_sha256": "007b52afecedb9ce5f211724d372a220eff4616448d80b252bfa1998d08d9b25",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 1.0,
+                  "selected": 1
+                }
+              ]
+            }
+          ]
+        },
+        "miss_six": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 6
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 3
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                7
+              ],
+              "linked_bytes": 548,
+              "linked_sha256": "d3cce12260c53a36078e84d7da1a59ced88ba756c98e4f0cadb89b5bf9c2285c",
+              "paths_sha256": "4634f56dc042e14ed64ffb727b14a2b33d17b2777c734f6326a51e4e2e6a3416",
+              "returns_sha256": "007b52afecedb9ce5f211724d372a220eff4616448d80b252bfa1998d08d9b25",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 2
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 3
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                7
+              ],
+              "linked_bytes": 548,
+              "linked_sha256": "d3cce12260c53a36078e84d7da1a59ced88ba756c98e4f0cadb89b5bf9c2285c",
+              "paths_sha256": "4634f56dc042e14ed64ffb727b14a2b33d17b2777c734f6326a51e4e2e6a3416",
+              "returns_sha256": "007b52afecedb9ce5f211724d372a220eff4616448d80b252bfa1998d08d9b25",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 6.0,
+                  "selected": 2
+                }
+              ]
+            }
+          ]
+        },
+        "miss_seven": {
+          "parsed_values": {
+            "use_mispredicts": true,
+            "minimum_miss_percent": 7
+          },
+          "runs": [
+            {
+              "load_address": 25165824,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 3
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                7
+              ],
+              "linked_bytes": 548,
+              "linked_sha256": "d3cce12260c53a36078e84d7da1a59ced88ba756c98e4f0cadb89b5bf9c2285c",
+              "paths_sha256": "4634f56dc042e14ed64ffb727b14a2b33d17b2777c734f6326a51e4e2e6a3416",
+              "returns_sha256": "007b52afecedb9ce5f211724d372a220eff4616448d80b252bfa1998d08d9b25",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            },
+            {
+              "load_address": 41943040,
+              "pass_count": 13,
+              "promotion": {
+                "switch_tables": 1,
+                "profile_sites": 2,
+                "ranked_sites": 2,
+                "budget": 495,
+                "marked_sites": 2,
+                "rewritten_sites": 1,
+                "added_blocks": 3
+              },
+              "inlined_calls": 5,
+              "guarded_callbacks": [],
+              "guarded_switch_indices": [
+                0,
+                1,
+                7
+              ],
+              "linked_bytes": 548,
+              "linked_sha256": "d3cce12260c53a36078e84d7da1a59ced88ba756c98e4f0cadb89b5bf9c2285c",
+              "paths_sha256": "4634f56dc042e14ed64ffb727b14a2b33d17b2777c734f6326a51e4e2e6a3416",
+              "returns_sha256": "007b52afecedb9ce5f211724d372a220eff4616448d80b252bfa1998d08d9b25",
+              "indices_reading_table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "native_selectors": [
+                {
+                  "transfer": "call",
+                  "selector": "miss",
+                  "observed_miss_percentage": 0.0,
+                  "selected": 0
+                },
+                {
+                  "transfer": "switch",
+                  "selector": "miss",
+                  "observed_miss_percentage": 18.0,
+                  "selected": 3
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "decoded_calls": [
+    {
+      "minimum_miss_percent": 1,
+      "use_mispredicts": false,
+      "selected_targets": [
+        [
+          4097,
+          1
+        ],
+        [
+          4129,
+          2
+        ],
+        [
+          4161,
+          1
+        ],
+        [
+          4193,
+          0
+        ],
+        [
+          4225,
+          2
+        ]
+      ],
+      "rewritten_sites": [
+        4097,
+        4129,
+        4161,
+        4225
+      ]
+    },
+    {
+      "minimum_miss_percent": 1,
+      "use_mispredicts": true,
+      "selected_targets": [
+        [
+          4097,
+          1
+        ],
+        [
+          4129,
+          1
+        ],
+        [
+          4161,
+          1
+        ],
+        [
+          4193,
+          1
+        ],
+        [
+          4225,
+          1
+        ]
+      ],
+      "rewritten_sites": [
+        4097,
+        4129,
+        4161,
+        4225
+      ]
+    },
+    {
+      "minimum_miss_percent": 5,
+      "use_mispredicts": true,
+      "selected_targets": [
+        [
+          4097,
+          1
+        ],
+        [
+          4129,
+          1
+        ],
+        [
+          4161,
+          1
+        ],
+        [
+          4193,
+          2
+        ],
+        [
+          4225,
+          2
+        ]
+      ],
+      "rewritten_sites": [
+        4097,
+        4129,
+        4161,
+        4225
+      ]
+    },
+    {
+      "minimum_miss_percent": 0,
+      "use_mispredicts": true,
+      "selected_targets": [
+        [
+          4097,
+          0
+        ],
+        [
+          4129,
+          0
+        ],
+        [
+          4161,
+          0
+        ],
+        [
+          4193,
+          0
+        ],
+        [
+          4225,
+          0
+        ]
+      ],
+      "rewritten_sites": []
+    }
+  ]
+}

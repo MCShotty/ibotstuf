@@ -1,0 +1,57 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "place_one_block": {
+      "start_rva": 1398321,
+      "end_rva": 1398611,
+      "sha256": "17dcc6ab42fc8407980343732e700ef639e0aafb25e2c49077396b23402a6601",
+      "instructions": 69
+    },
+    "emit_block_padding": {
+      "start_rva": 1403864,
+      "end_rva": 1404716,
+      "sha256": "91261d41c997cb67171ef738a330b0f9a62a160911bbd5a78191032eed00432e",
+      "instructions": 165
+    },
+    "configure_alignment_jump_threshold": {
+      "start_rva": 417129,
+      "end_rva": 417225,
+      "sha256": "84c9406f3942478fa42e67ce44c0ee09f93a6ade71b82889f55b1475d8ade9be",
+      "instructions": 15
+    },
+    "install_option_objects": {
+      "start_rva": 425037,
+      "end_rva": 425117,
+      "sha256": "2629386553977f2730d5cf0937c7713f014acaeeccbc4cbd0e1fc693b398ab4f",
+      "instructions": 17
+    },
+    "construct_global_options": {
+      "start_rva": 2092310,
+      "end_rva": 2092340,
+      "sha256": "9ced3c787906fe3cac7ae1437e11f718b85d3acffd05fe6d9cfe62bedcec539a",
+      "instructions": 6
+    },
+    "publish_global_options": {
+      "start_rva": 2092391,
+      "end_rva": 2092412,
+      "sha256": "61f2ae3886a156c41024b3f50fd5c80b2479695f69ec2b36bd1909c3c9aa2bf3",
+      "instructions": 3
+    }
+  },
+  "threshold_option": "Settings::AlignerJmpNopSize",
+  "threshold_default": 32,
+  "nop_table_sha256": "079058361a0fc6ef790a7fdfe945a63d259ef0207bbe04646de95308b1eded48",
+  "synthetic_inputs": [
+    "current block position, size and optional alignment flag",
+    "previous placement and prior branch shortening flag",
+    "writer byte vector"
+  ],
+  "comparison": {
+    "placement_cases": 2560,
+    "suppressed_alignments": 452,
+    "retained_prior_positions": 416,
+    "byte_cases": 1300,
+    "short_jumps": 690,
+    "default_short_jumps": 194
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "select_self_loop_candidates": {
+      "start_rva": 3406032,
+      "end_rva": 3408138,
+      "sha256": "216fe7e606149b134a38a286c6dfaabe39172889026a16bc259a34f8ed577cd9",
+      "instructions": 547
+    },
+    "destroy_opcode_tree": {
+      "start_rva": 642928,
+      "end_rva": 643011,
+      "sha256": "19cc32f506fee99eee61e13e663ad517b5d6e062c050ad1451442971edfcfd7a",
+      "instructions": 28
+    },
+    "destroy_callee_tree": {
+      "start_rva": 2814288,
+      "end_rva": 2814373,
+      "sha256": "85a4862e5bfe36c46af33f5e554f74fa7c277eb214335100cde21643887a9a02",
+      "instructions": 25
+    },
+    "destroy_abstract_candidates": {
+      "start_rva": 3348272,
+      "end_rva": 3348443,
+      "sha256": "4fe7e6efb7a39a58dcfd69ce806e0dbcce6e8e2e343e5058fd174162d488ae60",
+      "instructions": 47
+    }
+  },
+  "original_x86_signature": "vectorizer-signature.json",
+  "fixtures": [
+    "decoded CFGs and symbol-to-function map",
+    "abstract-analysis initialization",
+    "callee-analysis answers",
+    "runtime allocation, copying, and lock services"
+  ],
+  "totals": {
+    "cases": 2688,
+    "admitted_functions": 232,
+    "admitted_blocks": 296,
+    "signature_checks": 736,
+    "initial_callee_checks": 5440,
+    "final_callee_checks": 632,
+    "returned_existing_vector": 1228
+  },
+  "witnesses": [
+    {
+      "case": "split_groups",
+      "block_order": [
+        0,
+        1
+      ],
+      "admitted": [
+        1
+      ],
+      "signature_checks": 1,
+      "callee_checks": [
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          1
+        ],
+        [
+          true,
+          1
+        ]
+      ]
+    },
+    {
+      "case": "split_groups",
+      "block_order": [
+        1,
+        0
+      ],
+      "admitted": [
+        0
+      ],
+      "signature_checks": 1,
+      "callee_checks": [
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          1
+        ],
+        [
+          true,
+          1
+        ],
+        [
+          true,
+          1
+        ]
+      ]
+    },
+    {
+      "case": "retained_then_empty",
+      "block_order": [
+        0,
+        1
+      ],
+      "admitted": [
+        0,
+        1
+      ],
+      "signature_checks": 2,
+      "callee_checks": [
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          1
+        ],
+        [
+          true,
+          1
+        ],
+        [
+          true,
+          1
+        ],
+        [
+          true,
+          1
+        ]
+      ]
+    },
+    {
+      "case": "retained_then_empty",
+      "block_order": [
+        1,
+        0
+      ],
+      "admitted": [
+        0
+      ],
+      "signature_checks": 1,
+      "callee_checks": [
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          1
+        ],
+        [
+          true,
+          1
+        ],
+        [
+          true,
+          1
+        ],
+        [
+          true,
+          1
+        ]
+      ]
+    },
+    {
+      "case": "rejected_contributes_to_later_block",
+      "block_order": [
+        0,
+        1
+      ],
+      "admitted": [
+        1
+      ],
+      "signature_checks": 2,
+      "callee_checks": [
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "case": "rejected_contributes_to_later_block",
+      "block_order": [
+        1,
+        0
+      ],
+      "admitted": [],
+      "signature_checks": 1,
+      "callee_checks": [
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          1
+        ]
+      ]
+    }
+  ]
+}

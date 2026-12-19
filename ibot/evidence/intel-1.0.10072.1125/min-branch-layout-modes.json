@@ -1,0 +1,269 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "choose_ordering_strategy_for_alternate_context": {
+      "start_rva": 3343767,
+      "end_rva": 3344024,
+      "sha256": "20a7ee070bd86acfd5834db0ebcb9bdb0ee741c832ad2d3647fe5f08068092f8",
+      "instructions": 69
+    },
+    "install_order_and_destroy_selected_strategy": {
+      "start_rva": 3344061,
+      "end_rva": 3344150,
+      "sha256": "9c5426866a31b4ca5fbe46887fb577bf8507c10d97f3624699bc293fa452a4b3",
+      "instructions": 22
+    }
+  },
+  "components": [
+    "min-branch-clusters.json",
+    "cache-block-order.json",
+    "cluster-shuffle.json",
+    "predictor-block-order.json",
+    "default-block-order.json"
+  ],
+  "synthetic_inputs": [
+    "decoded conditional functions and sized cyclic graphs",
+    "constant profile and seed options",
+    "original transition-map iteration order and runtime memory services"
+  ],
+  "comparison": {
+    "totals": {
+      "functions": 72,
+      "changed": 72,
+      "branch_targets": 144,
+      "cleared_counts": 120,
+      "clustered": 56,
+      "precise_tsp": 16,
+      "cyclic_graphs": 36,
+      "predictor_weight_rows": 1024,
+      "ext_tsp_controls": 4
+    },
+    "result_sha256": "bb11e112f0914e33fc3a47b3c43a5e53ef9fec0d49f7fba13442f6a303bfefbf",
+    "witnesses": [
+      {
+        "mode": 3,
+        "option": 0,
+        "order": [
+          0,
+          1,
+          12,
+          13,
+          14,
+          15,
+          6,
+          7,
+          8,
+          9,
+          4,
+          5,
+          2,
+          3,
+          10,
+          11
+        ],
+        "cleared": []
+      },
+      {
+        "mode": 4,
+        "option": 0,
+        "order": [
+          0,
+          1,
+          12,
+          13,
+          14,
+          15,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          4,
+          5,
+          2,
+          3
+        ],
+        "cleared": []
+      },
+      {
+        "mode": 4,
+        "option": 23,
+        "order": [
+          0,
+          1,
+          12,
+          13,
+          14,
+          15,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          4,
+          5,
+          2,
+          3
+        ],
+        "cleared": []
+      },
+      {
+        "mode": 4,
+        "option": 42,
+        "order": [
+          0,
+          1,
+          12,
+          13,
+          14,
+          15,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          4,
+          5,
+          2,
+          3
+        ],
+        "cleared": []
+      },
+      {
+        "mode": 4,
+        "option": 4294967295,
+        "order": [
+          0,
+          1,
+          12,
+          13,
+          14,
+          15,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          4,
+          5,
+          2,
+          3
+        ],
+        "cleared": [
+          0,
+          1,
+          12,
+          13,
+          14,
+          15,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          4,
+          5,
+          2,
+          3
+        ]
+      },
+      {
+        "mode": 7,
+        "option": 0,
+        "order": [
+          0,
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          4,
+          5
+        ],
+        "cleared": []
+      },
+      {
+        "mode": 7,
+        "option": 23,
+        "order": [
+          0,
+          1,
+          8,
+          9,
+          4,
+          5,
+          12,
+          13,
+          2,
+          3,
+          6,
+          7,
+          10,
+          11,
+          14,
+          15
+        ],
+        "cleared": []
+      },
+      {
+        "mode": 7,
+        "option": 42,
+        "order": [
+          0,
+          1,
+          12,
+          13,
+          2,
+          3,
+          6,
+          7,
+          14,
+          15,
+          10,
+          11,
+          8,
+          9,
+          4,
+          5
+        ],
+        "cleared": []
+      },
+      {
+        "mode": 7,
+        "option": 4294967295,
+        "order": [
+          0,
+          1,
+          12,
+          13,
+          14,
+          15,
+          2,
+          3,
+          6,
+          7,
+          10,
+          11,
+          8,
+          9,
+          4,
+          5
+        ],
+        "cleared": []
+      }
+    ]
+  }
+}

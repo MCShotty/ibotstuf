@@ -1,0 +1,410 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "raw_profile_function_and_block_traversal": {
+      "start_rva": 1522240,
+      "end_rva": 1523324,
+      "sha256": "5c17cf46e0fc7c0f35825c40d2bbea3608d3d5f5f1a6bc07a65f477fc75f561d",
+      "instructions": 251
+    },
+    "call_count_worker_after_raw_edges": {
+      "start_rva": 1528289,
+      "end_rva": 1528302,
+      "sha256": "d8c31a8ef9574e6fc95f195c26544d0d186eb76bc0d84c63c35b037d8dbacb82",
+      "instructions": 4
+    },
+    "read_original_instruction_offset": {
+      "start_rva": 3206080,
+      "end_rva": 3206187,
+      "sha256": "25ba34d254407fd56ee8fa740a7ef16320b08ac5ed4fafc8ba7bf55a6315ac3e",
+      "instructions": 38
+    },
+    "lookup_successor_storage": {
+      "start_rva": 2900736,
+      "end_rva": 2900797,
+      "sha256": "c6ca5dfb277a308a50e23e8ce16e5126fc59037ce64ab868e42070657f341567",
+      "instructions": 19
+    },
+    "query_outgoing_edge_count": {
+      "start_rva": 1564688,
+      "end_rva": 1565365,
+      "sha256": "c6dc733b60ae20a359d0d61de06a09362f6862a1de2ece5310d97c7a9f5afea6",
+      "instructions": 171
+    },
+    "query_outgoing_edge_miss": {
+      "start_rva": 1566096,
+      "end_rva": 1566773,
+      "sha256": "c20283d1ab28a84399a6bb6185a3bdef2642a8b087ed3bc59e10a729380e902b",
+      "instructions": 171
+    },
+    "select_first_cfg_block": {
+      "start_rva": 1513777,
+      "end_rva": 1513823,
+      "sha256": "246f070eaa4a9ae2eb2f054f2f0c7c8019738404e6b65b7611873dc7af1cd45c",
+      "instructions": 8
+    },
+    "initialize_function_profile_and_lookup_entry": {
+      "start_rva": 1513947,
+      "end_rva": 1514175,
+      "sha256": "e6d8598e495790360e3219de95cefc559b242096e0ae10ecf9985e9f7d279fbd",
+      "instructions": 52
+    },
+    "accumulate_external_and_total_entry_counts": {
+      "start_rva": 1514175,
+      "end_rva": 1514784,
+      "sha256": "eec2d60ce98f0757c81cc67438a58041d0dbe63f18093aa69d335568c3f1ab4a",
+      "instructions": 157
+    }
+  },
+  "components": [
+    "secondary-entry-cfg.json",
+    "package-profile-records.json",
+    "package-successor-profiles.json",
+    "package-entry-profile-counts.json"
+  ],
+  "fixtures": [
+    "original CFG builder output, same graph objects consumed by raw-edge and primary-entry writers",
+    "constructed BTF0 branch records at decoded transfers and external entries",
+    "native reader heap transferred at identical addresses, unknown initial function and block counts"
+  ],
+  "comparison": {
+    "totals": {
+      "graphs": 100,
+      "blocks": 290,
+      "secondary_entries": 100,
+      "raw_records": 196,
+      "successor_slots": 230,
+      "primary_count_checks": 100,
+      "duplicate_pairs": 20
+    },
+    "witnesses": [
+      {
+        "case": "straight",
+        "registered": [
+          4,
+          7
+        ],
+        "profile": "entries_and_edges",
+        "placements": [
+          0,
+          4,
+          7
+        ],
+        "destinations": [
+          [
+            4
+          ],
+          [
+            7
+          ],
+          []
+        ],
+        "count_miss_slots": [
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          []
+        ],
+        "function_count": 23,
+        "first_block_count": 23
+      },
+      {
+        "case": "conditional",
+        "registered": [
+          2,
+          9
+        ],
+        "profile": "entries_and_edges",
+        "placements": [
+          0,
+          2,
+          6,
+          9
+        ],
+        "destinations": [
+          [
+            6,
+            2
+          ],
+          [],
+          [
+            9
+          ],
+          []
+        ],
+        "count_miss_slots": [
+          [
+            [
+              17,
+              3
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [],
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          []
+        ],
+        "function_count": 23,
+        "first_block_count": 23
+      },
+      {
+        "case": "jump_over_entry",
+        "registered": [
+          2,
+          8
+        ],
+        "profile": "secondary_only",
+        "placements": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "destinations": [
+          [
+            5
+          ],
+          [
+            5
+          ],
+          [
+            8
+          ],
+          []
+        ],
+        "count_miss_slots": [
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          []
+        ],
+        "function_count": 0,
+        "first_block_count": 18446744073709551615
+      },
+      {
+        "case": "jump_over_entry",
+        "registered": [
+          2,
+          8
+        ],
+        "profile": "entries_and_edges",
+        "placements": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "destinations": [
+          [
+            5
+          ],
+          [
+            5
+          ],
+          [
+            8
+          ],
+          []
+        ],
+        "count_miss_slots": [
+          [
+            [
+              17,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          []
+        ],
+        "function_count": 23,
+        "first_block_count": 23
+      },
+      {
+        "case": "back_edge",
+        "registered": [
+          3,
+          8
+        ],
+        "profile": "entries_and_edges",
+        "placements": [
+          0,
+          3,
+          5,
+          8
+        ],
+        "destinations": [
+          [
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            8
+          ],
+          []
+        ],
+        "count_miss_slots": [
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              17,
+              3
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          []
+        ],
+        "function_count": 23,
+        "first_block_count": 40
+      },
+      {
+        "case": "taken_equals_fall_through",
+        "registered": [
+          2,
+          5
+        ],
+        "profile": "entries_and_edges",
+        "placements": [
+          0,
+          2,
+          5
+        ],
+        "destinations": [
+          [
+            2,
+            2
+          ],
+          [
+            5
+          ],
+          []
+        ],
+        "count_miss_slots": [
+          [
+            [
+              34,
+              3
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          []
+        ],
+        "function_count": 23,
+        "first_block_count": 23
+      },
+      {
+        "case": "taken_equals_fall_through",
+        "registered": [
+          2,
+          5
+        ],
+        "profile": "unknown_misses",
+        "placements": [
+          0,
+          2,
+          5
+        ],
+        "destinations": [
+          [
+            2,
+            2
+          ],
+          [
+            5
+          ],
+          []
+        ],
+        "count_miss_slots": [
+          [
+            [
+              34,
+              18446744073709551615
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          []
+        ],
+        "function_count": 23,
+        "first_block_count": 23
+      }
+    ],
+    "result_sha256": "d61cf2161a86d97f7e4d64ad29be215766b538a40aa3bcb30f07646650bbaed1"
+  }
+}

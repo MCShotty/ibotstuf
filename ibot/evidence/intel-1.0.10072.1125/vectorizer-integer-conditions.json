@@ -1,0 +1,3378 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "published_helpers": 128,
+  "redirected_calls": 384,
+  "matched_recipe_rows": 416,
+  "hardware": {
+    "lanes_matching_scalar_predicate": 10432,
+    "pairs": 7168,
+    "scalar_taken": 3584,
+    "lanes": 57344,
+    "partial_mask_lanes": 40920,
+    "mixed_masks": 3584
+  },
+  "groups": [
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "scalar_with_jo": "c5fa1005d8ffffffc5fa1005d0ffffff83c101703cc5fa1005c3ffffffc5fa1005bbffffffc5fa1005b3ffffffc5fa1005abffffffc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffff4839c9c3c5fa100587ffffffc5fa10057fffffffc5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "scalar_condition_offset": 19,
+      "packed": {
+        "arithmetic_result": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0be01000000c5f96ec6c4e27d18c0c5f5fed0c4e27d1805cbfeffffc5fe6fc0c4e27d1805befeffffc5fe6fc0c4e27d1805b1feffffc5fe6fc0c4e27d1805a4feffffc5fe6fc0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c4e27d18057dfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180568feffffc5fe6fc0c4e27d18055bfeffffc5fe6fc0c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c4e27d18051afeffffc5fe6fc0c5ed56d3c3",
+        "equal_to_zero": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0be01000000c5f96ec6c4e27d18c0c5f5fed0be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d1805b9feffffc5fe6fc0c4e27d1805acfeffffc5fe6fc0c4e27d18059ffeffffc5fe6fc0c4e27d180592feffffc5fe6fc0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c4e27d18056bfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180556feffffc5fe6fc0c4e27d180549feffffc5fe6fc0c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c4e27d180508feffffc5fe6fc0c5ed56d3c3"
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "scalar_with_jo": "c5fa1005d8ffffffc5fa1005d0ffffffc5f97ec183c101703cc5fa1005bfffffffc5fa1005b7ffffffc5fa1005afffffffc5fa1005a7ffffffc5fa10059fffffffc5fa100597ffffffc5fa10058fffffff4839c9c3c5fa100583ffffffc5fa10057bffffffc5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "scalar_condition_offset": 23,
+      "packed": {
+        "arithmetic_result": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c5fe6fd0be01000000c5f96ec6c4e27d18c0c5edfed0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c4e27d180579feffffc5fe6fc0c5f576c9c5ed57d9c4e27d180564feffffc5fe6fc0c4e27d180557feffffc5fe6fc0c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c4e27d180516feffffc5fe6fc0c5ed56d3c3",
+        "equal_to_zero": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c5fe6fd0be01000000c5f96ec6c4e27d18c0c5edfed0be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d1805b5feffffc5fe6fc0c4e27d1805a8feffffc5fe6fc0c4e27d18059bfeffffc5fe6fc0c4e27d18058efeffffc5fe6fc0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c4e27d180567feffffc5fe6fc0c5f576c9c5ed57d9c4e27d180552feffffc5fe6fc0c4e27d180545feffffc5fe6fc0c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c4e27d180504feffffc5fe6fc0c5ed56d3c3"
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "scalar_with_jo": "c5fa1005d8ffffffc5fa1005d0ffffff81e155555555703cc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5fa1005a8ffffffc5fa1005a0ffffffc5fa100598ffffffc5fa100590ffffff4839c9c3c5fa100584ffffffc5fa10057cffffffc5fa100574ffffffc5fa10056cffffffc5fa100564ffffffc5fa10055cffffffc5fa100554ffffff4839c9c3",
+      "scalar_condition_offset": 22,
+      "packed": {
+        "arithmetic_result": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0be55555555c5f96ec6c4e27d18c0c5f5dbd0c4e27d1805cbfeffffc5fe6fc0c4e27d1805befeffffc5fe6fc0c4e27d1805b1feffffc5fe6fc0c4e27d1805a4feffffc5fe6fc0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c4e27d18057dfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180568feffffc5fe6fc0c4e27d18055bfeffffc5fe6fc0c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c4e27d18051afeffffc5fe6fc0c5ed56d3c3",
+        "equal_to_zero": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0be55555555c5f96ec6c4e27d18c0c5f5dbd0be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d1805b9feffffc5fe6fc0c4e27d1805acfeffffc5fe6fc0c4e27d18059ffeffffc5fe6fc0c4e27d180592feffffc5fe6fc0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c4e27d18056bfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180556feffffc5fe6fc0c4e27d180549feffffc5fe6fc0c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c4e27d180508feffffc5fe6fc0c5ed56d3c3"
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "scalar_with_jo": "c5fa1005d8ffffffc5fa1005d0ffffffc5f97ec181e155555555703cc5fa1005bcffffffc5fa1005b4ffffffc5fa1005acffffffc5fa1005a4ffffffc5fa10059cffffffc5fa100594ffffffc5fa10058cffffff4839c9c3c5fa100580ffffffc5fa100578ffffffc5fa100570ffffffc5fa100568ffffffc5fa100560ffffffc5fa100558ffffffc5fa100550ffffff4839c9c3",
+      "scalar_condition_offset": 26,
+      "packed": {
+        "arithmetic_result": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c5fe6fd0be55555555c5f96ec6c4e27d18c0c5eddbd0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c4e27d180579feffffc5fe6fc0c5f576c9c5ed57d9c4e27d180564feffffc5fe6fc0c4e27d180557feffffc5fe6fc0c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c4e27d180516feffffc5fe6fc0c5ed56d3c3",
+        "equal_to_zero": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c5fe6fd0be55555555c5f96ec6c4e27d18c0c5eddbd0be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d1805b5feffffc5fe6fc0c4e27d1805a8feffffc5fe6fc0c4e27d18059bfeffffc5fe6fc0c4e27d18058efeffffc5fe6fc0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c4e27d180567feffffc5fe6fc0c5f576c9c5ed57d9c4e27d180552feffffc5fe6fc0c4e27d180545feffffc5fe6fc0c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c4e27d180504feffffc5fe6fc0c5ed56d3c3"
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "scalar_with_jo": "c5fa1005d8ffffffc5fa1005d0ffffffc1e101703cc5fa1005c3ffffffc5fa1005bbffffffc5fa1005b3ffffffc5fa1005abffffffc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffff4839c9c3c5fa100587ffffffc5fa10057fffffffc5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "scalar_condition_offset": 19,
+      "packed": {
+        "arithmetic_result": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c5ed72f101c4e27d1805d8feffffc5fe6fc0c4e27d1805cbfeffffc5fe6fc0c4e27d1805befeffffc5fe6fc0c4e27d1805b1feffffc5fe6fc0c4e27d1805a4feffffc5fe6fc0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180575feffffc5fe6fc0c4e27d180568feffffc5fe6fc0c4e27d18055bfeffffc5fe6fc0c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c5ed56d3c3",
+        "equal_to_zero": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c5ed72f101be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d1805c6feffffc5fe6fc0c4e27d1805b9feffffc5fe6fc0c4e27d1805acfeffffc5fe6fc0c4e27d18059ffeffffc5fe6fc0c4e27d180592feffffc5fe6fc0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c5f576c9c5ed57d9c4e27d180563feffffc5fe6fc0c4e27d180556feffffc5fe6fc0c4e27d180549feffffc5fe6fc0c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c5ed56d3c3"
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "scalar_with_jo": "c5fa1005d8ffffffc5fa1005d0ffffffc5f97ec1c1e101703cc5fa1005bfffffffc5fa1005b7ffffffc5fa1005afffffffc5fa1005a7ffffffc5fa10059fffffffc5fa100597ffffffc5fa10058fffffff4839c9c3c5fa100583ffffffc5fa10057bffffffc5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "scalar_condition_offset": 23,
+      "packed": {
+        "arithmetic_result": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c5fe6fc0c5ed72f001c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5f576c9c5ed57d9c4e27d180571feffffc5fe6fc0c4e27d180564feffffc5fe6fc0c4e27d180557feffffc5fe6fc0c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c5ed56d3c3",
+        "equal_to_zero": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c5fe6fc0c5ed72f001be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d1805c2feffffc5fe6fc0c4e27d1805b5feffffc5fe6fc0c4e27d1805a8feffffc5fe6fc0c4e27d18059bfeffffc5fe6fc0c4e27d18058efeffffc5fe6fc0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18055ffeffffc5fe6fc0c4e27d180552feffffc5fe6fc0c4e27d180545feffffc5fe6fc0c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c5ed56d3c3"
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "scalar_with_jo": "c5fa1005d8ffffffc5fa1005d0ffffffc1e901703cc5fa1005c3ffffffc5fa1005bbffffffc5fa1005b3ffffffc5fa1005abffffffc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffff4839c9c3c5fa100587ffffffc5fa10057fffffffc5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "scalar_condition_offset": 19,
+      "packed": {
+        "arithmetic_result": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c5ed72d101c4e27d1805d8feffffc5fe6fc0c4e27d1805cbfeffffc5fe6fc0c4e27d1805befeffffc5fe6fc0c4e27d1805b1feffffc5fe6fc0c4e27d1805a4feffffc5fe6fc0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180575feffffc5fe6fc0c4e27d180568feffffc5fe6fc0c4e27d18055bfeffffc5fe6fc0c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c5ed56d3c3",
+        "equal_to_zero": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c5ed72d101be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d1805c6feffffc5fe6fc0c4e27d1805b9feffffc5fe6fc0c4e27d1805acfeffffc5fe6fc0c4e27d18059ffeffffc5fe6fc0c4e27d180592feffffc5fe6fc0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c5f576c9c5ed57d9c4e27d180563feffffc5fe6fc0c4e27d180556feffffc5fe6fc0c4e27d180549feffffc5fe6fc0c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c5ed56d3c3"
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "scalar_with_jo": "c5fa1005d8ffffffc5fa1005d0ffffffc5f97ec1c1e901703cc5fa1005bfffffffc5fa1005b7ffffffc5fa1005afffffffc5fa1005a7ffffffc5fa10059fffffffc5fa100597ffffffc5fa10058fffffff4839c9c3c5fa100583ffffffc5fa10057bffffffc5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "scalar_condition_offset": 23,
+      "packed": {
+        "arithmetic_result": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c5fe6fc0c5ed72d001c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5f576c9c5ed57d9c4e27d180571feffffc5fe6fc0c4e27d180564feffffc5fe6fc0c4e27d180557feffffc5fe6fc0c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c5ed56d3c3",
+        "equal_to_zero": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c5fe6fc0c5ed72d001be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d1805c2feffffc5fe6fc0c4e27d1805b5feffffc5fe6fc0c4e27d1805a8feffffc5fe6fc0c4e27d18059bfeffffc5fe6fc0c4e27d18058efeffffc5fe6fc0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18055ffeffffc5fe6fc0c4e27d180552feffffc5fe6fc0c4e27d180545feffffc5fe6fc0c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c5ed56d3c3"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 0,
+      "branch": "jo",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 1,
+      "branch": "jno",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 2,
+      "branch": "jb",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 3,
+      "branch": "jae",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 4,
+      "branch": "je",
+      "mask": "equal_to_zero",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 44,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8",
+        "CMP32ri"
+      ],
+      "matched_rows": 8,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 448,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 5,
+      "branch": "jne",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 6,
+      "branch": "jbe",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 7,
+      "branch": "ja",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 8,
+      "branch": "js",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 9,
+      "branch": "jns",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 10,
+      "branch": "jp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 11,
+      "branch": "jnp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 12,
+      "branch": "jl",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 13,
+      "branch": "jge",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 14,
+      "branch": "jle",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 15,
+      "branch": "jg",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "ADD32ri8"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 0,
+      "branch": "jo",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 4,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 1,
+      "branch": "jno",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 52,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 2,
+      "branch": "jb",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 4,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 3,
+      "branch": "jae",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 52,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 4,
+      "branch": "je",
+      "mask": "equal_to_zero",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 45,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8",
+        "CMP32ri"
+      ],
+      "matched_rows": 9,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 448,
+        "pairs": 56,
+        "scalar_taken": 4,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 5,
+      "branch": "jne",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 52,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 6,
+      "branch": "jbe",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 4,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 7,
+      "branch": "ja",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 52,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 8,
+      "branch": "js",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 12,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 9,
+      "branch": "jns",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 44,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 10,
+      "branch": "jp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 11,
+      "branch": "jnp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 12,
+      "branch": "jl",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 8,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 13,
+      "branch": "jge",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 48,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 14,
+      "branch": "jle",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 12,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 15,
+      "branch": "jg",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "ADD32ri8"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 44,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 0,
+      "branch": "jo",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 168,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 1,
+      "branch": "jno",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 2,
+      "branch": "jb",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 168,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 3,
+      "branch": "jae",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 4,
+      "branch": "je",
+      "mask": "equal_to_zero",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 44,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri",
+        "CMP32ri"
+      ],
+      "matched_rows": 8,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 448,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 5,
+      "branch": "jne",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 168,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 6,
+      "branch": "jbe",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 7,
+      "branch": "ja",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 168,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 8,
+      "branch": "js",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 168,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 9,
+      "branch": "jns",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 10,
+      "branch": "jp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 11,
+      "branch": "jnp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 168,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 12,
+      "branch": "jl",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 168,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 13,
+      "branch": "jge",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 14,
+      "branch": "jle",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "ECX",
+      "condition": 15,
+      "branch": "jg",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "AND32ri"
+      ],
+      "matched_rows": 4,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 168,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 0,
+      "branch": "jo",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 160,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 1,
+      "branch": "jno",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 2,
+      "branch": "jb",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 160,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 3,
+      "branch": "jae",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 4,
+      "branch": "je",
+      "mask": "equal_to_zero",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 45,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri",
+        "CMP32ri"
+      ],
+      "matched_rows": 9,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 448,
+        "pairs": 56,
+        "scalar_taken": 20,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 5,
+      "branch": "jne",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 160,
+        "pairs": 56,
+        "scalar_taken": 36,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 6,
+      "branch": "jbe",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 20,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 7,
+      "branch": "ja",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 160,
+        "pairs": 56,
+        "scalar_taken": 36,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 8,
+      "branch": "js",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 160,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 9,
+      "branch": "jns",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 10,
+      "branch": "jp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 40,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 11,
+      "branch": "jnp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 160,
+        "pairs": 56,
+        "scalar_taken": 16,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 12,
+      "branch": "jl",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 160,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 13,
+      "branch": "jge",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 14,
+      "branch": "jle",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 20,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "source_input": "literal",
+      "condition": 15,
+      "branch": "jg",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm2",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "AND32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 160,
+        "pairs": 56,
+        "scalar_taken": 36,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 0,
+      "branch": "jo",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 1,
+      "branch": "jno",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 2,
+      "branch": "jb",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 3,
+      "branch": "jae",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 4,
+      "branch": "je",
+      "mask": "equal_to_zero",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri",
+        "CMP32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 448,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 5,
+      "branch": "jne",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 6,
+      "branch": "jbe",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 7,
+      "branch": "ja",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 8,
+      "branch": "js",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 9,
+      "branch": "jns",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 10,
+      "branch": "jp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 11,
+      "branch": "jnp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 12,
+      "branch": "jl",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 13,
+      "branch": "jge",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 14,
+      "branch": "jle",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 15,
+      "branch": "jg",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpslld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHL32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 0,
+      "branch": "jo",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 12,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 1,
+      "branch": "jno",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 44,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 2,
+      "branch": "jb",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 12,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 3,
+      "branch": "jae",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 44,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 4,
+      "branch": "je",
+      "mask": "equal_to_zero",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 42,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri",
+        "CMP32ri"
+      ],
+      "matched_rows": 6,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 448,
+        "pairs": 56,
+        "scalar_taken": 8,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 5,
+      "branch": "jne",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 48,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 6,
+      "branch": "jbe",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 16,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 7,
+      "branch": "ja",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 40,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 8,
+      "branch": "js",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 16,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 9,
+      "branch": "jns",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 40,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 10,
+      "branch": "jp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 24,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 11,
+      "branch": "jnp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 32,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 12,
+      "branch": "jl",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 12,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 13,
+      "branch": "jge",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 44,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 14,
+      "branch": "jle",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 16,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 15,
+      "branch": "jg",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpslld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHL32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 40,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 0,
+      "branch": "jo",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 1,
+      "branch": "jno",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 2,
+      "branch": "jb",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 3,
+      "branch": "jae",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 56,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 4,
+      "branch": "je",
+      "mask": "equal_to_zero",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri",
+        "CMP32ri"
+      ],
+      "matched_rows": 5,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 448,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 5,
+      "branch": "jne",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 6,
+      "branch": "jbe",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 7,
+      "branch": "ja",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 8,
+      "branch": "js",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 9,
+      "branch": "jns",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 10,
+      "branch": "jp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 11,
+      "branch": "jnp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 12,
+      "branch": "jl",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 13,
+      "branch": "jge",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 14,
+      "branch": "jle",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "ECX",
+      "condition": 15,
+      "branch": "jg",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm1",
+      "machine_operation": "vpsrld ymm2, ymm1, 1",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "SHR32ri"
+      ],
+      "matched_rows": 1,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 112,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 0,
+      "branch": "jo",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 12,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 1,
+      "branch": "jno",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 44,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 2,
+      "branch": "jb",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 3,
+      "branch": "jae",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 32,
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 4,
+      "branch": "je",
+      "mask": "equal_to_zero",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 42,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri",
+        "CMP32ri"
+      ],
+      "matched_rows": 6,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 448,
+        "pairs": 56,
+        "scalar_taken": 8,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 5,
+      "branch": "jne",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 48,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 6,
+      "branch": "jbe",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 32,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 7,
+      "branch": "ja",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 24,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 8,
+      "branch": "js",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 9,
+      "branch": "jns",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 10,
+      "branch": "jp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 40,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 11,
+      "branch": "jnp",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 16,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 12,
+      "branch": "jl",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 12,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 13,
+      "branch": "jge",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 44,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 14,
+      "branch": "jle",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 0,
+        "pairs": 56,
+        "scalar_taken": 20,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 1,
+      "source_input": "literal",
+      "condition": 15,
+      "branch": "jg",
+      "mask": "arithmetic_result",
+      "mask_register": "ymm2",
+      "packed_operand": "ymm0",
+      "machine_operation": "vpsrld ymm2, ymm0, 1",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "matched_recipes": [
+        "VMOVPDI2DIrr",
+        "SHR32ri"
+      ],
+      "matched_rows": 2,
+      "hardware": {
+        "lanes_matching_scalar_predicate": 64,
+        "pairs": 56,
+        "scalar_taken": 36,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      }
+    }
+  ]
+}

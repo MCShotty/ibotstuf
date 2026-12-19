@@ -1,0 +1,188 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "packed_part_then_first_lane_then_part_zero": {
+      "start_rva": 2581680,
+      "end_rva": 2582061,
+      "sha256": "50086db6886f80bd7fdf61efbac812fce7fe2ca221787bd50697b8b2b4184a7f",
+      "instructions": 105
+    },
+    "single_lane_or_select_broadcast_or_assembly": {
+      "start_rva": 2582061,
+      "end_rva": 2582244,
+      "sha256": "53a9614f1c14dd65df0d0362e107696df0b777d145245658666d9cbf5c9a8007",
+      "instructions": 55
+    },
+    "request_first_scalar_lane_directly": {
+      "start_rva": 2582671,
+      "end_rva": 2582707,
+      "sha256": "2120237ba8c3d469ac1829b4d48c8e816ca7b1afe892359cba85b8488bb8b409",
+      "instructions": 12
+    },
+    "get_underlying_scalar_for_an_external_value": {
+      "start_rva": 2582720,
+      "end_rva": 2582775,
+      "sha256": "8e15546c452b41ac495a10757460caeb196e0f7a0fa8e642450ed0a450c7c0fe",
+      "instructions": 19
+    },
+    "choose_scalar_broadcast_or_insert_each_lane": {
+      "start_rva": 2582361,
+      "end_rva": 2582671,
+      "sha256": "3329a8981dc3b6c9428329a58b1e9f0ab9990f39918ce2f11536cae0c25319ab",
+      "instructions": 80
+    },
+    "inspect_scalar_part_and_lane_presence": {
+      "start_rva": 2583584,
+      "end_rva": 2583792,
+      "sha256": "1de60038e03496e588bc8792b1cda4dfab1d9140cf2e57a09a3ddd6dea33c671",
+      "instructions": 64
+    },
+    "write_back_to_selected_packed_part": {
+      "start_rva": 2584150,
+      "end_rva": 2584203,
+      "sha256": "8f9d5f823d3b570995911e722518967aa06236f9828a44ccff79f17e730712df",
+      "instructions": 19
+    }
+  },
+  "totals": {
+    "selected_plans": 12,
+    "vector_queries": 668,
+    "direct_scalar_queries": 96
+  },
+  "operations": {
+    "broadcast_underlying": 12,
+    "reuse_packed": 560,
+    "cache_underlying": 12,
+    "cache_scalar": 24,
+    "broadcast_scalar": 36,
+    "assemble_lanes": 24
+  },
+  "comparisons_sha256": "f6c6b020165245e8b3716b5d6f9b7850f38bb42dc0a674409d8ca61004fa59a8",
+  "examples": {
+    "selected external comparison": {
+      "requested_part": 0,
+      "used_part": 0,
+      "width": 8,
+      "scalable": false,
+      "operation": "broadcast_underlying",
+      "anchor_lane": null
+    },
+    "emitted packed load": {
+      "requested_part": 0,
+      "used_part": 0,
+      "width": 8,
+      "scalable": false,
+      "operation": "reuse_packed",
+      "anchor_lane": null
+    },
+    "later part reuses emitted load": {
+      "requested_part": 1,
+      "used_part": 0,
+      "width": 8,
+      "scalable": false,
+      "operation": "reuse_packed",
+      "anchor_lane": null
+    },
+    "external scalar first requested at part three": {
+      "requested_part": 3,
+      "used_part": 0,
+      "width": 1,
+      "scalable": false,
+      "operation": "cache_underlying",
+      "anchor_lane": null
+    },
+    "cached underlying at part zero": {
+      "requested_part": 1,
+      "used_part": 0,
+      "width": 1,
+      "scalable": false,
+      "operation": "reuse_packed",
+      "anchor_lane": null
+    },
+    "requested scalar before earlier packed part": {
+      "requested_part": 1,
+      "used_part": 1,
+      "width": 1,
+      "scalable": false,
+      "operation": "cache_scalar",
+      "anchor_lane": null
+    },
+    "existing packed part before updated scalar": {
+      "requested_part": 1,
+      "used_part": 1,
+      "width": 1,
+      "scalable": false,
+      "operation": "reuse_packed",
+      "anchor_lane": null
+    },
+    "distinct packed part two": {
+      "requested_part": 2,
+      "used_part": 2,
+      "width": 1,
+      "scalable": false,
+      "operation": "reuse_packed",
+      "anchor_lane": null
+    },
+    "both entries missing at requested part": {
+      "requested_part": 3,
+      "used_part": 0,
+      "width": 1,
+      "scalable": false,
+      "operation": "reuse_packed",
+      "anchor_lane": null
+    },
+    "only first lane present": {
+      "requested_part": 3,
+      "used_part": 3,
+      "width": 8,
+      "scalable": false,
+      "operation": "broadcast_scalar",
+      "anchor_lane": 0
+    },
+    "all eight scalar lanes present": {
+      "requested_part": 3,
+      "used_part": 3,
+      "width": 8,
+      "scalable": false,
+      "operation": "assemble_lanes",
+      "anchor_lane": 7
+    },
+    "uniform comparison has first and last lanes": {
+      "requested_part": 2,
+      "used_part": 2,
+      "width": 8,
+      "scalable": false,
+      "operation": "broadcast_scalar",
+      "anchor_lane": 0
+    },
+    "scalable minimum one": {
+      "requested_part": 3,
+      "used_part": 3,
+      "width": 1,
+      "scalable": true,
+      "operation": "assemble_lanes",
+      "anchor_lane": 0
+    },
+    "uniform scalable minimum one": {
+      "requested_part": 2,
+      "used_part": 2,
+      "width": 1,
+      "scalable": true,
+      "operation": "broadcast_scalar",
+      "anchor_lane": 0
+    },
+    "fixed one": {
+      "requested_part": 3,
+      "used_part": 3,
+      "width": 1,
+      "scalable": false,
+      "operation": "cache_scalar",
+      "anchor_lane": null
+    }
+  },
+  "scope": [
+    "selected eight-lane helper plans with their native packed loads, scalar lanes and original comparison",
+    "additional width and unroll controls reuse the native cache setters and existing plan values",
+    "wide scalar controls end at lane selection, and external broadcasts at the mapped preheader"
+  ]
+}

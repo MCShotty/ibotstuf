@@ -1,0 +1,196 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module_sha256": "9fa3acd4d3a7e99f3c9123b98f47cae1449e82018171ed3557a1ef7c65fb96ed",
+  "shipped_profile": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a",
+  "shipped_sha256": "9b9ef6268c46bdf51565d52904abae3e1464d35723ac4173d4225851859589a8",
+  "xed_version": "v2025.06.08",
+  "llvm_version": "19.1.7",
+  "result": {
+    "selected": {
+      "count": 601,
+      "sha256": "193f881f4457c6cc4b7c1f27dcb2e9dd0d0d7b792002c5a6be3af6742c18d3e4"
+    },
+    "blocks": 46185,
+    "instructions": 324601,
+    "ordered_edges": 73812,
+    "direct_count_sites": 2382,
+    "indirect_profile_sites": 195,
+    "indirect_profile_targets": 602,
+    "promotion": {
+      "switch_tables": 115,
+      "profile_sites": 195,
+      "ranked_sites": 212,
+      "budget": 130892,
+      "marked_sites": 83,
+      "rewritten_sites": 29,
+      "added_blocks": 82
+    },
+    "inline_sites": 351,
+    "stage_fingerprints": [
+      {
+        "name": "input",
+        "shape": {
+          "functions": 601,
+          "blocks": 46185,
+          "mc_instructions": 324601,
+          "layout_and_opcodes_sha256": "d05573d4af90789efdf4e98fa442ae47fb2afa21f7a4087704393fd2947b983d"
+        },
+        "rank_fragment_alignment_sha256": "78b35508122928006a4830785264da160b20c1eab0341c21814cd764cc7fbbae"
+      },
+      {
+        "name": "RemoveNops",
+        "shape": {
+          "functions": 601,
+          "blocks": 46185,
+          "mc_instructions": 323380,
+          "layout_and_opcodes_sha256": "c7d9a8d151e192c50cd6d91c7aee1730470fb07cd0c0d61c6f022753c2a8bfe7"
+        },
+        "rank_fragment_alignment_sha256": "78b35508122928006a4830785264da160b20c1eab0341c21814cd764cc7fbbae"
+      },
+      {
+        "name": "NormalizeCFG",
+        "shape": {
+          "functions": 601,
+          "blocks": 45839,
+          "mc_instructions": 323379,
+          "layout_and_opcodes_sha256": "b22a59274ff7a558790f7f769db231697b5324d5d6b5f660775e9bf8c7d50d47"
+        },
+        "rank_fragment_alignment_sha256": "e01b3284b694e16e74fbf86fc7bc3644f5b712d28e452398e02f457213a8d580"
+      },
+      {
+        "name": "IndirectCallPromotion",
+        "shape": {
+          "functions": 601,
+          "blocks": 45921,
+          "mc_instructions": 323529,
+          "layout_and_opcodes_sha256": "17c0362ec95d27fafaf21615b5210e8ad2317283e7729117ff646308fe0b4c04"
+        },
+        "rank_fragment_alignment_sha256": "c2bf84758900d996818d6b94c7c6a5df7514cf1a779738ed65b64c7223a27e00"
+      },
+      {
+        "name": "AngelFireInliner",
+        "shape": {
+          "functions": 601,
+          "blocks": 47597,
+          "mc_instructions": 328632,
+          "layout_and_opcodes_sha256": "4a124d7ce6fdadf2b4694eab9ebf5e2154fdaf7cf4432185d865b900cee4ac7b"
+        },
+        "rank_fragment_alignment_sha256": "5bd9c6101c60959d959a490427f19270934d211ecd7faa850bd93300350cf257"
+      },
+      {
+        "name": "IBTMispredictOpt",
+        "shape": {
+          "functions": 601,
+          "blocks": 47597,
+          "mc_instructions": 328632,
+          "layout_and_opcodes_sha256": "4a124d7ce6fdadf2b4694eab9ebf5e2154fdaf7cf4432185d865b900cee4ac7b"
+        },
+        "rank_fragment_alignment_sha256": "5bd9c6101c60959d959a490427f19270934d211ecd7faa850bd93300350cf257"
+      },
+      {
+        "name": "ReorderBasicBlocks",
+        "shape": {
+          "functions": 601,
+          "blocks": 47597,
+          "mc_instructions": 328632,
+          "layout_and_opcodes_sha256": "1cb0735d1a39b63685b81c70effc2084f89a410e58c646ef19fa4a6d5a19e7b2"
+        },
+        "rank_fragment_alignment_sha256": "ea3371668914b3e66720182e84291f376b7535e708fc3430e846f86582d905ec"
+      },
+      {
+        "name": "AngelFireFalseDepBreaker",
+        "shape": {
+          "functions": 601,
+          "blocks": 47597,
+          "mc_instructions": 328632,
+          "layout_and_opcodes_sha256": "1cb0735d1a39b63685b81c70effc2084f89a410e58c646ef19fa4a6d5a19e7b2"
+        },
+        "rank_fragment_alignment_sha256": "ea3371668914b3e66720182e84291f376b7535e708fc3430e846f86582d905ec"
+      },
+      {
+        "name": "SplitFunctions",
+        "shape": {
+          "functions": 601,
+          "blocks": 47597,
+          "mc_instructions": 331178,
+          "layout_and_opcodes_sha256": "a3e0180f801a13816becd0c2be4012afb04d6a5bc2af6ac2af7ee7f25ab00ddd"
+        },
+        "rank_fragment_alignment_sha256": "6a0321932bf0632aff931e0f92bb032387b4bf7a2c37a451ced21d99c278bb77"
+      },
+      {
+        "name": "ReorderFunctions",
+        "shape": {
+          "functions": 601,
+          "blocks": 47597,
+          "mc_instructions": 331178,
+          "layout_and_opcodes_sha256": "a3e0180f801a13816becd0c2be4012afb04d6a5bc2af6ac2af7ee7f25ab00ddd"
+        },
+        "rank_fragment_alignment_sha256": "f09f993faae8cee932d665094fa5fe19ce7f45ac403123608868942f5ec430b4"
+      },
+      {
+        "name": "FixupBranches",
+        "shape": {
+          "functions": 601,
+          "blocks": 47597,
+          "mc_instructions": 331178,
+          "layout_and_opcodes_sha256": "1e0a2e5673588e8de8f8f7279bae48b792bb7c59e399c20f37c8c04ab87e73bc"
+        },
+        "rank_fragment_alignment_sha256": "f09f993faae8cee932d665094fa5fe19ce7f45ac403123608868942f5ec430b4"
+      },
+      {
+        "name": "NormalizeCFG",
+        "shape": {
+          "functions": 601,
+          "blocks": 47401,
+          "mc_instructions": 331178,
+          "layout_and_opcodes_sha256": "0d45e8d6aeac0d5ede1614b0ce84c87fe2b62e62be4f0ae31fdfad9b1dee6077"
+        },
+        "rank_fragment_alignment_sha256": "dbac6951a4e6da9ae4e7c7b02a374139907ff32fab8be691d1428a1f48ee32ba"
+      },
+      {
+        "name": "AngelFireTPause",
+        "shape": {
+          "functions": 601,
+          "blocks": 47401,
+          "mc_instructions": 331178,
+          "layout_and_opcodes_sha256": "0d45e8d6aeac0d5ede1614b0ce84c87fe2b62e62be4f0ae31fdfad9b1dee6077"
+        },
+        "rank_fragment_alignment_sha256": "dbac6951a4e6da9ae4e7c7b02a374139907ff32fab8be691d1428a1f48ee32ba"
+      },
+      {
+        "name": "AlignerPass",
+        "shape": {
+          "functions": 601,
+          "blocks": 47401,
+          "mc_instructions": 331178,
+          "layout_and_opcodes_sha256": "0d45e8d6aeac0d5ede1614b0ce84c87fe2b62e62be4f0ae31fdfad9b1dee6077"
+        },
+        "rank_fragment_alignment_sha256": "a919ece32d9bf3bfe7bd5c9addc171e93ed656c6a757e484bcf8319ce31dad34"
+      }
+    ],
+    "function_order": {
+      "count": 601,
+      "sha256": "33d514c7a997dd52b3ab06a74356104d4f651e072f22722b3950a9d7203d798f"
+    },
+    "range_records": 601,
+    "symbolic_program_sha256": "37b0f0d55bcde094d7c806d8793973f5d4bc823d9dcd37e76cbf765bb9b3cb4c",
+    "layout_relocations": 46122,
+    "source_relocations": 11995,
+    "image_bytes": 1504272,
+    "unlinked_sha256": "348b1f685a4a810b972bf6a59a2b288b0361177546315ad96dba1b2061dd31c4"
+  },
+  "linked_images": [
+    {
+      "loaded": 5368709120,
+      "sha256": "973f997f12715b97f0fbef83bf5a2edaed37909946610f87e8f519b21ad14ad4"
+    },
+    {
+      "loaded": 139637976727552,
+      "sha256": "92c706b027a642b7ae76e8863c57f74deab1d03848420981bdb888a715d80e23"
+    }
+  ],
+  "scope": [
+    "Selection, LLVM inputs, indirect target profiles, pass decisions and writer inputs are built from the AMD64 PE and its shipped BTF0. Each placement is optimized and linked independently.",
+    "The comparison uses the native pass, final program, relocation, function-range and image measurements recorded for this Intel build. The Mono workload exercises call and switch promotion, inlining, ordering, splitting, branch repair and alignment. Its conditionals and scalar loops do not trigger the misprediction and false-dependency rewrites."
+  ]
+}

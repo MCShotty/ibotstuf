@@ -1,0 +1,243 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "filter_selected_loop_heads": {
+      "start_rva": 3439010,
+      "end_rva": 3439565,
+      "sha256": "6c211a63b0820b5f48c42ea35ad96ea1d1204fc4e75ec3071dd5adee8ad1cbea",
+      "instructions": 146
+    },
+    "check_unselected_loop_carried_phis": {
+      "start_rva": 3417056,
+      "end_rva": 3418565,
+      "sha256": "a9661e6fd54e0dee4be9fd286769dce1752c460a7b85c8b703148a95d2c4ef8e",
+      "instructions": 391
+    },
+    "check_equal_phi_inputs": {
+      "start_rva": 8543776,
+      "end_rva": 8543920,
+      "sha256": "74f31ea638bfde9fb0b2b0c8a0708f546460bd11289c09a119931f1eb70a5c32",
+      "instructions": 49
+    }
+  },
+  "fixtures": [
+    "decoded function with disjoint natural loops",
+    "original lift and natural-loop construction",
+    "supplied selection vector and runtime storage and copy services",
+    "stop at the original empty or surviving selection branch"
+  ],
+  "totals": {
+    "cases": 41,
+    "candidates": 50,
+    "surviving": 16,
+    "deleted": 34,
+    "gate_calls": 147,
+    "moved_entries": 18,
+    "checked_extra_phis": 16
+  },
+  "witnesses": {
+    "eligible": {
+      "selected": [
+        "eligible"
+      ],
+      "surviving": [
+        "eligible"
+      ],
+      "gate_order": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "moved_bytes": [],
+      "checked_extra_phis": 0
+    },
+    "local_base": {
+      "selected": [
+        "local_base"
+      ],
+      "surviving": [],
+      "gate_order": [
+        "memory_bases"
+      ],
+      "moved_bytes": [
+        0
+      ],
+      "checked_extra_phis": 0
+    },
+    "copied_counter": {
+      "selected": [
+        "copied_counter"
+      ],
+      "surviving": [],
+      "gate_order": [
+        "memory_bases",
+        "counter_uses"
+      ],
+      "moved_bytes": [
+        0
+      ],
+      "checked_extra_phis": 0
+    },
+    "escaping_output": {
+      "selected": [
+        "escaping_output"
+      ],
+      "surviving": [],
+      "gate_order": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "moved_bytes": [
+        0
+      ],
+      "checked_extra_phis": 0
+    },
+    "live_phi": {
+      "selected": [
+        "live_phi"
+      ],
+      "surviving": [],
+      "gate_order": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "moved_bytes": [
+        0
+      ],
+      "checked_extra_phis": 1
+    },
+    "dead_phi": {
+      "selected": [
+        "dead_phi"
+      ],
+      "surviving": [
+        "dead_phi"
+      ],
+      "gate_order": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "moved_bytes": [],
+      "checked_extra_phis": 1
+    },
+    "selection_0": {
+      "selected": [],
+      "surviving": [],
+      "gate_order": [],
+      "moved_bytes": [],
+      "checked_extra_phis": 0
+    },
+    "selection_1": {
+      "selected": [],
+      "surviving": [],
+      "gate_order": [],
+      "moved_bytes": [],
+      "checked_extra_phis": 0
+    },
+    "selection_2": {
+      "selected": [
+        "local_base",
+        "eligible",
+        "live_phi",
+        "dead_phi",
+        "copied_counter"
+      ],
+      "surviving": [
+        "eligible",
+        "dead_phi"
+      ],
+      "gate_order": [
+        "memory_bases",
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis",
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis",
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis",
+        "memory_bases",
+        "counter_uses"
+      ],
+      "moved_bytes": [
+        32,
+        16,
+        0
+      ],
+      "checked_extra_phis": 2
+    },
+    "selection_3": {
+      "selected": [
+        "local_base",
+        "dead_phi",
+        "escaping_output",
+        "eligible",
+        "copied_counter"
+      ],
+      "surviving": [
+        "dead_phi",
+        "eligible"
+      ],
+      "gate_order": [
+        "memory_bases",
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis",
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis",
+        "memory_bases",
+        "counter_uses"
+      ],
+      "moved_bytes": [
+        32,
+        16,
+        0
+      ],
+      "checked_extra_phis": 1
+    },
+    "selection_4": {
+      "selected": [
+        "local_base",
+        "escaping_output",
+        "copied_counter",
+        "live_phi"
+      ],
+      "surviving": [],
+      "gate_order": [
+        "memory_bases",
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "memory_bases",
+        "counter_uses",
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "moved_bytes": [
+        24,
+        16,
+        8,
+        0
+      ],
+      "checked_extra_phis": 1
+    }
+  }
+}

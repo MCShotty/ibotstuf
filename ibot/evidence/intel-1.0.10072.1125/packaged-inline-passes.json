@@ -1,0 +1,380 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "cases": [
+    {
+      "taken_eighths": 0,
+      "function_rva": 8828496,
+      "misprediction": {
+        "blocks": 11,
+        "conditional_blocks": [
+          0,
+          1,
+          4,
+          7
+        ],
+        "maximum_block_count": 0,
+        "candidates": [],
+        "candidate_joins": [],
+        "converted": 0
+      },
+      "loop_roots": 0,
+      "split_retained": false,
+      "trial_section_sha256": []
+    },
+    {
+      "taken_eighths": 0,
+      "function_rva": 8828656,
+      "misprediction": {
+        "blocks": 17,
+        "conditional_blocks": [
+          0,
+          1,
+          4,
+          6,
+          7,
+          10,
+          13
+        ],
+        "maximum_block_count": 184,
+        "candidates": [],
+        "candidate_joins": [],
+        "converted": 0
+      },
+      "loop_roots": 0,
+      "split_retained": true,
+      "trial_section_sha256": [
+        [
+          "8ce150ec09de85b53100b74721e3a7a63699e2cf7ddedeff49a76dbb379598da"
+        ],
+        [
+          "571b63eb0ca85821016ac8461d1cf60e6852d9b9f9e26333fe91f77249a532ce",
+          "c134539b27382e9ff0d8dcf68f763e8bfca2231462e7639295d0e1d87e8cdfba"
+        ]
+      ]
+    },
+    {
+      "taken_eighths": 1,
+      "function_rva": 8828496,
+      "misprediction": {
+        "blocks": 11,
+        "conditional_blocks": [
+          0,
+          1,
+          4,
+          7
+        ],
+        "maximum_block_count": 0,
+        "candidates": [],
+        "candidate_joins": [],
+        "converted": 0
+      },
+      "loop_roots": 0,
+      "split_retained": false,
+      "trial_section_sha256": []
+    },
+    {
+      "taken_eighths": 1,
+      "function_rva": 8828656,
+      "misprediction": {
+        "blocks": 27,
+        "conditional_blocks": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          7,
+          10,
+          13,
+          17,
+          20,
+          23
+        ],
+        "maximum_block_count": 539,
+        "candidates": [],
+        "candidate_joins": [],
+        "converted": 0
+      },
+      "loop_roots": 0,
+      "split_retained": true,
+      "trial_section_sha256": [
+        [
+          "22ec0df3f46e264fd289e1ffbb6465278b96ea3458f93caf835a16bace857de1"
+        ],
+        [
+          "1aed41cfda7ef0389d68746030dade4ac8ee0d04df052b91afafdefc9b87de5b",
+          "666c612e732c4746b230554ab7b540b341d52790839078465c53ba0c225125bb"
+        ]
+      ]
+    },
+    {
+      "taken_eighths": 4,
+      "function_rva": 8828496,
+      "misprediction": {
+        "blocks": 11,
+        "conditional_blocks": [
+          0,
+          1,
+          4,
+          7
+        ],
+        "maximum_block_count": 0,
+        "candidates": [],
+        "candidate_joins": [],
+        "converted": 0
+      },
+      "loop_roots": 0,
+      "split_retained": false,
+      "trial_section_sha256": []
+    },
+    {
+      "taken_eighths": 4,
+      "function_rva": 8828656,
+      "misprediction": {
+        "blocks": 27,
+        "conditional_blocks": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          7,
+          10,
+          13,
+          17,
+          20,
+          23
+        ],
+        "maximum_block_count": 639,
+        "candidates": [],
+        "candidate_joins": [],
+        "converted": 0
+      },
+      "loop_roots": 0,
+      "split_retained": true,
+      "trial_section_sha256": [
+        [
+          "22ec0df3f46e264fd289e1ffbb6465278b96ea3458f93caf835a16bace857de1"
+        ],
+        [
+          "1aed41cfda7ef0389d68746030dade4ac8ee0d04df052b91afafdefc9b87de5b",
+          "666c612e732c4746b230554ab7b540b341d52790839078465c53ba0c225125bb"
+        ]
+      ]
+    },
+    {
+      "taken_eighths": 7,
+      "function_rva": 8828496,
+      "misprediction": {
+        "blocks": 11,
+        "conditional_blocks": [
+          0,
+          1,
+          4,
+          7
+        ],
+        "maximum_block_count": 0,
+        "candidates": [],
+        "candidate_joins": [],
+        "converted": 0
+      },
+      "loop_roots": 0,
+      "split_retained": false,
+      "trial_section_sha256": []
+    },
+    {
+      "taken_eighths": 7,
+      "function_rva": 8828656,
+      "misprediction": {
+        "blocks": 27,
+        "conditional_blocks": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          7,
+          10,
+          13,
+          17,
+          20,
+          23
+        ],
+        "maximum_block_count": 704,
+        "candidates": [],
+        "candidate_joins": [],
+        "converted": 0
+      },
+      "loop_roots": 0,
+      "split_retained": true,
+      "trial_section_sha256": [
+        [
+          "1834fc7e396338a04b234ac56125d014aeeaaa8e3816cbc00582afa4b95c06b9"
+        ],
+        [
+          "ea26ef95f6cb7bd227f13403b9fbb86cddc64d6c1d766dd6320cc3d80a6b53c1",
+          "666c612e732c4746b230554ab7b540b341d52790839078465c53ba0c225125bb"
+        ]
+      ]
+    },
+    {
+      "taken_eighths": 8,
+      "function_rva": 8828496,
+      "misprediction": {
+        "blocks": 11,
+        "conditional_blocks": [
+          0,
+          1,
+          4,
+          7
+        ],
+        "maximum_block_count": 0,
+        "candidates": [],
+        "candidate_joins": [],
+        "converted": 0
+      },
+      "loop_roots": 0,
+      "split_retained": false,
+      "trial_section_sha256": []
+    },
+    {
+      "taken_eighths": 8,
+      "function_rva": 8828656,
+      "misprediction": {
+        "blocks": 17,
+        "conditional_blocks": [
+          0,
+          1,
+          4,
+          6,
+          7,
+          10,
+          13
+        ],
+        "maximum_block_count": 28,
+        "candidates": [],
+        "candidate_joins": [],
+        "converted": 0
+      },
+      "loop_roots": 0,
+      "split_retained": true,
+      "trial_section_sha256": [
+        [
+          "8ce150ec09de85b53100b74721e3a7a63699e2cf7ddedeff49a76dbb379598da"
+        ],
+        [
+          "571b63eb0ca85821016ac8461d1cf60e6852d9b9f9e26333fe91f77249a532ce",
+          "c134539b27382e9ff0d8dcf68f763e8bfca2231462e7639295d0e1d87e8cdfba"
+        ]
+      ]
+    }
+  ],
+  "modeled_caller_branch_controls": [
+    {
+      "scale": 200,
+      "entries": 140800,
+      "first_edge_misses": 9999,
+      "blocks": 27,
+      "conditional_blocks": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        10,
+        13,
+        17,
+        20,
+        23
+      ],
+      "maximum_block_count": 140800,
+      "candidates": [],
+      "candidate_joins": [],
+      "converted": 0
+    },
+    {
+      "scale": 200,
+      "entries": 140800,
+      "first_edge_misses": 10000,
+      "blocks": 27,
+      "conditional_blocks": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        10,
+        13,
+        17,
+        20,
+        23
+      ],
+      "maximum_block_count": 140800,
+      "candidates": [
+        0
+      ],
+      "candidate_joins": [
+        null
+      ],
+      "converted": 0
+    },
+    {
+      "scale": 285,
+      "entries": 200640,
+      "first_edge_misses": 10031,
+      "blocks": 27,
+      "conditional_blocks": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        10,
+        13,
+        17,
+        20,
+        23
+      ],
+      "maximum_block_count": 200640,
+      "candidates": [],
+      "candidate_joins": [],
+      "converted": 0
+    },
+    {
+      "scale": 285,
+      "entries": 200640,
+      "first_edge_misses": 10032,
+      "blocks": 27,
+      "conditional_blocks": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        10,
+        13,
+        17,
+        20,
+        23
+      ],
+      "maximum_block_count": 200640,
+      "candidates": [
+        0
+      ],
+      "candidate_joins": [
+        null
+      ],
+      "converted": 0
+    }
+  ],
+  "scope": [
+    "Two admitted packaged functions with measured execution counts and zero input misprediction counts",
+    "Complete per-function misprediction worker, default block ordering, module-wide false-dependency loop dispatch and split workers on live post-inline objects",
+    "Controls scale the seventh-eighths caller profile and set misses only on the first taken edge",
+    "All split bytes and relocations compared to checkpoint 591 after both intervening workers"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "find_typed_annotation_by_name": {
+      "start_rva": 1320176,
+      "end_rva": 1320340,
+      "sha256": "77fdc517ffc2268d5e630a868734340d79672c69b333129627926e387f91a6e5",
+      "instructions": 56
+    },
+    "select_unmarked_absolute_fixup_path": {
+      "start_rva": 1411640,
+      "end_rva": 1411692,
+      "sha256": "4c5225908d4a9410180b5ee7a54ba146a4bc60c9774ab4151f1534d7c1b8a57b",
+      "instructions": 10
+    },
+    "report_unrecognized_absolute_fixup": {
+      "start_rva": 1412262,
+      "end_rva": 1412423,
+      "sha256": "a24f0e336fba3ea06b85fc1905a3f06108c729c530b335e3389b9524d9141743",
+      "instructions": 29
+    }
+  },
+  "components": [
+    "guard-address-annotation.json",
+    "runtime-relocations.json"
+  ],
+  "fixtures": [
+    "copied native guard operands, target symbol and annotation owner",
+    "native symbol fixup writer followed by private-buffer relocation"
+  ],
+  "comparison": {
+    "totals": {
+      "writer_runs": 880,
+      "address_records": 440,
+      "diagnostics": 440,
+      "runtime_address_writes": 1760
+    },
+    "witnesses": {
+      "True_True_True": {
+        "annotated": true,
+        "value": true,
+        "registered": true,
+        "rows": [
+          [
+            0,
+            0,
+            1,
+            69632,
+            3,
+            5,
+            0
+          ]
+        ],
+        "diagnosed": false,
+        "instruction": "49ba0010014001000000"
+      },
+      "True_False_True": {
+        "annotated": true,
+        "value": false,
+        "registered": true,
+        "rows": [
+          [
+            0,
+            0,
+            1,
+            69632,
+            3,
+            5,
+            0
+          ]
+        ],
+        "diagnosed": false,
+        "instruction": "49ba0010014001000000"
+      },
+      "False_False_True": {
+        "annotated": false,
+        "value": false,
+        "registered": true,
+        "rows": [],
+        "diagnosed": true,
+        "instruction": "49ba0010014001000000"
+      },
+      "True_True_False": {
+        "annotated": true,
+        "value": true,
+        "registered": false,
+        "rows": [],
+        "diagnosed": true,
+        "instruction": "49ba0010014001000000"
+      }
+    },
+    "result_sha256": "1252dbd853f4a978266261de69041dbec230e6694691c14bbf7689889dce9d13"
+  }
+}

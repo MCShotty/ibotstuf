@@ -1,0 +1,406 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "solve_function_liveness": {
+      "start_rva": 3529392,
+      "end_rva": 3532471,
+      "sha256": "693a3d72081d8c74f14e5c04c1abad0aee5707f0dfcfd0d96b614a106c7a98e2",
+      "instructions": 716
+    },
+    "initialize_block_map": {
+      "start_rva": 8532448,
+      "end_rva": 8532647,
+      "sha256": "149eaf7bf3499d3aaccb28080a1027f69609a6154fabf6a05e34a83639476af1",
+      "instructions": 50
+    },
+    "get_or_insert_block_state": {
+      "start_rva": 3363664,
+      "end_rva": 3364419,
+      "sha256": "b86c693b8aa66f914a65c56337ba5f33332a58fa0559029b8a4f22bedc744150",
+      "instructions": 209
+    },
+    "get_or_create_instruction_state": {
+      "start_rva": 3363040,
+      "end_rva": 3363406,
+      "sha256": "ce96b39149b9cfc6cf528cb3aeccb615411dd60396c07738f29def91d59a017b",
+      "instructions": 92
+    },
+    "probe_instruction_position": {
+      "start_rva": 3545888,
+      "end_rva": 3546071,
+      "sha256": "66e2ce6dc0ad1f99fbb7ac382ce4647af62aeb8fcb9cf1ac403d48e568ec01de",
+      "instructions": 55
+    },
+    "get_or_insert_instruction_position": {
+      "start_rva": 3528176,
+      "end_rva": 3528408,
+      "sha256": "3b067416e804392b79b22a1ce2442258f18b0a1fadc7217ba77656820699a38c",
+      "instructions": 64
+    },
+    "grow_instruction_positions": {
+      "start_rva": 3528416,
+      "end_rva": 3528916,
+      "sha256": "d9d55800ad38d473e782c89870915a749d852e3b04504955b9f9d5151959674d",
+      "instructions": 136
+    },
+    "grow_worklist": {
+      "start_rva": 2793616,
+      "end_rva": 2794030,
+      "sha256": "8b941527969cbe1af09a8c7d324b1021addf89602463262a8faebaab4a446887",
+      "instructions": 109
+    },
+    "destroy_worklist": {
+      "start_rva": 2793360,
+      "end_rva": 2793580,
+      "sha256": "fa4a1357a66e0e6c12ce574bfba61fd945c5e4a97700e06c15dfadeea3642d82",
+      "instructions": 60
+    }
+  },
+  "synthetic_inputs": [
+    "decoded CFGs",
+    "register alias caches",
+    "interned annotation ID",
+    "allocation and annotation-owner bookkeeping"
+  ],
+  "comparison": {
+    "layout_cases": 36,
+    "visit_orders": {
+      "identity": {
+        "empty_function": [
+          []
+        ],
+        "one_empty_exit": [
+          [
+            0
+          ]
+        ],
+        "single_block": [
+          [
+            0
+          ]
+        ],
+        "straight_line": [
+          [
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            1,
+            0
+          ]
+        ],
+        "diamond": [
+          [
+            3,
+            2,
+            1,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ]
+        ],
+        "closed_cycle": [
+          [
+            2,
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            2,
+            0
+          ]
+        ],
+        "empty_loop_body": [
+          [
+            2,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "duplicate_edges": [
+          [
+            2,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "wide_and_narrow": {
+        "empty_function": [
+          []
+        ],
+        "one_empty_exit": [
+          [
+            0
+          ]
+        ],
+        "single_block": [
+          [
+            0
+          ]
+        ],
+        "straight_line": [
+          [
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            1,
+            0
+          ]
+        ],
+        "diamond": [
+          [
+            3,
+            2,
+            1,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ]
+        ],
+        "closed_cycle": [
+          [
+            2,
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            2,
+            0
+          ]
+        ],
+        "empty_loop_body": [
+          [
+            2,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "duplicate_edges": [
+          [
+            2,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

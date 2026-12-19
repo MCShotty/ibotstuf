@@ -1,0 +1,157 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "serialize_translation_metadata_root": {
+      "start_rva": 810653,
+      "end_rva": 811745,
+      "sha256": "8fbdd1aeee1b4a3344d097ae971c3bb4d810975e511cb2bfe85a0c7b1f1befae",
+      "instructions": 257
+    },
+    "enumerate_relocations_and_serialize_offset_vector": {
+      "start_rva": 864768,
+      "end_rva": 865444,
+      "sha256": "4b3ebaa7a1983bc10dd9b3b00b8926d32607fad088b332ffda393bca1ec32bf7",
+      "instructions": 184
+    },
+    "prepare_flatbuffer_vector": {
+      "start_rva": 861232,
+      "end_rva": 861629,
+      "sha256": "f38183520d1db98dc6c68429aebafeec25dfcb0bb24d2c167c698b37c8140aa5",
+      "instructions": 103
+    },
+    "finish_flatbuffer_vector": {
+      "start_rva": 861632,
+      "end_rva": 861797,
+      "sha256": "4b08b6439d69ee5587c4fc5c1a9b6c4f7154ee5ba6d1fad0fee0a6bceb33b3e7",
+      "instructions": 47
+    },
+    "bind_vector_to_root_field": {
+      "start_rva": 859072,
+      "end_rva": 859238,
+      "sha256": "ee158214a2ce699f9f940d007e7e9facd2923c33c866d44112293df1ed24b1a5",
+      "instructions": 55
+    },
+    "release_embedded_callback": {
+      "start_rva": 862000,
+      "end_rva": 862015,
+      "sha256": "8417576b40c40325d43c652a27d0c486dd97c1f30954017cc8f082823da4dfc1",
+      "instructions": 5
+    }
+  },
+  "buffers": 8,
+  "relocations": 368,
+  "witnesses": [
+    {
+      "taken_exit": false,
+      "alignment": 0,
+      "literal_placement": "forward",
+      "caller_bytes": 286,
+      "helper_bytes": [
+        129,
+        209
+      ],
+      "new_image_rows": 14,
+      "original_image_rows": 32,
+      "metadata_bytes": 1800,
+      "metadata_sha256": "f8322fbb906195b491e81b61d70381dc752408a95f2bf16f6e1bc5936b02cd1b"
+    },
+    {
+      "taken_exit": false,
+      "alignment": 0,
+      "literal_placement": "backward",
+      "caller_bytes": 286,
+      "helper_bytes": [
+        129,
+        209
+      ],
+      "new_image_rows": 14,
+      "original_image_rows": 32,
+      "metadata_bytes": 1800,
+      "metadata_sha256": "a8aba8e732c8db48fbeac1d5921b036af87b0d307d5941f7c78e5c9ebd04c8cc"
+    },
+    {
+      "taken_exit": false,
+      "alignment": 64,
+      "literal_placement": "forward",
+      "caller_bytes": 589,
+      "helper_bytes": [
+        129,
+        209
+      ],
+      "new_image_rows": 14,
+      "original_image_rows": 32,
+      "metadata_bytes": 1800,
+      "metadata_sha256": "bb2f676931a99be18d1f606e961ddce8857aa5c00116eadf22ef6419c6ff0d21"
+    },
+    {
+      "taken_exit": false,
+      "alignment": 64,
+      "literal_placement": "backward",
+      "caller_bytes": 589,
+      "helper_bytes": [
+        129,
+        209
+      ],
+      "new_image_rows": 14,
+      "original_image_rows": 32,
+      "metadata_bytes": 1800,
+      "metadata_sha256": "04872a795dc2f3bd3605611138ad6405b17c9db1e0d1d7da6eabe837a1778509"
+    },
+    {
+      "taken_exit": true,
+      "alignment": 0,
+      "literal_placement": "forward",
+      "caller_bytes": 286,
+      "helper_bytes": [
+        129,
+        209
+      ],
+      "new_image_rows": 14,
+      "original_image_rows": 32,
+      "metadata_bytes": 1800,
+      "metadata_sha256": "f8322fbb906195b491e81b61d70381dc752408a95f2bf16f6e1bc5936b02cd1b"
+    },
+    {
+      "taken_exit": true,
+      "alignment": 0,
+      "literal_placement": "backward",
+      "caller_bytes": 286,
+      "helper_bytes": [
+        129,
+        209
+      ],
+      "new_image_rows": 14,
+      "original_image_rows": 32,
+      "metadata_bytes": 1800,
+      "metadata_sha256": "a8aba8e732c8db48fbeac1d5921b036af87b0d307d5941f7c78e5c9ebd04c8cc"
+    },
+    {
+      "taken_exit": true,
+      "alignment": 64,
+      "literal_placement": "forward",
+      "caller_bytes": 589,
+      "helper_bytes": [
+        129,
+        209
+      ],
+      "new_image_rows": 14,
+      "original_image_rows": 32,
+      "metadata_bytes": 1800,
+      "metadata_sha256": "bb2f676931a99be18d1f606e961ddce8857aa5c00116eadf22ef6419c6ff0d21"
+    },
+    {
+      "taken_exit": true,
+      "alignment": 64,
+      "literal_placement": "backward",
+      "caller_bytes": 589,
+      "helper_bytes": [
+        129,
+        209
+      ],
+      "new_image_rows": 14,
+      "original_image_rows": 32,
+      "metadata_bytes": 1800,
+      "metadata_sha256": "04872a795dc2f3bd3605611138ad6405b17c9db1e0d1d7da6eabe837a1778509"
+    }
+  ]
+}

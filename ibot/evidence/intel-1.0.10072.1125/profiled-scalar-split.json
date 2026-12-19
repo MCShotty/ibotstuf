@@ -1,0 +1,3455 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "measure_original_layout": {
+      "start_rva": 3646230,
+      "end_rva": 3646235,
+      "sha256": "ebddb15080fd54df2136c38ccd376be6c95ce071298e6c5fc94645c3a53d9974",
+      "instructions": 1
+    },
+    "assign_cold_blocks": {
+      "start_rva": 3652944,
+      "end_rva": 3652993,
+      "sha256": "7cf3ac419699801d085b9e8dca7e3ff52381d0c0663a2a50ee2223a46d8e50e6",
+      "instructions": 11
+    },
+    "measure_proposed_layout": {
+      "start_rva": 3647413,
+      "end_rva": 3647418,
+      "sha256": "a1568fdf0e032f3f54d25084ad348d33a0b8c297555d056976570eeef313ad1d",
+      "instructions": 1
+    },
+    "compare_aligned_hot_sizes": {
+      "start_rva": 3647468,
+      "end_rva": 3647523,
+      "sha256": "2d45afa5c3c3edae04952c75a86c8804b0de9d3d535aa9a16bcc99cb68f8a08c",
+      "instructions": 16
+    },
+    "restore_layout_before_updating_sizes": {
+      "start_rva": 3648002,
+      "end_rva": 3648024,
+      "sha256": "23f3e68dd16168ae6182a6d7e50c5f6ea1f21b1a8c5d56b4a0cc30bf8a622ea5",
+      "instructions": 5
+    }
+  },
+  "totals": {
+    "cases": 28,
+    "measurements": 56,
+    "retained": 14,
+    "rolled_back": 14,
+    "converted": 12,
+    "scalar_rewritten": 16
+  },
+  "cases": [
+    {
+      "condition": 4,
+      "exit_nops": 0,
+      "control": "default",
+      "sampled_callee_mispredictions": 0,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 41,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              35,
+              41
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 10,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f85fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 5,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 0,
+      "control": "default",
+      "sampled_callee_mispredictions": 22224,
+      "converted": true,
+      "scalar_rewritten": false,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 77,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              77
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 81,
+          "cold": 1,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 76,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 3,
+      "control": "default",
+      "sampled_callee_mispredictions": 0,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 44,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              38
+            ],
+            [
+              38,
+              44
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 13,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              13
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f85fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 8,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 3,
+      "control": "default",
+      "sampled_callee_mispredictions": 22224,
+      "converted": true,
+      "scalar_rewritten": false,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 80,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              80
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 81,
+          "cold": 4,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 76,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 4,
+      "control": "default",
+      "sampled_callee_mispredictions": 0,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 45,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              39
+            ],
+            [
+              39,
+              45
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 14,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              14
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f85fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 9,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 4,
+      "control": "default",
+      "sampled_callee_mispredictions": 22224,
+      "converted": true,
+      "scalar_rewritten": false,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 81,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              81
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 81,
+          "cold": 5,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 76,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 5,
+      "control": "default",
+      "sampled_callee_mispredictions": 0,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 46,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              40
+            ],
+            [
+              40,
+              46
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 15,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              15
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f85fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 10,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 5,
+      "control": "default",
+      "sampled_callee_mispredictions": 22224,
+      "converted": true,
+      "scalar_rewritten": false,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 82,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              82
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 81,
+          "cold": 6,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 76,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 6,
+      "control": "default",
+      "sampled_callee_mispredictions": 0,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 47,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              41
+            ],
+            [
+              41,
+              47
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 16,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              16
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f85fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 11,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 6,
+      "control": "default",
+      "sampled_callee_mispredictions": 22224,
+      "converted": true,
+      "scalar_rewritten": false,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 83,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              83
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 81,
+          "cold": 7,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 76,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 8,
+      "control": "default",
+      "sampled_callee_mispredictions": 0,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 49,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              43
+            ],
+            [
+              43,
+              49
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 18,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              18
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f85fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 13,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 8,
+      "control": "default",
+      "sampled_callee_mispredictions": 22224,
+      "converted": true,
+      "scalar_rewritten": false,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 85,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              85
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 81,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 76,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 0,
+      "control": "default",
+      "sampled_callee_mispredictions": 0,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 41,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              35,
+              41
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 10,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f84fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 5,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 0,
+      "control": "default",
+      "sampled_callee_mispredictions": 22224,
+      "converted": true,
+      "scalar_rewritten": false,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 77,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              77
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 81,
+          "cold": 1,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 76,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 3,
+      "control": "default",
+      "sampled_callee_mispredictions": 0,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 44,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              38
+            ],
+            [
+              38,
+              44
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 13,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              13
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f84fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 8,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 3,
+      "control": "default",
+      "sampled_callee_mispredictions": 22224,
+      "converted": true,
+      "scalar_rewritten": false,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 80,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              80
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 81,
+          "cold": 4,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 76,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 4,
+      "control": "default",
+      "sampled_callee_mispredictions": 0,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 45,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              39
+            ],
+            [
+              39,
+              45
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 14,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              14
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f84fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 9,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 4,
+      "control": "default",
+      "sampled_callee_mispredictions": 22224,
+      "converted": true,
+      "scalar_rewritten": false,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 81,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              81
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 81,
+          "cold": 5,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 76,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 5,
+      "control": "default",
+      "sampled_callee_mispredictions": 0,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 46,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              40
+            ],
+            [
+              40,
+              46
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 15,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              15
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f84fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 10,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 5,
+      "control": "default",
+      "sampled_callee_mispredictions": 22224,
+      "converted": true,
+      "scalar_rewritten": false,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 82,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              82
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 81,
+          "cold": 6,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 76,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 6,
+      "control": "default",
+      "sampled_callee_mispredictions": 0,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 47,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              41
+            ],
+            [
+              41,
+              47
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 16,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              16
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f84fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 11,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 6,
+      "control": "default",
+      "sampled_callee_mispredictions": 22224,
+      "converted": true,
+      "scalar_rewritten": false,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 83,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              83
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 81,
+          "cold": 7,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 76,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 8,
+      "control": "default",
+      "sampled_callee_mispredictions": 0,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 49,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              43
+            ],
+            [
+              43,
+              49
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 18,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              18
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f84fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 13,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 8,
+      "control": "default",
+      "sampled_callee_mispredictions": 22224,
+      "converted": true,
+      "scalar_rewritten": false,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 85,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              76
+            ],
+            [
+              76,
+              85
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 81,
+          "cold": 9,
+          "fragments": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "block_ranges": [
+            [
+              0,
+              58
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              66,
+              81
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 76,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 0,
+      "control": "dry_run",
+      "sampled_callee_mispredictions": 22224,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 41,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              35,
+              41
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 10,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f85fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 5,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 4,
+      "exit_nops": 8,
+      "control": "dry_run",
+      "sampled_callee_mispredictions": 22224,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 49,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              43
+            ],
+            [
+              43,
+              49
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 18,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              18
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f85fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 13,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 0,
+      "control": "dry_run",
+      "sampled_callee_mispredictions": 22224,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 41,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              35,
+              41
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 10,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f84fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 5,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": false,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "condition": 5,
+      "exit_nops": 8,
+      "control": "dry_run",
+      "sampled_callee_mispredictions": 22224,
+      "converted": false,
+      "scalar_rewritten": true,
+      "join": [
+        "VCVTSI2SSrr",
+        "VMOVSSrr",
+        "VMULSSrr"
+      ],
+      "measured": [
+        {
+          "hot": 49,
+          "cold": 0,
+          "fragments": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              34,
+              43
+            ],
+            [
+              43,
+              49
+            ]
+          ],
+          "branch_relocations": []
+        },
+        {
+          "hot": 43,
+          "cold": 18,
+          "fragments": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "block_order": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "block_ranges": [
+            [
+              0,
+              16
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              28,
+              43
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              18
+            ]
+          ],
+          "branch_relocations": [
+            {
+              "section": 0,
+              "instruction_offset": 10,
+              "encoding": "0f84fcffffff",
+              "kind": 136,
+              "field": 2
+            },
+            {
+              "section": 0,
+              "instruction_offset": 38,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            },
+            {
+              "section": 1,
+              "instruction_offset": 13,
+              "encoding": "e9fcffffff",
+              "kind": 136,
+              "field": 1
+            }
+          ]
+        }
+      ],
+      "retained": true,
+      "final_fragments": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "final_order": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ]
+    }
+  ],
+  "fixtures": [
+    "actual post-dependency instructions, weighted edges and function layout from the decoded counting loop",
+    "address-preserving copy into the split measurement VM with supplied section factory and relocation sink",
+    "original profile2 worker, branch repair, x86 emitter, assembler relaxation and size gate",
+    "block alignment disabled for measurement, source exit padding varied from zero to eight NOPs"
+  ]
+}

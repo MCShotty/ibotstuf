@@ -1,0 +1,362 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "visit_functions_and_annotation_blocks": {
+      "start_rva": 1508832,
+      "end_rva": 1509287,
+      "sha256": "15d9fbef1a75117ad69d6e95e845c32fcbd05fcc3bf7f591ae02d928cd71f370",
+      "instructions": 111
+    },
+    "visit_every_function_for_entry_counts_and_finalization": {
+      "start_rva": 1513731,
+      "end_rva": 1515228,
+      "sha256": "8dea993a71c971286a4874286b35432e08bd6b91ac06362f5e3d1cbcbb910ee1",
+      "instructions": 391
+    }
+  },
+  "comparison": {
+    "cases": 30,
+    "instruction_checks": 270,
+    "function_checks": 90,
+    "finalizer_calls": 90,
+    "annotation_writes": 46,
+    "empty_function_trees": 1,
+    "witnesses": [
+      {
+        "base": 5368709120,
+        "shape": "exact",
+        "excluded": 0,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 9
+      },
+      {
+        "base": 5368709120,
+        "shape": "exact",
+        "excluded": 1,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 5
+      },
+      {
+        "base": 5368709120,
+        "shape": "exact",
+        "excluded": 2,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 6
+      },
+      {
+        "base": 5368709120,
+        "shape": "exact",
+        "excluded": 5,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 3
+      },
+      {
+        "base": 5368709120,
+        "shape": "exact",
+        "excluded": 7,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 5368709120,
+        "shape": "adjacent",
+        "excluded": 0,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 5368709120,
+        "shape": "adjacent",
+        "excluded": 1,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 5368709120,
+        "shape": "adjacent",
+        "excluded": 2,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 5368709120,
+        "shape": "adjacent",
+        "excluded": 5,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 5368709120,
+        "shape": "adjacent",
+        "excluded": 7,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 5368709120,
+        "shape": "empty",
+        "excluded": 0,
+        "function_counts": {
+          "256": 0,
+          "512": 919,
+          "768": 0
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 5368709120,
+        "shape": "empty",
+        "excluded": 1,
+        "function_counts": {
+          "256": 0,
+          "512": 919,
+          "768": 0
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 5368709120,
+        "shape": "empty",
+        "excluded": 2,
+        "function_counts": {
+          "256": 0,
+          "512": 919,
+          "768": 0
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 5368709120,
+        "shape": "empty",
+        "excluded": 5,
+        "function_counts": {
+          "256": 0,
+          "512": 919,
+          "768": 0
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 5368709120,
+        "shape": "empty",
+        "excluded": 7,
+        "function_counts": {
+          "256": 0,
+          "512": 919,
+          "768": 0
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 13958643712,
+        "shape": "exact",
+        "excluded": 0,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 9
+      },
+      {
+        "base": 13958643712,
+        "shape": "exact",
+        "excluded": 1,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 5
+      },
+      {
+        "base": 13958643712,
+        "shape": "exact",
+        "excluded": 2,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 6
+      },
+      {
+        "base": 13958643712,
+        "shape": "exact",
+        "excluded": 5,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 3
+      },
+      {
+        "base": 13958643712,
+        "shape": "exact",
+        "excluded": 7,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 13958643712,
+        "shape": "adjacent",
+        "excluded": 0,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 13958643712,
+        "shape": "adjacent",
+        "excluded": 1,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 13958643712,
+        "shape": "adjacent",
+        "excluded": 2,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 13958643712,
+        "shape": "adjacent",
+        "excluded": 5,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 13958643712,
+        "shape": "adjacent",
+        "excluded": 7,
+        "function_counts": {
+          "256": 58,
+          "512": 58,
+          "768": 58
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 13958643712,
+        "shape": "empty",
+        "excluded": 0,
+        "function_counts": {
+          "256": 0,
+          "512": 919,
+          "768": 0
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 13958643712,
+        "shape": "empty",
+        "excluded": 1,
+        "function_counts": {
+          "256": 0,
+          "512": 919,
+          "768": 0
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 13958643712,
+        "shape": "empty",
+        "excluded": 2,
+        "function_counts": {
+          "256": 0,
+          "512": 919,
+          "768": 0
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 13958643712,
+        "shape": "empty",
+        "excluded": 5,
+        "function_counts": {
+          "256": 0,
+          "512": 919,
+          "768": 0
+        },
+        "annotation_writes": 0
+      },
+      {
+        "base": 13958643712,
+        "shape": "empty",
+        "excluded": 7,
+        "function_counts": {
+          "256": 0,
+          "512": 919,
+          "768": 0
+        },
+        "annotation_writes": 0
+      }
+    ]
+  },
+  "fixtures": [
+    "decoded function tree, blocks, and transfers",
+    "symbol maps and annotation arena services",
+    "observe calls to the downstream finalizer"
+  ]
+}

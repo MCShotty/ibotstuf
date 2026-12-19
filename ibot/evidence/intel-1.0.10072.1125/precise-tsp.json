@@ -1,0 +1,50 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "assign_original_layout_ordinals": {
+      "start_rva": 8472657,
+      "end_rva": 8472967,
+      "sha256": "da40e662ba0c1c5bdd6df31268938634940676e50a93cd1c9c1140e5374e7c2a",
+      "instructions": 77
+    },
+    "build_profile_weight_matrix": {
+      "start_rva": 8473161,
+      "end_rva": 8473561,
+      "sha256": "60a1cf2852dbe9bcfd13670bb7836fa7cded3dcfa54f4624d4db40a6d9744a59",
+      "instructions": 100
+    },
+    "solve_and_reconstruct_order": {
+      "start_rva": 8473820,
+      "end_rva": 8474829,
+      "sha256": "6a35dfea3ec7dcf4b31ae37c228ec024e5429697e30478c70e4d1494ff150ca0",
+      "instructions": 258
+    },
+    "reverse_selected_route": {
+      "start_rva": 3896496,
+      "end_rva": 3896703,
+      "sha256": "9e64bb093efd0f78e60cc768a82bfb74a902e76edb53548d383c89e62b1bec09",
+      "instructions": 56
+    },
+    "compare_bytes": {
+      "start_rva": 24299104,
+      "end_rva": 24299303,
+      "sha256": "bb25b7df06bab2dbc8b2d54fb1df15e7b5cb1e9edcb553b06a82dde63998f27d",
+      "instructions": 69
+    }
+  },
+  "synthetic_inputs": [
+    "physical basic block order, successors and profile words",
+    "allocated matrix and subset rows",
+    "runtime zero and fill"
+  ],
+  "comparison": {
+    "cases": 131,
+    "exhaustive_optimum_checks": 88,
+    "tie_break_example": [
+      0,
+      2,
+      1,
+      3
+    ]
+  }
+}

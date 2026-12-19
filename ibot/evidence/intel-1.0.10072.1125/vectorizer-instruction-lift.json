@@ -1,0 +1,106 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "construct_value_from_decoded_instruction": {
+      "start_rva": 8544256,
+      "end_rva": 8549300,
+      "sha256": "b39bc3350e2fffc85a3486a16713318847318a005a8c90792a20da698e9d2ba7",
+      "instructions": 1259
+    },
+    "select_decoded_instruction_type": {
+      "start_rva": 8541776,
+      "end_rva": 8541924,
+      "sha256": "51f8260a34e28910bb15ce2ed814a67fc56e12da93f2953df6f053c1c8eea280",
+      "instructions": 35
+    },
+    "name_instruction_value": {
+      "start_rva": 8540176,
+      "end_rva": 8541776,
+      "sha256": "82fefead57d16f1ba10f2f265c18e9502bfc5bb08cae8613b195a6bb150d136e",
+      "instructions": 409
+    },
+    "x86_is_nop": {
+      "start_rva": 3783184,
+      "end_rva": 3783191,
+      "sha256": "b2738609c1c5ed291644594e1ae50a647f4edd4847cc7bbb67f2a322c7a0500d",
+      "instructions": 2
+    },
+    "x86_first_defined_register": {
+      "start_rva": 3813072,
+      "end_rva": 3813133,
+      "sha256": "2c515f5144637f9728c8c630c08a62a41ff7c0d0280ae23616bd027a73f89ece",
+      "instructions": 21
+    },
+    "x86_value_type": {
+      "start_rva": 3805568,
+      "end_rva": 3806028,
+      "sha256": "d62de624eb8b3b93fe810d5f026be0777d954266607195d2d6716cc8e68e18cb",
+      "instructions": 122
+    },
+    "x86_widest_register_alias": {
+      "start_rva": 3801536,
+      "end_rva": 3801783,
+      "sha256": "5bad24a76e26e6d824870122c349ed0f8a0874baef8d1980ee9ab0fb072d0238",
+      "instructions": 68
+    }
+  },
+  "fixtures": [
+    "decoded x86 register instructions",
+    "compiler context and alias cache storage",
+    "runtime allocation, copy, fill, and string length",
+    "stop after the original first lift sweep"
+  ],
+  "totals": {
+    "cases": 65,
+    "blocks": 98,
+    "nodes": 196,
+    "skipped_nops": 33,
+    "operand_links": 325,
+    "register_writes": 326
+  },
+  "witness": [
+    {
+      "opcode": "MOV32rr",
+      "name": "Inst1_RAX",
+      "reads": [
+        "RCX"
+      ],
+      "writes": [
+        "RAX"
+      ]
+    },
+    {
+      "opcode": "CQO",
+      "name": "Inst2_RDX",
+      "reads": [
+        "RAX"
+      ],
+      "writes": [
+        "RAX",
+        "RDX"
+      ]
+    },
+    {
+      "opcode": "ADD64rr",
+      "name": "Inst3_RCX_EFLAGS",
+      "reads": [
+        "RCX",
+        "RDX"
+      ],
+      "writes": [
+        "EFLAGS",
+        "RCX"
+      ]
+    },
+    {
+      "opcode": "MOV64rr",
+      "name": "Inst4_RBX",
+      "reads": [
+        "RAX"
+      ],
+      "writes": [
+        "RBX"
+      ]
+    }
+  ]
+}
